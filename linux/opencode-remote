@@ -1,0 +1,36 @@
+#!/bin/bash
+# OpenCode Web Studio inside Elu's Linux (port 4096) with phone MCP tools attached.
+set -u
+export PATH=$HOME/.local/bin:$HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+unset BUN_OPTIONS
+TOKEN=${1:-}
+[ -n "$TOKEN" ] || exit 2
+command -v opencode >/dev/null 2>&1 || { echo "OpenCode is not installed"; exit 1; }
+[ -f "$HOME/.buddy/opencode-keys.env" ] && . "$HOME/.buddy/opencode-keys.env"
+
+DIR=$HOME/remote-opencode
+mkdir -p "$DIR"
+v2=0
+[[ "$(readlink -f "$(command -v opencode)" 2>/dev/null)" == */@opencode/cli/* ]] && v2=1
+
+CFG=$(jq -cn --arg url "http://127.0.0.1:8765/mcp" --arg auth "Bearer $TOKEN" --arg sys "$HOME/.buddy/system-prompt.md" --arg v2 "$v2" '
+  {type:"remote", url:$url, headers:{Authorization:$auth}, oauth:false} as $phone
+  | (if $v2 == "1" then {mcp:{servers:{phone:($phone + {codemode:false, timeout:{execution:600000}})}}}
+     else {mcp:{phone:($phone + {timeout:600000})}} end)
+  + {instructions:[$sys], autoupdate:false, share:"disabled"}')
+
+cd "$DIR" || exit 1
+(
+  for _ in $(seq 1 30); do
+    if curl -s -m 1 http://127.0.0.1:4096 >/dev/null 2>&1; then
+      echo "ELU_OC_WEB_READY"
+      break
+    fi
+    sleep 1
+  done
+) &
+if opencode --help 2>/dev/null | grep -qE '(^|\s)web(\s|$)'; then
+  exec env OPENCODE_CONFIG_CONTENT="$CFG" opencode web $([ "$v2" = 1 ] && echo --standalone) --port 4096 --hostname 0.0.0.0 2>&1
+else
+  exec env OPENCODE_CONFIG_CONTENT="$CFG" opencode serve $([ "$v2" = 1 ] && echo --standalone) --port 4096 --hostname 0.0.0.0 2>&1
+fi

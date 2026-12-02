@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Kawaii Sky-Cyan to Electric Azure to Sapphire Blue gradient -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="12"
+                android:startY="4"
+                android:endX="96"
+                android:endY="104">
+                <item android:offset="0" android:color="#FF7DD3FC" />
+                <item android:offset="0.52" android:color="#FF3B82F6" />
+                <item android:offset="1" android:color="#FF1D4ED8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft icy starlight glow behind Elu -->
+    <path android:pathData="M54,52m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="52"
+                android:centerY="46"
+                android:gradientRadius="38">
+                <item android:offset="0" android:color="#58E0F2FE" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle ambient icy bokeh dots -->
+    <path android:fillColor="#28E0F2FE" android:pathData="M23,26m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path android:fillColor="#22BAE6FD" android:pathData="M85,78m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

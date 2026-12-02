@@ -1,0 +1,52 @@
+#!/bin/bash
+# Persistent warm OpenCode server (127.0.0.1:4097) for instant phone-assistant responses in Elu.
+set -u
+export PATH=$HOME/.local/bin:$HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+unset BUN_OPTIONS
+WARM_TOKEN=${1:-}
+[ -n "$WARM_TOKEN" ] || exit 2
+command -v opencode >/dev/null 2>&1 || exit 0
+[ -f "$HOME/.buddy/opencode-keys.env" ] && . "$HOME/.buddy/opencode-keys.env"
+
+D=$HOME/.buddy
+W=$D/work
+mkdir -p "$W" "$D/warm"
+SYS=$D/warm/system.md
+{
+  cat "$D/system-prompt.md" 2>/dev/null
+  [ -s "$D/permissions.md" ] && { printf '\n'; cat "$D/permissions.md"; }
+  [ -e "$D/browser-on" ] && [ -s "$D/browser-prompt.md" ] && { printf '\n'; cat "$D/browser-prompt.md"; }
+  cat <<'EOF'
+
+In this app the phone tools are named with a phone_ prefix:
+- phone_read_screen() — read numbered interactive elements on screen
+- phone_tap(element) — tap element number from read_screen
+- phone_long_press(element) — long-press element number
+- phone_type_text(text, element?, submit?) — type into focused or numbered field
+- phone_scroll(direction) — "down", "up", "left", "right"
+- phone_swipe(x1, y1, x2, y2) — custom swipe gesture
+- phone_press(key) — "back", "home", "enter", "recents"
+- phone_open_app(app) — launch app by name or package
+- phone_list_apps() — list installed apps
+- phone_open_url(url) — open link on phone
+- phone_screenshot() — capture visual screen image
+- phone_wait(seconds) — wait briefly for UI load
+- phone_confirm(summary) — ask user approval BEFORE sending/posting/buying/deleting
+- phone_ask(question, options?, highlight?) — ask user a question or guide a manual step
+- phone_point_out(element, label?, wait?) — highlight an element for the user
+- phone_notify(title, body), phone_reply_notification(key, text), phone_schedule_message(message, when), phone_list_scheduled(), phone_cancel_scheduled(id), phone_update_buddy(install?)
+Always call these exact tool names.
+EOF
+} > "$SYS"
+
+v2=0
+[[ "$(readlink -f "$(command -v opencode)" 2>/dev/null)" == */@opencode/cli/* ]] && v2=1
+
+CFG=$(jq -cn --arg url "http://127.0.0.1:8765/mcp" --arg auth "Bearer $WARM_TOKEN" --arg sys "$SYS" --arg v2 "$v2" '
+  {type:"remote", url:$url, headers:{Authorization:$auth}, oauth:false} as $phone
+  | (if $v2 == "1" then {mcp:{servers:{phone:($phone + {codemode:false, timeout:{execution:600000}})}}}
+     else {mcp:{phone:($phone + {timeout:600000})}} end)
+  + {instructions:[$sys], autoupdate:false, share:"disabled", permission:{bash:"ask", edit:"ask"}}')
+
+cd "$W" || exit 1
+exec env OPENCODE_CONFIG_CONTENT="$CFG" opencode serve $([ "$v2" = 1 ] && echo --standalone) --port 4097 --hostname 127.0.0.1 2>&1

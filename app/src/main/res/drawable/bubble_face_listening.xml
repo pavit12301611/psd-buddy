@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Elu listening to voice: perked ears, glowing sky cheeks, cute 'o' mouth. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="68"
+    android:viewportHeight="68">
+    <group android:translateX="-20" android:translateY="-19">
+        <path android:fillColor="#FFF8FBFF" android:strokeColor="#401E3A8A" android:strokeWidth="1.4"
+            android:pathData="M30.5,38L36,24C37,21.6 40.4,21.6 41.6,23.9L48,36Z" />
+        <path android:fillColor="#FFF8FBFF" android:strokeColor="#401E3A8A" android:strokeWidth="1.4"
+            android:pathData="M77.5,38L72,24C71,21.6 67.6,21.6 66.4,23.9L60,36Z" />
+        <path android:fillColor="#FF38BDF8" android:pathData="M34.2,35.6L37.8,26.8C38.3,25.6 39.9,25.6 40.5,26.7L44.2,34.5Z" />
+        <path android:fillColor="#FF38BDF8" android:pathData="M73.8,35.6L70.2,26.8C69.7,25.6 68.1,25.6 67.5,26.7L63.8,34.5Z" />
+        <path android:fillColor="#FFF8FBFF" android:strokeColor="#6638BDF8" android:strokeWidth="1.8"
+            android:pathData="M43,32H65C74.4,32 82,39.6 82,49V58.5C82,67.9 74.4,75.5 65,75.5H47.5L37.2,82.8C35.6,83.9 33.5,82.7 33.7,80.7L34.3,74.1C29.3,71.3 26,65.9 26,59.5V49C26,39.6 33.6,32 43,32Z" />
+        <path android:fillColor="#AA38BDF8"
+            android:pathData="M35.2,58.2m-4.6,0a4.6,2.9 0,1 1,9.2 0a4.6,2.9 0,1 1,-9.2 0M72.8,58.2m-4.6,0a4.6,2.9 0,1 1,9.2 0a4.6,2.9 0,1 1,-9.2 0" />
+        <path android:fillColor="#FF172554"
+            android:pathData="M43,50.8m-4.8,0a4.8,5.3 0,1 1,9.6 0a4.8,5.3 0,1 1,-9.6 0M65,50.8m-4.8,0a4.8,5.3 0,1 1,9.6 0a4.8,5.3 0,1 1,-9.6 0" />
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M41.3,48.8m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M63.3,48.8m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+        <path android:fillColor="#FF172554"
+            android:pathData="M54,59.8m-3.6,0a3.6,4.2 0,1 1,7.2 0a3.6,4.2 0,1 1,-7.2 0" />
+        <path android:fillColor="#FF38BDF8"
+            android:pathData="M54,61.1m-2.2,0a2.2,2.1 0,1 1,4.4 0a2.2,2.1 0,1 1,-4.4 0" />
+    </group>
+</vector>

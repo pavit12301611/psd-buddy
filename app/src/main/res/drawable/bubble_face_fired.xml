@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Elu dragged: starry sapphire excited eyes & big joyful grin! -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="68"
+    android:viewportHeight="68">
+    <group android:translateX="-20" android:translateY="-19">
+        <path android:fillColor="#FFF8FBFF" android:strokeColor="#401E3A8A" android:strokeWidth="1.4"
+            android:pathData="M31.5,38L36.6,25.2C37.6,22.8 40.9,22.7 42.1,25L48,36Z" />
+        <path android:fillColor="#FFF8FBFF" android:strokeColor="#401E3A8A" android:strokeWidth="1.4"
+            android:pathData="M76.5,38L71.4,25.2C70.4,22.8 67.1,22.7 65.9,25L60,36Z" />
+        <path android:fillColor="#FF7CC4FA" android:pathData="M34.6,35.6L38.1,27.4C38.6,26.2 40.2,26.2 40.8,27.3L44.2,34.5Z" />
+        <path android:fillColor="#FF7CC4FA" android:pathData="M73.4,35.6L69.9,27.4C69.4,26.2 67.8,26.2 67.2,27.3L63.8,34.5Z" />
+        <path android:fillColor="#FFF8FBFF" android:strokeColor="#401E3A8A" android:strokeWidth="1.5"
+            android:pathData="M43,32H65C74.4,32 82,39.6 82,49V58.5C82,67.9 74.4,75.5 65,75.5H47.5L37.2,82.8C35.6,83.9 33.5,82.7 33.7,80.7L34.3,74.1C29.3,71.3 26,65.9 26,59.5V49C26,39.6 33.6,32 43,32Z" />
+        <path android:fillColor="#FF1D4ED8"
+            android:pathData="M43,45.2c0.8,3.4 2.1,4.7 5.5,5.5c-3.4,0.8 -4.7,2.1 -5.5,5.5c-0.8,-3.4 -2.1,-4.7 -5.5,-5.5c3.4,-0.8 4.7,-2.1 5.5,-5.5zM65,45.2c0.8,3.4 2.1,4.7 5.5,5.5c-3.4,0.8 -4.7,2.1 -5.5,5.5c-0.8,-3.4 -2.1,-4.7 -5.5,-5.5c3.4,-0.8 4.7,-2.1 5.5,-5.5z" />
+        <path android:fillColor="#997DD3FC"
+            android:pathData="M35.2,58.2m-4.6,0a4.6,2.9 0,1 1,9.2 0a4.6,2.9 0,1 1,-9.2 0M72.8,58.2m-4.6,0a4.6,2.9 0,1 1,9.2 0a4.6,2.9 0,1 1,-9.2 0" />
+        <path android:fillColor="#FF172554" android:pathData="M46.2,55.5h15.6c0,5.2 -3.5,8.6 -7.8,8.6s-7.8,-3.4 -7.8,-8.6z" />
+        <path android:fillColor="#FF60A5FA" android:pathData="M49.6,61.8c1.2,1.4 2.7,2.1 4.4,2.1s3.2,-0.7 4.4,-2.1c-1.2,-1.2 -2.7,-1.8 -4.4,-1.8s-3.2,0.6 -4.4,1.8z" />
+    </group>
+</vector>
