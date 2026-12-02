@@ -1570,6 +1570,15 @@ final class ChatHub {
                 }
                 break;
             }
+            case "buddy_stream": {
+                // a streamed reply (OpenCode): speak each sentence as it arrives (live voice), not the whole reply at
+                // the end; the final text event still shows the reply in the chat and flushes the tail (see add())
+                if (Prefs.speakReplies(app) && !CodexLive.on(ses) && ses.parent.isEmpty()) {
+                    Voice.speakLive(app, ev.optString("text", ""));
+                    ses.streamVoice = true;
+                }
+                break;
+            }
             case "buddy_pictures": { // Codex: pictures its image tool made, which the reply may not name
                 // a reply this turn already showed a picture, often a copy saved in the project: not the same one twice
                 boolean shown = false;
@@ -1871,6 +1880,8 @@ final class ChatHub {
         ses.outcome = null;
         ses.gotText = false;
         ses.lastReply = "";
+        ses.streamVoice = false;
+        Voice.clearLive();
         ses.lastEventAt = SystemClock.elapsedRealtime();
         ses.runId++;
         Tools.runStarted(ses.id);
@@ -1953,8 +1964,14 @@ final class ChatHub {
         }
         if (kind == Bubble.Kind.BUDDY && !viewing.contains(ses) && ses.parent.isEmpty()) ses.unread = true;
         // not during a live voice call: the voice tells the user itself (nor a helper's report, which is for its parent)
-        if (kind == Bubble.Kind.BUDDY && !text.isEmpty() && Prefs.speakReplies(app) && !CodexLive.on() && ses.parent.isEmpty())
-            Voice.speak(app, text);
+        if (kind == Bubble.Kind.BUDDY && !text.isEmpty() && Prefs.speakReplies(app) && !CodexLive.on() && ses.parent.isEmpty()) {
+            if (ses.streamVoice) { // already spoken live, sentence by sentence, as it streamed in
+                ses.streamVoice = false;
+                Voice.finishLive(app); // its tail (the sentence that had no end punctuation yet)
+            } else {
+                Voice.speak(app, text);
+            }
+        }
         Sessions.Msg m = ses.messages.get(ses.messages.size() - 1);
         for (Listener l : new ArrayList<>(listeners)) l.onMessage(ses, m);
     }

@@ -19,6 +19,8 @@ import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
+
+import java.util.List;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -77,6 +79,8 @@ final class Bubble implements ChatHub.Listener {
     private boolean noteListening;
     // expanded
     private LinearLayout panel, messages, confirmCard;
+    /** Kiki Feature Lab toggle chips in the expanded panel (see refreshQuickChips). */
+    private LinearLayout quickChips;
     private ScrollView scroll;
     /** The messages' scroll view with its "to the end" arrow over it (Ui.withJumpToEnd): what the panel shows or hides. */
     private View scrollFrame;
@@ -472,6 +476,13 @@ final class Bubble implements ChatHub.Listener {
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         hlp.topMargin = dp(8);
         panel.addView(helpersList, hlp);
+        // Kiki Feature Lab: the enabled toggle switches as chips above the chat (see refreshQuickChips)
+        quickChips = new LinearLayout(svc);
+        quickChips.setOrientation(LinearLayout.HORIZONTAL);
+        quickChips.setGravity(Gravity.CENTER_VERTICAL);
+        quickChips.setPaddingRelative(dp(8), dp(4), dp(8), dp(4));
+        quickChips.setVisibility(View.GONE);
+        panel.addView(quickChips, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         scrollFrame = Ui.withJumpToEnd(svc, scroll, this::scrollToEnd);
         panel.addView(scrollFrame, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         listScroll = new ScrollView(svc);
@@ -3571,7 +3582,83 @@ final class Bubble implements ChatHub.Listener {
     void refreshSpeechFace() {
         if (face == null) return;
         boolean working = sessions.current != null && sessions.current.running;
+        // Kiki is building a feature in the background: show her building face (hard hat), not the working one
+        boolean building = KikiExtensions.buildingCount(svc) > 0;
         setWorking(working, false);
+        if (building && !working) showFace(R.drawable.bubble_face_building);
+        else if (working) showFace(R.drawable.bubble_face_thinking);
+    }
+
+    /** The Kiki Feature Lab's enabled toggle switches as chips above the chat (a tap flips each one). */
+    void refreshQuickChips() {
+        if (quickChips == null || !expanded) return;
+        quickChips.removeAllViews();
+        List<KikiExtensions.Ext> chips = KikiExtensions.enabledBubbleChips(svc);
+        if (chips.isEmpty()) {
+            quickChips.setVisibility(View.GONE);
+            return;
+        }
+        quickChips.setVisibility(View.VISIBLE);
+        for (final KikiExtensions.Ext e : chips) {
+            LinearLayout chip = Ui.chip(svc, e.emoji + " " + (e.shortLabel.isEmpty() ? e.title : e.shortLabel));
+            chip.setOnClickListener(v -> {
+                KikiExtensions.setEnabled(svc, e.id, !e.enabled);
+                refreshQuickChips();
+                if (Prefs.speakReplies(svc)) {
+                    Voice.speak(svc, (e.enabled ? "Off kar diya " : "On kar diya ") + e.title + " bestie!");
+                }
+            });
+            quickChips.addView(chip);
+        }
+    }
+
+    /** Kiki's happy reaction: a blush + sparkle heart burst on her face, and a sweet spoken line. */
+    void celebrateLove() {
+        if (face == null) return;
+        // flash her love face, scale up, heart sparkles, then back to normal
+        final int wasRes = faceRes;
+        showFace(R.drawable.bubble_face_love);
+        face.animate().scaleX(1.18f).scaleY(1.18f).setDuration(220).withEndAction(() ->
+                face.animate().scaleX(1f).scaleY(1f).setDuration(260).withEndAction(() -> {
+                    if (wasRes != 0) showFace(wasRes);
+                }).start()).start();
+        for (int i = 0; i < 6; i++) {
+            final int delay = i * 130;
+            svc.mainHandler().postDelayed(() -> spawnHeart(svc), delay);
+        }
+        if (Prefs.speakReplies(svc)) {
+            Voice.speak(svc, "Aww bestie! Tumhara feature taiyar ho gaya, ek toggle switch ON kar diya hai!");
+        }
+    }
+
+    /** A floating heart/sparkle rising from the bubble: a small cute emoji view animated up and faded out. */
+    private void spawnHeart(Context c) {
+        try {
+            TextView h = new TextView(c);
+            h.setText("💙");
+            h.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+            h.setGravity(Gravity.CENTER);
+            android.view.ViewGroup.LayoutParams lp = new android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            root.addView(h, lp);
+            int[] loc = new int[2];
+            face.getLocationOnScreen(loc);
+            float x = (float) (Math.random() * dp(48));
+            float y = 0f;
+            h.setX(x);
+            h.setY(y);
+            android.animation.ObjectAnimator.ofFloat(h, "translationY", 0, -dp(120))
+                    .setDuration(900).start();
+            android.animation.ObjectAnimator.ofFloat(h, "alpha", 1f, 0f)
+                    .setDuration(900).start();
+            svc.mainHandler().postDelayed(() -> {
+                try {
+                    ((android.view.ViewGroup) h.getParent()).removeView(h);
+                } catch (Exception ignored) {
+                }
+            }, 1000);
+        } catch (Exception ignored) {
+        }
     }
 
     void resumeHandsFreeMic() {

@@ -215,6 +215,8 @@ final class Sessions {
         final List<Msg> messages = new ArrayList<>();
         // runtime only
         boolean running, gotText, unread;
+        /** This run's reply is spoken live (sentence by sentence, as it streams in; see Voice.speakLive). */
+        boolean streamVoice;
         /** When its agent last started a Linux or file step (elapsedRealtime; not saved). */
         volatile long otherToolAt;
         /** When its agent last started a phone tool in this run (elapsedRealtime; not saved). */

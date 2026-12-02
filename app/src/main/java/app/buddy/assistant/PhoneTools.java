@@ -45,12 +45,12 @@ final class PhoneTools {
             "clipboard_read", "clipboard_write", "set_alarm", "set_timer", "share", "save_to_downloads", "device_status",
             "take_photo", "location", "notifications", "media", "calendar_events", "add_calendar_event",
             "manage_calendar_event", "speak_aloud", "daily_briefing", "kiki_memory", "kiki_tasks", "kiki_habits",
-            "call_log", "sms_list"));
+            "kiki_extension", "call_log", "sms_list"));
     /** Not in a notification rule's run: they read the user's things or send something out. */
     private static final java.util.Set<String> NOT_IN_RULES = new java.util.HashSet<>(java.util.Arrays.asList(
             "clipboard_read", "share", "save_to_downloads", "take_photo", "location", "notifications", "calendar_events",
             "manage_calendar_event", "daily_briefing", "kiki_memory", "kiki_tasks", "kiki_habits",
-            "call_log", "sms_list"));
+            "kiki_extension", "call_log", "sms_list"));
 
     private final BuddyService svc;
 
@@ -170,6 +170,17 @@ final class PhoneTools {
                         .put("emoji", Tools.strProp("Optional emoji for add, e.g. \"🏋️\", \"💧\", \"📚\""))
                         .put("target_time", Tools.strProp("Optional target time \"08:00\"")),
                 "action"));
+        t.put(Tools.tool("kiki_extension", "Kiki's Self-Evolving Feature Lab: list the toggle switches Kiki built, "
+                + "toggle one on/off, run its self-test, or build a NEW feature in the background (Kiki writes it, "
+                + "self-tests it, and delivers it as a live toggle switch — controllable from the Kiki Lab screen, by "
+                + "voice, or here). Also list Kiki's proactively proposed feature ideas.",
+                Tools.props().put("action", Tools.enumProp("list", "toggle", "test", "build_background", "propose", "dismiss"))
+                        .put("id", Tools.strProp("Feature id (or title keywords) for toggle/test/dismiss"))
+                        .put("title", Tools.strProp("Feature title for build_background (required there)"))
+                        .put("emoji", Tools.strProp("Optional emoji for build_background, e.g. \"✨\""))
+                        .put("spec", Tools.strProp("For build_background: what the feature should do, in detail"))
+                        .put("on", Tools.boolProp("For toggle: true to turn ON, false to turn OFF")),
+                "action"));
     }
 
     JSONObject call(String name, JSONObject a, boolean ruleRun) throws Exception {
@@ -196,6 +207,7 @@ final class PhoneTools {
             case "kiki_memory": return text(KikiCompanion.toolMemory(svc, a));
             case "kiki_tasks": return text(KikiCompanion.toolTasks(svc, a));
             case "kiki_habits": return text(KikiCompanion.toolHabits(svc, a));
+            case "kiki_extension": return text(KikiExtensions.toolExtension(svc, a));
             case "call_log": return text(callLog(a));
             case "sms_list": return text(smsList(a));
             default: throw new IllegalArgumentException("Unknown tool " + name);

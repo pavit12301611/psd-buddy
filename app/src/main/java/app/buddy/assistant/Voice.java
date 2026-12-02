@@ -87,7 +87,8 @@ final class Voice {
 
     /** Languages offered for voice: {BCP-47 tag, name}. */
     static final String[][] LANGUAGES = {
-            {"en-US", "English"}, {"fr-FR", "Français"}, {"de-DE", "Deutsch"}, {"ar-TN", "العربية · تونس"},
+            {"en-US", "English"}, {"en-IN", "English · India"}, {"hi-IN", "हिन्दी / Hinglish"},
+            {"fr-FR", "Français"}, {"de-DE", "Deutsch"}, {"ar-TN", "العربية · تونس"},
             {"ar-SA", "العربية"}, {"es-ES", "Español"}, {"it-IT", "Italiano"}, {"pt-PT", "Português"},
             {"nl-NL", "Nederlands"}, {"tr-TR", "Türkçe"}, {"ru-RU", "Русский"}, {"ja-JP", "日本語"},
     };
@@ -305,31 +306,86 @@ final class Voice {
         // the words spoken in place of code and links are plain text, not regex replacement syntax
         String code = " " + java.util.regex.Matcher.quoteReplacement(c.getString(R.string.voice_code_omitted)) + " ";
         String link = java.util.regex.Matcher.quoteReplacement(c.getString(R.string.voice_link));
+        // emojis and pictographs are never spoken (they'd be read out word-for-word): strip them for every engine
         String clean = text.replaceAll("```[\\s\\S]*?```", code)
                 .replaceAll("[*_`#>|]", "")
                 .replaceAll("\\[(.*?)\\]\\(.*?\\)", "$1")
                 .replaceAll("https?://\\S+", link)
+                .replaceAll("[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{2B00}-\\x{2BFF}\\x{FE00}-\\x{FE0F}\\x{200D}\\x{20E3}]", " ")
+                .replaceAll("\\s+", " ")
                 .trim();
         if (clean.isEmpty()) return;
         SpeechPause.begin(c);
         watchSpeech(c.getApplicationContext());
-        if ("elevenlabs".equals(Prefs.speechEngine(c)) && ElevenLabs.signedIn(c)) {
+        String engine = Prefs.speechEngine(c);
+        if ("elevenlabs".equals(engine) && ElevenLabs.signedIn(c)) {
             final Context app = c.getApplicationContext();
-            ElevenLabs.speak(app, clean, t -> { // the phone's voice if ElevenLabs' fails (its error shows)
+            ElevenLabs.speak(app, clean, t -> { // Kiki's neural girl voice if ElevenLabs' fails
+                SpeechPause.begin(app);
+                KikiGirlVoice.speak(app, t, t2 -> {
+                    SpeechPause.begin(app);
+                    phoneSpeak(app, t2);
+                });
+            });
+            return;
+        }
+        if ("chatgpt".equals(engine) && SetupState.planSignedIn(c, "codex")) {
+            final Context app = c.getApplicationContext();
+            CodexSpeech.speak(app, clean, t -> { // Kiki's neural girl voice if ChatGPT's fails
+                SpeechPause.begin(app);
+                KikiGirlVoice.speak(app, t, t2 -> {
+                    SpeechPause.begin(app);
+                    phoneSpeak(app, t2);
+                });
+            });
+            return;
+        }
+        if ("kiki".equals(engine)) {
+            final Context app = c.getApplicationContext();
+            KikiGirlVoice.speak(app, clean, t -> {
                 SpeechPause.begin(app);
                 phoneSpeak(app, t);
             });
             return;
         }
-        if ("chatgpt".equals(Prefs.speechEngine(c)) && SetupState.planSignedIn(c, "codex")) {
-            final Context app = c.getApplicationContext();
-            CodexSpeech.speak(app, clean, t -> { // the phone's voice if ChatGPT's fails
-                SpeechPause.begin(app); // what was paused stays so while that voice gets ready
-                phoneSpeak(app, t);
-            });
-            return;
-        }
         phoneSpeak(c, clean);
+    }
+
+    // ------------------------------------------------------------- live speech (streaming replies)
+
+    /** Text arriving piece by piece while a reply is being written; complete sentences speak as they arrive. */
+    private static final StringBuilder liveBuf = new StringBuilder();
+
+    /**
+     * Speak a reply as it streams in: the words that arrive are buffered, and each complete sentence is spoken at
+     * once (live voice) instead of waiting for the whole reply. Main thread only.
+     */
+    static void speakLive(Context c, String text) {
+        if (text == null || text.isEmpty()) return;
+        liveBuf.append(text);
+        String buf = liveBuf.toString();
+        // speak up to the last complete sentence (. ! ? । or newline); the rest waits for the next chunk
+        int last = -1;
+        for (int i = 0; i < buf.length(); i++) {
+            char ch = buf.charAt(i);
+            if (ch == '.' || ch == '!' || ch == '?' || ch == '।' || ch == '\n') last = i;
+        }
+        if (last < 0) return; // no sentence complete yet: keep waiting
+        String sentence = buf.substring(0, last + 1).trim();
+        liveBuf.delete(0, last + 1);
+        if (!sentence.isEmpty()) speak(c, sentence);
+    }
+
+    /** The streamed reply ended: speak whatever sentence is left (its tail had no end punctuation yet). */
+    static void finishLive(Context c) {
+        String rest = liveBuf.toString().trim();
+        liveBuf.setLength(0);
+        if (!rest.isEmpty()) speak(c, rest);
+    }
+
+    /** A new run starts (or speech is stopped): nothing left from a streamed reply is spoken. */
+    static void clearLive() {
+        liveBuf.setLength(0);
     }
 
     private static final android.os.Handler speechHandler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -380,7 +436,8 @@ final class Voice {
         if (text == null) return false;
         String t = text.trim().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9 ]", "").trim();
         return t.equals("stop listening") || t.equals("stop talking") || t.equals("go quiet")
-                || t.equals("bye kiki") || t.equals("stop hands free") || t.equals("hands free off");
+                || t.equals("bye kiki") || t.equals("stop hands free") || t.equals("hands free off")
+                || t.equals("bas kiki") || t.equals("ruk ja kiki") || t.equals("chup ho ja");
     }
 
     private static void phoneSpeak(Context c, String clean) {
@@ -393,17 +450,47 @@ final class Voice {
                     tts.setAudioAttributes(new AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_ASSISTANT)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-                    tts.setSpeechRate(1.03f);
-                    tts.setPitch(1.05f);
+                    applyGirlProsody(appCtx);
                     if (pending != null) say(pending);
                 }
                 pending = null;
             });
         } else if (ttsReady) {
+            applyGirlProsody(appCtx);
             say(clean);
         } else {
             pending = clean;
         }
+    }
+
+    private static void applyGirlProsody(Context c) {
+        if (tts == null || !ttsReady) return;
+        String persona = c == null ? "kawaii" : Prefs.kikiGirlVoice(c);
+        tts.setSpeechRate("kawaii".equals(persona) ? 1.05f : 1.03f);
+        tts.setPitch("kawaii".equals(persona) ? 1.18f : 1.10f);
+    }
+
+    private static int femaleVoiceScore(android.speech.tts.Voice v) {
+        String name = v.getName() == null ? "" : v.getName().toLowerCase(java.util.Locale.ROOT);
+        String feats = v.getFeatures() == null ? "" : v.getFeatures().toString().toLowerCase(java.util.Locale.ROOT);
+        // Penalize known male voice markers across Google Speech Services & Samsung TTS
+        if (feats.contains("gender=male") || name.contains("_male") || name.contains("-male")
+                || name.contains("-ene-") || name.contains("-enb-") || name.contains("-hib-")
+                || name.contains("-hic-") || name.contains("-iom-") || name.contains("-tpd-")
+                || name.contains("-gbb-") || name.contains("-gbd-") || name.contains("smt_m")) {
+            return -2000;
+        }
+        int score = v.getQuality();
+        if (!v.isNetworkConnectionRequired()) score += 20;
+        if (feats.contains("gender=female") || feats.contains("female")
+                || name.contains("female") || name.contains("-end-") || name.contains("-ena-")
+                || name.contains("-enc-") || name.contains("-hia-") || name.contains("-hid-")
+                || name.contains("-hie-") || name.contains("-sfg-") || name.contains("-iob-")
+                || name.contains("-tpf-") || name.contains("-tpc-") || name.contains("-gba-")
+                || name.contains("-gbg-") || name.contains("smt_f") || name.contains("f00")) {
+            score += 2000;
+        }
+        return score;
     }
 
     /** The user's region for a language ("BR" for pt), or "": from the TTS engine's own voice, then the phone's languages. */
@@ -422,31 +509,45 @@ final class Voice {
         return "";
     }
 
-    /** Speak in the reply's own language: detect it (on a worker thread), then pick a matching voice. */
+    /** Speak in the reply's own language: detect it (on a worker thread), then pick a matching female voice. */
     private static void say(String text) {
         final Context c = appCtx;
         new Thread(() -> {
-            java.util.Locale loc = c == null ? null : detectLanguage(c, text);
+            java.util.Locale loc = KikiGirlVoice.hasDevanagari(text) ? new java.util.Locale("hi", "IN")
+                    : (c == null ? null : detectLanguage(c, text));
+            if (loc == null) {
+                String persona = c == null ? "kawaii" : Prefs.kikiGirlVoice(c);
+                loc = "hinglish".equals(persona) ? new java.util.Locale("en", "IN") : java.util.Locale.getDefault();
+            }
+            final java.util.Locale targetLoc = loc;
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
                 if (tts == null || !ttsReady) return;
-                if (loc != null && tts.isLanguageAvailable(loc) >= TextToSpeech.LANG_AVAILABLE) {
-                    // the language comes from the text, the region from the user: the voice set in the phone's
-                    // text-to-speech settings, else the phone's own languages (pt-BR, not pt-PT, for a Brazilian user:
-                    // issue #84). Same region first, then quality
-                    String region = region(loc.getLanguage());
-                    tts.setLanguage(region.isEmpty() ? loc : new java.util.Locale(loc.getLanguage(), region));
-                    android.speech.tts.Voice best = null;
-                    for (android.speech.tts.Voice v : tts.getVoices()) {
-                        if (!v.getLocale().getLanguage().equals(loc.getLanguage())) continue;
-                        if (v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
-                        boolean mine = !region.isEmpty() && region.equalsIgnoreCase(v.getLocale().getCountry());
-                        boolean bestMine = best != null && !region.isEmpty() && region.equalsIgnoreCase(best.getLocale().getCountry());
-                        if (best == null || (mine && !bestMine) || (mine == bestMine && (v.getQuality() > best.getQuality()
-                                || (v.getQuality() == best.getQuality() && v.getLocale().equals(loc))))) best = v;
+                applyGirlProsody(c);
+                if (targetLoc != null && tts.isLanguageAvailable(targetLoc) >= TextToSpeech.LANG_AVAILABLE) {
+                    String region = region(targetLoc.getLanguage());
+                    if (region.isEmpty() && !targetLoc.getCountry().isEmpty()) region = targetLoc.getCountry();
+                    tts.setLanguage(region.isEmpty() ? targetLoc : new java.util.Locale(targetLoc.getLanguage(), region));
+                    try {
+                        android.speech.tts.Voice best = null;
+                        int bestScore = Integer.MIN_VALUE;
+                        for (android.speech.tts.Voice v : tts.getVoices()) {
+                            if (v.getLocale() == null || !v.getLocale().getLanguage().equals(targetLoc.getLanguage())) continue;
+                            if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                            int sc = femaleVoiceScore(v);
+                            if (!region.isEmpty() && region.equalsIgnoreCase(v.getLocale().getCountry())) sc += 250;
+                            if (sc > bestScore) {
+                                bestScore = sc;
+                                best = v;
+                            }
+                        }
+                        if (best != null) tts.setVoice(best);
+                    } catch (Exception ignored) {
                     }
-                    if (best != null) tts.setVoice(best);
                 }
-                tts.speak(text, TextToSpeech.QUEUE_ADD, new Bundle(), "buddy-" + System.nanoTime());
+                String cleanOffline = text.replaceAll("[\\x{1F300}-\\x{1FAFF}\\x{2600}-\\x{27BF}]", " ").trim();
+                if (!cleanOffline.isEmpty()) {
+                    tts.speak(cleanOffline, TextToSpeech.QUEUE_ADD, new Bundle(), "buddy-" + System.nanoTime());
+                }
             });
         }, "tts-language").start();
     }
@@ -467,13 +568,16 @@ final class Voice {
         return null;
     }
 
-    /** Buddy is reading something aloud (phone voice or ChatGPT's). */
+    /** Kiki is reading something aloud (Kiki Girl Voice, phone voice, ElevenLabs, or ChatGPT's). */
     static boolean isSpeaking() {
-        return CodexSpeech.active() || ElevenLabs.active() || (tts != null && ttsReady && tts.isSpeaking());
+        return KikiGirlVoice.active() || CodexSpeech.active() || ElevenLabs.active()
+                || (tts != null && ttsReady && tts.isSpeaking());
     }
 
     static void stopSpeaking() {
         watchingSpeech = false;
+        clearLive(); // a stopped reply's remaining sentences aren't spoken
+        KikiGirlVoice.stop();
         CodexSpeech.stop();
         ElevenLabs.stop();
         if (tts != null && ttsReady) tts.stop();

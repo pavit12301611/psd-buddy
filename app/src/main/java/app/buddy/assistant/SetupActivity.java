@@ -1073,15 +1073,26 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                 }), topGap(8));
         vc.addView(fieldLabel(getString(R.string.setup_voice_output), null), topGap(16));
         String speech = Prefs.speechEngine(this);
-        vc.addView(segmented(this, new String[][]{{"phone", getString(R.string.setup_voice_phone)}, {"chatgpt", "ChatGPT"},
-                        {"elevenlabs", "ElevenLabs"}},
+        vc.addView(segmented(this, new String[][]{{"kiki", "🎀 Kiki Girl"}, {"phone", getString(R.string.setup_voice_phone)},
+                        {"chatgpt", "ChatGPT"}, {"elevenlabs", "ElevenLabs"}},
                 speech, false, v -> {
             Prefs.setSpeechEngine(this, v);
             render();
         }, noVoice, this::needSignIn), topGap(8));
-        vc.addView(text(this, getString("chatgpt".equals(speech) ? R.string.setup_voice_output_chatgpt
-                : "elevenlabs".equals(speech) ? R.string.setup_voice_output_elevenlabs
-                : R.string.setup_voice_output_phone), 13, MUTED), topGap(8));
+        if ("kiki".equals(speech)) {
+            vc.addView(text(this, "Kiki's sweet neural girl voice — works free out-of-the-box with English, Hindi & Hinglish (auto-falls back to offline female voice if no internet).", 13, MUTED), topGap(8));
+            LinearLayout personas = segmented(this, KikiGirlVoice.PERSONAS, Prefs.kikiGirlVoice(this), false, v -> {
+                Prefs.setKikiGirlVoice(this, v);
+                render();
+                Voice.stopSpeaking();
+                Voice.speak(this, KikiGirlVoice.sampleLine(v));
+            });
+            vc.addView(personas, topGap(8));
+        } else {
+            vc.addView(text(this, getString("chatgpt".equals(speech) ? R.string.setup_voice_output_chatgpt
+                    : "elevenlabs".equals(speech) ? R.string.setup_voice_output_elevenlabs
+                    : R.string.setup_voice_output_phone), 13, MUTED), topGap(8));
+        }
         if ("elevenlabs".equals(speech)) elevenLabsRows(vc);
         if ("chatgpt".equals(speech)) {
             LinearLayout voices = segmented(this, CodexSpeech.VOICES, Prefs.speechVoice(this), false, v -> {

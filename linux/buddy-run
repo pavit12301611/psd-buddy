@@ -852,7 +852,7 @@ phone_confirm(summary), phone_ask(question, options?, highlight?), phone_point_o
 phone_notify(text), phone_speak_aloud(text), phone_daily_briefing(days?), phone_calendar_events(from?, days?), \
 phone_manage_calendar_event(action, title?, start?, end?, location?, notes?, reminder_minutes?, event_id?), \
 phone_kiki_memory(action, category?, key?, value?), phone_kiki_tasks(action, id?, title?, due?, priority?, notes?), \
-phone_kiki_habits(action, id?, name?, emoji?, target_time?), phone_set_recurring_routine(action, times?, days?, instruction?, on_first_unlock?), \
+phone_kiki_habits(action, id?, name?, emoji?, target_time?), phone_kiki_extension(action, id?, title?, emoji?, spec?, on?), phone_set_recurring_routine(action, times?, days?, instruction?, on_first_unlock?), \
 phone_schedule_message(message, in_minutes?, at?), phone_list_scheduled(), phone_cancel_scheduled(id), \
 phone_set_alarm(time, label?, days?), phone_set_timer(seconds, label?), phone_notifications(app?), phone_reply_notification(key, text), \
 phone_routine(action, name?, steps?), phone_update_buddy(install?), phone_install_apk(paths) and phone_wait_for_install()\
@@ -981,7 +981,9 @@ stream_opencode() {
       text)
         t=$(printf '%s' "$line" | jq -r '.part.text // "" | gsub("(?s)<think>.*?</think>"; "") | split("</think>") | last
           | sub("^\\s+"; "") | sub("\\s+$"; "")' 2>/dev/null)
-        [ -n "$t" ] && pending="${pending:+$pending$'\n\n'}$t" ;;
+        [ -n "$t" ] && pending="${pending:+$pending$'\n\n'}$t"
+        # live voice: the app speaks each sentence as it arrives (see ChatHub's buddy_stream), not the whole reply
+        [ -n "$t" ] && jq -cn --arg t "$t" --arg s "$SID" '{type:"buddy_stream", text:$t, buddy_session:$s}' | post ;;
       step_finish)
         if [ "$live_telemetry" = 1 ]; then
           used=$(printf '%s' "$line" | jq -r '((.part.tokens.input // 0) + (.part.tokens.output // 0) + (.part.tokens.reasoning // 0) + (.part.tokens.cache.read // 0)) | select(. > 0)' 2>/dev/null)

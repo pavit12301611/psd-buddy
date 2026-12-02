@@ -124,6 +124,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name="app.buddy.assistant.KikiLabActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name="app.buddy.assistant.MonitorActivity"
             android:exported="false" />
 

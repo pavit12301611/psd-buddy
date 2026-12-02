@@ -238,6 +238,10 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         android.widget.ImageButton myDayBtn = iconButton(this, R.drawable.ms_auto_awesome, "Kiki · My Day & Routines", ACCENT);
         myDayBtn.setOnClickListener(v -> go(KikiHubActivity.class));
         top.addView(myDayBtn, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
+        // Kiki Feature Lab: self-evolving toggle switches Kiki builds and self-tests in the background
+        android.widget.ImageButton labBtn = iconButton(this, R.drawable.ms_build_circle, "Kiki Feature Lab", ACCENT);
+        labBtn.setOnClickListener(v -> go(KikiLabActivity.class));
+        top.addView(labBtn, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
         android.widget.ImageButton search = iconButton(this, R.drawable.ms_search, getString(R.string.search_title));
         search.setOnClickListener(v -> go(SearchActivity.class));
         top.addView(search, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
@@ -280,6 +284,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
                 {"☀️ Brief Me", "brief"},
                 {"🎙️ Talk Live", "talk"},
                 {"📅 Planner & Habits", "hub"},
+                {"🧪 Feature Lab", "lab"},
         };
         for (int ki = 0; ki < kikiChips.length; ki++) {
             final String mode = kikiChips[ki][1];
@@ -295,6 +300,8 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             pill.setOnClickListener(v -> {
                 if ("hub".equals(mode)) {
                     go(KikiHubActivity.class);
+                } else if ("lab".equals(mode)) {
+                    go(KikiLabActivity.class);
                 } else if ("brief".equals(mode)) {
                     Sessions.Session s = hub.create(Prefs.backend(this));
                     startActivity(new Intent(this, ChatActivity.class)

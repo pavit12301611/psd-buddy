@@ -170,6 +170,67 @@ public class KikiHubActivity extends Screen implements ChatHub.Listener {
         hero.addView(heroBtns, full());
         body.addView(hero, full());
 
+        // 1b. 🎀 Kiki Girl Voice — 1-tap persona switcher
+        body.addView(sectionHeader("🎀 Kiki Girl Voice", null, null), topGap(22));
+        LinearLayout voiceCard = column(this);
+        voiceCard.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 16), dp(this, 14));
+        voiceCard.setBackground(outlined(this, CARD, 20, OUTLINE, 1));
+        TextView voiceHint = text(this, "Tap a voice to preview & switch Kiki's spoken personality:", 13, MUTED);
+        voiceHint.setPaddingRelative(0, 0, 0, dp(this, 10));
+        voiceCard.addView(voiceHint);
+        android.widget.HorizontalScrollView voiceHsv = new android.widget.HorizontalScrollView(this);
+        voiceHsv.setHorizontalScrollBarEnabled(false);
+        LinearLayout voicePills = row(this);
+        voicePills.setPaddingRelative(0, dp(this, 4), 0, 0);
+        for (int vi = 0; vi < KikiGirlVoice.PERSONAS.length; vi++) {
+            final String vid = KikiGirlVoice.PERSONAS[vi][0];
+            final String label = KikiGirlVoice.PERSONAS[vi][1];
+            final boolean active = vid.equals(Prefs.kikiGirlVoice(this));
+            TextView pill = new TextView(this);
+            pill.setText(label);
+            pill.setTextColor(active ? ON_ACCENT : ACCENT_TEXT);
+            pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            pill.setTypeface(sans(this, active ? 700 : 600));
+            pill.setGravity(Gravity.CENTER);
+            pill.setSingleLine(true);
+            pill.setPaddingRelative(dp(this, 12), dp(this, 9), dp(this, 12), dp(this, 9));
+            pill.setBackground(rounded(this, active ? ACCENT : ACCENT_SOFT, 999));
+            pill.setOnClickListener(v -> {
+                Prefs.setKikiGirlVoice(this, vid);
+                Toast.makeText(this, "Voice: " + label, Toast.LENGTH_SHORT).show();
+                if (Prefs.speakReplies(this)) Voice.speak(this, KikiGirlVoice.sampleLine(vid));
+                render();
+            });
+            LinearLayout.LayoutParams vlp = wrap();
+            if (vi > 0) vlp.setMarginStart(dp(this, 8));
+            voicePills.addView(pill, vlp);
+        }
+        voiceHsv.addView(voicePills);
+        voiceCard.addView(voiceHsv, full());
+        body.addView(voiceCard, topGap(8));
+
+        // 1c. 🧪 Kiki Feature Lab entry
+        LinearLayout labCard = column(this);
+        labCard.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 16), dp(this, 14));
+        labCard.setBackground(outlined(this, CARD, 20, Theme.withAlpha(ACCENT, 0x45), 1));
+        LinearLayout labTop = row(this);
+        labTop.setGravity(Gravity.CENTER_VERTICAL);
+        labTop.addView(icon(this, R.drawable.ms_build_circle, ACCENT, 20));
+        LinearLayout labTexts = column(this);
+        labTexts.setPaddingRelative(dp(this, 10), 0, dp(this, 8), 0);
+        labTexts.addView(title(this, "🧪 Kiki Feature Lab", 15));
+        int labBuilding = KikiExtensions.buildingCount(this);
+        int labOn = KikiExtensions.activeToggleCount(this);
+        String labLine = labOn + " toggle" + (labOn == 1 ? "" : "s") + " ON"
+                + (labBuilding > 0 ? " · 🔨 building " + labBuilding : "")
+                + (KikiExtensions.proposedCount(this) > 0 ? " · 💡 " + KikiExtensions.proposedCount(this) + " idea" + (KikiExtensions.proposedCount(this) == 1 ? "" : "s") : "");
+        labTexts.addView(text(this, labLine, 12, MUTED));
+        labTop.addView(labTexts, weight1());
+        labTop.addView(icon(this, R.drawable.ms_chevron_right, MUTED, 20));
+        labTop.setOnClickListener(v -> startActivity(new Intent(this, KikiLabActivity.class)));
+        labCard.addView(labTop, full());
+        body.addView(labCard, topGap(8));
+
         // 2. Calendar Section
         body.addView(sectionHeader("📅 Calendar (Today & Tomorrow)", "+ Schedule", () ->
                 openKikiChat("Check my calendar for free slots and schedule: ", false, false)), topGap(22));

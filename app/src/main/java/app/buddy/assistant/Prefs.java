@@ -1102,15 +1102,28 @@ final class Prefs {
     }
 
     /**
-     * Who reads replies aloud: "phone" (Android's voices), "chatgpt" (ChatGPT's voice through Codex) or "elevenlabs"
-     * (an ElevenLabs voice, from the user's ElevenLabs account: issue #98).
+     * Who reads replies aloud: "kiki" (Kiki's built-in sweet neural girl voice — default), "phone" (Android's offline
+     * female voice), "chatgpt" (ChatGPT's voice through Codex) or "elevenlabs" (an ElevenLabs voice).
      */
     static String speechEngine(Context c) {
-        return sp(c).getString("speech_engine", "phone");
+        String v2 = sp(c).getString("kiki_speech_engine_v2", null);
+        if (v2 != null) return v2;
+        String legacy = sp(c).getString("speech_engine", "phone");
+        if ("chatgpt".equals(legacy) || "elevenlabs".equals(legacy)) return legacy;
+        return "kiki";
     }
 
     static void setSpeechEngine(Context c, String e) {
-        sp(c).edit().putString("speech_engine", e).apply();
+        sp(c).edit().putString("kiki_speech_engine_v2", e).putString("speech_engine", e).apply();
+    }
+
+    /** Which Kiki sweet girl voice persona reads replies ("kawaii", "hinglish", "ava", "maisie"). */
+    static String kikiGirlVoice(Context c) {
+        return sp(c).getString("kiki_girl_voice", "kawaii");
+    }
+
+    static void setKikiGirlVoice(Context c, String v) {
+        sp(c).edit().putString("kiki_girl_voice", v).apply();
     }
 
     /** Which ChatGPT voice reads replies. */
