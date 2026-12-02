@@ -675,12 +675,31 @@ final class ChatHub {
         // only the user's own message lifts a Stop: a queued rule run must not undo it
         if (svc != null && prompt == null) svc.allowControl();
         if (!sendingOwn) ses.carriedOn = 0; // (the user's word: the leader may carry on by itself again)
+        // Smart Router (a chat on "auto"): the router picks the healthiest agent for this message by usage, and a hit
+        // limit sends the next message to another. The chosen agent is what runs (and what its rate_limit_event and
+        // errors are credited to); the user is told once when Kiki moves to a different one.
+        final String runBackend;
+        final String runModel;
+        if (Router.AUTO.equals(ses.backend)) {
+            Router.Pick pick = Router.route(app, ses);
+            runBackend = pick.backend;
+            runModel = pick.model;
+            String prev = ses.actualBackend;
+            ses.actualBackend = runBackend; // (what this run answers with; events credit it)
+            if (prev != null && !prev.isEmpty() && !prev.equals(runBackend)) {
+                String note = Router.switchNote(app, prev, runBackend);
+                if (note != null) add(ses, Bubble.Kind.NOTE, note);
+            }
+        } else {
+            runBackend = ses.backend;
+            runModel = model(ses);
+        }
         final int[] run = {-1}; // this run's id, once it has started
         try {
             // a rule's run works for someone else's message: no shell, files or web, even with Linux tools on
             Helper.runFor(app, ses.id, code -> main.postDelayed(() -> helperGone(ses, run[0], code), HELPER_GONE_MS),
-                    "ask", ses.id, ses.backend, rule ? "rule" : devArg(ses), forAgent,
-                    model(ses), hasFiles ? android.text.TextUtils.join(",", files) : "", ses.effort, fresh ? "fresh" : "",
+                    "ask", ses.id, runBackend, rule ? "rule" : devArg(ses), forAgent,
+                    runModel, hasFiles ? android.text.TextUtils.join(",", files) : "", ses.effort, fresh ? "fresh" : "",
                     Lite.on(ses) ? "lite" : "", ses.folder);
         } catch (Exception e) {
             heardNow.clear();
@@ -718,7 +737,7 @@ final class ChatHub {
         changed();
         final int id = ses.runId;
         run[0] = id;
-        Providers.P lp = Providers.of(Models.effective(ses));
+        Providers.P lp = Providers.of(runModel);
         final boolean local = lp != null && lp.local(), onPhone = lp != null && OnPhone.ID.equals(lp.id);
         final long giveUp = local ? LOCAL_GIVE_UP_MS : GIVE_UP_MS;
         // the agent is running but its model can be slow (free models especially): say so, keep waiting
@@ -853,7 +872,9 @@ final class ChatHub {
         ses.ctxWindow = 0;
         ses.cut = false;
         ses.interrupted = false;
-        add(ses, Bubble.Kind.NOTE, app.getString(R.string.hub_agent_switched, Account.nameOf(backend)));
+        ses.actualBackend = Router.AUTO.equals(backend) ? "" : backend; // (auto routes fresh on each message)
+        add(ses, Bubble.Kind.NOTE, app.getString(R.string.hub_agent_switched,
+                Router.AUTO.equals(backend) ? app.getString(R.string.router_name) : Account.nameOf(backend)));
         sessions.save(ses);
         changed();
     }
@@ -1554,6 +1575,7 @@ final class ChatHub {
                 if (error && ses.outcome == null) ses.outcome = "failed";
                 if (error) {
                     String shown = r.isEmpty() ? app.getString(R.string.hub_agent_stopped, ses.brainName()) : r;
+                    Router.markFailed(app, ses.actualBackend.isEmpty() ? ses.backend : ses.actualBackend, shown); // a hit limit sends the next message elsewhere
                     add(ses, Bubble.Kind.ERROR, shown);
                     CodexLive.agentSaid(ses, shown);
                 } else if (r.contains(QUIET)) {
@@ -1603,6 +1625,7 @@ final class ChatHub {
                 if (ev.optBoolean("quiet") && ses.outcome != null) break;
                 if (ses.outcome == null) ses.outcome = "failed";
                 String text = ev.optString("text", app.getString(R.string.hub_something_wrong));
+                Router.markFailed(app, ses.actualBackend.isEmpty() ? ses.backend : ses.actualBackend, text); // a hit limit sends the next message elsewhere
                 add(ses, Bubble.Kind.ERROR, text);
                 CodexLive.agentSaid(ses, text);
                 break;
@@ -1612,7 +1635,8 @@ final class ChatHub {
                 add(ses, Bubble.Kind.STEP, app.getString(R.string.hub_stopped));
                 break;
             case "rate_limit_event": { // Claude Code, Codex: how much of the plan's 5-hour and weekly limits is used
-                String warning = Usage.onEvent(app, ses.backend, ev);
+                String agent = ses.actualBackend.isEmpty() ? ses.backend : ses.actualBackend;
+                String warning = Router.noteLimit(app, agent, ev); // also sets the agent aside past the threshold
                 if (warning != null) add(ses, Bubble.Kind.STEP, warning);
                 break;
             }
@@ -1628,6 +1652,8 @@ final class ChatHub {
                 if (ses.running) {
                     ses.running = false;
                     ses.status = "";
+                    // a run that got through clears any "set aside" mark on the agent it used, so it's eligible again
+                    if (ses.outcome == null) Router.reset(app, ses.actualBackend.isEmpty() ? ses.backend : ses.actualBackend);
                     List<String> left0 = savedFiles.remove(ses.id); // saved, but no reply came to show them under
                     if (left0 != null && !left0.isEmpty()) add(ses, Bubble.Kind.BUDDY, "", left0);
                     runEnded(ses);
@@ -1729,11 +1755,21 @@ final class ChatHub {
     private void sendNoteAsMessage(Sessions.Session ses, String text) {
         final int[] run = {-1}; // this run's id, once it has started (as in send)
         boolean team = ses.team != null && ses.parent.isEmpty();
+        final String runBackend, runModel;
+        if (Router.AUTO.equals(ses.backend)) { // Smart Router: route the follow-up run too
+            Router.Pick pick = Router.route(app, ses);
+            runBackend = pick.backend;
+            runModel = pick.model;
+            ses.actualBackend = runBackend;
+        } else {
+            runBackend = ses.backend;
+            runModel = model(ses);
+        }
         try {
             Helper.runFor(app, ses.id, code -> main.postDelayed(() -> helperGone(ses, run[0], code), HELPER_GONE_MS),
-                    "ask", ses.id, ses.backend, devArg(ses),
+                    "ask", ses.id, runBackend, devArg(ses),
                     (team ? Team.brief(ses.team, ses) + Team.digest(ses, heardNow) : "")
-                            + "(Added while you were working; if it asks something, answer it:) " + text, model(ses), "", ses.effort,
+                            + "(Added while you were working; if it asks something, answer it:) " + text, runModel, "", ses.effort,
                     "", Lite.on(ses) ? "lite" : "", ses.folder); // (in its project folder, as its other runs)
         } catch (Exception e) {
             heardNow.clear();

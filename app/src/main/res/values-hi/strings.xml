@@ -426,6 +426,9 @@
     <string name="chat_model">मॉडल</string>
     <string name="chat_agent_help">अगले संदेश से इस चैट को किसी दूसरे एजेंट पर ले जाएँ. उसे अब तक की बातचीत टेक्स्ट के रूप में मिलती है, पिछले एजेंट के कदम और फ़ाइलें नहीं.</string>
     <string name="hub_agent_switched">%1$s पर बदला गया. अगले संदेश के साथ उसे अब तक की बातचीत मिलेगी.</string>
+    <string name="router_name">🧠 स्मार्ट रूटเตอร์</string>
+    <string name="router_switched">किक्की ने %1$s से %2$s पर move kar diya (uski limit khatam ho gayi). Wo automatic طور par available sabse achhe mein se chun rahi hai.</string>
+    <string name="router_help">किक्की un sab AI mein se sabse sehatmand par run karti hai jo connect hain — API keys, local models aur free agents — usage ke hisaab se. Jab kisi ki limit khatam ho, wo bina kuch kiye next best par switch kar leti hai.</string>
     <string name="chat_model_other_hint">कोई और… जैसे %1$s</string>
     <string name="chat_model_use">इस्तेमाल करें</string>
     <string name="chat_model_search">मॉडल खोजें</string>

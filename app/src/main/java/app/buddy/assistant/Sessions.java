@@ -90,6 +90,12 @@ final class Sessions {
         /** The agent that runs this chat; the user can switch it (see ChatHub.switchAgent). */
         volatile String backend;
         /**
+         * The agent this run actually went to. Equals backend unless the chat is on Smart Router ("auto"): the router
+         * picks a different agent for this message (see Router.route), and this is which one answered, so its
+         * rate_limit_event and errors are credited to it.
+         */
+        volatile String actualBackend = "";
+        /**
          * Set when the chat was switched to another agent that hasn't answered yet: the agent that had the chat
          * ("claude", "codex"…). Until the new one answers, each run starts its conversation fresh and carries the
          * chat so far as text.
@@ -266,6 +272,7 @@ final class Sessions {
         }
 
         String brainName() {
+            if (Router.AUTO.equals(backend)) return BuddyApp.str(R.string.router_name);
             return Account.nameOf(backend);
         }
 

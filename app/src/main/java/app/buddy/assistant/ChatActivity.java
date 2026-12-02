@@ -932,9 +932,10 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         });
     }
 
-    /** The agents this chat could run on: its own and every other signed-in one. */
+    /** The agents this chat could run on: its own, every other signed-in one, and the Smart Router when it's on. */
     private java.util.List<String[]> agents() {
         java.util.List<String[]> agents = new java.util.ArrayList<>();
+        if (Router.enabled(this) && !Router.AUTO.equals(ses.backend)) agents.add(new String[]{Router.AUTO, getString(R.string.router_name)});
         for (Account a : Account.ALL) {
             if (a.agent.equals(ses.backend) || SetupState.signedIn(this, a.agent)) agents.add(new String[]{a.agent, a.name()});
         }

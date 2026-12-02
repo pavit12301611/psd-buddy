@@ -637,6 +637,9 @@
     <string name="chat_model">Model</string>
     <string name="chat_agent_help">Switch this chat to another agent from your next message. It gets the conversation so far as text, not the steps and files the other agent had in mind.</string>
     <string name="hub_agent_switched">Switched to %1$s. It gets the conversation so far with your next message.</string>
+    <string name="router_name">🧠 Smart Router</string>
+    <string name="router_switched">Kiki moved from %1$s to %2$s (its limit was reached). She picks the best one available, automatically.</string>
+    <string name="router_help">Kiki runs on the healthiest of your connected AIs — API keys, local models and the free agents — by usage. When one hits its limit, she switches to the next best without you doing anything.</string>
     <!-- Hint of the box for typing any model id. %1$s = an example model id (not translated). -->
     <string name="chat_model_other_hint">other… e.g. %1$s</string>
     <!-- Button, verb: use the model typed in the box. Keep short. -->
