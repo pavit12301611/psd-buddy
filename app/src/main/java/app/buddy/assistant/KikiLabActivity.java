@@ -58,6 +58,7 @@ public class KikiLabActivity extends Screen {
         scroll.addView(body);
         root.addView(scroll, full());
 
+        setContentView(root);
         render();
     }
 
