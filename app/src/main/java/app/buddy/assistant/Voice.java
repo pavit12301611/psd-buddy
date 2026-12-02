@@ -312,6 +312,7 @@ final class Voice {
                 .trim();
         if (clean.isEmpty()) return;
         SpeechPause.begin(c);
+        watchSpeech(c.getApplicationContext());
         if ("elevenlabs".equals(Prefs.speechEngine(c)) && ElevenLabs.signedIn(c)) {
             final Context app = c.getApplicationContext();
             ElevenLabs.speak(app, clean, t -> { // the phone's voice if ElevenLabs' fails (its error shows)
@@ -331,6 +332,57 @@ final class Voice {
         phoneSpeak(c, clean);
     }
 
+    private static final android.os.Handler speechHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static boolean watchingSpeech;
+    private static boolean sawActiveSpeech;
+    private static long speechWatchStartedAt;
+
+    private static void watchSpeech(final Context app) {
+        speechWatchStartedAt = System.currentTimeMillis();
+        sawActiveSpeech = false;
+        if (watchingSpeech) return;
+        watchingSpeech = true;
+        speechHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!watchingSpeech) return;
+                boolean active = isSpeaking();
+                BuddyService svc = BuddyService.get();
+                if (svc != null && svc.bubble() != null) svc.bubble().refreshSpeechFace();
+                if (active) {
+                    sawActiveSpeech = true;
+                    speechHandler.postDelayed(this, 260);
+                    return;
+                }
+                // Allow up to 2.4s for async language detection / network TTS to start speaking
+                if (!sawActiveSpeech && System.currentTimeMillis() - speechWatchStartedAt < 2400) {
+                    speechHandler.postDelayed(this, 260);
+                    return;
+                }
+                watchingSpeech = false;
+                if (svc != null && svc.bubble() != null) svc.bubble().refreshSpeechFace();
+                if (sawActiveSpeech && Prefs.handsFreeTalk(app) && !listening()) {
+                    speechHandler.postDelayed(() -> {
+                        if (!Prefs.handsFreeTalk(app) || isSpeaking() || listening()) return;
+                        ChatActivity chat = ChatActivity.activeHandsFreeTarget();
+                        if (chat != null) {
+                            chat.resumeHandsFreeMic();
+                        } else if (svc != null && svc.bubble() != null) {
+                            svc.bubble().resumeHandsFreeMic();
+                        }
+                    }, 420);
+                }
+            }
+        }, 200);
+    }
+
+    static boolean isStopVoicePhrase(String text) {
+        if (text == null) return false;
+        String t = text.trim().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9 ]", "").trim();
+        return t.equals("stop listening") || t.equals("stop talking") || t.equals("go quiet")
+                || t.equals("bye kiki") || t.equals("stop hands free") || t.equals("hands free off");
+    }
+
     private static void phoneSpeak(Context c, String clean) {
         appCtx = c.getApplicationContext();
         if (tts == null) {
@@ -341,6 +393,8 @@ final class Voice {
                     tts.setAudioAttributes(new AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_ASSISTANT)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+                    tts.setSpeechRate(1.03f);
+                    tts.setPitch(1.05f);
                     if (pending != null) say(pending);
                 }
                 pending = null;
@@ -419,8 +473,11 @@ final class Voice {
     }
 
     static void stopSpeaking() {
+        watchingSpeech = false;
         CodexSpeech.stop();
         ElevenLabs.stop();
         if (tts != null && ttsReady) tts.stop();
+        BuddyService svc = BuddyService.get();
+        if (svc != null && svc.bubble() != null) svc.bubble().refreshSpeechFace();
     }
 }

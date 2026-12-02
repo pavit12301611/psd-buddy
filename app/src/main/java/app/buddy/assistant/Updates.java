@@ -40,7 +40,7 @@ import static app.buddy.assistant.Ui.*;
 public final class Updates extends BroadcastReceiver {
     static final String REPO = "https://github.com/pavit12301611/psd-buddy";
     /** For the agent (update_buddy), so English; the sheet shows R.string.update_failed_manual instead. */
-    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (elu.apk).";
+    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (kiki.apk).";
     private static final String API = "https://api.github.com/repos/pavit12301611/psd-buddy/releases/latest";
     private static final String CHANNEL = "updates", ACTION_MUTE = "app.elu.assistant.MUTE_UPDATES";
     private static final int ID = 3;
@@ -70,9 +70,9 @@ public final class Updates extends BroadcastReceiver {
             JSONObject a = assets.getJSONObject(i);
             String url = a.optString("browser_download_url");
             String nm = a.optString("name");
-            if (("elu.apk".equals(nm) || "buddy.apk".equals(nm) || nm.endsWith(".apk")) && url.startsWith(REPO + "/releases/download/")) {
+            if (("kiki.apk".equals(nm) || "elu.apk".equals(nm) || "buddy.apk".equals(nm) || nm.endsWith(".apk")) && url.startsWith(REPO + "/releases/download/")) {
                 apk = url;
-                if ("elu.apk".equals(nm)) break;
+                if ("kiki.apk".equals(nm)) break;
             }
         }
         String notes = rel.optString("body").trim();

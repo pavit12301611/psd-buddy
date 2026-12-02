@@ -32,7 +32,7 @@ final class McpServer {
     private static final String TAG = "BuddyMcp";
     private static final String DEFAULT_PROTOCOL = "2025-06-18";
     /** What a client shows its model ahead of the tools: how to work with them, and the rules Buddy enforces anyway. */
-    static final String INSTRUCTIONS = "Tools to see and operate this Android phone, through the Elu app. "
+    static final String INSTRUCTIONS = "Tools to see and operate this Android phone, through the Kiki app. "
             + "Start with read_screen, and call it again after every action: element ids change with each read. "
             + "Prefer read_screen over screenshot; use screenshot for images, maps, games and other drawn content. "
             + "Tap a text field before type_text, and use the app's send button rather than assuming Enter sends. "

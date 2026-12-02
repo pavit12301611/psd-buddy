@@ -15,7 +15,7 @@ import java.util.Enumeration;
 import java.util.List;
 
 /**
- * OpenCode Web Studio: runs `opencode web --port 4096 --hostname 0.0.0.0` inside Elu's Linux with the phone MCP tools
+ * OpenCode Web Studio: runs `opencode web --port 4096 --hostname 0.0.0.0` inside Kiki's Linux with the phone MCP tools
  * attached, so the user can open OpenCode's full browser workspace on this phone or from a computer on Wi-Fi/Tailscale.
  */
 final class OpenCodeRemote {

@@ -849,8 +849,13 @@ run_opencode() {
 phone_long_press(element), phone_type_text(text, element?, submit?), phone_scroll(direction), phone_swipe(x1, y1, x2, y2), \
 phone_press(key), phone_open_app(app), phone_list_apps(), phone_open_url(url), phone_screenshot(), phone_wait(seconds), \
 phone_confirm(summary), phone_ask(question, options?, highlight?), phone_point_out(element, label?, wait?), \
-phone_notify(title, body), phone_reply_notification(key, text), phone_schedule_message(message, when), phone_list_scheduled(), \
-phone_cancel_scheduled(id), phone_update_buddy(install?), phone_install_apk(paths) and phone_wait_for_install()\
+phone_notify(text), phone_speak_aloud(text), phone_daily_briefing(days?), phone_calendar_events(from?, days?), \
+phone_manage_calendar_event(action, title?, start?, end?, location?, notes?, reminder_minutes?, event_id?), \
+phone_kiki_memory(action, category?, key?, value?), phone_kiki_tasks(action, id?, title?, due?, priority?, notes?), \
+phone_kiki_habits(action, id?, name?, emoji?, target_time?), phone_set_recurring_routine(action, times?, days?, instruction?, on_first_unlock?), \
+phone_schedule_message(message, in_minutes?, at?), phone_list_scheduled(), phone_cancel_scheduled(id), \
+phone_set_alarm(time, label?, days?), phone_set_timer(seconds, label?), phone_notifications(app?), phone_reply_notification(key, text), \
+phone_routine(action, name?, steps?), phone_update_buddy(install?), phone_install_apk(paths) and phone_wait_for_install()\
 $([ "$BROWSER" = 1 ] && printf '%s' ", and for the background browser phone_browser_open(url), phone_browser_read(), phone_browser_click(ref), \
 phone_browser_type(ref, text), phone_browser_scroll(direction), phone_browser_screenshot(), phone_browser_back() and phone_browser_tabs()"). \
 Always call them by these exact names. Right at the start of a chat they can still be connecting: if one answers that there is no such \

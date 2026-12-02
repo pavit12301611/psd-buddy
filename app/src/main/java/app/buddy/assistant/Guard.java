@@ -646,7 +646,7 @@ final class Guard {
         return n;
     }
 
-    /** Is this Elu's own UI (its screens, the bubble, its approval card)? */
+    /** Is this Kiki's own UI (its screens, the bubble, its approval card)? */
     static boolean isBuddy(AccessibilityNodeInfo n) {
         String own = BuddyApp.context() != null ? BuddyApp.context().getPackageName() : "app.elu.assistant";
         return n != null && n.getPackageName() != null

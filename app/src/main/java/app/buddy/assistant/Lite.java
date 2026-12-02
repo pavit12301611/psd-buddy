@@ -28,18 +28,19 @@ final class Lite {
             {"screen", "more screen tools: long press, screenshot, scroll until some text shows or gather a long list, "
                     + "several steps in one call, saved routines, open a link, list the apps, point something out to the user",
                     "long_press", "screenshot", "find", "collect", "do_steps", "routine", "wait", "open_url", "list_apps", "point_out"},
-            {"info", "the phone's status, its notifications (read them, reply to one), location, calendar events, "
+            {"info", "the phone's status, daily briefing, notifications (read them, reply to one), location, calendar events, "
                     + "recent calls and SMS (when the user allowed them), what's playing, the clipboard",
-                    "device_status", "notifications", "reply_notification", "location", "calendar_events", "call_log",
+                    "device_status", "daily_briefing", "notifications", "reply_notification", "location", "calendar_events", "call_log",
                     "sms_list", "media",
                     "clipboard_read", "clipboard_write"},
-            {"quick", "set an alarm or a timer, add a calendar event, share something, take a photo",
+            {"quick", "speak aloud, personal memory, tasks, habit streaks, set an alarm or a timer, create/delete calendar events, share something, take a photo",
+                    "speak_aloud", "kiki_memory", "kiki_tasks", "kiki_habits", "manage_calendar_event",
                     "set_alarm", "set_timer", "add_calendar_event", "share", "take_photo"},
             {"browser", "the background browser, for web pages",
                     "browser_open", "browser_read", "browser_click", "browser_type", "browser_scroll", "browser_back",
                     "browser_screenshot", "browser_tabs"},
-            {"schedule", "messages to yourself at a later time, rules for incoming notifications",
-                    "schedule_message", "list_scheduled", "cancel_scheduled", "add_notification_rule"},
+            {"schedule", "recurring daily/weekday routines, messages to yourself at a later time, rules for incoming notifications",
+                    "set_recurring_routine", "schedule_message", "list_scheduled", "cancel_scheduled", "add_notification_rule"},
             {"advanced", "a team of other agents, phone commands, installing an app, saving a file to Downloads, updating Buddy"},
     };
 

@@ -390,9 +390,20 @@ final class Tools {
                         .put("from", strProp("Optional: only from these senders or chats, comma-separated"))
                         .put("words", strProp("Optional: only notifications with one of these words, comma-separated")),
                 "app", "instruction"));
-        t.put(tool("list_scheduled", "List the messages scheduled in this chat with schedule_message.", props()));
+        t.put(tool("list_scheduled", "List the one-time scheduled messages and recurring routines in this chat.", props()));
         t.put(tool("cancel_scheduled", "Cancel a message scheduled with schedule_message.",
                 props().put("id", strProp("Its id, from schedule_message or list_scheduled")), "id"));
+        t.put(tool("set_recurring_routine",
+                "Set, pause, resume, or clear a recurring daily/weekday/weekly autonomous check-in or routine in this chat "
+                        + "(e.g. morning calendar & task briefing at 08:30, nightly habit check-in at 21:30, or on first morning unlock).",
+                props().put("action", enumProp("set", "pause", "resume", "clear", "status"))
+                        .put("times", strProp("24-hour time(s), comma-separated: \"08:30\" or \"08:30,21:30\""))
+                        .put("days", strProp("\"daily\", \"weekdays\", \"weekends\", or comma-separated \"mon,wed,fri\""))
+                        .put("instruction", strProp("What Kiki should do and say each time this routine runs"))
+                        .put("on_first_unlock", boolProp("Also trigger on the user's first phone unlock of the day"))
+                        .put("on_charger", boolProp("Also trigger when plugged into the charger"))
+                        .put("quiet", boolProp("Stay silent with no notification when there is nothing new to report")),
+                "action"));
         t.put(tool("phone_shell",
                 "(Needs Linux tools in this chat, and the user's switch Settings > Background mode > Phone commands) Run a "
                         + "command line on the phone itself, as Android's shell user (what `adb shell` gives): pm, am, "
@@ -780,6 +791,7 @@ final class Tools {
             case "schedule_message":
             case "list_scheduled":
             case "cancel_scheduled":
+            case "set_recurring_routine":
                 return text(Schedules.agentTool(svc, McpServer.CALLER_CHAT.get(), name, a));
             case "notify": {
                 svc.showStatus(a.getString("text"));
@@ -995,7 +1007,7 @@ final class Tools {
     /** Tools that need the screen: they can't work while the phone is locked or its screen is off. */
     /** The agent's own scheduled messages (see Schedules.agentTool): no phone, so no pause either. */
     static final java.util.Set<String> SCHEDULING = new java.util.HashSet<>(java.util.Arrays.asList(
-            "schedule_message", "list_scheduled", "cancel_scheduled", "add_notification_rule"));
+            "schedule_message", "list_scheduled", "cancel_scheduled", "set_recurring_routine", "add_notification_rule"));
 
     /** Phone and browser actions, counted per run (see countStep). */
     private static final java.util.Set<String> COUNTED = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -1053,15 +1065,15 @@ final class Tools {
 
     /** What a working helper (which works like its chat, see Helpers) still may not: what belongs to the chat itself. */
     private static final java.util.Set<String> WORKER_NO = new java.util.HashSet<>(java.util.Arrays.asList(
-            "team", "team_change", "team_start", "schedule_message", "add_notification_rule", "cancel_scheduled", "update_buddy",
+            "team", "team_change", "team_start", "schedule_message", "set_recurring_routine", "add_notification_rule", "cancel_scheduled", "update_buddy",
             // (what opens on the user's own screen or reaches the user: the installer, the camera, the share sheet)
             "install_apk", "wait_for_install", "take_photo", "share", "notify", "point_out", "reply_notification"));
 
     /** Not for a helper (see Helpers): what reaches the user, the phone's own settings or a later time. */
     private static final java.util.Set<String> HELPER_NO = new java.util.HashSet<>(java.util.Arrays.asList(
             "team", "team_change", "team_start", "phone_shell", "run_on_computer", "install_apk", "update_buddy", "wait_for_install", "schedule_message",
-            "add_notification_rule",
-            "cancel_scheduled", "notify", "share", "reply_notification", "point_out", "add_calendar_event", "set_alarm",
+            "set_recurring_routine", "add_notification_rule",
+            "cancel_scheduled", "notify", "share", "reply_notification", "point_out", "add_calendar_event", "manage_calendar_event", "set_alarm",
             "set_timer", "take_photo", "clipboard_write", "save_to_downloads"));
 
     /** Tools that act on the screen: the point_out marks go first, as the screen is about to change. */

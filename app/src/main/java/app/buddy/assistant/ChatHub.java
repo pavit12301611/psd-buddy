@@ -634,6 +634,15 @@ final class ChatHub {
                     : R.string.hub_accessibility_off);
         }
         String forAgent = prompt != null ? prompt : text.isEmpty() && hasFiles ? "Have a look at what I attached." : text;
+        // Kiki Personal Companion Context: on Turn 1 of a chat (or scheduled/handover turns), attach Kiki's persistent
+        // memory, open tasks, and today's habit streaks so Kiki immediately knows the user across every chat.
+        if (!rule && ses.parent.isEmpty() && !text.trim().startsWith("/")
+                && (ses.messages.isEmpty() || scheduled || ses.handover != null || ses.reseed)) {
+            String mem = KikiCompanion.contextBlock(app);
+            if (!mem.isEmpty()) {
+                forAgent = mem + "\n\n" + forAgent;
+            }
+        }
         // Turn-1 Instant Screen Pre-Read: when asked from the floating bubble over another app, attach a safe fenced
         // snapshot of the active window so OpenCode can summarize/translate/explain in a single step without waiting
         // on a cold read_screen round-trip.
@@ -1034,7 +1043,7 @@ final class ChatHub {
         changed();
     }
 
-    /** Safe, password-redacted foreground screen text for Turn-1 Instant Screen Pre-Read (null if Elu itself or empty). */
+    /** Safe, password-redacted foreground screen text for Turn-1 Instant Screen Pre-Read (null if Kiki itself or empty). */
     private static String instantScreenSnapshot(BuddyService svc) {
         if (svc == null) return null;
         try {
@@ -1077,21 +1086,21 @@ final class ChatHub {
         for (int i = 0; i < n.getChildCount(); i++) walkInstant(n.getChild(i), sb, count, depth + 1);
     }
 
-    /** Can this chat's missing start be looked up? Claude Code, Codex and OpenCode keep a record Elu can read. */
+    /** Can this chat's missing start be looked up? Claude Code, Codex and OpenCode keep a record Kiki can read. */
     static boolean canRestore(Sessions.Session ses) {
         return ses.cut && ("claude".equals(ses.backend) || "codex".equals(ses.backend) || "opencode".equals(ses.backend));
     }
 
     /**
      * A chat that lost its start to the old 150-message limit gets it back from its agent's own record of the
-     * conversation (Claude Code's, Codex's or OpenCode's session record in Elu's Linux): what the user and the agent said before
-     * the first message Elu still has. The tool steps of that part aren't rebuilt, only the words. done gets how
+     * conversation (Claude Code's, Codex's or OpenCode's session record in Kiki's Linux): what the user and the agent said before
+     * the first message Kiki still has. The tool steps of that part aren't rebuilt, only the words. done gets how
      * many messages came back (0: none found), on the main thread.
      */
     void restoreEarlier(final Sessions.Session ses, final java.util.function.IntConsumer done) {
         final boolean codex = "codex".equals(ses.backend);
         final boolean opencode = "opencode".equals(ses.backend);
-        final List<String> have = new ArrayList<>(); // Elu's first messages with words, as "U…" or "B…"
+        final List<String> have = new ArrayList<>(); // Kiki's first messages with words, as "U…" or "B…"
         for (Sessions.Msg m : ses.messages) {
             if (m.kind != Bubble.Kind.USER && m.kind != Bubble.Kind.BUDDY || m.text.trim().length() < 8) continue;
             have.add((m.kind == Bubble.Kind.USER ? "U" : "B") + key(m.text));
@@ -2202,6 +2211,27 @@ final class ChatHub {
             case "notifications": return BuddyApp.str(R.string.hub_tool_notifications);
             case "media": return BuddyApp.str(R.string.hub_tool_media);
             case "calendar_events": return BuddyApp.str(R.string.hub_tool_calendar_events);
+            case "manage_calendar_event":
+                return "delete".equals(in.optString("action")) ? "Deleting calendar event #" + in.optLong("event_id")
+                        : "list_calendars".equals(in.optString("action")) ? "Checking phone calendars"
+                        : "Scheduling \"" + said(full, in.optString("title"), 40) + "\"";
+            case "speak_aloud": return "Speaking: \"" + said(full, in.optString("text"), 45) + "\"";
+            case "daily_briefing": return "Checking daily briefing (calendar, tasks & habits)";
+            case "kiki_memory":
+                return "remember".equals(in.optString("action")) ? "Remembering " + said(full, in.optString("key"), 30)
+                        : "forget".equals(in.optString("action")) ? "Forgetting " + said(full, in.optString("key"), 30)
+                        : "Recalling personal memories";
+            case "kiki_tasks":
+                return "add".equals(in.optString("action")) ? "Adding task \"" + said(full, in.optString("title"), 35) + "\""
+                        : "complete".equals(in.optString("action")) ? "Completing task " + said(full, in.optString("id", in.optString("title")), 30)
+                        : "Checking tasks";
+            case "kiki_habits":
+                return "checkin".equals(in.optString("action")) ? "Habit check-in: " + said(full, in.optString("id", in.optString("name")), 30)
+                        : "add".equals(in.optString("action")) ? "Adding habit \"" + said(full, in.optString("name"), 30) + "\""
+                        : "Checking daily habits & streaks";
+            case "set_recurring_routine":
+                return "clear".equals(in.optString("action")) ? "Clearing recurring routine"
+                        : "Setting recurring routine (" + said(full, in.optString("times", in.optString("days", "daily")), 25) + ")";
             case "call_log": return BuddyApp.str(R.string.hub_tool_call_log);
             case "sms_list": return BuddyApp.str(R.string.hub_tool_sms_list);
             case "add_calendar_event": return BuddyApp.str(R.string.hub_tool_add_event, said(full, in.optString("title"), 40));

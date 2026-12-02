@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Elu</title>
+<title>Kiki</title>
 <style>
 :root{--bg:#0B1120;--side:#0F172A;--card:#152038;--card2:#1E2D4A;--line:#233554;--text:#EEF4FF;--muted:#8DA2C0;--soft:#B8CAE4;
   --accent:#3B82F6;--accent-text:#7DB4FF;--bubble:#1E3A6E;--bubble-text:#EEF4FF;--err:#F0A090;--err-bg:#3A2220;--ok:#34D399;--shadow:0 8px 28px rgba(0,0,0,.45)}
@@ -515,7 +515,7 @@ function pairScreen(msg) {
   app.textContent = '';
   const name = el('input', {id: 'name', value: deviceName(), maxlength: '40'});
   const box = el('div', {class: 'pair'},
-    el('h1', {}, 'Elu'),
+    el('h1', {}, 'Kiki'),
     el('p', {class: 'muted'}, 'Pair this device to see your chats and answer approval cards. You approve it on the phone.'),
     el('label', {for: 'name'}, 'This device'), name,
     msg ? el('p', {class: 'said'}, msg) : null);
@@ -526,7 +526,7 @@ function pairScreen(msg) {
     try {
       const r = await api('/web/pair', {name: name.value, code});
       if (r.key) { key = r.key; try { localStorage.setItem('buddy-key', key); } catch (e) {} start(); }
-      else pairScreen('Not paired. Check that Other devices is on in Elu, then try again.');
+      else pairScreen('Not paired. Check that Other devices is on in Kiki, then try again.');
     } catch (e) { pairScreen('Not paired: ' + e.message); }
   }}, 'Pair');
   box.append(go);
@@ -537,7 +537,7 @@ function pairScreen(msg) {
 
 function start() {
   app.textContent = '';
-  const ta = el('textarea', {rows: '1', placeholder: 'Ask Elu something', id: 'msg'});
+  const ta = el('textarea', {rows: '1', placeholder: 'Ask Kiki something', id: 'msg'});
   const send = el('button', {class: 'send', id: 'send', 'aria-label': 'Send', disabled: true, onclick: () => sendIt()}, icon(I.up));
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendIt(); } });
   ta.addEventListener('input', () => { grow(ta); canSend(); });
@@ -549,7 +549,7 @@ function start() {
   pane.addEventListener('drop', e => { if (view) return; e.preventDefault(); attach([...e.dataTransfer.files]); });
   app.append(el('div', {class: 'shell list', id: 'shell'},
     el('aside', {},
-      el('div', {class: 'brand'}, el('b', {}, 'Elu'), el('span', {class: 'status'}, el('span', {class: 'dot', id: 'dot'}), el('span', {id: 'status'}, 'Your phone')),
+      el('div', {class: 'brand'}, el('b', {}, 'Kiki'), el('span', {class: 'status'}, el('span', {class: 'dot', id: 'dot'}), el('span', {id: 'status'}, 'Your phone')),
         el('button', {class: 'theme', id: 'theme', onclick: () => theme(true)})),
       el('button', {class: 'new', onclick: () => show(null)}, icon(I.plus, 18), 'New chat'),
       el('div', {class: 'places', id: 'places'},
@@ -764,8 +764,8 @@ function drawChat() {
   }
   $('model').hidden = !d || !d.model || !!d.memberOf; // (a member's model is the team's: tell the leader)
   if (d && d.model) { $('model').textContent = ''; $('model').append(el('span', {}, d.model), icon(I.chev, 14)); }
-  $('msg').placeholder = open ? 'Message this chat' : 'Ask Elu something';
-  document.title = d && d.title ? d.title + ' · Elu' : 'Elu';
+  $('msg').placeholder = open ? 'Message this chat' : 'Ask Kiki something';
+  document.title = d && d.title ? d.title + ' · Kiki' : 'Kiki';
   // (a team's members can work while the chat's own agent doesn't: the line and Stop are theirs then)
   const working = !!(d && (d.running || d.busy));
   $('work').hidden = $('stopbtn').hidden = !working;
@@ -780,7 +780,7 @@ function drawChat() {
   if (!d) {
     col.append(open ? el('div', {class: 'working', style: 'margin:auto'}, chatData && chatData.error ? null : el('span', {class: 'spin'}),
         chatData && chatData.error ? 'This chat isn’t on the phone any more.' : 'Opening…')
-      : el('div', {class: 'empty'}, el('h2', {}, 'What should Elu do?'),
+      : el('div', {class: 'empty'}, el('h2', {}, 'What should Kiki do?'),
           el('p', {class: 'muted'}, draft ? 'Set up the new chat, then write your message below.' : 'A new chat starts with the agent your phone uses for new chats.'),
           draft ? setup() : null));
     jump();

@@ -511,18 +511,29 @@ final class Prefs {
         sp(c).edit().putString("face_anim", play).apply();
     }
 
-    /** Read replies aloud with text-to-speech. */
+    /** Read replies aloud with text-to-speech (on by default so Kiki talks naturally like a personal assistant). */
     static boolean speakReplies(Context c) {
-        return sp(c).getBoolean("speak", false);
+        return sp(c).getBoolean("speak", true);
     }
 
     static void setSpeakReplies(Context c, boolean on) {
         sp(c).edit().putBoolean("speak", on).apply();
+        if (!on) setHandsFreeTalk(c, false);
     }
 
-    /** After a card is read aloud, listen for the answer ("approve", "deny", an option). Off unless switched on. */
+    /** Continuous hands-free back-and-forth voice talk mode (works with OpenCode & all agents). */
+    static boolean handsFreeTalk(Context c) {
+        return sp(c).getBoolean("kiki_hands_free", false);
+    }
+
+    static void setHandsFreeTalk(Context c, boolean on) {
+        sp(c).edit().putBoolean("kiki_hands_free", on).apply();
+        if (on && !sp(c).getBoolean("speak", true)) sp(c).edit().putBoolean("speak", true).apply();
+    }
+
+    /** After a card is read aloud, listen for the answer ("approve", "deny", an option). Auto-enabled during Hands-Free Talk. */
     static boolean voiceCards(Context c) {
-        return sp(c).getBoolean("voice_cards", false);
+        return sp(c).getBoolean("voice_cards", false) || handsFreeTalk(c);
     }
 
     static void setVoiceCards(Context c, boolean on) {
@@ -669,7 +680,7 @@ final class Prefs {
         sp(c).edit().putBoolean("accent_wallpaper", true).apply();
     }
 
-    /** Surface style: "ice" (Elu Sky Ice, default), "warm", "neutral" or "black" (black applies in dark mode only). */
+    /** Surface style: "ice" (Kiki Sky Ice, default), "warm", "neutral" or "black" (black applies in dark mode only). */
     static String surface(Context c) {
         return sp(c).getString("surface", "ice");
     }
@@ -891,7 +902,7 @@ final class Prefs {
 
     /** Its name in the Claude app. */
     static String remoteName(Context c) {
-        return sp(c).getString("remote_name", "Elu");
+        return sp(c).getString("remote_name", "Kiki");
     }
 
     /** Keep a Codex session with remote control running inside Buddy's Linux, for the ChatGPT app (CodexRemote). */

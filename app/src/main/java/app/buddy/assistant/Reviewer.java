@@ -117,7 +117,7 @@ final class Reviewer {
         }
     }
 
-    /** A one-off OpenCode review call (no tools, no bash/edit/web) in Elu's Linux. */
+    /** A one-off OpenCode review call (no tools, no bash/edit/web) in Kiki's Linux. */
     private static String opencode(Context c, String system, String prompt) throws Exception {
         String id = Long.toHexString(System.nanoTime());
         File dir = new File(Linux.root(c), "root/review");

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Every text Buddy shows, in Vietnamese (bạn). English source: res/values/strings.xml. -->
 <resources>
-    <string name="service_label">Trợ lý Elu</string>
-    <string name="service_description">Hiển thị bong bóng trò chuyện của Elu và cho phép agent bạn chọn (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot hoặc Pi), chạy bên trong Elu trên điện thoại này, đọc màn hình, nhấn, gõ và cuộn thay bạn. Không có gì rời khỏi điện thoại, ngoại trừ những gì chính agent gửi tới dịch vụ AI của nó (Anthropic, OpenAI, Google, xAI, GitHub hoặc nhà cung cấp mô hình OpenCode hay Pi của bạn).</string>
+    <string name="service_label">Trợ lý Kiki</string>
+    <string name="service_description">Hiển thị bong bóng trò chuyện của Kiki và cho phép agent bạn chọn (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot hoặc Pi), chạy bên trong Kiki trên điện thoại này, đọc màn hình, nhấn, gõ và cuộn thay bạn. Không có gì rời khỏi điện thoại, ngoại trừ những gì chính agent gửi tới dịch vụ AI của nó (Anthropic, OpenAI, Google, xAI, GitHub hoặc nhà cung cấp mô hình OpenCode hay Pi của bạn).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
 
@@ -22,7 +22,7 @@
     <string name="onboarding_stuck">Gặp khó khăn?</string>
 
     <!-- Guide, welcome screen. -->
-    <string name="onboarding_welcome_title">Làm quen với Elu</string>
+    <string name="onboarding_welcome_title">Làm quen với Kiki</string>
     <string name="onboarding_welcome_text">Một bong bóng trò chuyện có thể dùng điện thoại thay bạn.</string>
     <string name="onboarding_welcome_ask_title">Cứ nói bằng lời bình thường</string>
     <!-- Two example requests a user could type. Translate them naturally and use your language's quotation marks. -->
@@ -60,9 +60,9 @@
     <string name="onboarding_recommended">đề xuất</string>
 
     <!-- Guide, step: turn on Buddy's accessibility service. -->
-    <string name="onboarding_access_title">Cho Elu nhìn và nhấn</string>
+    <string name="onboarding_access_title">Cho Kiki nhìn và nhấn</string>
     <string name="onboarding_access_done">Hỗ trợ tiếp cận đã bật.</string>
-    <string name="onboarding_access_text">Dịch vụ hỗ trợ tiếp cận của Elu hiển thị bong bóng và cho agent đọc màn hình, nhấn và gõ, chỉ khi bạn nhờ nó làm việc gì đó.</string>
+    <string name="onboarding_access_text">Dịch vụ hỗ trợ tiếp cận của Kiki hiển thị bong bóng và cho agent đọc màn hình, nhấn và gõ, chỉ khi bạn nhờ nó làm việc gì đó.</string>
     <!-- %1$s = the agent's name (Claude Code or Codex); %2$s = the company it sends to (Anthropic or OpenAI). -->
     <string name="onboarding_access_privacy">Không có gì rời khỏi điện thoại, ngoại trừ những gì %1$s gửi tới %2$s để trả lời bạn. Gửi, đăng, mua và xóa luôn cần bạn đồng ý trước.</string>
     <!-- Same as onboarding_access_privacy, when both Claude Code and Codex are set up. -->
@@ -70,7 +70,7 @@
     <!-- Same as onboarding_access_privacy, for OpenCode. %1$s = OpenCode. The model's provider = whichever AI company runs the chosen model. -->
     <string name="onboarding_access_privacy_opencode">Không có gì rời khỏi điện thoại, ngoại trừ những gì %1$s gửi tới nhà cung cấp mô hình để trả lời bạn. Gửi, đăng, mua và xóa luôn cần bạn đồng ý trước.</string>
     <!-- Path in Android's Accessibility settings. "Downloaded apps" = that section's name on Android (use Android's wording in your language); "Buddy assistant" = Buddy's service name (service_label). -->
-    <string name="onboarding_access_list_hint">Trong danh sách: Ứng dụng đã tải xuống → Trợ lý Elu → bật lên.</string>
+    <string name="onboarding_access_list_hint">Trong danh sách: Ứng dụng đã tải xuống → Trợ lý Kiki → bật lên.</string>
     <string name="onboarding_access_open">Mở cài đặt hỗ trợ tiếp cận</string>
     <!-- Android 13+ greys out the switch for apps installed from a file. Title of a help box and a help question. -->
     <string name="onboarding_access_greyed_title">Công tắc bị mờ?</string>
@@ -90,7 +90,7 @@
     <!-- Same as onboarding_agents_done, when both Claude Code and Codex are set up. -->
     <string name="onboarding_agents_done_both">Claude Code và Codex đã được cài và đăng nhập.</string>
     <!-- %1$s = the agent's name (Claude Code, Codex, OpenCode, Antigravity, Grok) or onboarding_agent_names_both. -->
-    <string name="onboarding_agents_text">Elu cài %1$s ngay trong ứng dụng, rồi bạn đăng nhập một lần. Không cần Termux.</string>
+    <string name="onboarding_agents_text">Kiki cài %1$s ngay trong ứng dụng, rồi bạn đăng nhập một lần. Không cần Termux.</string>
     <!-- Both agents together, inserted as %1$s into onboarding_agents_text. -->
     <string name="onboarding_agent_names_both">Claude Code và Codex</string>
     <!-- Agent card status lines: small lowercase mono text, one line. -->
@@ -104,19 +104,19 @@
     <string name="onboarding_agent_installed">đã cài · chưa đăng nhập</string>
     <string name="onboarding_agent_not_installed">chưa cài</string>
     <!-- Agent card help text. "Authorize" = the button on Claude's sign-in web page (the page may be in English). -->
-    <string name="onboarding_agent_sign_in_claude">Đăng nhập bằng tài khoản Claude. Trình duyệt sẽ mở; nhấn Authorize và Elu tự quay lại.</string>
+    <string name="onboarding_agent_sign_in_claude">Đăng nhập bằng tài khoản Claude. Trình duyệt sẽ mở; nhấn Authorize và Kiki tự quay lại.</string>
     <string name="onboarding_agent_checking_opencode">Đang kiểm tra OpenCode…</string>
     <string name="onboarding_agent_sign_in_codex">Đăng nhập tài khoản ChatGPT trong trình duyệt, rồi quay lại.</string>
     <!-- Antigravity: the sign-in page shows a code that Buddy reads by itself. -->
-    <string name="onboarding_agent_sign_in_agy">Đăng nhập bằng tài khoản Google. Trình duyệt sẽ mở; đăng nhập ở đó và Elu tự lấy mã.</string>
+    <string name="onboarding_agent_sign_in_agy">Đăng nhập bằng tài khoản Google. Trình duyệt sẽ mở; đăng nhập ở đó và Kiki tự lấy mã.</string>
     <!-- Grok: the browser opens with a one-time code that the user confirms on the page. -->
-    <string name="onboarding_agent_sign_in_grok">Đăng nhập bằng tài khoản Grok. Trình duyệt sẽ mở; xác nhận mã ở đó và Elu tự quay lại.</string>
+    <string name="onboarding_agent_sign_in_grok">Đăng nhập bằng tài khoản Grok. Trình duyệt sẽ mở; xác nhận mã ở đó và Kiki tự quay lại.</string>
     <!-- "Buddy's Linux" = the small Linux system built into Buddy. -->
-    <string name="onboarding_agent_download_claude">Tải về khoảng 235 MB một lần (Linux của Elu và Claude Code từ Anthropic).</string>
-    <string name="onboarding_agent_download_opencode">Tải về khoảng 230 MB một lần (Linux của Elu, Node.js và OpenCode). Không cần tài khoản.</string>
-    <string name="onboarding_agent_download_codex">Tải về khoảng 150 MB một lần (Linux của Elu, Node.js và Codex từ OpenAI).</string>
-    <string name="onboarding_agent_download_agy">Tải về khoảng 200 MB một lần (Linux của Elu và Antigravity CLI từ Google).</string>
-    <string name="onboarding_agent_download_grok">Tải về khoảng 170 MB một lần (Linux của Elu và Grok Build từ xAI).</string>
+    <string name="onboarding_agent_download_claude">Tải về khoảng 235 MB một lần (Linux của Kiki và Claude Code từ Anthropic).</string>
+    <string name="onboarding_agent_download_opencode">Tải về khoảng 230 MB một lần (Linux của Kiki, Node.js và OpenCode). Không cần tài khoản.</string>
+    <string name="onboarding_agent_download_codex">Tải về khoảng 150 MB một lần (Linux của Kiki, Node.js và Codex từ OpenAI).</string>
+    <string name="onboarding_agent_download_agy">Tải về khoảng 200 MB một lần (Linux của Kiki và Antigravity CLI từ Google).</string>
+    <string name="onboarding_agent_download_grok">Tải về khoảng 170 MB một lần (Linux của Kiki và Grok Build từ xAI).</string>
     <!-- Buttons on the agent card. -->
     <string name="onboarding_sign_in_claude">Đăng nhập bằng Claude</string>
     <string name="onboarding_sign_in_chatgpt">Đăng nhập bằng ChatGPT</string>
@@ -127,15 +127,15 @@
     <string name="onboarding_agents_wifi">Hãy dùng Wi-Fi nếu được. Bạn có thể rời màn hình này trong lúc cài.</string>
     <!-- Help questions and answers under "Stuck?". "Copy Code" = a button on Claude's web page. -->
     <string name="onboarding_stuck_sign_in_q">Đăng nhập xong mà không quay lại?</string>
-    <string name="onboarding_stuck_sign_in_a">Claude: trên trang Claude, nhấn Copy Code rồi quay lại Elu; Elu sẽ lấy mã từ bộ nhớ tạm.</string>
+    <string name="onboarding_stuck_sign_in_a">Claude: trên trang Claude, nhấn Copy Code rồi quay lại Kiki; Kiki sẽ lấy mã từ bộ nhớ tạm.</string>
     <string name="onboarding_stuck_install_q">Cài không được?</string>
     <!-- "Install" = the Install button on the agent card (onboarding_install_agent). -->
     <string name="onboarding_stuck_install_a">Kiểm tra kết nối và nhấn Cài lại; quá trình sẽ tiếp tục từ chỗ đã dừng.</string>
 
     <!-- Guide, step: let Buddy run in the background (Android's battery optimization). -->
-    <string name="onboarding_background_title">Giữ Elu chạy</string>
-    <string name="onboarding_background_done">Elu có thể chạy ở chế độ nền.</string>
-    <string name="onboarding_background_text">Để điện thoại không dừng Elu nhằm tiết kiệm pin trong lúc agent đang làm việc.</string>
+    <string name="onboarding_background_title">Giữ Kiki chạy</string>
+    <string name="onboarding_background_done">Kiki có thể chạy ở chế độ nền.</string>
+    <string name="onboarding_background_text">Để điện thoại không dừng Kiki nhằm tiết kiệm pin trong lúc agent đang làm việc.</string>
     <!-- Button: opens Android's dialog to let Buddy run in the background. -->
     <string name="onboarding_allow">Cho phép</string>
     <string name="onboarding_skip_for_now">Để sau</string>
@@ -143,18 +143,18 @@
     <!-- Guide, step: how much the agent asks before acting. -->
     <string name="onboarding_safety_title">Agent nên hỏi bạn đến mức nào?</string>
     <!-- Ends with a colon: the two options follow. -->
-    <string name="onboarding_safety_text">Ứng dụng nhắn tin, mạng xã hội, mua sắm, thanh toán và ngân hàng luôn cần bạn đồng ý trước khi Elu gửi, đăng, mua hoặc xóa. Với các ứng dụng khác:</string>
+    <string name="onboarding_safety_text">Ứng dụng nhắn tin, mạng xã hội, mua sắm, thanh toán và ngân hàng luôn cần bạn đồng ý trước khi Kiki gửi, đăng, mua hoặc xóa. Với các ứng dụng khác:</string>
     <string name="onboarding_safety_ask_title">Hỏi tôi trước</string>
     <string name="onboarding_safety_ask_text">Agent hỏi trước mọi việc có rủi ro, như thay đổi một cài đặt. An toàn hơn, nhưng nhiều popup hơn.</string>
     <string name="onboarding_safety_auto_title">Tự làm</string>
     <string name="onboarding_safety_auto_text">Không popup: agent cứ làm điều bạn nhờ, như bật camera hay bật đèn.</string>
     <!-- "Settings → App permissions" = Buddy's own screens. "Trust" and "Hard" = names of approval modes; use the same translations as those mode labels. -->
-    <string name="onboarding_safety_note">Bạn có thể đổi điều này cho từng ứng dụng bất cứ lúc nào: Cài đặt → An toàn và phê duyệt → Quyền ứng dụng. Đặt một ứng dụng là Tin cậy để agent làm việc ở đó không cần popup, hoặc Chặt để chính Elu hỏi bạn.</string>
+    <string name="onboarding_safety_note">Bạn có thể đổi điều này cho từng ứng dụng bất cứ lúc nào: Cài đặt → An toàn và phê duyệt → Quyền ứng dụng. Đặt một ứng dụng là Tin cậy để agent làm việc ở đó không cần popup, hoặc Chặt để chính Kiki hỏi bạn.</string>
 
     <!-- Guide, last step: try a first task. -->
     <string name="onboarding_try_title">Xong rồi!</string>
     <!-- "Settings" = Android's Settings app. -->
-    <string name="onboarding_try_text">Thử một việc đầu tiên. Elu sẽ mở Cài đặt và đọc giúp bạn.</string>
+    <string name="onboarding_try_text">Thử một việc đầu tiên. Kiki sẽ mở Cài đặt và đọc giúp bạn.</string>
     <!-- Example request: shown on this screen and put in the chat's input box, ready to send to the agent. "Settings" = Android's Settings app. -->
     <string name="onboarding_try_prompt">Mở Cài đặt và cho tôi biết phiên bản Android của tôi</string>
     <!-- onboarding_try_prompt in quotation marks (%1$s). Use your language's quotation marks. -->
@@ -174,7 +174,7 @@
     <string name="main_setup_title">Hoàn tất thiết lập để chạy trò chuyện</string>
     <!-- %1$s = the name of the next setup step, e.g. Turn on the accessibility service. -->
     <string name="main_setup_next">Tiếp theo: %1$s</string>
-    <string name="main_setup_next_accessibility">Tiếp theo: mở dịch vụ hỗ trợ tiếp cận của Elu</string>
+    <string name="main_setup_next_accessibility">Tiếp theo: mở dịch vụ hỗ trợ tiếp cận của Kiki</string>
     <!-- Section header, shown in capitals: chats whose task is running now. The count follows it. -->
     <string name="main_section_working">Đang chạy</string>
     <!-- Section header, shown in capitals. -->
@@ -211,16 +211,16 @@
     <!-- Notification shown after the bubble is dragged away to hide it. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
     <string name="notice_channel_name">Bong bóng đã ẩn</string>
-    <string name="notice_hidden_title">Elu đang ẩn</string>
+    <string name="notice_hidden_title">Kiki đang ẩn</string>
     <string name="notice_hidden_text">Nhấn để hiện lại bong bóng.</string>
     <!-- Notification button: opens Buddy's chat list. Keep short. -->
     <string name="notice_open_chats">Mở trò chuyện</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Cập nhật Elu</string>
+    <string name="update_channel_name">Cập nhật Kiki</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Đã có Elu %1$s</string>
+    <string name="update_available_title">Đã có Kiki %1$s</string>
     <!-- %1$s = the installed version number. -->
     <string name="update_notification_text">Bạn đang dùng %1$s. Nhấn để xem có gì mới và cập nhật; các cuộc trò chuyện vẫn được giữ.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
@@ -232,7 +232,7 @@
     <string name="update_checking">Đang kiểm tra cập nhật…</string>
     <string name="update_check_failed">Không kết nối được GitHub. Thử lại sau.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Elu %1$s là bản mới nhất.</string>
+    <string name="update_up_to_date">Kiki %1$s là bản mới nhất.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
     <string name="update_sheet_text">Bạn đang dùng %1$s. Cập nhật vẫn giữ các cuộc trò chuyện, cài đặt và đăng nhập của bạn.</string>
     <!-- Sheet button (half width): close without updating. -->
@@ -240,12 +240,12 @@
     <!-- On the Update button while the new version downloads. -->
     <string name="update_downloading">Đang tải về…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Cho phép Elu cài ứng dụng, rồi nhấn Cập nhật lần nữa.</string>
+    <string name="update_needs_permission">Cho phép Kiki cài ứng dụng, rồi nhấn Cập nhật lần nữa.</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
     <string name="update_error_no_apk">Bản phát hành này chưa có elu.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
     <string name="update_error_download">Tải về thất bại (%1$s).</string>
-    <string name="update_error_not_newer">Tệp đã tải không phải bản Elu mới hơn, nên không được mở.</string>
+    <string name="update_error_not_newer">Tệp đã tải không phải bản Kiki mới hơn, nên không được mở.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
     <string name="update_failed_manual">%1$s Bạn cũng có thể tải tại %2$s (elu.apk), hoặc dùng Obtainium để tự động cập nhật (xem %3$s).</string>
 
@@ -269,7 +269,7 @@
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
 
     <!-- Floating bubble, read by TalkBack. -->
-    <string name="bubble_face_description">Elu. Nhấn để mở, nhấn giữ để xem thao tác</string>
+    <string name="bubble_face_description">Kiki. Nhấn để mở, nhấn giữ để xem thao tác</string>
     <!-- TalkBack action on the bubble, read as "Double-tap and hold to show actions". Lowercase. -->
     <string name="bubble_show_actions">hiện thao tác</string>
 
@@ -332,10 +332,10 @@
     <string name="bubble_tip_stop_voice">Mẹo: giữ bong bóng để tắt giọng nói</string>
     <string name="bubble_tip_hold_menu">Mẹo: giữ bong bóng để tạm dừng, dừng hoặc thêm lời dặn</string>
     <string name="bubble_stopping">Đang dừng…</string>
-    <string name="bubble_nothing_running">Không có gì đang chạy trong các cuộc trò chuyện của Elu.</string>
+    <string name="bubble_nothing_running">Không có gì đang chạy trong các cuộc trò chuyện của Kiki.</string>
     <string name="bubble_nothing_running_chat">Không có gì đang chạy trong cuộc trò chuyện này.</string>
-    <string name="bubble_allow_mic_tap_mic">Cho phép micrô trong Elu, rồi nhấn lại nút micrô.</string>
-    <string name="bubble_allow_mic_tap_bubble">Cho phép micrô trong Elu, rồi nhấn lại bong bóng.</string>
+    <string name="bubble_allow_mic_tap_mic">Cho phép micrô trong Kiki, rồi nhấn lại nút micrô.</string>
+    <string name="bubble_allow_mic_tap_bubble">Cho phép micrô trong Kiki, rồi nhấn lại bong bóng.</string>
     <!-- After dictating an instruction while the agent works. %1$s: the agent's name (Claude Code, Codex, OpenCode, Antigravity or Grok). -->
     <string name="bubble_note_added">Đã nhận: %1$s sẽ lưu ý điều này</string>
     <!-- A message was copied to the clipboard. -->
@@ -415,7 +415,7 @@
     <string name="card_label_from">%1$s · TỪ %2$s</string>
     <string name="outside_terminal">Terminal của điện thoại này</string>
     <string name="outside_computer">Một máy tính</string>
-    <string name="monitor_outside">Ngoài Elu</string>
+    <string name="monitor_outside">Ngoài Kiki</string>
     <string name="monitor_outside_hidden">Trên màn hình ẩn riêng · bước cuối %1$s</string>
     <string name="monitor_outside_screen">Trên màn hình của bạn · bước cuối %1$s</string>
     <string name="monitor_outside_bring">Đưa lên màn hình của tôi</string>
@@ -455,15 +455,15 @@
 
     <!-- Notification while an agent operates the phone; on Android 16 also a chip in the status bar. -->
     <!-- Name of this notification category in Android's notification settings. -->
-    <string name="control_channel_name">Elu đang dùng điện thoại của bạn</string>
+    <string name="control_channel_name">Kiki đang dùng điện thoại của bạn</string>
     <string name="control_channel_description">Hiện trên thanh trạng thái khi agent đang điều khiển điện thoại.</string>
-    <string name="control_title">Elu đang dùng điện thoại của bạn</string>
+    <string name="control_title">Kiki đang dùng điện thoại của bạn</string>
     <!-- "Stop" is the notification's button (control_stop): use the same word. -->
     <string name="control_text">Đừng chạm vào màn hình cho đến khi xong, hoặc nhấn Dừng để tự làm.</string>
     <!-- Notification button, verb: stops the agent and gives the phone back to the user. -->
     <string name="control_stop">Dừng</string>
-    <string name="work_title">Elu đang làm việc trong nền</string>
-    <string name="pause_call_ended_title">Cuộc gọi đã kết thúc · Elu đang tạm dừng</string>
+    <string name="work_title">Kiki đang làm việc trong nền</string>
+    <string name="pause_call_ended_title">Cuộc gọi đã kết thúc · Kiki đang tạm dừng</string>
     <string name="pause_call_ended_text">Nhấn để tiếp tục việc đang làm</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -483,7 +483,7 @@
          sheets. Keep short. -->
     <string name="chat_linux_tools">Công cụ Linux</string>
     <!-- Under the Linux tools switch in the New chat sheets. "Buddy's Linux" = the Linux system inside the app. -->
-    <string name="chat_linux_tools_info">Lệnh, tệp và dựng ứng dụng trong Linux của Elu</string>
+    <string name="chat_linux_tools_info">Lệnh, tệp và dựng ứng dụng trong Linux của Kiki</string>
     <!-- Title of the sheet that opens when the user turns Linux tools on in a chat. -->
     <string name="chat_linux_tools_title">Bật công cụ Linux?</string>
     <!-- ~/.buddy/work is a folder: keep it as is. -->
@@ -509,7 +509,7 @@
     <string name="chat_approvals_info">Cách cuộc trò chuyện này hỏi bạn trước khi tác nhân của nó hành động. Giữ nguyên cho đến khi bạn đổi; cuộc trò chuyện mới bắt đầu ở Hỏi.</string>
     <string name="chat_approvals_ask">Hỏi</string>
     <string name="chat_approvals_ask_info">Mỗi ứng dụng theo đúng thiết lập của nó trong %1$s.</string>
-    <string name="chat_approvals_strict_info">Cả trong ứng dụng đặt ở %1$s, Elu vẫn hỏi trước khi gửi, đăng, mua hoặc xóa.</string>
+    <string name="chat_approvals_strict_info">Cả trong ứng dụng đặt ở %1$s, Kiki vẫn hỏi trước khi gửi, đăng, mua hoặc xóa.</string>
     <string name="chat_approvals_apps_set">Nơi tác nhân đã hành động, kèm cài đặt của từng ứng dụng trong %1$s. Thay đổi ở đây áp dụng cho mọi cuộc trò chuyện.</string>
     <string name="chat_approvals_routine">Cho phép việc thường lệ</string>
     <string name="chat_approvals_routine_info">Các bước thường lệ được thực hiện trong mọi ứng dụng mà không cần thẻ: gửi tin nhắn, hoặc bước mà trình kiểm duyệt sẽ hỏi. Mỗi bước đều được ghi trong cuộc trò chuyện. Thanh toán, mua, xóa, cài đặt, mật khẩu và cài đặt bảo mật vẫn hỏi bạn, cũng như mọi thứ trong ứng dụng ngân hàng và thanh toán, Cài đặt và cửa hàng ứng dụng.</string>
@@ -540,7 +540,7 @@
     <!-- Under that row. -->
     <string name="schedule_set_info">Tự gửi một tin nhắn vào cuộc trò chuyện này vào giờ đã đặt, ví dụ mỗi ngày lúc 14:00.</string>
     <!-- At the top of the Schedule sheet. -->
-    <string name="schedule_info">Đến giờ đã đặt, Elu gửi tin nhắn này vào cuộc trò chuyện như thể bạn tự gõ, với agent và tùy chọn của cuộc trò chuyện này. Thẻ duyệt vẫn chờ bạn. Nếu cần màn hình khi điện thoại đang khóa, Elu sẽ nhờ bạn mở khóa.</string>
+    <string name="schedule_info">Đến giờ đã đặt, Kiki gửi tin nhắn này vào cuộc trò chuyện như thể bạn tự gõ, với agent và tùy chọn của cuộc trò chuyện này. Thẻ duyệt vẫn chờ bạn. Nếu cần màn hình khi điện thoại đang khóa, Kiki sẽ nhờ bạn mở khóa.</string>
     <!-- Schedule sheet: section titles, the day choices and the message field. -->
     <string name="schedule_time">Giờ</string>
     <string name="schedule_add_time">Thêm giờ</string>
@@ -557,7 +557,7 @@
     <!-- Under that switch. -->
     <string name="schedule_wake_info">Khi cần màn hình, màn hình sẽ bật (và màn hình khóa không có mã PIN, hình mẫu hay vân tay sẽ mở). Trong lúc chạy, người ở gần có thể nhìn thấy màn hình.</string>
     <!-- Schedule sheet, when Android doesn't let Buddy set exact alarms; then a button that opens that setting. -->
-    <string name="schedule_inexact">Báo thức chính xác đang tắt với Elu, nên việc có thể bắt đầu trễ vài phút.</string>
+    <string name="schedule_inexact">Báo thức chính xác đang tắt với Kiki, nên việc có thể bắt đầu trễ vài phút.</string>
     <string name="schedule_allow_exact">Cho phép báo thức chính xác</string>
     <!-- Schedule sheet buttons. -->
     <string name="schedule_save">Lưu</string>
@@ -583,7 +583,7 @@
     <string name="schedule_stopped_title">Đã dừng việc theo lịch: %1$s</string>
     <!-- Why a scheduled task was skipped or stopped. -->
     <string name="schedule_skip_running">Cuộc trò chuyện này vẫn đang làm việc trước đó.</string>
-    <string name="schedule_skip_busy">Elu bận suốt một giờ (việc khác, đang tạm dừng hoặc không có mạng).</string>
+    <string name="schedule_skip_busy">Kiki bận suốt một giờ (việc khác, đang tạm dừng hoặc không có mạng).</string>
     <string name="schedule_skip_screen">Điện thoại bị khóa suốt một giờ.</string>
     <!-- Small label over a message Buddy sent at its scheduled time; also read by TalkBack for the clock icon in the chat list. -->
     <string name="schedule_marker">Theo lịch</string>
@@ -643,7 +643,7 @@
     <string name="live_ended">Giọng nói trực tiếp đã kết thúc.</string>
     <string name="live_ended_why">Giọng nói trực tiếp đã kết thúc: %1$s</string>
     <string name="live_ended_screen_off">màn hình đã tắt</string>
-    <string name="live_ended_paused">Elu đã tạm dừng</string>
+    <string name="live_ended_paused">Kiki đã tạm dừng</string>
     <string name="live_ended_idle">không ai nói gì trong 5 phút</string>
     <string name="live_notification_title">Giọng nói trực tiếp với %1$s</string>
     <string name="live_mic_busy">Giọng nói trực tiếp đang dùng micrô. Hãy kết thúc nó trước.</string>
@@ -714,7 +714,7 @@
     <string name="chat_edited">đã sửa</string>
     <string name="setup_voice_pause">Ngừng nghe sau khoảng lặng</string>
     <string name="setup_voice_auto">Tự động</string>
-    <string name="setup_voice_pause_info">Elu dừng và gửi khi những từ đã nghe không thay đổi trong khoảng đó, kể cả khi có nhạc hay tiếng xe xung quanh. Tự động: công cụ giọng nói quyết định và chờ lúc yên tĩnh.</string>
+    <string name="setup_voice_pause_info">Kiki dừng và gửi khi những từ đã nghe không thay đổi trong khoảng đó, kể cả khi có nhạc hay tiếng xe xung quanh. Tự động: công cụ giọng nói quyết định và chờ lúc yên tĩnh.</string>
     <string name="setup_voice_max">Ghi âm dài nhất</string>
     <string name="setup_voice_no_limit">Không giới hạn</string>
     <string name="chat_copy_whole_reply">Sao chép toàn bộ câu trả lời</string>
@@ -729,16 +729,16 @@
     <string name="hub_continuing">Đang tiếp tục một phiên %1$s trước đó. Nếu phiên đó vẫn mở trong terminal, hãy đóng nó ở đó trước.</string>
     <string name="hub_still_working_attachments">Cuộc trò chuyện này vẫn đang làm việc. Hãy gửi tệp đính kèm khi nó xong.</string>
     <string name="hub_service_off">%1$s đang tắt (Cài đặt → Tác nhân và mô hình). Hãy bật lại, hoặc chọn mô hình khác cho cuộc trò chuyện này.</string>
-    <string name="hub_accessibility_dead">Dịch vụ hỗ trợ tiếp cận của Elu không chạy dù đang bật: Android đã dừng Elu và không khởi động lại dịch vụ, nên các tác nhân không dùng được điện thoại. Hãy tắt rồi bật lại Elu trong Cài đặt Android → Hỗ trợ tiếp cận. Để không lặp lại: cho phép Elu tự khởi động trong cài đặt ứng dụng của điện thoại nếu có, và cấp micrô “Trong khi dùng ứng dụng”, không phải “Chỉ lần này”.</string>
-    <string name="hub_accessibility_off">Dịch vụ hỗ trợ tiếp cận của Elu đang tắt, nên các tác nhân không dùng được điện thoại. Hãy bật Elu trong Cài đặt Android → Hỗ trợ tiếp cận.</string>
-    <string name="voice_mic_while_using">Hãy chọn “Trong khi dùng ứng dụng”: với “Chỉ lần này”, Android dừng Elu một phút sau khi bạn rời khỏi nó, kể cả giữa chừng một tác vụ.</string>
+    <string name="hub_accessibility_dead">Dịch vụ hỗ trợ tiếp cận của Kiki không chạy dù đang bật: Android đã dừng Kiki và không khởi động lại dịch vụ, nên các tác nhân không dùng được điện thoại. Hãy tắt rồi bật lại Kiki trong Cài đặt Android → Hỗ trợ tiếp cận. Để không lặp lại: cho phép Kiki tự khởi động trong cài đặt ứng dụng của điện thoại nếu có, và cấp micrô “Trong khi dùng ứng dụng”, không phải “Chỉ lần này”.</string>
+    <string name="hub_accessibility_off">Dịch vụ hỗ trợ tiếp cận của Kiki đang tắt, nên các tác nhân không dùng được điện thoại. Hãy bật Kiki trong Cài đặt Android → Hỗ trợ tiếp cận.</string>
+    <string name="voice_mic_while_using">Hãy chọn “Trong khi dùng ứng dụng”: với “Chỉ lần này”, Android dừng Kiki một phút sau khi bạn rời khỏi nó, kể cả giữa chừng một tác vụ.</string>
     <!-- Status right after a message is sent, until the agent's first step. -->
     <string name="hub_thinking">Đang suy nghĩ…</string>
     <string name="hub_still_waiting">Vẫn đang chờ mô hình trả lời…</string>
     <string name="hub_still_reading_local">Vẫn đang đọc… Mô hình chạy trên máy tính của bạn có thể mất vài phút, nhất là cho câu trả lời đầu tiên.</string>
     <!-- "the top of the chat" = the model chip under the chat title. -->
     <string name="hub_no_answer">Mô hình không trả lời. Có thể nó đang bận: hãy thử lại, hoặc chọn mô hình khác ở đầu cuộc trò chuyện.</string>
-    <string name="hub_helper_gone">Lần chạy này đã bị ngắt: trình trợ giúp chạy tác nhân trong Linux của Elu đã dừng. Hãy gửi lại tin nhắn của bạn.</string>
+    <string name="hub_helper_gone">Lần chạy này đã bị ngắt: trình trợ giúp chạy tác nhân trong Linux của Kiki đã dừng. Hãy gửi lại tin nhắn của bạn.</string>
     <string name="hub_helper_killed">Android đã kết thúc các tiến trình của tác nhân. Một số điện thoại dừng tiến trình nền của ứng dụng khi có quá nhiều, ví dụ với nhiều tác nhân phụ. Để chúng tiếp tục chạy: Cài đặt → Hệ thống → Tùy chọn cho nhà phát triển → Tắt các hạn chế đối với tiến trình con.</string>
     <!-- After picking a model for the chat. %1$s = model name. -->
     <string name="hub_model_set">Mô hình: %1$s</string>
@@ -750,9 +750,9 @@
     <string name="hub_stopping">Đang dừng…</string>
     <!-- Note after the task was stopped. -->
     <string name="hub_stopped">Đã dừng.</string>
-    <string name="hub_interrupted">Android đã đóng Elu trong lúc agent đang làm việc, nên việc đã dừng.</string>
+    <string name="hub_interrupted">Android đã đóng Kiki trong lúc agent đang làm việc, nên việc đã dừng.</string>
     <string name="hub_resume_message">Tiếp tục từ chỗ bạn đã dừng</string>
-    <string name="chat_interrupted">Android đã đóng Elu trong lúc %1$s đang làm việc này. Tiếp tục sẽ kiểm tra những gì đã xong và làm tiếp từ đó.</string>
+    <string name="chat_interrupted">Android đã đóng Kiki trong lúc %1$s đang làm việc này. Tiếp tục sẽ kiểm tra những gì đã xong và làm tiếp từ đó.</string>
     <string name="chat_interrupted_continue">Tiếp tục</string>
     <string name="chat_interrupted_dismiss">Bỏ qua</string>
     <!-- The agent ended with an error and gave no message. %1$s = agent name. -->
@@ -867,8 +867,8 @@
     <string name="hub_tool_point_out_any">Đang chỉ ra một chỗ trên màn hình</string>
     <!-- Step in the chat: the agent answers a notification through its reply field. %1$s = the reply (shortened). -->
     <string name="hub_tool_reply_notification">Đang trả lời: %1$s</string>
-    <string name="hub_tool_update_download">Đang tải bản cập nhật Elu</string>
-    <string name="hub_tool_update_check">Đang kiểm tra cập nhật Elu</string>
+    <string name="hub_tool_update_download">Đang tải bản cập nhật Kiki</string>
+    <string name="hub_tool_update_check">Đang kiểm tra cập nhật Kiki</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">Đang tìm trên web: %1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -887,7 +887,7 @@
     <!-- Transcript of an earlier agent session that isn't a Buddy chat (read-only) -->
     <string name="transcript_loading">Đang tải…</string>
     <!-- Button: continue this earlier session as a Buddy chat. -->
-    <string name="transcript_continue">Tiếp tục trong Elu</string>
+    <string name="transcript_continue">Tiếp tục trong Kiki</string>
     <string name="transcript_empty">Phiên này không có tin nhắn nào đọc được.</string>
     <!-- Above the messages. %1$d = how many of the session's last messages are shown. -->
     <plurals name="transcript_last_messages">
@@ -899,11 +899,11 @@
     <string name="ui_no_app_for_link">Không có ứng dụng nào mở được liên kết này</string>
 
     <!-- Accessibility disclosure, shown before Android's accessibility settings open (required by Google Play) -->
-    <string name="ui_a11y_title">Cách Elu dùng hỗ trợ tiếp cận</string>
-    <string name="ui_a11y_what">Elu dùng dịch vụ hỗ trợ tiếp cận của Android để làm điều bạn nhờ trong các ứng dụng khác: nó đọc nội dung trên màn hình rồi nhấn, gõ và cuộn thay bạn. Nó cũng hiển thị bong bóng nổi.</string>
+    <string name="ui_a11y_title">Cách Kiki dùng hỗ trợ tiếp cận</string>
+    <string name="ui_a11y_what">Kiki dùng dịch vụ hỗ trợ tiếp cận của Android để làm điều bạn nhờ trong các ứng dụng khác: nó đọc nội dung trên màn hình rồi nhấn, gõ và cuộn thay bạn. Nó cũng hiển thị bong bóng nổi.</string>
     <string name="ui_a11y_data">Trong lúc một việc đang chạy, nội dung màn hình, có thể gồm thông tin cá nhân như tin nhắn, tên hay địa chỉ, được gửi tới dịch vụ AI của agent bạn chọn (Anthropic cho Claude Code, OpenAI cho Codex, Google cho Antigravity, xAI cho Grok, GitHub cho Copilot, hoặc nhà cung cấp mô hình OpenCode hay Pi của bạn), chỉ để thực hiện yêu cầu của bạn.</string>
-    <string name="ui_a11y_no_servers">Elu không có máy chủ riêng. Elu không thu thập, bán hay chia sẻ dữ liệu này, và không dùng nó cho quảng cáo.</string>
-    <string name="ui_a11y_asks">Trước mọi việc gửi, đăng, mua hoặc xóa, Elu đều hỏi bạn đồng ý. Bạn có thể tắt dịch vụ này bất cứ lúc nào trong cài đặt hỗ trợ tiếp cận của Android.</string>
+    <string name="ui_a11y_no_servers">Kiki không có máy chủ riêng. Kiki không thu thập, bán hay chia sẻ dữ liệu này, và không dùng nó cho quảng cáo.</string>
+    <string name="ui_a11y_asks">Trước mọi việc gửi, đăng, mua hoặc xóa, Kiki đều hỏi bạn đồng ý. Bạn có thể tắt dịch vụ này bất cứ lúc nào trong cài đặt hỗ trợ tiếp cận của Android.</string>
     <string name="ui_privacy_policy">Chính sách quyền riêng tư</string>
     <!-- Button: close the disclosure without opening the settings. -->
     <string name="ui_no_thanks">Không, cảm ơn</string>
@@ -920,7 +920,7 @@
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
     <!-- Toast when a pause runs out after 5 minutes. -->
-    <string name="service_pause_expired">Đã tạm dừng 5 phút, nên Elu đã dừng việc.</string>
+    <string name="service_pause_expired">Đã tạm dừng 5 phút, nên Kiki đã dừng việc.</string>
     <!-- Toast after the user stops the task to use the phone. -->
     <string name="service_stopped_toast">Đã dừng. Điện thoại lại là của bạn.</string>
     <!-- Note in the chat when the user pauses the agent. -->
@@ -933,7 +933,7 @@
 
     <!-- Voice input and output -->
     <!-- 🎙 = the mic button. -->
-    <string name="voice_mic_needed">Elu cần micrô. Mở ứng dụng Elu và nhấn 🎙 một lần để cho phép.</string>
+    <string name="voice_mic_needed">Kiki cần micrô. Mở ứng dụng Kiki và nhấn 🎙 một lần để cho phép.</string>
     <string name="voice_no_recognizer">Điện thoại này không có dịch vụ nhận dạng giọng nói.</string>
     <!-- Status in the recording bar while speech recognition starts. Keep short. -->
     <string name="voice_starting">Đang bắt đầu…</string>
@@ -962,17 +962,17 @@
     <!-- Sign-in screen: the agent isn't installed yet. -->
     <!-- Screen title and the button that starts the install. %1$s = agent name (Claude Code, Codex, OpenCode, Antigravity or Grok). -->
     <string name="signin_install">Cài %1$s</string>
-    <string name="signin_install_sub_claude">Chạy Claude Code bên trong Elu bằng gói Claude của bạn.</string>
-    <string name="signin_install_sub_opencode">Chạy OpenCode bên trong Elu. Các mô hình miễn phí dùng được ngay, không cần tài khoản; kết nối nhà cung cấp riêng của bạn (Anthropic, OpenAI, GitHub Copilot…) bất cứ lúc nào.</string>
-    <string name="signin_install_sub_codex">Chạy Codex bên trong Elu bằng gói ChatGPT của bạn.</string>
-    <string name="signin_install_sub_agy">Chạy Antigravity CLI của Google bên trong Elu bằng tài khoản Google của bạn: gói miễn phí, hoặc Google AI Pro hay Ultra.</string>
-    <string name="signin_install_sub_grok">Chạy Grok Build của xAI bên trong Elu bằng tài khoản Grok của bạn (đăng nhập bằng Google hoặc X đều được).</string>
+    <string name="signin_install_sub_claude">Chạy Claude Code bên trong Kiki bằng gói Claude của bạn.</string>
+    <string name="signin_install_sub_opencode">Chạy OpenCode bên trong Kiki. Các mô hình miễn phí dùng được ngay, không cần tài khoản; kết nối nhà cung cấp riêng của bạn (Anthropic, OpenAI, GitHub Copilot…) bất cứ lúc nào.</string>
+    <string name="signin_install_sub_codex">Chạy Codex bên trong Kiki bằng gói ChatGPT của bạn.</string>
+    <string name="signin_install_sub_agy">Chạy Antigravity CLI của Google bên trong Kiki bằng tài khoản Google của bạn: gói miễn phí, hoặc Google AI Pro hay Ultra.</string>
+    <string name="signin_install_sub_grok">Chạy Grok Build của xAI bên trong Kiki bằng tài khoản Grok của bạn (đăng nhập bằng Google hoặc X đều được).</string>
     <!-- "Buddy's Linux" = the small Linux system Buddy installs inside the app. -->
-    <string name="signin_install_size_claude">Tải về khoảng 235 MB một lần: Linux của Elu và Claude Code từ Anthropic. Hãy dùng Wi-Fi nếu được.</string>
-    <string name="signin_install_size_opencode">Tải về khoảng 230 MB một lần: Linux của Elu, Node.js và OpenCode. Hãy dùng Wi-Fi nếu được.</string>
-    <string name="signin_install_size_codex">Tải về khoảng 150 MB một lần: Linux của Elu, Node.js và Codex từ OpenAI. Hãy dùng Wi-Fi nếu được.</string>
-    <string name="signin_install_size_agy">Tải về khoảng 200 MB một lần: Linux của Elu và Antigravity CLI từ Google. Hãy dùng Wi-Fi nếu được.</string>
-    <string name="signin_install_size_grok">Tải về khoảng 170 MB một lần: Linux của Elu và Grok Build từ xAI. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="signin_install_size_claude">Tải về khoảng 235 MB một lần: Linux của Kiki và Claude Code từ Anthropic. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="signin_install_size_opencode">Tải về khoảng 230 MB một lần: Linux của Kiki, Node.js và OpenCode. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="signin_install_size_codex">Tải về khoảng 150 MB một lần: Linux của Kiki, Node.js và Codex từ OpenAI. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="signin_install_size_agy">Tải về khoảng 200 MB một lần: Linux của Kiki và Antigravity CLI từ Google. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="signin_install_size_grok">Tải về khoảng 170 MB một lần: Linux của Kiki và Grok Build từ xAI. Hãy dùng Wi-Fi nếu được.</string>
 
     <!-- Sign-in screen: install or update in progress (screen titles). -->
     <string name="signin_installing">Đang cài</string>
@@ -984,10 +984,10 @@
     <string name="signin_title_chatgpt">Đăng nhập ChatGPT</string>
     <string name="signin_title_google">Đăng nhập Google</string>
     <string name="signin_title_grok">Đăng nhập Grok</string>
-    <string name="signin_sub_claude">Dùng tài khoản Claude của bạn (Pro hoặc Max). Trình duyệt sẽ mở; hãy chấp thuận ở đó và Elu tự quay lại.</string>
-    <string name="signin_sub_chatgpt">Dùng tài khoản ChatGPT của bạn (Plus, Pro hoặc Business). Trình duyệt sẽ mở; hãy chấp thuận ở đó và Elu tự quay lại.</string>
-    <string name="signin_sub_agy">Dùng tài khoản Google của bạn. Trình duyệt sẽ mở; đăng nhập ở đó và Elu tự lấy mã. Antigravity chờ khoảng một phút.</string>
-    <string name="signin_sub_grok">Dùng tài khoản Grok của bạn; đăng nhập bằng Google hoặc X cũng được. Trình duyệt sẽ mở kèm một mã; xác nhận ở đó và Elu tự quay lại.</string>
+    <string name="signin_sub_claude">Dùng tài khoản Claude của bạn (Pro hoặc Max). Trình duyệt sẽ mở; hãy chấp thuận ở đó và Kiki tự quay lại.</string>
+    <string name="signin_sub_chatgpt">Dùng tài khoản ChatGPT của bạn (Plus, Pro hoặc Business). Trình duyệt sẽ mở; hãy chấp thuận ở đó và Kiki tự quay lại.</string>
+    <string name="signin_sub_agy">Dùng tài khoản Google của bạn. Trình duyệt sẽ mở; đăng nhập ở đó và Kiki tự lấy mã. Antigravity chờ khoảng một phút.</string>
+    <string name="signin_sub_grok">Dùng tài khoản Grok của bạn; đăng nhập bằng Google hoặc X cũng được. Trình duyệt sẽ mở kèm một mã; xác nhận ở đó và Kiki tự quay lại.</string>
     <!-- Main button. -->
     <string name="signin_with_claude">Đăng nhập bằng Claude</string>
     <string name="signin_with_chatgpt">Đăng nhập bằng ChatGPT</string>
@@ -1010,11 +1010,11 @@
     <string name="signin_starting">Đang bắt đầu đăng nhập…</string>
     <string name="signin_approve_title">Chấp thuận trong trình duyệt</string>
     <!-- "Authorize" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_approve_claude">Nhấn Authorize trên trang Claude. Elu sẽ tự lấy mã và quay lại.</string>
-    <string name="signin_approve_codex">Đăng nhập và cho phép Codex. Rồi quay lại Elu; Elu sẽ tự hoàn tất.</string>
-    <string name="signin_approve_agy">Đăng nhập và cho phép Antigravity. Elu sẽ tự lấy mã trang hiển thị và quay lại. Nếu mất hơn một phút, hãy bắt đầu lại.</string>
+    <string name="signin_approve_claude">Nhấn Authorize trên trang Claude. Kiki sẽ tự lấy mã và quay lại.</string>
+    <string name="signin_approve_codex">Đăng nhập và cho phép Codex. Rồi quay lại Kiki; Kiki sẽ tự hoàn tất.</string>
+    <string name="signin_approve_agy">Đăng nhập và cho phép Antigravity. Kiki sẽ tự lấy mã trang hiển thị và quay lại. Nếu mất hơn một phút, hãy bắt đầu lại.</string>
     <!-- %1$s = the one-time code shown on Grok's sign-in page, e.g. "ABCD-1234". -->
-    <string name="signin_approve_grok">Kiểm tra trang có hiện %1$s không, rồi xác nhận và đăng nhập. Elu sẽ tự quay lại.</string>
+    <string name="signin_approve_grok">Kiểm tra trang có hiện %1$s không, rồi xác nhận và đăng nhập. Kiki sẽ tự quay lại.</string>
     <!-- Button. -->
     <string name="signin_open_again">Mở lại trang đăng nhập</string>
     <!-- Screen title after the code was handed over. -->
@@ -1028,9 +1028,9 @@
     <string name="signin_remote_claude">Mở liên kết này trên bất kỳ thiết bị nào và chấp thuận. Rồi sao chép mã trang hiển thị và dán vào bên dưới.</string>
     <!-- Screen title (ChatGPT): a one-time code is shown below it. -->
     <string name="signin_enter_code">Nhập mã này</string>
-    <string name="signin_remote_codex">Trên bất kỳ thiết bị nào, mở liên kết bên dưới, đăng nhập ChatGPT và nhập mã. Elu sẽ tự hoàn tất.</string>
+    <string name="signin_remote_codex">Trên bất kỳ thiết bị nào, mở liên kết bên dưới, đăng nhập ChatGPT và nhập mã. Kiki sẽ tự hoàn tất.</string>
     <string name="signin_remote_agy">Mở liên kết này trên bất kỳ thiết bị nào và đăng nhập. Rồi sao chép mã trang hiển thị và dán vào bên dưới, trong khoảng một phút.</string>
-    <string name="signin_remote_grok">Trên bất kỳ thiết bị nào, mở liên kết bên dưới, đăng nhập Grok và xác nhận mã. Elu sẽ tự hoàn tất.</string>
+    <string name="signin_remote_grok">Trên bất kỳ thiết bị nào, mở liên kết bên dưới, đăng nhập Grok và xác nhận mã. Kiki sẽ tự hoàn tất.</string>
     <!-- Buttons and the toasts after them. -->
     <string name="signin_copy_code">Sao chép mã</string>
     <string name="signin_code_copied">Đã sao chép mã</string>
@@ -1050,8 +1050,8 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Dán mã thay vào đó</string>
     <!-- "Copy Code" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_paste_help">Nếu Elu không tự quay lại: nhấn Copy Code trên trang Claude, rồi dán vào đây.</string>
-    <string name="signin_paste_help_agy">Nếu Elu không tự quay lại: nhấn Copy to Clipboard trên trang Antigravity, rồi dán vào đây.</string>
+    <string name="signin_paste_help">Nếu Kiki không tự quay lại: nhấn Copy Code trên trang Claude, rồi dán vào đây.</string>
+    <string name="signin_paste_help_agy">Nếu Kiki không tự quay lại: nhấn Copy to Clipboard trên trang Antigravity, rồi dán vào đây.</string>
     <!-- Hint inside the empty text box for the code. Lowercase in English. -->
     <string name="signin_code_hint">mã</string>
     <!-- Short button next to the text box: use the pasted code. Verb. -->
@@ -1069,14 +1069,14 @@
     <string name="signin_sign_out">Đăng xuất</string>
     <!-- Confirmation sheet. %1$s = agent name. -->
     <string name="signin_sign_out_title">Đăng xuất khỏi %1$s?</string>
-    <string name="signin_sign_out_text">%1$s trong Elu sẽ ngừng hoạt động cho đến khi bạn đăng nhập lại.</string>
+    <string name="signin_sign_out_text">%1$s trong Kiki sẽ ngừng hoạt động cho đến khi bạn đăng nhập lại.</string>
     <string name="signin_opencode_ready">OpenCode đã sẵn sàng</string>
     <!-- "model chip" = the button at the top of a chat that shows the agent and model. -->
     <string name="signin_opencode_free">Đang dùng các mô hình miễn phí của OpenCode. Chọn một mô hình cho từng cuộc trò chuyện bằng nút mô hình, hoặc kết nối nhà cung cấp riêng của bạn.</string>
     <!-- %1$s = connected providers, comma-separated (e.g. "anthropic, openai"). -->
     <string name="signin_opencode_connected">Đã kết nối: %1$s. Các mô hình miễn phí của OpenCode vẫn dùng được.</string>
     <!-- %1$s = the command "opencode auth login", %2$s = the command "opencode auth logout" (both stay as they are). -->
-    <string name="signin_opencode_connect_note">Kết nối nhà cung cấp sẽ mở terminal của Elu với %1$s: chọn một nhà cung cấp và làm theo các bước. Để gỡ sau này, hãy chạy %2$s ở đó.</string>
+    <string name="signin_opencode_connect_note">Kết nối nhà cung cấp sẽ mở terminal của Kiki với %1$s: chọn một nhà cung cấp và làm theo các bước. Để gỡ sau này, hãy chạy %2$s ở đó.</string>
     <!-- Button. -->
     <string name="signin_connect_provider">Kết nối nhà cung cấp</string>
     <!-- Installed version. %1$s = agent name, %2$s = version number (e.g. "Claude Code 2.1.40."). -->
@@ -1102,7 +1102,7 @@
     <!-- Small tag beside an agent's name in the agent pickers (OpenCode, Antigravity, Grok): usable for free, within limits. -->
     <string name="agent_tag_free">miễn phí · có giới hạn</string>
     <!-- Install progress. -->
-    <string name="account_setting_up_linux">Đang thiết lập Linux của Elu…</string>
+    <string name="account_setting_up_linux">Đang thiết lập Linux của Kiki…</string>
     <string name="account_installing_tools">Đang cài công cụ…</string>
     <string name="account_downloading_claude">Đang tải Claude Code (khoảng 230 MB)…</string>
     <!-- %1$s = what is downloaded: an agent name (Codex, OpenCode) or "OpenCode 2". -->
@@ -1112,7 +1112,7 @@
     <!-- Error. %1$s = technical detail in English. -->
     <string name="account_install_failed">Cài không thành công: %1$s</string>
     <string name="account_install_no_space">Điện thoại không đủ dung lượng trống. Hãy giải phóng khoảng 1 GB và thử lại.</string>
-    <string name="account_install_network">Elu không kết nối được máy chủ tải về. Kiểm tra Wi-Fi hoặc dữ liệu di động (hoặc VPN hay DNS riêng tư đang chặn nó) và thử lại.</string>
+    <string name="account_install_network">Kiki không kết nối được máy chủ tải về. Kiểm tra Wi-Fi hoặc dữ liệu di động (hoặc VPN hay DNS riêng tư đang chặn nó) và thử lại.</string>
     <string name="account_install_refused">Máy chủ tải về đã từ chối yêu cầu hoặc yêu cầu chậm lại. Thử lại sau vài phút.</string>
     <string name="account_install_space_needed">Chỉ còn trống %1$s. Cài một agent cần khoảng 1 GB: hãy giải phóng bớt dung lượng và thử lại.</string>
     <string name="signin_details">Chi tiết</string>
@@ -1179,7 +1179,7 @@
     <string name="remote_keeps_stopping">Phiên cứ bị dừng. Hãy tắt rồi bật lại, hoặc kiểm tra đăng nhập Claude Code.</string>
     <string name="codex_pair_getting">Đang lấy mã…</string>
     <!-- %1$s = a time. Settings > Connections > Control other devices is the path in the ChatGPT desktop app. Keep "localhost" as is. -->
-    <string name="codex_pair_text">Nhập mã này vào ChatGPT: trong Codex trên điện thoại, hoặc trong Settings → Connections → Control other devices trên máy tính. Mã chỉ dùng được một lần, đến %1$s. Elu sẽ hiện ở đó với tên “localhost”.</string>
+    <string name="codex_pair_text">Nhập mã này vào ChatGPT: trong Codex trên điện thoại, hoặc trong Settings → Connections → Control other devices trên máy tính. Mã chỉ dùng được một lần, đến %1$s. Kiki sẽ hiện ở đó với tên “localhost”.</string>
     <!-- %1$s = technical detail, in English. -->
     <string name="codex_pair_failed">Không lấy được mã ghép nối: %1$s</string>
     <!-- %1$s = the last lines Codex printed, in English. -->
@@ -1187,39 +1187,39 @@
     <!-- %1$s = the server's last message, in English. -->
     <string name="ssh_keeps_stopping">Máy chủ SSH cứ bị dừng: %1$s</string>
     <!-- Shown in Termux after the copied command ran, and as a toast. "ssh buddy" is a command: keep it as is. -->
-    <string name="ssh_key_added">Xong. Để mở Linux của Elu từ Termux, hãy gõ ssh buddy.</string>
+    <string name="ssh_key_added">Xong. Để mở Linux của Kiki từ Termux, hãy gõ ssh buddy.</string>
     <!-- Shown in Termux when the copied command was already used or is too old. -->
-    <string name="ssh_code_expired">Lệnh này đã được dùng hoặc đã quá 10 phút. Hãy sao chép lại trong Cài đặt của Elu.</string>
+    <string name="ssh_code_expired">Lệnh này đã được dùng hoặc đã quá 10 phút. Hãy sao chép lại trong Cài đặt của Kiki.</string>
 
     <!-- ===== Settings, the built-in Linux, terminal and sessions (SetupActivity, Linux, Terminal*, MonitorActivity) ===== -->
 
     <!-- Settings screen: header. -->
     <string name="setup_settings_title">Cài đặt</string>
-    <string name="setup_settings_subtitle">Elu chạy Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot hoặc Pi ngay trong ứng dụng, bằng gói của chính bạn (hoặc các mô hình miễn phí của OpenCode và gói miễn phí của Antigravity).</string>
+    <string name="setup_settings_subtitle">Kiki chạy Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot hoặc Pi ngay trong ứng dụng, bằng gói của chính bạn (hoặc các mô hình miễn phí của OpenCode và gói miễn phí của Antigravity).</string>
     <string name="settings_agents">Tác nhân và mô hình</string>
     <string name="settings_agents_sub">Cuộc trò chuyện mới dùng gì, những gì đã kết nối, thêm gói, khóa hoặc mô hình, GitHub, máy chủ tải xuống</string>
     <string name="settings_bubble">Bong bóng và trò chuyện</string>
     <string name="settings_bubble_sub">Hiện bong bóng, chạm vào sẽ làm gì, kích thước bảng</string>
     <string name="settings_voice_sub">Nhập và xuất giọng nói, ngôn ngữ, giọng nói trực tiếp, đọc to câu trả lời</string>
     <string name="settings_safety">An toàn và phê duyệt</string>
-    <string name="settings_safety_sub">Quyền ứng dụng, quy tắc thông báo, công cụ Linux, màn hình của chính Elu</string>
+    <string name="settings_safety_sub">Quyền ứng dụng, quy tắc thông báo, công cụ Linux, màn hình của chính Kiki</string>
     <string name="settings_background">Chạy nền và tự động hóa</string>
     <string name="settings_background_sub">Chế độ nền, tác vụ đã lên lịch, trình duyệt nền</string>
     <string name="settings_tools">Công cụ và kết nối</string>
     <string name="settings_tools_sub">Máy chủ MCP, kỹ năng, công cụ điện thoại cho terminal khác, Remote Control, SSH</string>
-    <string name="settings_appearance_sub">Sáng hoặc tối, màu nhấn, bề mặt, diện mạo của Elu</string>
+    <string name="settings_appearance_sub">Sáng hoặc tối, màu nhấn, bề mặt, diện mạo của Kiki</string>
     <string name="settings_about">Sao lưu và giới thiệu</string>
-    <string name="settings_about_sub">Sao lưu và chuyển máy, cập nhật, hướng dẫn, Kiểm tra Elu</string>
+    <string name="settings_about_sub">Sao lưu và chuyển máy, cập nhật, hướng dẫn, Kiểm tra Kiki</string>
 
     <!-- Settings screen: the setup checklist card (5 steps). -->
     <!-- Title of the setup checklist card (noun). -->
     <string name="setup_card_title">Thiết lập</string>
     <string name="setup_open_guide">Mở hướng dẫn từng bước</string>
-    <string name="setup_all_set">Xong hết rồi. Elu đã sẵn sàng.</string>
+    <string name="setup_all_set">Xong hết rồi. Kiki đã sẵn sàng.</string>
     <!-- %1$s = name of the next unfinished setup step, e.g. "Install Claude Code". -->
     <string name="setup_next_step">Tiếp theo: %1$s</string>
-    <string name="setup_step_a11y_title">Bật dịch vụ hỗ trợ tiếp cận của Elu</string>
-    <string name="setup_step_a11y_body">Dịch vụ này hiển thị bong bóng và cho Elu đọc màn hình, nhấn và gõ thay bạn.</string>
+    <string name="setup_step_a11y_title">Bật dịch vụ hỗ trợ tiếp cận của Kiki</string>
+    <string name="setup_step_a11y_body">Dịch vụ này hiển thị bong bóng và cho Kiki đọc màn hình, nhấn và gõ thay bạn.</string>
     <!-- Second paragraph of the accessibility step on Android 13+. "Restricted setting", "App info" and "Allow restricted settings" are Android's own labels: use the wording Android uses in your language. ⋮ is the three-dot menu icon. -->
     <string name="setup_step_a11y_restricted">Công tắc bị mờ (“Cài đặt bị hạn chế”)? Android chặn mục này với ứng dụng cài từ tệp. Nhấn Thông tin ứng dụng, rồi ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, và thử lại.</string>
     <!-- Button: opens Android's accessibility settings. -->
@@ -1229,14 +1229,14 @@
     <!-- %1$s = agent name (Claude Code, Codex, OpenCode, Antigravity or Grok). -->
     <string name="setup_step_install_title">Cài %1$s</string>
     <!-- %1$s = agent name. -->
-    <string name="setup_step_install_done">%1$s đã được cài trong Elu.</string>
+    <string name="setup_step_install_done">%1$s đã được cài trong Kiki.</string>
     <!-- %1$s = Claude Code. -->
-    <string name="setup_step_install_claude">Elu tải về Linux nhỏ của riêng nó và %1$s từ Anthropic (khoảng 235 MB).</string>
+    <string name="setup_step_install_claude">Kiki tải về Linux nhỏ của riêng nó và %1$s từ Anthropic (khoảng 235 MB).</string>
     <!-- %1$s = OpenCode. -->
-    <string name="setup_step_install_opencode">Elu tải về Linux nhỏ của riêng nó và %1$s (khoảng 230 MB kèm Node.js).</string>
+    <string name="setup_step_install_opencode">Kiki tải về Linux nhỏ của riêng nó và %1$s (khoảng 230 MB kèm Node.js).</string>
     <!-- %1$s = Codex. -->
-    <string name="setup_step_install_codex">Elu tải về Linux nhỏ của riêng nó và %1$s từ OpenAI (khoảng 150 MB).</string>
-    <string name="setup_step_install_grok">Elu tải về Linux nhỏ của riêng nó và %1$s từ xAI (khoảng 170 MB).</string>
+    <string name="setup_step_install_codex">Kiki tải về Linux nhỏ của riêng nó và %1$s từ OpenAI (khoảng 150 MB).</string>
+    <string name="setup_step_install_grok">Kiki tải về Linux nhỏ của riêng nó và %1$s từ xAI (khoảng 170 MB).</string>
     <!-- Button (verb). -->
     <string name="setup_install">Cài</string>
     <!-- Name of the sign-in setup step. -->
@@ -1246,19 +1246,19 @@
     <string name="setup_step_signin_done">Đã đăng nhập.</string>
     <!-- %1$s = the account's email address. -->
     <string name="setup_step_signin_done_email">Đã đăng nhập bằng %1$s.</string>
-    <string name="setup_step_signin_claude">Bằng tài khoản Claude của bạn (Pro hoặc Max). Trình duyệt sẽ mở; hãy chấp thuận ở đó và Elu tự quay lại.</string>
-    <string name="setup_step_signin_codex">Bằng tài khoản ChatGPT của bạn. Trình duyệt sẽ mở; hãy chấp thuận ở đó và Elu tự quay lại.</string>
-    <string name="setup_step_signin_grok">Bằng tài khoản Grok của bạn. Trình duyệt sẽ mở; xác nhận mã ở đó và Elu tự quay lại.</string>
+    <string name="setup_step_signin_claude">Bằng tài khoản Claude của bạn (Pro hoặc Max). Trình duyệt sẽ mở; hãy chấp thuận ở đó và Kiki tự quay lại.</string>
+    <string name="setup_step_signin_codex">Bằng tài khoản ChatGPT của bạn. Trình duyệt sẽ mở; hãy chấp thuận ở đó và Kiki tự quay lại.</string>
+    <string name="setup_step_signin_grok">Bằng tài khoản Grok của bạn. Trình duyệt sẽ mở; xác nhận mã ở đó và Kiki tự quay lại.</string>
     <!-- Button (verb). -->
     <string name="setup_sign_in">Đăng nhập</string>
-    <string name="setup_step_background_title">Cho Elu chạy nền</string>
+    <string name="setup_step_background_title">Cho Kiki chạy nền</string>
     <string name="setup_step_background_done">Đã cho phép.</string>
-    <string name="setup_step_background_body">Để điện thoại không dừng Elu nhằm tiết kiệm pin trong lúc agent đang làm việc.</string>
+    <string name="setup_step_background_body">Để điện thoại không dừng Kiki nhằm tiết kiệm pin trong lúc agent đang làm việc.</string>
     <!-- Button (verb): lets Buddy ignore battery optimization. -->
     <string name="setup_allow">Cho phép</string>
     <!-- Name of the last setup step: try Buddy out. -->
     <string name="setup_step_try_title">Dùng thử</string>
-    <string name="setup_step_try_done">Elu đã trả lời bạn. Nhấn bong bóng bất cứ lúc nào để nhờ thêm.</string>
+    <string name="setup_step_try_done">Kiki đã trả lời bạn. Nhấn bong bóng bất cứ lúc nào để nhờ thêm.</string>
     <!-- "open Messenger" is an example of what to say to Buddy: translate it. -->
     <string name="setup_step_try_body">Nhấn bong bóng ở cạnh màn hình và nói kiểu như “mở Messenger”, hoặc bắt đầu một cuộc trò chuyện tại đây.</string>
     <string name="setup_step_try_wait">Hãy hoàn tất các bước ở trên trước.</string>
@@ -1276,21 +1276,21 @@
     <!-- Label of the background tone picker. -->
     <string name="setup_surface">Nền</string>
     <!-- "Warm" and "Black" are options of the Surface picker: use the same words as those options. -->
-    <string name="setup_surface_note">Ấm là tông màu gốc của Elu. Đen (đen tuyền) chỉ áp dụng ở chế độ tối.</string>
+    <string name="setup_surface_note">Ấm là tông màu gốc của Kiki. Đen (đen tuyền) chỉ áp dụng ở chế độ tối.</string>
     <!-- Setting: Buddy's face on the floating bubble and next to its replies. Title above two short choices. -->
-    <string name="setup_face">Diện mạo của Elu</string>
+    <string name="setup_face">Diện mạo của Kiki</string>
     <!-- Choice: Buddy's own drawn face. Keep it short. -->
     <string name="setup_face_buddy">Gốc</string>
     <!-- Choice: a picture the user picks from the phone. Keep it short. -->
     <string name="setup_face_picture">Ảnh của bạn</string>
-    <string name="setup_face_note">Ảnh PNG hoặc WebP có nền trong suốt là đẹp nhất. Ảnh hiện trên bong bóng và cạnh câu trả lời của Elu.</string>
+    <string name="setup_face_note">Ảnh PNG hoặc WebP có nền trong suốt là đẹp nhất. Ảnh hiện trên bong bóng và cạnh câu trả lời của Kiki.</string>
     <string name="setup_face_change">Chọn ảnh khác</string>
     <string name="setup_face_unreadable">Không đọc được ảnh đó. Hãy thử ảnh PNG hoặc WebP.</string>
     <!-- Read by TalkBack: the swatch that opens the custom colour sheet. -->
     <string name="setup_custom_colour">Màu tùy chỉnh</string>
     <string name="setup_mirror">Máy chủ tải xuống</string>
     <string name="setup_mirror_default">Mặc định</string>
-    <string name="setup_mirror_info">Nơi tải Linux của Elu, các gói của nó và những tác nhân cài bằng npm (Codex, OpenCode). Hãy để Mặc định, trừ khi việc cài đặt ở chỗ bạn bị lỗi hoặc rất chậm. Khi dùng máy chủ khác, Linux của Elu cũng dùng máy chủ DNS của chính mạng bạn.</string>
+    <string name="setup_mirror_info">Nơi tải Linux của Kiki, các gói của nó và những tác nhân cài bằng npm (Codex, OpenCode). Hãy để Mặc định, trừ khi việc cài đặt ở chỗ bạn bị lỗi hoặc rất chậm. Khi dùng máy chủ khác, Linux của Kiki cũng dùng máy chủ DNS của chính mạng bạn.</string>
     <string name="setup_mirror_default_sub">Máy chủ của chính Alpine và npm</string>
     <string name="setup_mirror_china">Trung Quốc đại lục</string>
     <string name="setup_mirror_russia">Nga</string>
@@ -1330,7 +1330,7 @@
 
     <!-- Settings screen: Phone tools in your own sessions (MCP server). -->
     <string name="setup_phone_tools">Công cụ điện thoại trong phiên của riêng bạn</string>
-    <string name="setup_phone_tools_info">Công cụ điện thoại của Elu là một máy chủ MCP bình thường trên điện thoại này. Chạy lệnh này một lần trong terminal trên điện thoại (ví dụ Termux) và agent đó sẽ có công cụ điện thoại trong mọi phiên, kể cả khi không có bong bóng.</string>
+    <string name="setup_phone_tools_info">Công cụ điện thoại của Kiki là một máy chủ MCP bình thường trên điện thoại này. Chạy lệnh này một lần trong terminal trên điện thoại (ví dụ Termux) và agent đó sẽ có công cụ điện thoại trong mọi phiên, kể cả khi không có bong bóng.</string>
     <!-- Button. -->
     <string name="setup_copy_command">Sao chép lệnh</string>
     <string name="setup_command_copied">Đã sao chép. Hãy dán vào terminal của bạn.</string>
@@ -1342,12 +1342,12 @@
     <string name="setup_tailnet_no_address">Tailscale chưa kết nối trên điện thoại này, nên máy tính hiện không truy cập được.</string>
     <string name="setup_tailnet_computer">Máy tính %1$d</string>
     <string name="setup_tailnet_pair_info">Trên máy tính, khi đã bật Tailscale, chạy lệnh này trong terminal. Điện thoại này sẽ hỏi bạn có đồng ý không, và Claude Code trên máy tính nhận công cụ điện thoại với khóa riêng.</string>
-    <string name="tools_card_pair">Ghép nối máy tính “%1$s” (Tailscale %2$s)? Máy tính sẽ nhận công cụ điện thoại của Elu với khóa riêng, bạn có thể xóa khóa trong Cài đặt.</string>
+    <string name="tools_card_pair">Ghép nối máy tính “%1$s” (Tailscale %2$s)? Máy tính sẽ nhận công cụ điện thoại của Kiki với khóa riêng, bạn có thể xóa khóa trong Cài đặt.</string>
 
     <!-- Settings screen: Voice. -->
     <string name="setup_voice">Giọng nói</string>
-    <string name="setup_assist">Khi Elu là trợ lý của điện thoại</string>
-    <string name="setup_assist_info">Chọn Elu trong Cài đặt Android → Ứng dụng → Ứng dụng mặc định → Ứng dụng trợ lý kỹ thuật số. Nhấn giữ nút nguồn sẽ mở Elu: Nói gửi một yêu cầu, Giọng nói trực tiếp bắt đầu cuộc trò chuyện bằng giọng (cần đăng nhập Codex; nếu không thì là Nói).</string>
+    <string name="setup_assist">Khi Kiki là trợ lý của điện thoại</string>
+    <string name="setup_assist_info">Chọn Kiki trong Cài đặt Android → Ứng dụng → Ứng dụng mặc định → Ứng dụng trợ lý kỹ thuật số. Nhấn giữ nút nguồn sẽ mở Kiki: Nói gửi một yêu cầu, Giọng nói trực tiếp bắt đầu cuộc trò chuyện bằng giọng (cần đăng nhập Codex; nếu không thì là Nói).</string>
     <string name="setup_assist_unlocked">Chỉ khi điện thoại đã mở khóa</string>
     <string name="setup_assist_unlocked_info">Nhấn giữ nút nguồn sẽ không làm gì trên màn hình khóa hoặc khi máy đang ở chế độ chờ.</string>
     <string name="setup_live_agent">Giọng nói trực tiếp dùng</string>
@@ -1358,7 +1358,7 @@
     <string name="setup_voice_input">Nhập bằng giọng nói</string>
     <!-- Option next to Claude and ChatGPT: the phone's own speech engine. Keep short. -->
     <string name="setup_voice_phone">Điện thoại</string>
-    <string name="setup_voice_input_claude">Tính năng đọc chính tả của Claude Code bằng gói Claude của bạn: rất chính xác. Hỗ trợ tiếng Anh, Pháp, Đức, Tây Ban Nha, Ý, Bồ Đào Nha, Hà Lan, Thổ Nhĩ Kỳ, Nga, Nhật và nhiều thứ tiếng khác, nhưng không có tiếng Ả Rập: với tiếng Ả Rập, Elu dùng trình nhận dạng của điện thoại. Chữ sẽ hiện khi bạn ngừng nói.</string>
+    <string name="setup_voice_input_claude">Tính năng đọc chính tả của Claude Code bằng gói Claude của bạn: rất chính xác. Hỗ trợ tiếng Anh, Pháp, Đức, Tây Ban Nha, Ý, Bồ Đào Nha, Hà Lan, Thổ Nhĩ Kỳ, Nga, Nhật và nhiều thứ tiếng khác, nhưng không có tiếng Ả Rập: với tiếng Ả Rập, Kiki dùng trình nhận dạng của điện thoại. Chữ sẽ hiện khi bạn ngừng nói.</string>
     <string name="setup_voice_input_chatgpt">Giọng nói ChatGPT qua Codex, bằng gói ChatGPT của bạn. Hiểu mọi ngôn ngữ, kể cả khi trộn trong một câu. Chỉ lời bạn nói được dùng: câu trả lời bằng giọng của ChatGPT bị tắt tiếng và nó không chạy được gì.</string>
     <string name="setup_voice_input_phone">Nhận dạng giọng nói của điện thoại (Google trên hầu hết điện thoại). Chữ hiện ngay khi bạn nói; tự nhận ra bạn đang nói ngôn ngữ nào trong các ngôn ngữ của bạn.</string>
     <string name="setup_voice_output">Đọc câu trả lời</string>
@@ -1368,18 +1368,18 @@
     <string name="voice_elevenlabs_sign_in">Đăng nhập ElevenLabs</string>
     <string name="voice_elevenlabs_signed_in">Đã đăng nhập ElevenLabs</string>
     <string name="voice_elevenlabs_cancel">Hủy đăng nhập</string>
-    <string name="voice_elevenlabs_signing_in">Trang ElevenLabs mở ra: phê duyệt ở đó rồi quay lại. Khóa được tạo nằm trong bộ nhớ mã hóa của Elu.</string>
+    <string name="voice_elevenlabs_signing_in">Trang ElevenLabs mở ra: phê duyệt ở đó rồi quay lại. Khóa được tạo nằm trong bộ nhớ mã hóa của Kiki.</string>
     <string name="voice_elevenlabs_not_signed_in">Chưa đăng nhập ElevenLabs</string>
     <string name="voice_elevenlabs_paste_key">Dán khóa thay vào đó</string>
-    <string name="voice_elevenlabs_paste_info">Một khóa API từ elevenlabs.io → Developers → API keys. Elu giữ nó được mã hóa, ngoài tầm với của các tác tử.</string>
+    <string name="voice_elevenlabs_paste_info">Một khóa API từ elevenlabs.io → Developers → API keys. Kiki giữ nó được mã hóa, ngoài tầm với của các tác tử.</string>
     <string name="voice_elevenlabs_save_key">Lưu khóa</string>
     <string name="voice_elevenlabs_voice">Giọng ElevenLabs</string>
     <string name="voice_elevenlabs_pick">Chọn giọng</string>
     <string name="voice_elevenlabs_sign_out">Đăng xuất ElevenLabs</string>
-    <string name="voice_elevenlabs_sign_out_info">Elu quên khóa. Bản thân khóa vẫn ở trong tài khoản ElevenLabs của bạn cho đến khi bạn xóa nó ở đó.</string>
+    <string name="voice_elevenlabs_sign_out_info">Kiki quên khóa. Bản thân khóa vẫn ở trong tài khoản ElevenLabs của bạn cho đến khi bạn xóa nó ở đó.</string>
     <string name="voice_elevenlabs_failed">ElevenLabs không đọc được nội dung này: %1$s</string>
     <!-- Spoken aloud to preview the chosen ChatGPT voice. Mixing two languages is on purpose (it shows the voice switches languages): keep a greeting in another language. -->
-    <string name="setup_voice_sample">Bonjour ! Xin chào, mình là Elu. Giọng mình nghe thế này đây.</string>
+    <string name="setup_voice_sample">Bonjour ! Xin chào, mình là Kiki. Giọng mình nghe thế này đây.</string>
     <string name="setup_languages">Ngôn ngữ</string>
     <string name="setup_languages_hint">Nhấn để chọn các ngôn ngữ bạn nói. Nhấn giữ một ngôn ngữ để đặt làm mặc định. Trong cuộc trò chuyện, nhấn giữ nút micrô để đổi ngôn ngữ.</string>
     <!-- Sheet title. %1$s = agent name (Claude Code or Codex). -->
@@ -1396,7 +1396,7 @@
     <string name="setup_remote_control">Remote Control</string>
     <string name="setup_remote_session">Phiên Claude Code</string>
     <!-- "Code" is the name of a section of the Claude app. -->
-    <string name="setup_remote_session_info">Một phiên Claude Code chạy bên trong Elu, có công cụ điện thoại. Tiếp tục phiên này từ ứng dụng Claude (Code) trên điện thoại này hoặc ở bất cứ đâu.</string>
+    <string name="setup_remote_session_info">Một phiên Claude Code chạy bên trong Kiki, có công cụ điện thoại. Tiếp tục phiên này từ ứng dụng Claude (Code) trên điện thoại này hoặc ở bất cứ đâu.</string>
     <string name="setup_remote_sign_in_first">Hãy đăng nhập Claude Code trước.</string>
     <!-- Status, lowercase. %1$s = the session's name as shown in the Claude app. -->
     <string name="setup_remote_active">đang chạy · “%1$s” trong ứng dụng Claude</string>
@@ -1408,17 +1408,17 @@
     <string name="setup_remote_open_failed">Không mở được.</string>
     <string name="setup_codex_session">Phiên Codex</string>
     <!-- "Codex" is a section of the ChatGPT app; "Default permissions" is a permission choice in ChatGPT. -->
-    <string name="setup_codex_session_info">Codex có công cụ điện thoại, chạy bên trong Elu. Dùng từ ứng dụng ChatGPT (Codex) trên điện thoại này hoặc trên máy tính. Sandbox của Codex không chạy được ở đây, nên với Default permissions, nó sẽ hỏi trước mỗi lệnh.</string>
+    <string name="setup_codex_session_info">Codex có công cụ điện thoại, chạy bên trong Kiki. Dùng từ ứng dụng ChatGPT (Codex) trên điện thoại này hoặc trên máy tính. Sandbox của Codex không chạy được ở đây, nên với Default permissions, nó sẽ hỏi trước mỗi lệnh.</string>
     <!-- Status, lowercase. "localhost" is the name ChatGPT shows for Buddy: keep it as is. -->
     <string name="setup_codex_active">đang chạy · “localhost” trong ChatGPT</string>
     <string name="setup_codex_pair">Ghép nối thiết bị</string>
     <!-- SSH: the standard way to sign in to a computer's terminal from another program. Termux is an Android terminal app. -->
     <string name="setup_ssh">SSH từ Termux</string>
-    <string name="setup_ssh_info">Dùng Linux của Elu từ Termux, qua SSH. Chỉ ứng dụng trên điện thoại này mới kết nối được, và chỉ khi có khóa.</string>
+    <string name="setup_ssh_info">Dùng Linux của Kiki từ Termux, qua SSH. Chỉ ứng dụng trên điện thoại này mới kết nối được, và chỉ khi có khóa.</string>
     <!-- Status, lowercase. %1$d = a port number. -->
     <string name="setup_ssh_active">đang chạy · cổng %1$d</string>
     <!-- "ssh buddy" is a command: keep it as is. -->
-    <string name="setup_ssh_how">Sao chép lệnh này và chạy một lần trong Termux, trong vòng 10 phút. Sau đó, gõ ssh buddy trong Termux để mở Linux của Elu.</string>
+    <string name="setup_ssh_how">Sao chép lệnh này và chạy một lần trong Termux, trong vòng 10 phút. Sau đó, gõ ssh buddy trong Termux để mở Linux của Kiki.</string>
 
     <!-- Settings screen: chats left over from when Buddy ran its agents in Termux. -->
     <string name="setup_old_chats_title">Gỡ các cuộc trò chuyện Termux cũ</string>
@@ -1428,7 +1428,7 @@
     <plurals name="setup_old_chats_remove">
         <item quantity="other">Gỡ %1$d cuộc trò chuyện cũ?</item>
     </plurals>
-    <string name="setup_old_chats_remove_body">Gỡ chúng khỏi danh sách trò chuyện của Elu. Không thể hoàn tác.</string>
+    <string name="setup_old_chats_remove_body">Gỡ chúng khỏi danh sách trò chuyện của Kiki. Không thể hoàn tác.</string>
     <!-- Button (verb). -->
     <string name="setup_remove">Gỡ</string>
     <string name="setup_removed">Đã gỡ.</string>
@@ -1437,8 +1437,8 @@
     <string name="setup_chat_bubble">Bong bóng trò chuyện</string>
     <!-- ✕ is the close target that appears while dragging the bubble. -->
     <string name="setup_chat_bubble_info">Nổi trên các ứng dụng khác. Kéo nó vào dấu ✕ để ẩn; thẻ duyệt vẫn bật lên khi agent cần bạn đồng ý.</string>
-    <string name="setup_bubble_hide_in_app">Ẩn khi Elu đang mở</string>
-    <string name="setup_bubble_hide_in_app_info">Không có bong bóng trên các màn hình của chính Elu. Nó vẫn hiện ở đó khi có thẻ duyệt hoặc câu hỏi, và trở lại khi bạn rời Elu.</string>
+    <string name="setup_bubble_hide_in_app">Ẩn khi Kiki đang mở</string>
+    <string name="setup_bubble_hide_in_app_info">Không có bong bóng trên các màn hình của chính Kiki. Nó vẫn hiện ở đó khi có thẻ duyệt hoặc câu hỏi, và trở lại khi bạn rời Kiki.</string>
     <!-- Setting: what a tap on the floating bubble does. Title above three short choices. -->
     <string name="setup_tap_action">Khi nhấn bong bóng</string>
     <!-- Choice: a tap opens the floating chat panel. Keep it short (it shares a row with two more). -->
@@ -1450,7 +1450,7 @@
     <!-- Explains the "Chat panel" choice. -->
     <string name="setup_tap_panel_info">Mở khung trò chuyện nổi trên ứng dụng bạn đang dùng. Giữ bong bóng để xem thêm.</string>
     <!-- Explains the "Full app" choice. -->
-    <string name="setup_tap_app_info">Mở cuộc trò chuyện toàn màn hình trong Elu. Giữ bong bóng để xem thêm.</string>
+    <string name="setup_tap_app_info">Mở cuộc trò chuyện toàn màn hình trong Kiki. Giữ bong bóng để xem thêm.</string>
     <!-- Setting: the size of the floating chat panel. Title above two short choices. -->
     <string name="setup_panel_size">Kích thước bảng chat</string>
     <!-- Choice: the panel fills the screen. Keep it short. -->
@@ -1462,38 +1462,38 @@
     <string name="setup_tap_to_talk_info">Nhấn một lần là mở micrô: nói điều bạn muốn và tin nhắn sẽ được gửi khi bạn ngừng nói. Giữ bong bóng để mở trò chuyện và hơn nữa.</string>
     <string name="setup_read_aloud">Đọc to câu trả lời</string>
     <!-- "Voice" = the Settings section of that name (setup_voice). -->
-    <string name="setup_read_aloud_info">Elu đọc to câu trả lời của agent, bằng giọng bạn chọn trong mục Giọng nói.</string>
+    <string name="setup_read_aloud_info">Kiki đọc to câu trả lời của agent, bằng giọng bạn chọn trong mục Giọng nói.</string>
     <string name="setup_pause_media">Tạm dừng nội dung đang phát khi đọc to</string>
-    <string name="setup_pause_media_info">Nhạc hoặc video đang phát sẽ tạm dừng khi Elu đọc câu trả lời và phát tiếp sau đó. Elu chỉ phát tiếp những gì nó đã tạm dừng, và không làm vậy nếu bạn đã thay đổi việc phát trong lúc đó. Cần bật “Đọc to câu trả lời” và quyền truy cập thông báo.</string>
+    <string name="setup_pause_media_info">Nhạc hoặc video đang phát sẽ tạm dừng khi Kiki đọc câu trả lời và phát tiếp sau đó. Kiki chỉ phát tiếp những gì nó đã tạm dừng, và không làm vậy nếu bạn đã thay đổi việc phát trong lúc đó. Cần bật “Đọc to câu trả lời” và quyền truy cập thông báo.</string>
     <string name="setup_pause_listening">Tạm dừng phương tiện khi đang nghe</string>
-    <string name="setup_pause_listening_info">Nhạc hoặc video đang phát sẽ tạm dừng khi Elu nghe bạn, để nó nghe giọng bạn chứ không phải video, rồi phát lại sau đó. Nếu “Tạm dừng nội dung đang phát khi đọc to” cũng bật, phương tiện sẽ dừng cho đến khi câu trả lời được đọc xong. Elu chỉ phát lại những gì nó đã dừng, và không phát lại nếu bạn đã thay đổi việc phát trong lúc đó. Cần quyền truy cập thông báo.</string>
+    <string name="setup_pause_listening_info">Nhạc hoặc video đang phát sẽ tạm dừng khi Kiki nghe bạn, để nó nghe giọng bạn chứ không phải video, rồi phát lại sau đó. Nếu “Tạm dừng nội dung đang phát khi đọc to” cũng bật, phương tiện sẽ dừng cho đến khi câu trả lời được đọc xong. Kiki chỉ phát lại những gì nó đã dừng, và không phát lại nếu bạn đã thay đổi việc phát trong lúc đó. Cần quyền truy cập thông báo.</string>
     <string name="setup_voice_cards">Trả lời thẻ bằng giọng nói</string>
-    <string name="setup_voice_cards_info">Sau khi đọc to một thẻ, Elu sẽ lắng nghe: hãy nói “đồng ý” hoặc “từ chối”, hoặc lựa chọn bạn muốn. Cần bật “Đọc to câu trả lời”. Không hoạt động khi điện thoại bị khóa. Bất kỳ ai trong tầm nghe đều có thể trả lời.</string>
-    <string name="voice_card_approval">Elu cần bạn đồng ý. %1$s</string>
-    <string name="voice_card_question">Elu hỏi: %1$s Lựa chọn: %2$s</string>
+    <string name="setup_voice_cards_info">Sau khi đọc to một thẻ, Kiki sẽ lắng nghe: hãy nói “đồng ý” hoặc “từ chối”, hoặc lựa chọn bạn muốn. Cần bật “Đọc to câu trả lời”. Không hoạt động khi điện thoại bị khóa. Bất kỳ ai trong tầm nghe đều có thể trả lời.</string>
+    <string name="voice_card_approval">Kiki cần bạn đồng ý. %1$s</string>
+    <string name="voice_card_question">Kiki hỏi: %1$s Lựa chọn: %2$s</string>
     <string name="voice_card_hint">Hãy nói đồng ý hoặc từ chối.</string>
     <string name="voice_card_yes">đồng ý,chấp thuận,có,được,ok,làm đi</string>
     <string name="voice_card_no">từ chối,không,dừng,hủy,đừng</string>
     <string name="setup_update_notices">Thông báo cập nhật</string>
-    <string name="setup_update_notices_info">Elu kiểm tra GitHub mỗi ngày một lần và báo cho bạn khi có phiên bản mới.</string>
+    <string name="setup_update_notices_info">Kiki kiểm tra GitHub mỗi ngày một lần và báo cho bạn khi có phiên bản mới.</string>
     <string name="setup_check_updates">Kiểm tra cập nhật</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">Bạn đang dùng Elu %1$s. Hoặc nói với bất kỳ agent nào: “tự cập nhật đi”.</string>
+    <string name="setup_check_updates_info">Bạn đang dùng Kiki %1$s. Hoặc nói với bất kỳ agent nào: “tự cập nhật đi”.</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">Quyền ứng dụng</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
-    <string name="setup_app_permissions_info">Chọn cho từng ứng dụng: Tin cậy cho agent làm việc ở đó không cần popup; Chặt nghĩa là chính Elu hỏi bạn trước khi Gửi, Thanh toán, Xóa…</string>
+    <string name="setup_app_permissions_info">Chọn cho từng ứng dụng: Tin cậy cho agent làm việc ở đó không cần popup; Chặt nghĩa là chính Kiki hỏi bạn trước khi Gửi, Thanh toán, Xóa…</string>
     <!-- Settings row that opens the notification rules: when a notification from an app arrives, an agent acts on it. -->
     <string name="setup_rules">Quy tắc thông báo</string>
     <string name="setup_rules_info">Để agent hành động khi có thông báo đến: trả lời tin nhắn, thêm một đơn giao hàng vào lịch…</string>
     <!-- Settings switch: whether new chats start with Linux tools (chat_linux_tools); each chat can change it. -->
     <string name="setup_dev_mode">Công cụ Linux trong trò chuyện mới</string>
     <string name="setup_dev_mode_info">Công cụ Linux cho agent chạy lệnh, cài gói và sửa tệp trong ~/.buddy/work, nên nó có thể dựng ứng dụng. Các cuộc trò chuyện mới bắt đầu với cài đặt này; mỗi cuộc trò chuyện có thể đổi nó dưới tiêu đề.</string>
-    <string name="setup_agents_tap">Cho agent nhấn vào màn hình của Elu</string>
+    <string name="setup_agents_tap">Cho agent nhấn vào màn hình của Kiki</string>
     <!-- "App permissions" is the name of a screen in Buddy. -->
-    <string name="setup_agents_tap_info">Để thử Elu với một tác nhân (ví dụ Claude Code trong Termux với các công cụ điện thoại). Khi đó các tác nhân có thể dùng danh sách trò chuyện, một cuộc trò chuyện và màn hình Cài đặt này. Mọi thứ quyết định chúng được làm gì vẫn là của bạn: bong bóng, thẻ phê duyệt, công cụ Linux, tùy chọn trò chuyện và lịch, cùng các màn hình quyền ứng dụng, khóa, quy tắc, kỹ năng, chế độ nền và sao lưu.</string>
+    <string name="setup_agents_tap_info">Để thử Kiki với một tác nhân (ví dụ Claude Code trong Termux với các công cụ điện thoại). Khi đó các tác nhân có thể dùng danh sách trò chuyện, một cuộc trò chuyện và màn hình Cài đặt này. Mọi thứ quyết định chúng được làm gì vẫn là của bạn: bong bóng, thẻ phê duyệt, công cụ Linux, tùy chọn trò chuyện và lịch, cùng các màn hình quyền ứng dụng, khóa, quy tắc, kỹ năng, chế độ nền và sao lưu.</string>
     <string name="setup_ask_new_apps">Hỏi về từng ứng dụng mới</string>
-    <string name="setup_ask_new_apps_info">Lần đầu một tác nhân làm việc trong ứng dụng bạn chưa đặt trong %1$s, Elu hỏi nó được tự làm ở đó hay phải hỏi bạn trước, và giữ câu trả lời cho ứng dụng đó. Chỉ trong các cuộc trò chuyện ở chế độ Hỏi, và không bao giờ cho ứng dụng ngân hàng và thanh toán, Cài đặt và cửa hàng ứng dụng, vốn luôn hỏi.</string>
+    <string name="setup_ask_new_apps_info">Lần đầu một tác nhân làm việc trong ứng dụng bạn chưa đặt trong %1$s, Kiki hỏi nó được tự làm ở đó hay phải hỏi bạn trước, và giữ câu trả lời cho ứng dụng đó. Chỉ trong các cuộc trò chuyện ở chế độ Hỏi, và không bao giờ cho ứng dụng ngân hàng và thanh toán, Cài đặt và cửa hàng ứng dụng, vốn luôn hỏi.</string>
     <string name="first_app_question">Đây là lần đầu một tác nhân làm việc trong %1$s. Nó được tự làm ở đó, hay phải hỏi bạn trước? Bạn có thể đổi sau trong %2$s.</string>
     <string name="first_app_trust">%1$s: tự làm việc</string>
     <string name="first_app_hard">%1$s: hỏi tôi trước</string>
@@ -1509,7 +1509,7 @@
     <!-- %1$s = SHA-256 checksum of the download. -->
     <string name="linux_download_corrupt">Tệp Alpine tải về bị hỏng (sha256 %1$s)</string>
     <string name="linux_move_failed">Không di chuyển được Alpine vào đúng chỗ</string>
-    <string name="linux_install_busy">Một lượt cài đặt khác vẫn đang chạy trong Linux của Elu (ví dụ Chromium cho trình duyệt nền, hoặc công cụ của một agent). Hãy thử lại khi nó xong.</string>
+    <string name="linux_install_busy">Một lượt cài đặt khác vẫn đang chạy trong Linux của Kiki (ví dụ Chromium cho trình duyệt nền, hoặc công cụ của một agent). Hãy thử lại khi nó xong.</string>
     <!-- %1$d = HTTP status code, e.g. 404. -->
     <string name="linux_download_failed_http">Tải về thất bại: HTTP %1$d</string>
     <!-- %1$s = a file path inside the downloaded archive. -->
@@ -1540,7 +1540,7 @@
     <string name="terminal_close">Đóng</string>
     <!-- Button (verb): starts a new shell. -->
     <string name="terminal_restart">Khởi động lại</string>
-    <string name="terminal_needs_linux">Hãy cài Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot hoặc Pi trong Cài đặt trước: việc đó sẽ thiết lập Linux của Elu.</string>
+    <string name="terminal_needs_linux">Hãy cài Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot hoặc Pi trong Cài đặt trước: việc đó sẽ thiết lập Linux của Kiki.</string>
     <!-- %1$s = error message. -->
     <string name="terminal_start_failed">Không khởi động được terminal: %1$s</string>
     <!-- Sheet title. %1$s = the tab's name, e.g. "shell 1". -->
@@ -1570,17 +1570,17 @@
     <string name="monitor_title">Phiên</string>
     <string name="monitor_subtitle">Mọi phiên Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot và Pi trên điện thoại này.</string>
     <string name="monitor_terminal_running">Một shell đang chạy · nhấn để quay lại</string>
-    <string name="monitor_terminal_idle">Một shell trong Linux của Elu</string>
+    <string name="monitor_terminal_idle">Một shell trong Linux của Kiki</string>
     <string name="monitor_running_now">Đang chạy</string>
     <!-- Next to "Running now": the list refreshes every 3 seconds. Lowercase, monospace, keep short. -->
     <string name="monitor_refresh">làm mới 3 giây</string>
     <string name="monitor_checking">Đang kiểm tra…</string>
     <string name="monitor_recent">Gần đây</string>
     <string name="monitor_loading">Đang tải…</string>
-    <string name="monitor_service_off">Dịch vụ hỗ trợ tiếp cận của Elu đang tắt, nên không kiểm tra được các phiên. Hãy bật nó trong Cài đặt.</string>
+    <string name="monitor_service_off">Dịch vụ hỗ trợ tiếp cận của Kiki đang tắt, nên không kiểm tra được các phiên. Hãy bật nó trong Cài đặt.</string>
     <string name="monitor_nothing_running">Không có gì đang chạy.</string>
     <!-- Title of a running session whose Buddy chat was deleted. -->
-    <string name="monitor_deleted_chat">Cuộc trò chuyện Elu đã xóa</string>
+    <string name="monitor_deleted_chat">Cuộc trò chuyện Kiki đã xóa</string>
     <string name="monitor_background_session">Phiên chạy nền</string>
     <string name="monitor_terminal_session">Phiên terminal</string>
     <!-- Small lowercase tag on a running session: where it runs. Keep very short. -->
@@ -1596,8 +1596,8 @@
     <string name="monitor_stop">Dừng</string>
     <!-- Sheet title. %1$s = agent name (Claude Code, Codex, OpenCode, Antigravity or Grok). -->
     <string name="monitor_stop_title">Dừng phiên %1$s này?</string>
-    <string name="monitor_stop_background_body">Phiên này chạy nền, ví dụ một cuộc trò chuyện bạn đang tiếp tục từ ứng dụng Claude. Thậm chí nó có thể là phiên đang điều khiển Elu. Dừng nó sẽ kết thúc việc đang làm của cuộc trò chuyện đó.</string>
-    <string name="monitor_stop_terminal_body">Đây có thể là phiên bạn đang dùng trong terminal ngay lúc này. Thậm chí nó có thể là phiên đang điều khiển Elu. Dừng nó sẽ kết thúc việc đang làm của cuộc trò chuyện đó.</string>
+    <string name="monitor_stop_background_body">Phiên này chạy nền, ví dụ một cuộc trò chuyện bạn đang tiếp tục từ ứng dụng Claude. Thậm chí nó có thể là phiên đang điều khiển Kiki. Dừng nó sẽ kết thúc việc đang làm của cuộc trò chuyện đó.</string>
+    <string name="monitor_stop_terminal_body">Đây có thể là phiên bạn đang dùng trong terminal ngay lúc này. Thậm chí nó có thể là phiên đang điều khiển Kiki. Dừng nó sẽ kết thúc việc đang làm của cuộc trò chuyện đó.</string>
     <string name="monitor_stopping">Đang dừng…</string>
     <string name="monitor_service_title">Dịch vụ nền của Claude Code</string>
     <!-- Monospace details line. %1$d = process id, %2$s = how long it has been running (e.g. 1:02:03). -->
@@ -1621,7 +1621,7 @@
     <!-- Approval mode name (see perms_mode_trust), keep it short. Smart = the button rules, then a reviewer AI checks every other tap. -->
     <string name="perms_mode_smart">Thông minh</string>
     <!-- Explains the three modes, one per line. Trust, Hard and Smart are the mode names above; Send, Pay, Delete are example button labels. -->
-    <string name="perms_modes_intro">Tin cậy: agent tự làm việc ở đây, không có popup xin duyệt.\nChặt: quy tắc nút của bạn quyết định. Gửi, Thanh toán, Xóa… cần bạn đồng ý trên thẻ.\nThông minh: áp dụng quy tắc, rồi một AI kiểm duyệt riêng kiểm tra mọi lần nhấn khác so với yêu cầu của bạn.\nAgent không bao giờ được nhấn vào bong bóng, thẻ hay cài đặt của chính Elu.</string>
+    <string name="perms_modes_intro">Tin cậy: agent tự làm việc ở đây, không có popup xin duyệt.\nChặt: quy tắc nút của bạn quyết định. Gửi, Thanh toán, Xóa… cần bạn đồng ý trên thẻ.\nThông minh: áp dụng quy tắc, rồi một AI kiểm duyệt riêng kiểm tra mọi lần nhấn khác so với yêu cầu của bạn.\nAgent không bao giờ được nhấn vào bong bóng, thẻ hay cài đặt của chính Kiki.</string>
     <!-- Section title: which AI reviews the taps in apps set to Smart. -->
     <string name="perms_smart_reviewer">Trình kiểm duyệt thông minh</string>
     <!-- Reviewer choice in a segmented control, next to “Claude Code” and “Codex”: the same agent as the chat. Keep it short. -->
@@ -1652,7 +1652,7 @@
     <!-- Switch title: Buddy's own list of risky button words. -->
     <string name="perms_builtin_title">Từ rủi ro có sẵn</string>
     <!-- Switch description. The words are examples from the built-in list: use your language's usual button labels. -->
-    <string name="perms_builtin_sub">Gửi, Đăng, Thanh toán, Mua, Đặt hàng, Xóa, Gọi, Đăng xuất… luôn hỏi, bằng mọi ngôn ngữ Elu được dịch sang.</string>
+    <string name="perms_builtin_sub">Gửi, Đăng, Thanh toán, Mua, Đặt hàng, Xóa, Gọi, Đăng xuất… luôn hỏi, bằng mọi ngôn ngữ Kiki được dịch sang.</string>
     <!-- List title: buttons that always need the user's OK. -->
     <string name="perms_always_ask">Luôn hỏi</string>
     <!-- List title, and an option in a small segmented control (keep it short): buttons the agent may tap without asking. -->
@@ -1710,7 +1710,7 @@
     <!-- Quotation marks around text on the card (a draft message, a reason). Use your language's quotation marks. -->
     <string name="tools_card_quote">“%1$s”</string>
     <!-- In an app set to Smart, when neither Claude Code nor Codex is signed in to review the tap. -->
-    <string name="tools_card_no_reviewer">Chưa có trình kiểm duyệt nào được đăng nhập, nên Elu hỏi bạn.</string>
+    <string name="tools_card_no_reviewer">Chưa có trình kiểm duyệt nào được đăng nhập, nên Kiki hỏi bạn.</string>
     <!-- The smart reviewer's answer. %1$s = Claude or Codex; %2$s = its short reason, in the reviewer's own words. -->
     <string name="tools_card_reviewer_block">%1$s khuyên không nên: %2$s</string>
     <!-- The smart reviewer's answer. %1$s = Claude or Codex; %2$s = its short reason, in the reviewer's own words. -->
@@ -1726,7 +1726,7 @@
     <!-- An app the agent opened the installer for is now installed (adjective). -->
     <string name="tools_status_installed">Đã cài</string>
     <!-- Downloading Buddy's update. %1$s = version number, e.g. 2.1.13 -->
-    <string name="tools_status_downloading">Đang tải Elu %1$s…</string>
+    <string name="tools_status_downloading">Đang tải Kiki %1$s…</string>
 
     <!-- Smart reviewer: its reason when it fails, shown on the approval card after “Claude says ask you:”, so it starts lowercase.
          %1$s = the technical reason (reviewer_no_answer, reviewer_timed_out, or an error in English). -->
@@ -1737,7 +1737,7 @@
     <string name="reviewer_timed_out">hết thời gian chờ</string>
 
     <!-- Error when a chat can't start because Buddy's built-in Linux isn't set up yet. -->
-    <string name="helper_linux_missing">Linux của Elu chưa được cài. Mở Cài đặt để thiết lập.</string>
+    <string name="helper_linux_missing">Linux của Kiki chưa được cài. Mở Cài đặt để thiết lập.</string>
 
     <!-- Voice input (dictation). “Claude voice” and “ChatGPT voice” are the names of two voice input options: Claude Code's
          speech-to-text and ChatGPT's voice (through Codex). Status lines show in the voice bar, errors as toasts. -->
@@ -1788,11 +1788,11 @@
     <!-- Notification rules (Settings → Notification rules): when a notification from an app the user picks arrives
          (optionally from someone, or containing some words), Buddy gives the user's instruction to an agent. -->
     <!-- Name of Buddy's entry in Android's notification access settings. -->
-    <string name="rules_service_label">Quy tắc thông báo của Elu</string>
+    <string name="rules_service_label">Quy tắc thông báo của Kiki</string>
     <string name="rules_title">Quy tắc thông báo</string>
-    <string name="rules_intro">Khi có thông báo bạn chọn, Elu chuyển lời dặn của bạn cho agent, như một tin nhắn bạn tự gõ. Thông báo không khớp quy tắc nào sẽ bị bỏ qua.</string>
+    <string name="rules_intro">Khi có thông báo bạn chọn, Kiki chuyển lời dặn của bạn cho agent, như một tin nhắn bạn tự gõ. Thông báo không khớp quy tắc nào sẽ bị bỏ qua.</string>
     <string name="rules_access_off_title">Quyền truy cập thông báo đang tắt</string>
-    <string name="rules_access_off_text">Elu cần quyền này để thấy các thông báo mà quy tắc của bạn theo dõi.</string>
+    <string name="rules_access_off_text">Kiki cần quyền này để thấy các thông báo mà quy tắc của bạn theo dõi.</string>
     <!-- Button: opens Android's notification access setting for Buddy. -->
     <string name="rules_access_turn_on">Bật</string>
     <!-- Switch: off pauses every rule. -->
@@ -1853,14 +1853,14 @@
     <string name="waiting_open_chat">Mở trò chuyện</string>
     <string name="waiting_state_wrote_again">%1$s đã nhắn thêm từ lúc đó: câu trả lời này có thể đã cũ.</string>
     <string name="waiting_state_answered">Bạn đã trả lời trong %1$s rồi.</string>
-    <string name="waiting_state_gone">Thông báo đã biến mất: Elu sẽ sao chép câu trả lời và mở %1$s để bạn dán vào.</string>
+    <string name="waiting_state_gone">Thông báo đã biến mất: Kiki sẽ sao chép câu trả lời và mở %1$s để bạn dán vào.</string>
     <string name="waiting_sent">Đã gửi tới %1$s</string>
     <string name="waiting_copied">Đã sao chép. Hãy dán vào %1$s.</string>
     <string name="waiting_note_sent">✓ Đã gửi từ danh sách Đang chờ: %1$s</string>
     <!-- %1$s = why: rules_log_no_service, rules_log_not_signed_in, or a technical error (often English). -->
     <string name="rules_log_error">Không chạy: %1$s</string>
     <!-- A reason after “Didn't run:”, so it starts lowercase. -->
-    <string name="rules_log_no_service">dịch vụ hỗ trợ tiếp cận của Elu đang tắt</string>
+    <string name="rules_log_no_service">dịch vụ hỗ trợ tiếp cận của Kiki đang tắt</string>
     <!-- A reason after “Didn't run:”. %1$s = the agent, e.g. Claude Code. -->
     <string name="rules_log_not_signed_in">%1$s chưa đăng nhập</string>
 
@@ -1877,7 +1877,7 @@
     <!-- Field label: words the notification must contain. -->
     <string name="rules_words">Có chứa (không bắt buộc)</string>
     <string name="rules_words_hint">Bất kỳ gì, hoặc các từ cách nhau bằng dấu phẩy</string>
-    <string name="rules_instruction">Elu nên làm gì?</string>
+    <string name="rules_instruction">Kiki nên làm gì?</string>
     <string name="rules_instruction_hint">Ví dụ: Trả lời theo kiểu của tôi. Chúng tôi mở cửa từ 8 giờ đến 18 giờ, nghỉ Chủ nhật.</string>
     <!-- Example chips under the instruction box: a tap puts the matching *_text in it. Keep the chips short. -->
     <string name="rules_example_reply">Trả lời giúp tôi</string>
@@ -1908,13 +1908,13 @@
     <string name="rules_delete">Xóa</string>
     <string name="rules_delete_title">Xóa quy tắc này?</string>
     <string name="rules_need_app">Hãy chọn một ứng dụng trước.</string>
-    <string name="rules_need_instruction">Hãy viết điều Elu nên làm.</string>
+    <string name="rules_need_instruction">Hãy viết điều Kiki nên làm.</string>
 
     <!-- Shown before Android's notification access setting (an explicit choice, as Google Play requires). -->
     <string name="rules_access_title">Cho phép truy cập thông báo?</string>
-    <string name="rules_access_what">Elu đối chiếu từng thông báo với quy tắc của bạn. Thông báo không khớp quy tắc nào bị bỏ qua ngay: không lưu lại, không gửi đi đâu cả.</string>
+    <string name="rules_access_what">Kiki đối chiếu từng thông báo với quy tắc của bạn. Thông báo không khớp quy tắc nào bị bỏ qua ngay: không lưu lại, không gửi đi đâu cả.</string>
     <string name="rules_access_data">Khi một thông báo khớp, ứng dụng, người gửi và nội dung của nó được gửi tới agent của quy tắc (Claude Code, Codex hoặc OpenCode) cùng với lời dặn của bạn.</string>
-    <string name="rules_access_reply">Elu có thể trả lời qua nút Trả lời của thông báo. Elu hỏi bạn trước, trừ khi bạn đặt đếm ngược cho quy tắc.</string>
+    <string name="rules_access_reply">Kiki có thể trả lời qua nút Trả lời của thông báo. Kiki hỏi bạn trước, trừ khi bạn đặt đếm ngược cho quy tắc.</string>
 
     <!-- The chat a rule's run happens in shows this as the first line of each run. %1$s = the person or conversation,
          e.g. Sarah; %2$s = the app; %3$s = the notification's text; %4$s = the rule's instruction. Keep 🔔 and ⚡. -->
@@ -1940,7 +1940,7 @@
     <string name="browser_section">Trình duyệt nền</string>
     <string name="browser_switch">Trình duyệt nền</string>
     <!-- Chromium is the open-source browser Chrome is built on: keep the name. -->
-    <string name="browser_switch_info">Một trình duyệt bên trong Elu mà agent dùng để mở trang web, không chiếm điện thoại của bạn. Bạn có thể xem và dùng nó trong cuộc trò chuyện. Lần đầu, Elu sẽ tải Chromium về (khoảng 300 MB).</string>
+    <string name="browser_switch_info">Một trình duyệt bên trong Kiki mà agent dùng để mở trang web, không chiếm điện thoại của bạn. Bạn có thể xem và dùng nó trong cuộc trò chuyện. Lần đầu, Kiki sẽ tải Chromium về (khoảng 300 MB).</string>
     <!-- Status lines under the switch, lowercase. -->
     <string name="browser_state_installing">đang cài Chromium…</string>
     <string name="browser_state_starting">đang khởi động…</string>
@@ -2019,8 +2019,8 @@
     <string name="hub_tool_cancel_scheduled">Đang hủy một tin nhắn đã lên lịch</string>
     <string name="later_title">Tin nhắn của agent lúc %1$s</string>
     <string name="later_cancel">Hủy tin nhắn</string>
-    <string name="share_label">Hỏi Elu</string>
-    <string name="share_title">Chia sẻ với Elu</string>
+    <string name="share_label">Hỏi Kiki</string>
+    <string name="share_title">Chia sẻ với Kiki</string>
     <string name="share_new_chat">Trò chuyện mới với %1$s</string>
     <string name="usage_five">5 giờ %1$d%% · đặt lại lúc %2$s</string>
     <string name="usage_week">tuần %1$d%% · đặt lại lúc %2$s</string>
@@ -2028,24 +2028,24 @@
     <string name="usage_week_short">tuần %1$d%%</string>
     <string name="usage_warn_five">Bạn đã dùng %1$d%% hạn mức 5 giờ của gói. Hạn mức sẽ đặt lại lúc %2$s.</string>
     <string name="usage_warn_week">Bạn đã dùng %1$d%% hạn mức hằng tuần của gói. Hạn mức sẽ đặt lại vào %2$s.</string>
-    <string name="check_title">Kiểm tra Elu</string>
-    <string name="check_info">Kiểm tra từng phần của Elu ngay bây giờ và cho biết cách sửa những gì bị lỗi</string>
+    <string name="check_title">Kiểm tra Kiki</string>
+    <string name="check_info">Kiểm tra từng phần của Kiki ngay bây giờ và cho biết cách sửa những gì bị lỗi</string>
     <string name="check_running">Đang kiểm tra…</string>
     <string name="check_all_ok">Mọi thứ đều chạy tốt</string>
     <string name="check_a11y">Dịch vụ hỗ trợ tiếp cận</string>
-    <string name="check_a11y_bad">Không chạy, nên Elu không thể xem hay dùng màn hình. Hãy bật Elu trong cài đặt Hỗ trợ tiếp cận.</string>
+    <string name="check_a11y_bad">Không chạy, nên Kiki không thể xem hay dùng màn hình. Hãy bật Kiki trong cài đặt Hỗ trợ tiếp cận.</string>
     <string name="check_notifications">Quyền truy cập thông báo</string>
     <string name="check_notifications_bad">Quy tắc thông báo của bạn cần quyền này, nhưng nó đang tắt.</string>
     <string name="check_battery">Tối ưu hóa pin</string>
-    <string name="check_battery_bad">Đang bật cho Elu: Android có thể dừng Elu khi chạy nền, và việc theo lịch có thể không chạy.</string>
-    <string name="check_linux">Linux của Elu</string>
+    <string name="check_battery_bad">Đang bật cho Kiki: Android có thể dừng Kiki khi chạy nền, và việc theo lịch có thể không chạy.</string>
+    <string name="check_linux">Linux của Kiki</string>
     <string name="check_linux_ok">Khởi động trong %1$.1f giây</string>
     <string name="check_linux_bad">Không khởi động: %1$s</string>
     <string name="check_linux_missing">Chưa cài. Hãy thiết lập trong Cài đặt.</string>
-    <string name="check_helper">Trình trợ giúp của Elu</string>
-    <string name="check_helper_bad">Linux đang có bản cũ hơn phiên bản Elu này.</string>
+    <string name="check_helper">Trình trợ giúp của Kiki</string>
+    <string name="check_helper_bad">Linux đang có bản cũ hơn phiên bản Kiki này.</string>
     <string name="check_server">Máy chủ công cụ điện thoại</string>
-    <string name="check_server_bad">Không phản hồi tại 127.0.0.1:%1$d. Hãy tắt rồi bật lại Elu trong cài đặt Hỗ trợ tiếp cận.</string>
+    <string name="check_server_bad">Không phản hồi tại 127.0.0.1:%1$d. Hãy tắt rồi bật lại Kiki trong cài đặt Hỗ trợ tiếp cận.</string>
     <string name="check_agent_version">Phiên bản %1$s</string>
     <string name="check_network">Internet</string>
     <string name="check_network_bad">Không tìm thấy %1$s. Kiểm tra Wi-Fi hoặc dữ liệu di động, hoặc VPN hay DNS riêng tư đang chặn nó.</string>
@@ -2068,33 +2068,33 @@
     <string name="background_title">Chế độ nền</string>
     <string name="background_row">Agent làm việc trên màn hình riêng trong khi bạn dùng điện thoại</string>
     <string name="background_intro">Ở chế độ nền, agent làm việc trên một màn hình riêng mà bạn không nhìn thấy. Màn hình, bàn phím và nút Quay lại vẫn là của bạn, và agent vẫn chạy tiếp khi điện thoại đã khóa.</string>
-    <string name="background_how">Android chỉ cho phép tính năng Gỡ lỗi qua Wi-Fi tạo màn hình như vậy, nên Elu ghép nối với tính năng này một lần, ngay trên điện thoại này. Không cần máy tính.</string>
-    <string name="background_step1">1. Nhấn Thiết lập. Elu mở Tuỳ chọn cho nhà phát triển và tìm Gỡ lỗi qua Wi-Fi giúp bạn.</string>
-    <string name="background_step2">2. Elu bật Gỡ lỗi qua Wi-Fi (phải đang kết nối Wi-Fi) và mở “Ghép nối thiết bị bằng mã ghép nối”.</string>
-    <string name="background_step3">3. Elu đọc mã, ghép nối rồi đưa bạn về lại đây. Nếu bị dừng ở đâu đó, bạn tự làm bước ấy và Elu sẽ làm tiếp.</string>
+    <string name="background_how">Android chỉ cho phép tính năng Gỡ lỗi qua Wi-Fi tạo màn hình như vậy, nên Kiki ghép nối với tính năng này một lần, ngay trên điện thoại này. Không cần máy tính.</string>
+    <string name="background_step1">1. Nhấn Thiết lập. Kiki mở Tuỳ chọn cho nhà phát triển và tìm Gỡ lỗi qua Wi-Fi giúp bạn.</string>
+    <string name="background_step2">2. Kiki bật Gỡ lỗi qua Wi-Fi (phải đang kết nối Wi-Fi) và mở “Ghép nối thiết bị bằng mã ghép nối”.</string>
+    <string name="background_step3">3. Kiki đọc mã, ghép nối rồi đưa bạn về lại đây. Nếu bị dừng ở đâu đó, bạn tự làm bước ấy và Kiki sẽ làm tiếp.</string>
     <string name="background_setup">Thiết lập</string>
     <string name="background_open_options">Mở Tuỳ chọn cho nhà phát triển</string>
-    <string name="background_installing">Đang tải adb cho Linux của Elu…</string>
+    <string name="background_installing">Đang tải adb cho Linux của Kiki…</string>
     <string name="background_waiting">Đang chờ “Ghép nối thiết bị bằng mã ghép nối” trong Gỡ lỗi qua Wi-Fi…</string>
     <string name="background_pairing">Đang ghép nối…</string>
     <string name="background_starting">Đang khởi động trình trợ giúp…</string>
     <string name="background_ready">Sẵn sàng</string>
     <string name="background_ready_info">Bật cho từng cuộc trò chuyện: Tùy chọn trò chuyện → Làm việc ở chế độ nền.</string>
     <string name="background_paired">Đã ghép nối</string>
-    <string name="background_asleep">Trình trợ giúp chưa chạy. Nó sẽ khởi động cùng việc chạy nền đầu tiên, hoặc ngay bây giờ. Sau khi khởi động lại điện thoại, hãy nhấn Khởi động ngay: Elu sẽ bật Gỡ lỗi qua Wi-Fi để làm việc đó (phải đang kết nối Wi-Fi).</string>
+    <string name="background_asleep">Trình trợ giúp chưa chạy. Nó sẽ khởi động cùng việc chạy nền đầu tiên, hoặc ngay bây giờ. Sau khi khởi động lại điện thoại, hãy nhấn Khởi động ngay: Kiki sẽ bật Gỡ lỗi qua Wi-Fi để làm việc đó (phải đang kết nối Wi-Fi).</string>
     <string name="background_start_now">Khởi động ngay</string>
     <string name="background_failed">Không thành công: %1$s</string>
-    <string name="background_needs_linux">Chế độ nền cần Linux của Elu. Hãy cài một agent trước.</string>
+    <string name="background_needs_linux">Chế độ nền cần Linux của Kiki. Hãy cài một agent trước.</string>
     <string name="background_needs_dev">Hãy bật Tuỳ chọn cho nhà phát triển trước: Cài đặt → Giới thiệu về thiết bị → nhấn Số bản dựng 7 lần.</string>
-    <string name="background_needs_service">Hãy bật dịch vụ hỗ trợ tiếp cận của Elu trước.</string>
-    <string name="background_no_dialog">Elu không kịp thấy hộp thoại ghép nối. Hãy thử lại.</string>
+    <string name="background_needs_service">Hãy bật dịch vụ hỗ trợ tiếp cận của Kiki trước.</string>
+    <string name="background_no_dialog">Kiki không kịp thấy hộp thoại ghép nối. Hãy thử lại.</string>
     <string name="background_remove">Gỡ</string>
-    <string name="background_remove_text">Elu sẽ quên ghép nối và dừng trình trợ giúp. Các cuộc trò chuyện lại làm việc trên màn hình thật.</string>
+    <string name="background_remove_text">Kiki sẽ quên ghép nối và dừng trình trợ giúp. Các cuộc trò chuyện lại làm việc trên màn hình thật.</string>
     <string name="background_default">Cuộc trò chuyện mới làm việc ở chế độ nền</string>
     <string name="background_default_info">Mỗi cuộc trò chuyện vẫn có công tắc riêng trong Tùy chọn trò chuyện.</string>
     <string name="background_restart">Khởi động lại sau khi điện thoại khởi động lại</string>
-    <string name="background_restart_info">Sau khi điện thoại khởi động lại, Elu tự bật Gỡ lỗi qua Wi-Fi và khởi động trình trợ giúp, ngay khi điện thoại được mở khóa. Việc này cần Wi-Fi sau khi khởi động lại, trên mạng luôn cho phép Gỡ lỗi qua Wi-Fi. Nếu không được, hãy nhấn Khởi động ngay.</string>
-    <string name="background_restart_cant">Điện thoại này không cho Elu tự bật Gỡ lỗi qua Wi-Fi, nên tính năng này không dùng được ở đây: sau khi khởi động lại, hãy nhấn Khởi động ngay.</string>
+    <string name="background_restart_info">Sau khi điện thoại khởi động lại, Kiki tự bật Gỡ lỗi qua Wi-Fi và khởi động trình trợ giúp, ngay khi điện thoại được mở khóa. Việc này cần Wi-Fi sau khi khởi động lại, trên mạng luôn cho phép Gỡ lỗi qua Wi-Fi. Nếu không được, hãy nhấn Khởi động ngay.</string>
+    <string name="background_restart_cant">Điện thoại này không cho Kiki tự bật Gỡ lỗi qua Wi-Fi, nên tính năng này không dùng được ở đây: sau khi khởi động lại, hãy nhấn Khởi động ngay.</string>
     <string name="chat_bg_connected">Đã kết nối</string>
     <string name="chat_bg_disconnected">Chưa kết nối</string>
     <string name="chat_bg_not_set_up">Chưa thiết lập</string>
@@ -2112,20 +2112,20 @@
     <string name="helper_stopped">Đã dừng</string>
     <string name="helper_of">Tác nhân phụ của “%1$s”</string>
     <string name="helper_this_chat">Cuộc trò chuyện này</string>
-    <string name="background_security">Gỡ lỗi qua Wi-Fi cho phép các thiết bị đã ghép nối điều khiển điện thoại này. Elu chỉ ghép nối chính nó, ngay trên điện thoại này, và trình trợ giúp của nó chỉ nhận kết nối tại đây.</string>
+    <string name="background_security">Gỡ lỗi qua Wi-Fi cho phép các thiết bị đã ghép nối điều khiển điện thoại này. Kiki chỉ ghép nối chính nó, ngay trên điện thoại này, và trình trợ giúp của nó chỉ nhận kết nối tại đây.</string>
     <string name="background_brought">Đã chuyển sang màn hình của bạn: bước này cần bạn. Chế độ nền hiện đã tắt cho cuộc trò chuyện này.</string>
     <string name="chat_background">Làm việc ở chế độ nền</string>
     <string name="chat_background_info">Agent dùng một màn hình riêng, còn bạn vẫn dùng điện thoại như thường. Bước nào cần bạn, như đăng nhập, sẽ hiện trên màn hình của bạn.</string>
     <string name="background_preview">Màn hình chạy nền</string>
     <string name="background_show">Hiện trên màn hình của tôi</string>
-    <string name="background_usb_note">Elu cũng bật Gỡ lỗi qua USB. Nhờ đó, trình trợ giúp vẫn chạy khi mất Wi-Fi và Android tắt Gỡ lỗi qua Wi-Fi. Hãy cứ để bật.</string>
+    <string name="background_usb_note">Kiki cũng bật Gỡ lỗi qua USB. Nhờ đó, trình trợ giúp vẫn chạy khi mất Wi-Fi và Android tắt Gỡ lỗi qua Wi-Fi. Hãy cứ để bật.</string>
     <string name="background_shell">Lệnh trên điện thoại</string>
     <string name="background_shell_switch">Agent được chạy lệnh trên điện thoại</string>
     <string name="background_shell_info">Trong các cuộc trò chuyện có công cụ Linux, agent có thể chạy lệnh ngay trên điện thoại, giống như “adb shell”: cài và mở ứng dụng, đổi cài đặt, đọc nhật ký và tệp. Một tin nhắn hoặc trang web mà nó đọc có thể tìm cách lừa nó chạy lệnh.</string>
     <string name="background_shell_ask">Hỏi trước mỗi lệnh</string>
     <string name="background_shell_ask_info">Thẻ duyệt sẽ hiện lệnh trước. Nếu không có thẻ này, không gì ngăn giữa một agent bị lừa và điện thoại của bạn: một lệnh thậm chí có thể nhấn vào thẻ duyệt.</string>
     <string name="background_install">Cài ứng dụng không cần hộp thoại của Android</string>
-    <string name="background_install_info">Ứng dụng từ Linux của Elu được trình trợ giúp cài khi bạn đồng ý trên thẻ của chính Elu. Trình cài đặt của Android không mở, nên thẻ đó là câu hỏi duy nhất. Bản cập nhật của chính Elu cũng được cài theo cách này sau khi bạn nhấn Cập nhật. Trình trợ giúp phải đang chạy.</string>
+    <string name="background_install_info">Ứng dụng từ Linux của Kiki được trình trợ giúp cài khi bạn đồng ý trên thẻ của chính Kiki. Trình cài đặt của Android không mở, nên thẻ đó là câu hỏi duy nhất. Bản cập nhật của chính Kiki cũng được cài theo cách này sau khi bạn nhấn Cập nhật. Trình trợ giúp phải đang chạy.</string>
     <string name="tools_card_install">Cài trên điện thoại này, không cần hộp thoại của chính Android?\n\n%1$s</string>
     <string name="chat_shell_ask_info">Chỉ cho cuộc trò chuyện này: một thẻ phê duyệt hiện từng lệnh điện thoại trước. Khi tắt, không còn gì ngăn một tác tử bị lừa trong cuộc trò chuyện này với điện thoại của bạn. Các cuộc khác theo Cài đặt → Chế độ nền.</string>
     <string name="tools_card_shell">Chạy trên điện thoại:\n%1$s</string>
@@ -2137,12 +2137,12 @@
     <string name="chat_earlier_gone">Các tin nhắn cũ hơn không còn được lưu: một cuộc trò chuyện giữ %1$d tin nhắn mới nhất.</string>
     <string name="rules_recheck">Kiểm tra lại</string>
     <string name="setup_help">Trợ giúp</string>
-    <string name="setup_help_info">Hướng dẫn sử dụng Elu, trên GitHub. Bạn cũng có thể hỏi bất kỳ agent nào về cách Elu hoạt động.</string>
+    <string name="setup_help_info">Hướng dẫn sử dụng Kiki, trên GitHub. Bạn cũng có thể hỏi bất kỳ agent nào về cách Kiki hoạt động.</string>
     <string name="signin_api_key">Dùng khóa API thay vào đó</string>
     <string name="signin_api_base_bad">Nhập địa chỉ bắt đầu bằng https:// (hoặc http:// trên điện thoại này hay mạng riêng của bạn)</string>
     <string name="account_plan_api_key_at">Chạy bằng %1$s</string>
     <string name="models_via">%1$s qua %2$s</string>
-    <string name="signin_api_keys">Dịch vụ đã lưu trong Elu</string>
+    <string name="signin_api_keys">Dịch vụ đã lưu trong Kiki</string>
     <string name="api_keys_add">Thêm dịch vụ</string>
     <string name="api_keys_use">Dùng dịch vụ này</string>
     <string name="api_keys_use_info">Tắt: khóa vẫn được lưu, nhưng không cuộc trò chuyện hay tác nhân nào dùng nó.</string>
@@ -2157,13 +2157,13 @@
     <string name="search_messages">Tin nhắn: %1$d</string>
     <string name="mcp_title">Máy chủ MCP</string>
     <string name="mcp_row_none">Công cụ từ máy chủ của riêng bạn</string>
-    <string name="mcp_intro">Kết nối các máy chủ MCP của riêng bạn, và mọi tác nhân sẽ có công cụ của chúng bên cạnh công cụ của điện thoại. Máy chủ được truy cập qua địa chỉ của nó, qua internet hoặc mạng riêng của bạn. Khóa được lưu mã hóa trên điện thoại này và không bao giờ đến tay các tác nhân: Elu thêm khóa vào từng lệnh gọi.</string>
+    <string name="mcp_intro">Kết nối các máy chủ MCP của riêng bạn, và mọi tác nhân sẽ có công cụ của chúng bên cạnh công cụ của điện thoại. Máy chủ được truy cập qua địa chỉ của nó, qua internet hoặc mạng riêng của bạn. Khóa được lưu mã hóa trên điện thoại này và không bao giờ đến tay các tác nhân: Kiki thêm khóa vào từng lệnh gọi.</string>
     <string name="mcp_none">Chưa có máy chủ nào.</string>
     <string name="mcp_add">Thêm máy chủ</string>
     <string name="mcp_import">Nhập danh sách</string>
     <string name="mcp_export">Sao chép danh sách</string>
     <string name="mcp_exported">Đã sao chép, không kèm khóa.</string>
-    <string name="mcp_note">Các công cụ này chạy bên ngoài điện thoại của bạn, nên thẻ phê duyệt của Elu không áp dụng cho chúng: chỉ thêm máy chủ bạn tin tưởng. Chúng không được dùng khi một quy tắc thông báo chạy.</string>
+    <string name="mcp_note">Các công cụ này chạy bên ngoài điện thoại của bạn, nên thẻ phê duyệt của Kiki không áp dụng cho chúng: chỉ thêm máy chủ bạn tin tưởng. Chúng không được dùng khi một quy tắc thông báo chạy.</string>
     <string name="mcp_name_hint">Tên (chữ cái và chữ số)</string>
     <string name="mcp_url_hint">Địa chỉ (https://…/mcp)</string>
     <string name="mcp_key_hint">Khóa hoặc mã thông báo (không bắt buộc)</string>
@@ -2212,7 +2212,7 @@
     <string name="skills_title">Kỹ năng</string>
     <string name="skills_row_none">Hướng dẫn mà các agent dùng chung</string>
     <string name="skills_intro">Kỹ năng là những hướng dẫn agent làm theo cho một loại việc: một cách viết, một danh sách kiểm tra, các bước trong một ứng dụng. Claude Code, Codex và OpenCode dùng kỹ năng khi việc phù hợp, hoặc khi bạn gõ / trong ô tin nhắn và chọn nó. Kỹ năng dùng định dạng SKILL.md, nên kỹ năng từ Claude hay ChatGPT cũng dùng được ở đây.</string>
-    <string name="skills_need_linux">Kỹ năng nằm trong Linux của Elu: hãy thiết lập một agent trước.</string>
+    <string name="skills_need_linux">Kỹ năng nằm trong Linux của Kiki: hãy thiết lập một agent trước.</string>
     <string name="skills_none">Chưa có kỹ năng nào.</string>
     <string name="skills_import">Nhập</string>
     <string name="skills_write">Tự viết</string>
@@ -2231,7 +2231,7 @@
     <string name="skills_bad_file">Đó không phải là kỹ năng: cần có tệp SKILL.md kèm tên.</string>
     <string name="skills_slash_none">Không có kỹ năng nào tên như vậy. Nhấn để thêm kỹ năng.</string>
     <string name="github_row_none">Cho agent đẩy code lên kho của bạn</string>
-    <string name="github_intro">Đăng nhập GitHub cho công cụ Linux: Elu cài git và GitHub CLI trong Linux của nó, đăng nhập chúng vào tài khoản của bạn, và đặt git theo tên và email noreply riêng tư của bạn.</string>
+    <string name="github_intro">Đăng nhập GitHub cho công cụ Linux: Kiki cài git và GitHub CLI trong Linux của nó, đăng nhập chúng vào tài khoản của bạn, và đặt git theo tên và email noreply riêng tư của bạn.</string>
     <string name="github_risk">Khi đó, agent trong các cuộc trò chuyện có công cụ Linux có thể clone, commit và push bằng tài khoản của bạn, cũng như mở issue và pull request. Agent được dặn phải hỏi bạn trước mọi thứ chúng push hoặc đăng.</string>
     <string name="github_sign_in">Đăng nhập bằng GitHub</string>
     <string name="github_installing">Đang cài git và GitHub CLI…</string>
@@ -2243,24 +2243,24 @@
     <string name="github_signed_in">Đã đăng nhập là @%1$s</string>
     <string name="github_signed_in_info">Agent trong các cuộc trò chuyện có công cụ Linux có thể dùng git và gh với tài khoản này.</string>
     <string name="github_sign_out_title">Đăng xuất khỏi GitHub?</string>
-    <string name="github_sign_out_text">git và GitHub CLI trong Linux của Elu sẽ mất quyền truy cập tài khoản của bạn.</string>
+    <string name="github_sign_out_text">git và GitHub CLI trong Linux của Kiki sẽ mất quyền truy cập tài khoản của bạn.</string>
     <string name="backup_title">Sao lưu và chuyển máy</string>
     <string name="backup_row">Cuộc trò chuyện và cài đặt của bạn trong một tệp</string>
-    <string name="backup_intro">Lưu các cuộc trò chuyện, cài đặt, quy tắc, ảnh, kỹ năng, dự án của agent và những gì chúng lưu về từng cuộc hội thoại vào một tệp trong Downloads/Elu. Khôi phục tại đây hoặc trên điện thoại khác.</string>
+    <string name="backup_intro">Lưu các cuộc trò chuyện, cài đặt, quy tắc, ảnh, kỹ năng, dự án của agent và những gì chúng lưu về từng cuộc hội thoại vào một tệp trong Downloads/Kiki. Khôi phục tại đây hoặc trên điện thoại khác.</string>
     <string name="backup_left_out">Thông tin đăng nhập và khóa API không có trong tệp: hãy đăng nhập lại và thêm khóa sau khi khôi phục. Dự án không kèm thư mục build.</string>
     <string name="backup_now">Sao lưu ngay</string>
     <string name="backup_restore">Khôi phục từ bản sao lưu</string>
     <string name="backup_restore_title">Khôi phục bản sao lưu này?</string>
-    <string name="backup_restore_text">Các cuộc trò chuyện và cài đặt trên điện thoại này sẽ bị thay bằng bản sao lưu. Elu sẽ khởi động lại khi xong.</string>
+    <string name="backup_restore_text">Các cuộc trò chuyện và cài đặt trên điện thoại này sẽ bị thay bằng bản sao lưu. Kiki sẽ khởi động lại khi xong.</string>
     <string name="backup_making">Đang sao lưu… (dự án có thể mất một lúc)</string>
     <string name="backup_restoring">Đang khôi phục…</string>
-    <string name="backup_made">Đã lưu vào Downloads/Elu/%1$s.</string>
-    <string name="backup_restored">Đã khôi phục. Elu khởi động lại ngay bây giờ.</string>
-    <string name="backup_restored_no_linux">Đã khôi phục các cuộc trò chuyện và cài đặt. Phần Linux (kỹ năng, dự án, dữ liệu của agent) cần Linux của Elu: hãy thiết lập một agent, rồi khôi phục lại. Elu khởi động lại ngay bây giờ.</string>
+    <string name="backup_made">Đã lưu vào Downloads/Kiki/%1$s.</string>
+    <string name="backup_restored">Đã khôi phục. Kiki khởi động lại ngay bây giờ.</string>
+    <string name="backup_restored_no_linux">Đã khôi phục các cuộc trò chuyện và cài đặt. Phần Linux (kỹ năng, dự án, dữ liệu của agent) cần Linux của Kiki: hãy thiết lập một agent, rồi khôi phục lại. Kiki khởi động lại ngay bây giờ.</string>
     <string name="backup_failed">Không thành công: %1$s</string>
-    <string name="backup_not_one">Tệp đó không phải bản sao lưu Elu.</string>
+    <string name="backup_not_one">Tệp đó không phải bản sao lưu Kiki.</string>
     <string name="chat_incognito">Ẩn danh</string>
-    <string name="chat_incognito_info">Cuộc trò chuyện này, cùng những gì agent lưu về nó, sẽ bị xóa khi Elu khởi động lại.</string>
+    <string name="chat_incognito_info">Cuộc trò chuyện này, cùng những gì agent lưu về nó, sẽ bị xóa khi Kiki khởi động lại.</string>
     <string name="chat_lite">Chế độ nhẹ</string>
     <string name="chat_lite_info">Cho mô hình nhỏ: khởi đầu ngắn với khoảng chục công cụ điện thoại, tác tử tải thêm khi cần. Tự bật cho mô hình trên điện thoại này. Không có công cụ Linux khi bật.</string>
     <string name="models_context">ngữ cảnh %1$s</string>
@@ -2273,11 +2273,11 @@
     <string name="hub_compacted">Đã thu gọn cuộc trò chuyện: %1$s → %2$s token</string>
     <string name="signin_api_models_none">Dịch vụ không liệt kê mô hình nào.</string>
     <string name="setup_step_signin_api_key">Hoặc dùng khóa API hay máy chủ mô hình của riêng bạn: Cài đặt → Tác nhân và mô hình → Thêm kết nối.</string>
-    <string name="setup_step_signin_others">%1$s là agent mặc định của bạn, nhưng các agent này đã sẵn sàng: %2$s. Đặt một trong số đó làm mặc định là Elu chạy được ngay.</string>
+    <string name="setup_step_signin_others">%1$s là agent mặc định của bạn, nhưng các agent này đã sẵn sàng: %2$s. Đặt một trong số đó làm mặc định là Kiki chạy được ngay.</string>
     <string name="setup_switch_default">Đổi mặc định</string>
     <string name="setup_switch_default_title">Agent mặc định</string>
-    <string name="signin_api_key_on">%1$s chạy bằng các dịch vụ đã lưu trong Elu: chọn mô hình trong bảng mô hình của cuộc trò chuyện, hoặc mặc định của nó trong Cài đặt → Tác nhân và mô hình.</string>
-    <string name="signin_api_key_on_plan">Các cuộc trò chuyện cũng có thể dùng mô hình của các dịch vụ đã lưu trong Elu (chọn trong bảng mô hình của cuộc trò chuyện). Giọng nói và các tính năng khác của gói vẫn dùng gói của bạn.</string>
+    <string name="signin_api_key_on">%1$s chạy bằng các dịch vụ đã lưu trong Kiki: chọn mô hình trong bảng mô hình của cuộc trò chuyện, hoặc mặc định của nó trong Cài đặt → Tác nhân và mô hình.</string>
+    <string name="signin_api_key_on_plan">Các cuộc trò chuyện cũng có thể dùng mô hình của các dịch vụ đã lưu trong Kiki (chọn trong bảng mô hình của cuộc trò chuyện). Giọng nói và các tính năng khác của gói vẫn dùng gói của bạn.</string>
     <string name="fdroid_download_note">Các tệp này tải trực tiếp từ nhà phát triển, không phải từ F-Droid, nên F-Droid chưa kiểm tra chúng.</string>
     <string name="api_keys_local_info">Với máy chủ của riêng bạn (Ollama, LM Studio, llama.cpp): để trống khóa API. Nếu chạy trên PC, hãy thay localhost bằng địa chỉ của PC trong Wi-Fi, ví dụ http://192.168.1.20:11434/v1.</string>
     <string name="main_section_pinned">Đã ghim</string>
@@ -2298,7 +2298,7 @@
     <string name="chat_rename_save">Lưu</string>
     <string name="onphone_title">Mô hình trên điện thoại này</string>
     <string name="onphone_row_none">Chạy mô hình ngay trên điện thoại, không cần mạng</string>
-    <string name="onphone_intro">Tải một mô hình về và Elu chạy nó ngay trên điện thoại: không gì rời khỏi điện thoại và hoạt động không cần internet. Mô hình nhỏ làm được các yêu cầu đơn giản (pin, hẹn giờ, xem nhanh một ứng dụng) và hay sai ở việc dài hơn. Chọn nó trong menu mô hình của một cuộc trò chuyện OpenCode, mục \"Trên điện thoại này\"; các cuộc trò chuyện đó dùng chế độ nhẹ.</string>
+    <string name="onphone_intro">Tải một mô hình về và Kiki chạy nó ngay trên điện thoại: không gì rời khỏi điện thoại và hoạt động không cần internet. Mô hình nhỏ làm được các yêu cầu đơn giản (pin, hẹn giờ, xem nhanh một ứng dụng) và hay sai ở việc dài hơn. Chọn nó trong menu mô hình của một cuộc trò chuyện OpenCode, mục \"Trên điện thoại này\"; các cuộc trò chuyện đó dùng chế độ nhẹ.</string>
     <string name="onphone_runs_on">Chạy trên</string>
     <string name="onphone_dev_auto">Tự động</string>
     <string name="onphone_dev_npu">NPU</string>
@@ -2321,7 +2321,7 @@
     <string name="onphone_no_space">Không đủ chỗ: cần %1$s, còn trống %2$s.</string>
     <string name="onphone_delete_title">Xóa %s?</string>
     <string name="onphone_delete_text">Mô hình sẽ bị xóa khỏi điện thoại. Bạn có thể tải lại bất cứ lúc nào.</string>
-    <string name="onphone_source">Bộ máy là bản Android chính thức của llama.cpp (%s) trên GitHub; các mô hình lấy từ Hugging Face. Elu kiểm tra mỗi lần tải bằng mã checksum.</string>
+    <string name="onphone_source">Bộ máy là bản Android chính thức của llama.cpp (%s) trên GitHub; các mô hình lấy từ Hugging Face. Kiki kiểm tra mỗi lần tải bằng mã checksum.</string>
     <string name="onphone_service">Trên điện thoại này</string>
     <string name="onphone_note_gemma_e2b">Của Google. Nhanh trên NPU Snapdragon: cho yêu cầu đơn giản, một bước.</string>
     <string name="onphone_note_gemma_e4b">Của Google. Lớn hơn và chậm khoảng một nửa so với E2B. Cần nhiều bộ nhớ trống.</string>
@@ -2381,13 +2381,13 @@
     <string name="tool_share">Chia sẻ</string>
     <string name="tool_share_info">Mở bảng chia sẻ của Android với một đoạn chữ hoặc một tệp</string>
     <string name="tool_save_to_downloads">Lưu vào Tải xuống</string>
-    <string name="tool_save_to_downloads_info">Sao chép tệp từ Linux của Elu sang thư mục Tải xuống của bạn</string>
+    <string name="tool_save_to_downloads_info">Sao chép tệp từ Linux của Kiki sang thư mục Tải xuống của bạn</string>
     <string name="tool_install_apk">Cài ứng dụng</string>
     <string name="tool_install_apk_info">Mở trình cài đặt của Android cho ứng dụng do agent tạo; bạn nhấn Cài đặt</string>
     <string name="tool_wait_for_install">Chờ cài đặt</string>
     <string name="tool_wait_for_install_info">Chờ đến khi bạn đã cài hoặc cập nhật một ứng dụng</string>
-    <string name="tool_update_buddy">Cập nhật Elu</string>
-    <string name="tool_update_buddy_info">Kiểm tra bản Elu mới và mở bản cập nhật</string>
+    <string name="tool_update_buddy">Cập nhật Kiki</string>
+    <string name="tool_update_buddy_info">Kiểm tra bản Kiki mới và mở bản cập nhật</string>
     <string name="tool_device_status">Trạng thái điện thoại</string>
     <string name="tool_device_status_info">Pin, mạng, ngày giờ, bộ nhớ trống</string>
     <string name="tool_notifications">Đọc thông báo</string>
@@ -2403,7 +2403,7 @@
     <string name="tool_media">Điều khiển phát nhạc</string>
     <string name="tool_media_info">Phát, tạm dừng hoặc chuyển bài nhạc và video</string>
     <string name="tool_clipboard_read">Đọc bộ nhớ tạm</string>
-    <string name="tool_clipboard_read_info">Đọc nội dung bạn vừa sao chép; Elu hỏi bạn mỗi lần</string>
+    <string name="tool_clipboard_read_info">Đọc nội dung bạn vừa sao chép; Kiki hỏi bạn mỗi lần</string>
     <string name="tool_clipboard_write">Sao chép vào bộ nhớ tạm</string>
     <string name="tool_clipboard_write_info">Đặt một đoạn chữ vào bộ nhớ tạm để bạn dán</string>
     <string name="tool_set_alarm">Đặt báo thức</string>
@@ -2467,7 +2467,7 @@
     <string name="hub_tool_call_log">Đang đọc nhật ký cuộc gọi</string>
     <string name="hub_tool_sms_list">Đang đọc SMS</string>
     <string name="setup_face_too_big">Ảnh động này lớn hơn 16 MB nên bong bóng hiển thị nó như ảnh tĩnh.</string>
-    <string name="background_older">Trình trợ giúp từ trước khi cập nhật vẫn đang chạy, nên các cuộc trò chuyện nền có thể vẫn hoạt động. Để khởi động cái mới, Elu cần Gỡ lỗi không dây một lần: nhấn Khởi động ngay.</string>
+    <string name="background_older">Trình trợ giúp từ trước khi cập nhật vẫn đang chạy, nên các cuộc trò chuyện nền có thể vẫn hoạt động. Để khởi động cái mới, Kiki cần Gỡ lỗi không dây một lần: nhấn Khởi động ngay.</string>
 
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">Quy trình</string>
@@ -2497,7 +2497,7 @@
     <string name="routines_step_wait">Chờ</string>
     <string name="routines_blanks_info">Lần này nó nên gõ gì?</string>
     <string name="routines_blanks_need">Hãy điền mọi ô trống.</string>
-    <string name="routines_need_access">Dịch vụ hỗ trợ tiếp cận của Elu đang tắt nên nó không dùng được màn hình.</string>
+    <string name="routines_need_access">Dịch vụ hỗ trợ tiếp cận của Kiki đang tắt nên nó không dùng được màn hình.</string>
     <string name="routines_done_title">“%1$s” đã xong</string>
     <string name="routines_done_text">Mọi bước đều thành công.</string>
     <string name="routines_stopped_title">“%1$s” đã dừng</string>
@@ -2527,7 +2527,7 @@
     <string name="linux_file_write_failed">%1$s chưa được gửi tới công cụ Linux: %2$s. Phần đã chép đã bị xóa.</string>
     <string name="linux_file_gone">%1$s chưa được gửi tới công cụ Linux: tệp biến mất khi đang đọc (ứng dụng nguồn đã đóng hoặc tệp bị chuyển đi). Phần đã chép đã bị xóa.</string>
     <string name="share_linux_title">Quá lớn để đính kèm</string>
-    <string name="share_linux_text">%1$s: lớn hơn giới hạn 25 MB của tệp đính kèm. Gửi thẳng vào thư mục của cuộc trò chuyện này trong Linux của Elu thay vào đó? Tác nhân nhận đường dẫn, cho các công cụ như unzip.</string>
+    <string name="share_linux_text">%1$s: lớn hơn giới hạn 25 MB của tệp đính kèm. Gửi thẳng vào thư mục của cuộc trò chuyện này trong Linux của Kiki thay vào đó? Tác nhân nhận đường dẫn, cho các công cụ như unzip.</string>
     <string name="share_linux_send">Gửi tới Linux</string>
     <string name="chat_linux_files_keep">Giữ tệp đã gửi tới công cụ Linux sau cuộc trò chuyện</string>
     <string name="chat_linux_files_keep_info">Khi xóa cuộc trò chuyện, chúng chuyển sang ~/.buddy/work/incoming thay vì bị xóa theo</string>
@@ -2563,23 +2563,23 @@
     <string name="computers_title">Máy tính mà tác nhân có thể làm việc</string>
     <string name="computers_intro">Tác nhân chạy lệnh trên máy tính của chính bạn qua SSH, như bạn làm trong terminal. Lệnh hiện trên một thẻ trước.</string>
     <string name="computers_mode_each">Hỏi trước mỗi lệnh</string>
-    <string name="computers_remove_text">Tác nhân không truy cập được máy đó nữa. Khóa của Elu vẫn ở trong authorized_keys của máy cho đến khi bạn tự xóa ở đó.</string>
+    <string name="computers_remove_text">Tác nhân không truy cập được máy đó nữa. Khóa của Kiki vẫn ở trong authorized_keys của máy cho đến khi bạn tự xóa ở đó.</string>
     <string name="computers_add">Thêm máy tính</string>
-    <string name="computers_need_linux">Để thêm máy tính cần Công cụ Linux của Elu: hãy cài trong Cài đặt trước.</string>
+    <string name="computers_need_linux">Để thêm máy tính cần Công cụ Linux của Kiki: hãy cài trong Cài đặt trước.</string>
     <string name="computers_name">Tên</string>
     <string name="computers_name_default">Máy tính của tôi</string>
     <string name="computers_host">Địa chỉ (tên Tailscale hoặc IP)</string>
     <string name="computers_user">Người dùng trên máy đó</string>
     <string name="computers_port">Cổng SSH</string>
     <string name="computers_key_info">Thêm dòng này vào ~/.ssh/authorized_keys của máy tính (trên Windows: bật OpenSSH Server, rồi dùng cùng tệp trong thư mục người dùng, hoặc administrators_authorized_keys cho tài khoản quản trị):</string>
-    <string name="computers_key_making">Đang tạo khóa của Elu…</string>
-    <string name="computers_key_failed">Elu không tạo được khóa: %1$s</string>
+    <string name="computers_key_making">Đang tạo khóa của Kiki…</string>
+    <string name="computers_key_failed">Kiki không tạo được khóa: %1$s</string>
     <string name="computers_copy_key">Sao chép khóa</string>
     <string name="computers_key_copied">Đã sao chép khóa</string>
     <string name="computers_check_add">Kiểm tra và thêm</string>
     <string name="computers_fill_in">Điền tên, địa chỉ và người dùng.</string>
-    <string name="computers_checking">Đang kiểm tra xem máy tính có cho Elu vào không…</string>
-    <string name="computers_check_failed">Máy không cho Elu vào:\n%1$s</string>
+    <string name="computers_checking">Đang kiểm tra xem máy tính có cho Kiki vào không…</string>
+    <string name="computers_check_failed">Máy không cho Kiki vào:\n%1$s</string>
     <string name="computers_added">Đã thêm %1$s</string>
     <string name="tools_card_computer">Chạy trên %1$s:\n%2$s</string>
     <string name="activity_computer">Trên %1$s</string>
@@ -2594,7 +2594,7 @@
     <string name="cmd_sheet_ended">Cuộc trò chuyện này hiện không làm việc.</string>
     <string name="cmd_sheet_processes">Đang chạy dưới %1$s</string>
     <string name="cmd_sheet_loading">Đang tìm…</string>
-    <string name="cmd_sheet_no_agent">%1$s hiện không chạy trong Linux của Elu.</string>
+    <string name="cmd_sheet_no_agent">%1$s hiện không chạy trong Linux của Kiki.</string>
     <string name="cmd_sheet_none">Hiện không có gì chạy dưới %1$s.</string>
     <string name="cmd_sheet_proc_line">pid %1$d · thời gian chạy %2$s · CPU %3$s</string>
     <string name="cmd_sheet_proc_line_idle">pid %1$d · thời gian chạy %2$s</string>
@@ -2605,10 +2605,10 @@
     <string name="cmd_sheet_stop_text">Nó dừng cùng những gì nó đã khởi chạy. %1$s vẫn tiếp tục làm việc và thấy lệnh bị lỗi.</string>
     <string name="cmd_sheet_done">Lệnh này đã kết thúc.</string>
     <string name="walk_button">Thiết lập phần còn thiếu (%1$d)</string>
-    <string name="walk_step">%1$s (%2$d/%3$d): cho phép, rồi quay lại Elu</string>
+    <string name="walk_step">%1$s (%2$d/%3$d): cho phép, rồi quay lại Kiki</string>
     <string name="walk_all_set">Đã xong hết</string>
     <string name="walk_left_title">Vẫn còn thiếu</string>
-    <string name="walk_left_text">Những quyền này vẫn tắt: %1$s. Elu vẫn chạy được khi thiếu chúng, nhưng làm được ít hơn.</string>
+    <string name="walk_left_text">Những quyền này vẫn tắt: %1$s. Kiki vẫn chạy được khi thiếu chúng, nhưng làm được ít hơn.</string>
     <string name="walk_again">Làm lại từng bước</string>
     <string name="walk_notify">Thông báo</string>
     <string name="walk_exact">Chuông báo và lời nhắc</string>
@@ -2625,9 +2625,9 @@
     <string name="schedule_events_info">Tin nhắn cũng được gửi khi một trong các sự kiện này xảy ra, cách nhau ít nhất 10 phút.</string>
     <string name="schedule_wifi_any">Mạng bất kỳ</string>
     <string name="schedule_wifi_location">Cho phép vị trí để chọn mạng: Android chỉ cho các ứng dụng có quyền vị trí thấy tên Wi-Fi.</string>
-    <string name="schedule_wifi_named_note">Khi Elu không đọc được tên mạng (vị trí đang tắt), mục này không chạy.</string>
+    <string name="schedule_wifi_named_note">Khi Kiki không đọc được tên mạng (vị trí đang tắt), mục này không chạy.</string>
     <string name="schedule_bt_any">Thiết bị bất kỳ</string>
-    <string name="schedule_bt_allow">Cho phép Thiết bị ở gần: Android chỉ báo cho Elu về thiết bị Bluetooth khi có quyền này.</string>
+    <string name="schedule_bt_allow">Cho phép Thiết bị ở gần: Android chỉ báo cho Kiki về thiết bị Bluetooth khi có quyền này.</string>
     <string name="schedule_bt_none">Không có thiết bị đã ghép nối.</string>
     <string name="schedule_cap">Số lần chạy từ sự kiện mỗi ngày</string>
     <string name="schedule_cap_info">Tối đa chừng này lần, để Wi-Fi chập chờn không dùng hết hạn mức gói của bạn.</string>
@@ -2639,36 +2639,36 @@
     <string name="walk_bluetooth">Thiết bị ở gần</string>
     <string name="walk_location">Vị trí</string>
     <string name="background_mute">Tắt tiếng ứng dụng trên màn hình ẩn</string>
-    <string name="background_mute_info">Ứng dụng ở phía trước trên màn hình ẩn sẽ không phát ra âm thanh (ví dụ video tự phát), trừ khi nó cũng ở trên màn hình của bạn. Elu trả lại âm thanh khi ứng dụng rời màn hình ẩn, và không bao giờ đụng đến ứng dụng mà bạn tự tắt tiếng. Cần trình trợ giúp đang chạy.</string>
+    <string name="background_mute_info">Ứng dụng ở phía trước trên màn hình ẩn sẽ không phát ra âm thanh (ví dụ video tự phát), trừ khi nó cũng ở trên màn hình của bạn. Kiki trả lại âm thanh khi ứng dụng rời màn hình ẩn, và không bao giờ đụng đến ứng dụng mà bạn tự tắt tiếng. Cần trình trợ giúp đang chạy.</string>
 
     <!-- Keep Wireless debugging on (DebugLock). -->
     <string name="debug_lock">Giữ gỡ lỗi không dây luôn bật</string>
-    <string name="debug_lock_info">Khi điện thoại tắt nó, Elu bật lại (khi có Wi-Fi), để trình trợ giúp luôn khởi động lại được.</string>
+    <string name="debug_lock_info">Khi điện thoại tắt nó, Kiki bật lại (khi có Wi-Fi), để trình trợ giúp luôn khởi động lại được.</string>
     <string name="debug_lock_channel">Gỡ lỗi không dây</string>
     <string name="debug_lock_off_title">Gỡ lỗi không dây đang tắt</string>
-    <string name="debug_lock_off_text">Điện thoại đã tắt nó và Elu không bật lại được. Chế độ nền tạm dừng cho đến khi nó bật lại: chạm để khởi động.</string>
+    <string name="debug_lock_off_text">Điện thoại đã tắt nó và Kiki không bật lại được. Chế độ nền tạm dừng cho đến khi nó bật lại: chạm để khởi động.</string>
 
     <!-- Copilot and Pi as agents: setup, sign-in, account and model strings. -->
     <string name="onboarding_brain_copilot">Dùng gói GitHub Copilot của bạn (Copilot Free cũng được).</string>
-    <string name="onboarding_agent_sign_in_copilot">Đăng nhập bằng tài khoản GitHub: Elu hiện một mã, bạn nhập mã đó trên trang của GitHub, và Elu sẽ tự hoàn tất.</string>
-    <string name="onboarding_agent_download_copilot">Tải về khoảng 190 MB một lần (Linux của Elu, Node.js và GitHub Copilot CLI).</string>
-    <string name="signin_install_sub_copilot">Chạy GitHub Copilot CLI bên trong Elu bằng gói GitHub Copilot của bạn (Copilot Free cũng được).</string>
-    <string name="signin_install_size_copilot">Tải về khoảng 190 MB một lần: Linux của Elu, Node.js và GitHub Copilot CLI. Sau khi cài đặt sẽ chiếm khoảng 300 MB. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="onboarding_agent_sign_in_copilot">Đăng nhập bằng tài khoản GitHub: Kiki hiện một mã, bạn nhập mã đó trên trang của GitHub, và Kiki sẽ tự hoàn tất.</string>
+    <string name="onboarding_agent_download_copilot">Tải về khoảng 190 MB một lần (Linux của Kiki, Node.js và GitHub Copilot CLI).</string>
+    <string name="signin_install_sub_copilot">Chạy GitHub Copilot CLI bên trong Kiki bằng gói GitHub Copilot của bạn (Copilot Free cũng được).</string>
+    <string name="signin_install_size_copilot">Tải về khoảng 190 MB một lần: Linux của Kiki, Node.js và GitHub Copilot CLI. Sau khi cài đặt sẽ chiếm khoảng 300 MB. Hãy dùng Wi-Fi nếu được.</string>
     <string name="signin_title_github">Đăng nhập GitHub</string>
-    <string name="signin_sub_copilot">Dùng tài khoản GitHub có Copilot của bạn. Elu hiện một mã; nhập mã đó trên trang của GitHub và Elu sẽ tự hoàn tất.</string>
+    <string name="signin_sub_copilot">Dùng tài khoản GitHub có Copilot của bạn. Kiki hiện một mã; nhập mã đó trên trang của GitHub và Kiki sẽ tự hoàn tất.</string>
     <string name="signin_with_github">Đăng nhập bằng GitHub</string>
-    <string name="signin_remote_copilot">Mở liên kết tại đây hoặc trên bất kỳ thiết bị nào, đăng nhập GitHub và nhập mã. “Mở tại đây” sẽ sao chép mã giúp bạn. Elu sẽ tự hoàn tất.</string>
+    <string name="signin_remote_copilot">Mở liên kết tại đây hoặc trên bất kỳ thiết bị nào, đăng nhập GitHub và nhập mã. “Mở tại đây” sẽ sao chép mã giúp bạn. Kiki sẽ tự hoàn tất.</string>
     <string name="signin_copilot_via_gh">Copilot dùng thông tin đăng nhập GitHub trong Cài đặt → Tác nhân và mô hình → GitHub. Để đăng xuất Copilot, hãy đăng xuất GitHub ở đó.</string>
     <string name="account_tagline_copilot">Dùng gói GitHub Copilot của bạn</string>
     <string name="models_default_copilot">Mô hình mặc định của Copilot</string>
-    <string name="setup_step_install_copilot">Elu tải về Linux nhỏ của riêng nó và %1$s từ GitHub (khoảng 190 MB kèm Node.js).</string>
-    <string name="setup_step_signin_copilot">Bằng tài khoản GitHub của bạn. Elu hiện một mã để nhập trên trang của GitHub, rồi tự hoàn tất.</string>
+    <string name="setup_step_install_copilot">Kiki tải về Linux nhỏ của riêng nó và %1$s từ GitHub (khoảng 190 MB kèm Node.js).</string>
+    <string name="setup_step_signin_copilot">Bằng tài khoản GitHub của bạn. Kiki hiện một mã để nhập trên trang của GitHub, rồi tự hoàn tất.</string>
     <string name="onboarding_brain_pi">Dùng gói Claude, ChatGPT hoặc GitHub Copilot của bạn, hoặc một khóa API, mà bạn kết nối trong màn hình riêng của Pi.</string>
     <string name="onboarding_pi_provider">nhà cung cấp bạn kết nối với nó</string>
     <string name="onboarding_agent_sign_in_pi">Kết nối một nhà cung cấp trong màn hình riêng của Pi: gõ /login ở đó rồi chọn gói của bạn hoặc một khóa API.</string>
-    <string name="onboarding_agent_download_pi">Tải về khoảng 220 MB một lần (Linux của Elu, Node.js và Pi).</string>
-    <string name="signin_install_sub_pi">Chạy Pi bên trong Elu bằng nhà cung cấp bạn kết nối: gói Claude, ChatGPT hoặc GitHub Copilot của bạn, hoặc một khóa API.</string>
-    <string name="signin_install_size_pi">Tải về khoảng 220 MB một lần: Linux của Elu, Node.js và Pi. Hãy dùng Wi-Fi nếu được.</string>
+    <string name="onboarding_agent_download_pi">Tải về khoảng 220 MB một lần (Linux của Kiki, Node.js và Pi).</string>
+    <string name="signin_install_sub_pi">Chạy Pi bên trong Kiki bằng nhà cung cấp bạn kết nối: gói Claude, ChatGPT hoặc GitHub Copilot của bạn, hoặc một khóa API.</string>
+    <string name="signin_install_size_pi">Tải về khoảng 220 MB một lần: Linux của Kiki, Node.js và Pi. Hãy dùng Wi-Fi nếu được.</string>
     <string name="signin_pi_ready">Pi đã sẵn sàng</string>
     <string name="signin_pi_connected">Đã kết nối: %1$s. Chọn một mô hình cho từng cuộc trò chuyện bằng nút mô hình.</string>
     <string name="signin_pi_connect_title">Kết nối nhà cung cấp</string>
@@ -2676,7 +2676,7 @@
     <string name="signin_pi_connect_note">Đăng nhập tại đây bằng gói Claude, ChatGPT hoặc GitHub Copilot. Với nhà cung cấp khác hoặc khóa API, màn hình của Pi sẽ mở: gõ %1$s ở đó. %2$s ở đó xóa một nhà cung cấp.</string>
     <string name="account_tagline_pi">Dùng gói hoặc khóa API bạn kết nối</string>
     <string name="models_default_pi">Mô hình mặc định của Pi</string>
-    <string name="setup_step_install_pi">Elu tải về Linux nhỏ của riêng nó và %1$s (khoảng 220 MB kèm Node.js).</string>
+    <string name="setup_step_install_pi">Kiki tải về Linux nhỏ của riêng nó và %1$s (khoảng 220 MB kèm Node.js).</string>
     <string name="setup_step_signin_pi">Kết nối một nhà cung cấp trong màn hình riêng của Pi (/login ở đó): gói Claude, ChatGPT hoặc GitHub Copilot của bạn, hoặc một khóa API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
@@ -2721,7 +2721,7 @@
     <string name="agents_add">Thêm kết nối</string>
     <string name="agents_installed">Tác nhân đã cài</string>
     <string name="agents_not_installed">%1$s, chưa cài</string>
-    <string name="agents_installed_info">Đây là chương trình riêng của các tác nhân, chạy bên trong Elu. Vì vậy gói Claude và ChatGPT của bạn dùng được ở đây.</string>
+    <string name="agents_installed_info">Đây là chương trình riêng của các tác nhân, chạy bên trong Kiki. Vì vậy gói Claude và ChatGPT của bạn dùng được ở đây.</string>
     <string name="agents_more">Thêm</string>
     <string name="agents_github_none">Chưa kết nối</string>
     <plurals name="agents_defaults_set">
@@ -2751,14 +2751,14 @@
     <string name="conn_signed_in">Đã đăng nhập</string>
     <string name="conn_ready">Sẵn sàng</string>
     <string name="conn_add_foot">Đăng nhập một gói sẽ cài tác nhân của gói đó trước nếu chưa có.</string>
-    <string name="conn_or_choice_info">Đăng nhập và OpenRouter tạo cho Elu một khóa riêng: không cần sao chép gì. Hoặc dán khóa bạn đã tạo trên OpenRouter.</string>
+    <string name="conn_or_choice_info">Đăng nhập và OpenRouter tạo cho Kiki một khóa riêng: không cần sao chép gì. Hoặc dán khóa bạn đã tạo trên OpenRouter.</string>
     <string name="conn_or_sign_in">Đăng nhập bằng OpenRouter</string>
     <string name="conn_or_paste">Dán khóa</string>
-    <string name="conn_or_needs_service_title">Dịch vụ của Elu đang tắt</string>
-    <string name="conn_or_needs_service">OpenRouter đưa bạn trở lại Elu qua một địa chỉ trên điện thoại này, địa chỉ đó chỉ phản hồi khi dịch vụ hỗ trợ tiếp cận của Elu đang bật. Hãy bật nó rồi thử lại, hoặc dán khóa thay thế.</string>
+    <string name="conn_or_needs_service_title">Dịch vụ của Kiki đang tắt</string>
+    <string name="conn_or_needs_service">OpenRouter đưa bạn trở lại Kiki qua một địa chỉ trên điện thoại này, địa chỉ đó chỉ phản hồi khi dịch vụ hỗ trợ tiếp cận của Kiki đang bật. Hãy bật nó rồi thử lại, hoặc dán khóa thay thế.</string>
     <string name="conn_or_busy">Đang lấy khóa từ OpenRouter…</string>
-    <string name="conn_or_page_done">Bạn có thể quay lại Elu.</string>
-    <string name="conn_or_page_expired">Lần đăng nhập này đã hết hạn hoặc đã được dùng. Hãy bắt đầu lại trong Elu.</string>
+    <string name="conn_or_page_done">Bạn có thể quay lại Kiki.</string>
+    <string name="conn_or_page_expired">Lần đăng nhập này đã hết hạn hoặc đã được dùng. Hãy bắt đầu lại trong Kiki.</string>
     <string name="conn_or_failed">Đăng nhập OpenRouter thất bại: %1$s</string>
     <string name="conn_or_no_free">OpenRouter vừa rồi không liệt kê mô hình miễn phí nào, nên bộ chọn hiện tất cả mô hình của nó. Mô hình miễn phí có đuôi “:free”.</string>
     <string name="conn_status_signed_in">Đã đăng nhập</string>
@@ -2770,16 +2770,16 @@
     <string name="conn_status_no_tools">Không dùng được công cụ</string>
     <string name="conn_balance_left">Còn %1$s</string>
     <string name="conn_free_left">Hôm nay còn %1$d yêu cầu tới mô hình miễn phí.</string>
-    <string name="conn_or_own_key">OpenRouter đã tạo cho Elu một khóa riêng. Xóa nó trên trang Keys của OpenRouter để chặn Elu.</string>
+    <string name="conn_or_own_key">OpenRouter đã tạo cho Kiki một khóa riêng. Xóa nó trên trang Keys của OpenRouter để chặn Kiki.</string>
     <string name="conn_checked">Đã kiểm tra khi bạn kết nối</string>
     <string name="conn_checking">Đang kiểm tra…</string>
     <string name="conn_not_checked">Chưa kiểm tra.</string>
     <string name="conn_check_answers">Mô hình trả lời</string>
     <string name="conn_check_tools">Nó gọi được công cụ, nên dùng được điện thoại</string>
     <string name="conn_check_tools_failed">Nó không gọi công cụ khi được yêu cầu</string>
-    <string name="conn_no_tools_warning">%1$s đã trả lời, nhưng không gọi được công cụ khi Elu thử. Như vậy nó không dùng được điện thoại.</string>
-    <string name="conn_check_fits">Công cụ và hướng dẫn của Elu (khoảng %1$s token) vừa với bộ nhớ %2$s của nó. Prompt riêng của tác nhân còn cộng thêm vào.</string>
-    <string name="conn_check_fits_not">Chỉ riêng công cụ và hướng dẫn của Elu (khoảng %1$s token) đã không vừa bộ nhớ %2$s của nó.</string>
+    <string name="conn_no_tools_warning">%1$s đã trả lời, nhưng không gọi được công cụ khi Kiki thử. Như vậy nó không dùng được điện thoại.</string>
+    <string name="conn_check_fits">Công cụ và hướng dẫn của Kiki (khoảng %1$s token) vừa với bộ nhớ %2$s của nó. Prompt riêng của tác nhân còn cộng thêm vào.</string>
+    <string name="conn_check_fits_not">Chỉ riêng công cụ và hướng dẫn của Kiki (khoảng %1$s token) đã không vừa bộ nhớ %2$s của nó.</string>
     <string name="conn_check_no_model">Nó không liệt kê mô hình nào để kiểm tra.</string>
     <string name="conn_check_no_call">Nó trả lời bằng lời thay vì gọi công cụ.</string>
     <string name="conn_checked_how">%1$s, hỏi theo cách của %2$s, %3$s</string>
@@ -2808,7 +2808,7 @@
     <string name="signin_pi_paste_hint">Mã trang hiển thị</string>
     <string name="signin_pi_send_code">Gửi mã</string>
     <string name="signin_pi_enter_code">Nhập mã này trên trang (mã được sao chép khi bạn mở trang):</string>
-    <string name="signin_pi_copy_code">Đăng nhập trên trang, sao chép mã hiển thị rồi quay lại: Elu sẽ lo phần còn lại.</string>
+    <string name="signin_pi_copy_code">Đăng nhập trên trang, sao chép mã hiển thị rồi quay lại: Kiki sẽ lo phần còn lại.</string>
     <string name="signin_pi_checking">Đang kiểm tra…</string>
     <string name="signin_pi_signed_in">Pi đã đăng nhập bằng %1$s</string>
     <string name="signin_pi_failed">Chưa đăng nhập:\n%1$s</string>
@@ -2819,7 +2819,7 @@
     <string name="api_keys_key_optional_hint">Khóa API (không bắt buộc)</string>
     <string name="conn_shown">Hiện trong bộ chọn</string>
     <string name="conn_shown_count">%1$d/%2$d</string>
-    <string name="signin_services_also">Các cuộc trò chuyện với %1$s cũng có thể dùng mô hình của các dịch vụ đã lưu trong Elu: chọn một mô hình trong bảng mô hình của cuộc trò chuyện.</string>
+    <string name="signin_services_also">Các cuộc trò chuyện với %1$s cũng có thể dùng mô hình của các dịch vụ đã lưu trong Kiki: chọn một mô hình trong bảng mô hình của cuộc trò chuyện.</string>
     <string name="chat_attach_files_linux_sub">PDF, tài liệu, bất cứ gì. Trên 25 MB, tệp đi thẳng vào công cụ Linux của cuộc trò chuyện này, mọi kích thước.</string>
     <string name="chat_attach_big_to_linux">Quá lớn để đính kèm: đang gửi tới công cụ Linux của cuộc trò chuyện này. Khi tệp đã ở đó, hãy xem trong Tệp (tùy chọn trò chuyện).</string>
     <string name="chat_attach_in_linux">Trong công cụ Linux</string>
@@ -2836,7 +2836,7 @@
     <string name="conn_fact_opencode_account">Không cần tài khoản, không cần đăng nhập: dùng được ngay khi OpenCode được cài.</string>
     <string name="conn_fact_opencode_privacy">Một số mô hình miễn phí lưu lại những gì bạn gửi và dùng để cải thiện mô hình. Trang Zen của OpenCode cho biết mô hình nào.</string>
     <string name="conn_agy_free">Gói miễn phí của Antigravity</string>
-    <string name="conn_fact_agy_get">Gói $0 của Google, với hạn mức được nạp lại mỗi tuần. Khi chính Elu dùng, nó dừng sau khoảng 300 yêu cầu và hoạt động lại sau khoảng một tuần. Google đặt hạn mức và có thể thay đổi.</string>
+    <string name="conn_fact_agy_get">Gói $0 của Google, với hạn mức được nạp lại mỗi tuần. Khi chính Kiki dùng, nó dừng sau khoảng 300 yêu cầu và hoạt động lại sau khoảng một tuần. Google đặt hạn mức và có thể thay đổi.</string>
     <string name="conn_fact_agy_account">Bạn đăng nhập bằng tài khoản Google.</string>
     <string name="conn_fact_agy_privacy">Google dùng những gì bạn gửi để cải thiện sản phẩm của họ, và người ở Google có thể đọc. Đừng gửi bất cứ điều gì bí mật.</string>
     <string name="conn_fact_or_get">Các mô hình có tên kết thúc bằng “:free”: 50 yêu cầu mỗi ngày, 20 mỗi phút. 1000 mỗi ngày khi tài khoản đã mua 10 tín dụng.</string>
@@ -2852,7 +2852,7 @@
     <string name="conn_fact_gemini_privacy">Google dùng những gì bạn gửi để cải thiện sản phẩm của họ, và người đánh giá có thể đọc: đừng gửi gì mang tính cá nhân hay bí mật. Ở EEA, Thụy Sĩ và Vương quốc Anh, điều khoản trả phí được áp dụng, và dữ liệu không bị dùng theo cách đó.</string>
     <string name="conn_fact_gemini_region">Chỉ ở những quốc gia Google liệt kê cho Gemini API.</string>
     <string name="conn_plans_lead">Đăng nhập bằng gói bạn đang trả tiền: không cần khóa API và không thêm hóa đơn thứ hai.</string>
-    <string name="conn_keys_lead">Một khóa từ dịch vụ tính tiền theo mức dùng, vào tài khoản của khóa đó. Elu lưu khóa được mã hóa trên điện thoại, và các tác nhân không bao giờ thấy chúng.</string>
+    <string name="conn_keys_lead">Một khóa từ dịch vụ tính tiền theo mức dùng, vào tài khoản của khóa đó. Kiki lưu khóa được mã hóa trên điện thoại, và các tác nhân không bao giờ thấy chúng.</string>
     <string name="conn_keys_many">Nhiều mô hình sau một khóa</string>
     <string name="conn_keys_makers">Từ công ty làm ra mô hình</string>
     <string name="conn_keys_fast">Nhanh</string>
@@ -2869,17 +2869,17 @@
     <string name="conn_servers_yours">Máy chủ của bạn</string>
     <string name="conn_servers_title">Máy chủ mô hình của riêng bạn</string>
     <string name="conn_servers_what">Bất kỳ máy chủ nào dùng định dạng của OpenAI: %1$s và các máy chủ khác.</string>
-    <string name="conn_servers_address">Nhập địa chỉ của nó và Elu tải các mô hình nó cung cấp. Với máy chủ trên máy tính, đó là địa chỉ của máy tính trong mạng của bạn, không phải localhost.</string>
+    <string name="conn_servers_address">Nhập địa chỉ của nó và Kiki tải các mô hình nó cung cấp. Với máy chủ trên máy tính, đó là địa chỉ của máy tính trong mạng của bạn, không phải localhost.</string>
     <string name="conn_servers_private">Riêng tư: những gì bạn gửi đi tới máy chủ của bạn và ở lại trong mạng của bạn.</string>
     <string name="conn_servers_key">Không cần khóa, trừ khi máy chủ của bạn yêu cầu.</string>
     <string name="conn_servers_start">Với địa chỉ thông thường đã điền sẵn:</string>
     <string name="conn_servers_add">Thêm máy chủ</string>
     <!-- Files (2.4.0): the browser of Buddy's Linux (Projects and a chat's own folders), its rows in Settings and in a chat's options. -->
     <string name="files_title">Tệp</string>
-    <string name="files_row_info">Những gì có trong Linux của Elu: tải lên tệp mọi kích thước, mở, chia sẻ hoặc xóa</string>
-    <string name="chat_files_row">Dự án và tệp của cuộc trò chuyện này trong Linux của Elu</string>
+    <string name="files_row_info">Những gì có trong Linux của Kiki: tải lên tệp mọi kích thước, mở, chia sẻ hoặc xóa</string>
+    <string name="chat_files_row">Dự án và tệp của cuộc trò chuyện này trong Linux của Kiki</string>
     <string name="chat_files_row_size">Dự án và tệp của cuộc trò chuyện này · đã gửi %1$s tới cuộc trò chuyện này</string>
-    <string name="files_intro">Những gì có trong Linux của Elu, nơi các agent có công cụ Linux làm việc. Tải tệp lên một thư mục cho chúng, hoặc lấy ra những gì chúng đã tạo.</string>
+    <string name="files_intro">Những gì có trong Linux của Kiki, nơi các agent có công cụ Linux làm việc. Tải tệp lên một thư mục cho chúng, hoặc lấy ra những gì chúng đã tạo.</string>
     <string name="files_projects">Không gian làm việc</string>
     <string name="files_projects_info">Không gian làm việc của các agent, mỗi dự án một thư mục</string>
     <string name="files_projects_shared_info">Cuộc trò chuyện này làm việc ở đây, như mọi cuộc trò chuyện không có thư mục dự án</string>
@@ -2929,7 +2929,7 @@
     <string name="files_show_more">Hiện thêm (còn %1$d)</string>
     <string name="files_list_failed">Không thể hiển thị thư mục này: %1$s</string>
     <string name="files_link">Liên kết tới %1$s</string>
-    <string name="files_link_info">Một liên kết được tạo bên trong Linux của Elu. Elu không bao giờ mở hay đi theo liên kết ở đây: nơi nó trỏ tới có thể nằm ngoài các thư mục này.</string>
+    <string name="files_link_info">Một liên kết được tạo bên trong Linux của Kiki. Kiki không bao giờ mở hay đi theo liên kết ở đây: nơi nó trỏ tới có thể nằm ngoài các thư mục này.</string>
     <string name="files_open">Mở</string>
     <string name="files_share">Chia sẻ</string>
     <string name="files_save">Lưu vào Tải xuống</string>
@@ -2964,7 +2964,7 @@
     <string name="files_attachments_hint">Đây là bản sao của những gì bạn đã đính kèm trong cuộc trò chuyện này. Để đưa tệp khác cho tác nhân, hãy tải tệp lên không gian làm việc hoặc mục đã gửi tới công cụ Linux.</string>
     <string name="debug_lock_settings_text">Chế độ nền không thể khởi động lại cho đến khi nó được bật. Nếu điện thoại hỏi, chọn “Luôn cho phép trên mạng này” rồi chạm Cho phép.</string>
     <string name="debug_lock_turn_on">Bật</string>
-    <string name="debug_lock_by_hand">Bật Gỡ lỗi không dây ở đây, rồi quay lại Elu.</string>
+    <string name="debug_lock_by_hand">Bật Gỡ lỗi không dây ở đây, rồi quay lại Kiki.</string>
 
     <!-- A chat's team (Team): Chat options, the setup sheet, the chat -->
     <string name="chat_team">Nhóm</string>
@@ -3040,7 +3040,7 @@
     <string name="team_card_change">Thay đổi nhóm?</string>
     <string name="hub_tool_team_start">Đang đề xuất một nhóm</string>
     <string name="tool_team_start">Bắt đầu một nhóm</string>
-    <string name="tool_team_start_info">Agent của cuộc trò chuyện mở phần thiết lập nhóm của Elu với những gì bạn yêu cầu; nhóm bắt đầu khi bạn chạm “Bắt đầu nhóm” ở đó</string>
+    <string name="tool_team_start_info">Agent của cuộc trò chuyện mở phần thiết lập nhóm của Kiki với những gì bạn yêu cầu; nhóm bắt đầu khi bạn chạm “Bắt đầu nhóm” ở đó</string>
     <string name="team_card_add">Thêm %1$s trên %2$s</string>
     <string name="team_card_remove">Gỡ %1$s</string>
     <string name="team_card_rename">Đổi tên %1$s thành %2$s</string>
@@ -3091,7 +3091,7 @@
     <string name="team_started_busy_agent">Nhóm đã bật. Trưởng nhóm vẫn đang làm, nên tác tử và mô hình bạn chọn chưa được đổi (đổi ở phía trên khi xong).</string>
     <string name="team_changed_busy_agent">Trưởng nhóm vẫn đang làm, nên tác tử và mô hình bạn chọn chưa được đổi (đổi ở phía trên khi xong).</string>
     <string name="team_carry_on">%1$s đã trả lời: trưởng nhóm tiếp tục.</string>
-    <string name="background_type_code">Elu chưa lấy được mã ghép nối. Nếu “Ghép nối thiết bị bằng mã ghép nối” đang mở, hãy giữ nó mở và nhập mã 6 chữ số vào đây.</string>
+    <string name="background_type_code">Kiki chưa lấy được mã ghép nối. Nếu “Ghép nối thiết bị bằng mã ghép nối” đang mở, hãy giữ nó mở và nhập mã 6 chữ số vào đây.</string>
     <string name="background_no_code">Chưa mở</string>
     <string name="takeover_nothing">Màn hình ẩn của nó không mở gì.</string>
     <string name="takeover_bar_title">Bạn đang giữ màn hình của %1$s</string>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds a signed release APK with aapt2 + javac (or ecj) + d8 + apksigner.
-# Output: build/elu-release.apk
+# Output: build/kiki-release.apk
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -85,8 +85,8 @@ ALIAS=${ALIAS:-elu}
 apksigner sign --ks "$KEYSTORE" --ks-key-alias "$ALIAS" \
   --ks-pass "file:$(dirname "$KEYSTORE")/password" \
   --v2-signing-enabled true --v3-signing-enabled true \
-  --out "$OUT/elu-release.apk" "$OUT/aligned.apk"
-apksigner verify "$OUT/elu-release.apk"
+  --out "$OUT/kiki-release.apk" "$OUT/aligned.apk"
+apksigner verify "$OUT/kiki-release.apk"
 
-ls -lh "$OUT/elu-release.apk"
-echo "Built $OUT/elu-release.apk (Elu v$VERSION_NAME, code $VERSION_CODE)"
+ls -lh "$OUT/kiki-release.apk"
+echo "Built $OUT/kiki-release.apk (Kiki v$VERSION_NAME, code $VERSION_CODE)"

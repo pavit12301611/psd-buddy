@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Buddy's UI text in Arabic (Modern Standard Arabic). English source: res/values/strings.xml. -->
 <resources>
-    <string name="service_label">مساعد Elu</string>
-    <string name="service_description">تعرض فقاعة المحادثة في Elu، وتتيح للوكيل الذي تختاره (Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi)، الذي يعمل داخل Elu على هذا الهاتف، قراءة الشاشة والنقر والكتابة والتمرير نيابةً عنك. لا يخرج أي شيء من الهاتف إلا ما يرسله الوكيل نفسه إلى خدمة الذكاء الاصطناعي الخاصة به (Anthropic أو OpenAI أو Google أو xAI أو GitHub أو مزوّد النموذج الذي تستخدمه في OpenCode أو Pi).</string>
+    <string name="service_label">مساعد Kiki</string>
+    <string name="service_description">تعرض فقاعة المحادثة في Kiki، وتتيح للوكيل الذي تختاره (Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi)، الذي يعمل داخل Kiki على هذا الهاتف، قراءة الشاشة والنقر والكتابة والتمرير نيابةً عنك. لا يخرج أي شيء من الهاتف إلا ما يرسله الوكيل نفسه إلى خدمة الذكاء الاصطناعي الخاصة به (Anthropic أو OpenAI أو Google أو xAI أو GitHub أو مزوّد النموذج الذي تستخدمه في OpenCode أو Pi).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
 
@@ -16,7 +16,7 @@
     <string name="onboarding_stuck">تواجه مشكلة؟</string>
 
     <!-- Guide, welcome screen. -->
-    <string name="onboarding_welcome_title">تعرّف على Elu</string>
+    <string name="onboarding_welcome_title">تعرّف على Kiki</string>
     <string name="onboarding_welcome_text">فقاعة محادثة يمكنها استخدام هاتفك نيابةً عنك.</string>
     <string name="onboarding_welcome_ask_title">اطلب بكلمات بسيطة</string>
     <string name="onboarding_welcome_ask_text">«ردّ على سامي بأنني سأتأخر»، «أضف الحليب إلى سلّتي».</string>
@@ -47,13 +47,13 @@
     <string name="onboarding_recommended">موصى به</string>
 
     <!-- Guide, step: turn on Buddy's accessibility service. -->
-    <string name="onboarding_access_title">اسمح لـ Elu بالرؤية والنقر</string>
+    <string name="onboarding_access_title">اسمح لـ Kiki بالرؤية والنقر</string>
     <string name="onboarding_access_done">تم تفعيل خدمة سهولة الاستخدام.</string>
-    <string name="onboarding_access_text">تعرض خدمة سهولة الاستخدام في Elu الفقاعة، وتتيح للوكيل قراءة الشاشة والنقر والكتابة، وذلك فقط عندما تطلب منه فعل شيء.</string>
+    <string name="onboarding_access_text">تعرض خدمة سهولة الاستخدام في Kiki الفقاعة، وتتيح للوكيل قراءة الشاشة والنقر والكتابة، وذلك فقط عندما تطلب منه فعل شيء.</string>
     <string name="onboarding_access_privacy">لا يخرج أي شيء من الهاتف إلا ما يرسله %1$s إلى %2$s للرد عليك. وتُطلب موافقتك دائمًا قبل الإرسال أو النشر أو الشراء أو الحذف.</string>
     <string name="onboarding_access_privacy_both">لا يخرج أي شيء من الهاتف إلا ما يرسله Claude Code وCodex إلى Anthropic وOpenAI للرد عليك. وتُطلب موافقتك دائمًا قبل الإرسال أو النشر أو الشراء أو الحذف.</string>
     <string name="onboarding_access_privacy_opencode">لا يخرج أي شيء من الهاتف إلا ما يرسله %1$s إلى مزوّد النموذج للرد عليك. وتُطلب موافقتك دائمًا قبل الإرسال أو النشر أو الشراء أو الحذف.</string>
-    <string name="onboarding_access_list_hint">في القائمة: التطبيقات المنزَّلة ← مساعد Elu ← فعّله.</string>
+    <string name="onboarding_access_list_hint">في القائمة: التطبيقات المنزَّلة ← مساعد Kiki ← فعّله.</string>
     <string name="onboarding_access_open">فتح إعدادات سهولة الاستخدام</string>
     <string name="onboarding_access_greyed_title">مفتاح التبديل معطّل؟</string>
     <string name="onboarding_access_greyed_text">يحظر Android ذلك للتطبيقات المثبَّتة من ملف. انقر على «معلومات التطبيق» (بالأسفل)، ثم على ⋮ في أعلى اليسار ← «السماح بالإعدادات المحظورة»، وحاول مرة أخرى.</string>
@@ -74,46 +74,46 @@
     <string name="onboarding_agent_installing">جارٍ التثبيت…</string>
     <string name="onboarding_agent_installed">مثبَّت · لم يتم تسجيل الدخول</string>
     <string name="onboarding_agent_not_installed">غير مثبَّت</string>
-    <string name="onboarding_agent_sign_in_claude">سجّل الدخول بحسابك في Claude. سيُفتح المتصفح؛ انقر على «Authorize» وسيعود Elu تلقائيًا.</string>
+    <string name="onboarding_agent_sign_in_claude">سجّل الدخول بحسابك في Claude. سيُفتح المتصفح؛ انقر على «Authorize» وسيعود Kiki تلقائيًا.</string>
     <string name="onboarding_agent_checking_opencode">جارٍ التحقق من OpenCode…</string>
     <string name="onboarding_agent_sign_in_codex">سجّل الدخول بحسابك في ChatGPT من المتصفح، ثم ارجع إلى هنا.</string>
-    <string name="onboarding_agent_sign_in_agy">سجّل الدخول بحسابك في Google. سيُفتح المتصفح؛ سجّل الدخول هناك وسيأخذ Elu الرمز تلقائيًا.</string>
-    <string name="onboarding_agent_sign_in_grok">سجّل الدخول بحسابك في Grok. سيُفتح المتصفح؛ أكّد الرمز هناك وسيعود Elu تلقائيًا.</string>
-    <string name="onboarding_agent_download_claude">يتم تنزيل نحو 235 ميغابايت مرة واحدة (نظام Linux في Elu وClaude Code من Anthropic).</string>
-    <string name="onboarding_agent_download_opencode">يتم تنزيل نحو 230 ميغابايت مرة واحدة (نظام Linux في Elu وNode.js وOpenCode). لا حاجة إلى حساب.</string>
-    <string name="onboarding_agent_download_codex">يتم تنزيل نحو 150 ميغابايت مرة واحدة (نظام Linux في Elu وNode.js وCodex من OpenAI).</string>
-    <string name="onboarding_agent_download_agy">يتم تنزيل نحو 200 ميغابايت مرة واحدة (نظام Linux في Elu وAntigravity CLI من Google).</string>
-    <string name="onboarding_agent_download_grok">يتم تنزيل نحو 170 ميغابايت مرة واحدة (نظام Linux في Elu وGrok Build من xAI).</string>
+    <string name="onboarding_agent_sign_in_agy">سجّل الدخول بحسابك في Google. سيُفتح المتصفح؛ سجّل الدخول هناك وسيأخذ Kiki الرمز تلقائيًا.</string>
+    <string name="onboarding_agent_sign_in_grok">سجّل الدخول بحسابك في Grok. سيُفتح المتصفح؛ أكّد الرمز هناك وسيعود Kiki تلقائيًا.</string>
+    <string name="onboarding_agent_download_claude">يتم تنزيل نحو 235 ميغابايت مرة واحدة (نظام Linux في Kiki وClaude Code من Anthropic).</string>
+    <string name="onboarding_agent_download_opencode">يتم تنزيل نحو 230 ميغابايت مرة واحدة (نظام Linux في Kiki وNode.js وOpenCode). لا حاجة إلى حساب.</string>
+    <string name="onboarding_agent_download_codex">يتم تنزيل نحو 150 ميغابايت مرة واحدة (نظام Linux في Kiki وNode.js وCodex من OpenAI).</string>
+    <string name="onboarding_agent_download_agy">يتم تنزيل نحو 200 ميغابايت مرة واحدة (نظام Linux في Kiki وAntigravity CLI من Google).</string>
+    <string name="onboarding_agent_download_grok">يتم تنزيل نحو 170 ميغابايت مرة واحدة (نظام Linux في Kiki وGrok Build من xAI).</string>
     <string name="onboarding_sign_in_claude">تسجيل الدخول باستخدام Claude</string>
     <string name="onboarding_sign_in_chatgpt">تسجيل الدخول باستخدام ChatGPT</string>
     <string name="onboarding_sign_in_google">تسجيل الدخول باستخدام Google</string>
     <string name="onboarding_sign_in_grok">تسجيل الدخول باستخدام Grok</string>
     <string name="onboarding_install_agent">تثبيت %1$s</string>
     <string name="onboarding_agents_wifi">استخدم شبكة Wi-Fi إن أمكن. يمكنك مغادرة هذه الشاشة أثناء التثبيت.</string>
-    <string name="onboarding_stuck_sign_in_q">لم يعُد Elu بعد تسجيل الدخول؟</string>
-    <string name="onboarding_stuck_sign_in_a">بالنسبة إلى Claude: انقر على «Copy Code» في صفحة Claude، ثم ارجع إلى Elu، وسيأخذ الرمز من الحافظة تلقائيًا.</string>
+    <string name="onboarding_stuck_sign_in_q">لم يعُد Kiki بعد تسجيل الدخول؟</string>
+    <string name="onboarding_stuck_sign_in_a">بالنسبة إلى Claude: انقر على «Copy Code» في صفحة Claude، ثم ارجع إلى Kiki، وسيأخذ الرمز من الحافظة تلقائيًا.</string>
     <string name="onboarding_stuck_install_q">فشل التثبيت؟</string>
     <string name="onboarding_stuck_install_a">تحقق من اتصالك وانقر على «تثبيت» مرة أخرى؛ سيُستأنف التثبيت من حيث توقف.</string>
 
     <!-- Guide, step: let Buddy run in the background (Android's battery optimization). -->
-    <string name="onboarding_background_title">إبقاء Elu قيد التشغيل</string>
-    <string name="onboarding_background_done">يمكن لـ Elu العمل في الخلفية.</string>
-    <string name="onboarding_background_text">حتى لا يوقف هاتفك Elu لتوفير طاقة البطارية أثناء عمل الوكيل.</string>
+    <string name="onboarding_background_title">إبقاء Kiki قيد التشغيل</string>
+    <string name="onboarding_background_done">يمكن لـ Kiki العمل في الخلفية.</string>
+    <string name="onboarding_background_text">حتى لا يوقف هاتفك Kiki لتوفير طاقة البطارية أثناء عمل الوكيل.</string>
     <string name="onboarding_allow">السماح</string>
     <string name="onboarding_skip_for_now">التخطي الآن</string>
 
     <!-- Guide, step: how much the agent asks before acting. -->
     <string name="onboarding_safety_title">متى يجب أن يستأذنك؟</string>
-    <string name="onboarding_safety_text">تطبيقات المراسلة والتواصل الاجتماعي والتسوق والدفع والخدمات المصرفية تتطلب موافقتك دائمًا قبل أن يرسل Elu أو ينشر أو يشتري أو يحذف. وبالنسبة إلى تطبيقاتك الأخرى:</string>
+    <string name="onboarding_safety_text">تطبيقات المراسلة والتواصل الاجتماعي والتسوق والدفع والخدمات المصرفية تتطلب موافقتك دائمًا قبل أن يرسل Kiki أو ينشر أو يشتري أو يحذف. وبالنسبة إلى تطبيقاتك الأخرى:</string>
     <string name="onboarding_safety_ask_title">اسألني أولًا</string>
     <string name="onboarding_safety_ask_text">يسألك الوكيل قبل أي إجراء محفوف بالمخاطر، مثل تغيير أحد الإعدادات. أكثر أمانًا، لكن مع نوافذ منبثقة أكثر.</string>
     <string name="onboarding_safety_auto_title">يعمل بمفرده</string>
     <string name="onboarding_safety_auto_text">بلا نوافذ منبثقة: ينفّذ الوكيل ما طلبته فحسب، مثل تشغيل كاميرا أو مصباح.</string>
-    <string name="onboarding_safety_note">يمكنك تغيير ذلك لكل تطبيق في أي وقت: الإعدادات ← الأمان والموافقات ← أذونات التطبيقات. اضبط تطبيقًا على «موثوق» ليعمل فيه الوكيل دون نوافذ منبثقة، أو على «صارم» ليسألك Elu بنفسه.</string>
+    <string name="onboarding_safety_note">يمكنك تغيير ذلك لكل تطبيق في أي وقت: الإعدادات ← الأمان والموافقات ← أذونات التطبيقات. اضبط تطبيقًا على «موثوق» ليعمل فيه الوكيل دون نوافذ منبثقة، أو على «صارم» ليسألك Kiki بنفسه.</string>
 
     <!-- Guide, last step: try a first task. -->
     <string name="onboarding_try_title">كل شيء جاهز</string>
-    <string name="onboarding_try_text">جرّب مهمة أولى. سيفتح Elu الإعدادات ويقرأ ما فيها نيابةً عنك.</string>
+    <string name="onboarding_try_text">جرّب مهمة أولى. سيفتح Kiki الإعدادات ويقرأ ما فيها نيابةً عنك.</string>
     <string name="onboarding_try_prompt">افتح الإعدادات وأخبرني بإصدار Android لديّ</string>
     <string name="onboarding_try_prompt_quoted">«%1$s»</string>
     <string name="onboarding_try_tip">نصيحة: تطفو الفقاعة فوق التطبيقات الأخرى. اسحبها إلى ✕ لإخفائها.</string>
@@ -126,7 +126,7 @@
     <string name="main_status_setup">الإعداد %1$d/%2$d</string>
     <string name="main_setup_title">أكمل الإعداد لتشغيل المحادثات</string>
     <string name="main_setup_next">التالي: %1$s</string>
-    <string name="main_setup_next_accessibility">التالي: افتح خدمة سهولة الاستخدام في Elu</string>
+    <string name="main_setup_next_accessibility">التالي: افتح خدمة سهولة الاستخدام في Kiki</string>
     <string name="main_section_working">قيد العمل</string>
     <string name="main_section_recent">الأخيرة</string>
     <string name="main_empty_title">لا توجد محادثات بعد</string>
@@ -168,27 +168,27 @@
 
     <!-- Notification shown after the bubble is dragged away to hide it. -->
     <string name="notice_channel_name">الفقاعة المخفية</string>
-    <string name="notice_hidden_title">تم إخفاء Elu</string>
+    <string name="notice_hidden_title">تم إخفاء Kiki</string>
     <string name="notice_hidden_text">انقر لإظهار الفقاعة مرة أخرى.</string>
     <string name="notice_open_chats">فتح المحادثات</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">تحديثات Elu</string>
-    <string name="update_available_title">يتوفّر Elu %1$s</string>
+    <string name="update_channel_name">تحديثات Kiki</string>
+    <string name="update_available_title">يتوفّر Kiki %1$s</string>
     <string name="update_notification_text">لديك الإصدار %1$s. انقر للاطّلاع على الجديد والتحديث؛ ستبقى محادثاتك كما هي.</string>
     <string name="update_action">تحديث</string>
     <string name="update_mute">إيقاف الإشعارات</string>
     <string name="update_muted">لن تصلك إشعارات التحديث بعد الآن. يمكنك إعادة تفعيلها من الإعدادات.</string>
     <string name="update_checking">جارٍ البحث عن تحديثات…</string>
     <string name="update_check_failed">تعذّر الاتصال بـ GitHub. حاول مرة أخرى لاحقًا.</string>
-    <string name="update_up_to_date">لديك أحدث إصدار من Elu: %1$s.</string>
+    <string name="update_up_to_date">لديك أحدث إصدار من Kiki: %1$s.</string>
     <string name="update_sheet_text">لديك الإصدار %1$s. يحتفظ التحديث بمحادثاتك وإعداداتك وحالة تسجيل الدخول.</string>
     <string name="update_later">لاحقًا</string>
     <string name="update_downloading">جارٍ التنزيل…</string>
-    <string name="update_needs_permission">اسمح لـ Elu بتثبيت التطبيقات، ثم انقر على «تحديث» مرة أخرى.</string>
+    <string name="update_needs_permission">اسمح لـ Kiki بتثبيت التطبيقات، ثم انقر على «تحديث» مرة أخرى.</string>
     <string name="update_error_no_apk">لا يتضمن هذا الإصدار ملف elu.apk بعد.</string>
     <string name="update_error_download">تعذّر التنزيل (%1$s).</string>
-    <string name="update_error_not_newer">الملف الذي تم تنزيله ليس إصدارًا أحدث من Elu، لذا لم يُفتح.</string>
+    <string name="update_error_not_newer">الملف الذي تم تنزيله ليس إصدارًا أحدث من Kiki، لذا لم يُفتح.</string>
     <string name="update_failed_manual">%1$s يمكنك أيضًا تنزيله من %2$s (الملف elu.apk)، أو باستخدام Obtainium للحصول على تحديثات تلقائية (راجع %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
@@ -208,7 +208,7 @@
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
 
     <!-- Floating bubble, read by TalkBack. -->
-    <string name="bubble_face_description">فقاعة Elu. انقر للفتح، واضغط مطولًا لعرض الإجراءات</string>
+    <string name="bubble_face_description">فقاعة Kiki. انقر للفتح، واضغط مطولًا لعرض الإجراءات</string>
     <string name="bubble_show_actions">عرض الإجراءات</string>
 
     <!-- Status pill beside the bubble: at most two lines, about 250dp wide. -->
@@ -253,10 +253,10 @@
     <string name="bubble_tip_stop_voice">نصيحة: اضغط مطولًا على الفقاعة لإيقاف الصوت</string>
     <string name="bubble_tip_hold_menu">نصيحة: اضغط مطولًا على الفقاعة للإيقاف المؤقت أو الإيقاف أو إضافة توجيه</string>
     <string name="bubble_stopping">جارٍ الإيقاف…</string>
-    <string name="bubble_nothing_running">لا شيء قيد التشغيل في محادثات Elu.</string>
+    <string name="bubble_nothing_running">لا شيء قيد التشغيل في محادثات Kiki.</string>
     <string name="bubble_nothing_running_chat">لا شيء قيد التشغيل في هذه المحادثة.</string>
-    <string name="bubble_allow_mic_tap_mic">اسمح باستخدام الميكروفون في Elu، ثم انقر على الميكروفون مرة أخرى.</string>
-    <string name="bubble_allow_mic_tap_bubble">اسمح باستخدام الميكروفون في Elu، ثم انقر على الفقاعة مرة أخرى.</string>
+    <string name="bubble_allow_mic_tap_mic">اسمح باستخدام الميكروفون في Kiki، ثم انقر على الميكروفون مرة أخرى.</string>
+    <string name="bubble_allow_mic_tap_bubble">اسمح باستخدام الميكروفون في Kiki، ثم انقر على الفقاعة مرة أخرى.</string>
     <string name="bubble_note_added">حسنًا: سيأخذ %1$s ذلك في الاعتبار</string>
     <string name="bubble_copied">تم النسخ</string>
 
@@ -315,7 +315,7 @@
     <string name="card_label_from">%1$s · من %2$s</string>
     <string name="outside_terminal">طرفية هذا الهاتف</string>
     <string name="outside_computer">حاسوب</string>
-    <string name="monitor_outside">خارج Elu</string>
+    <string name="monitor_outside">خارج Kiki</string>
     <string name="monitor_outside_hidden">على شاشته المخفية · آخر خطوة %1$s</string>
     <string name="monitor_outside_screen">على شاشتك · آخر خطوة %1$s</string>
     <string name="monitor_outside_bring">انقلها إلى شاشتي</string>
@@ -337,13 +337,13 @@
     <string name="card_note_skipped">تم تخطي السؤال</string>
 
     <!-- Notification while an agent operates the phone; on Android 16 also a chip in the status bar. -->
-    <string name="control_channel_name">يستخدم Elu هاتفك</string>
+    <string name="control_channel_name">يستخدم Kiki هاتفك</string>
     <string name="control_channel_description">يظهر في شريط الحالة أثناء تحكّم أحد الوكلاء في الهاتف.</string>
-    <string name="control_title">يستخدم Elu هاتفك</string>
+    <string name="control_title">يستخدم Kiki هاتفك</string>
     <string name="control_text">لا تلمس الشاشة حتى ينتهي، أو انقر على «إيقاف» لتتولى التحكم.</string>
     <string name="control_stop">إيقاف</string>
-    <string name="work_title">Elu يعمل في الخلفية</string>
-    <string name="pause_call_ended_title">انتهت المكالمة · Elu متوقف مؤقتًا</string>
+    <string name="work_title">Kiki يعمل في الخلفية</string>
+    <string name="pause_call_ended_title">انتهت المكالمة · Kiki متوقف مؤقتًا</string>
     <string name="pause_call_ended_text">اضغط لاستئناف المهمة</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -356,7 +356,7 @@
 
     <!-- Chat screen: Linux tools, the chip beside the model chip (also in the bubble's panel and the New chat sheets) -->
     <string name="chat_linux_tools">أدوات Linux</string>
-    <string name="chat_linux_tools_info">الأوامر والملفات وإنشاء التطبيقات في نظام Linux في Elu</string>
+    <string name="chat_linux_tools_info">الأوامر والملفات وإنشاء التطبيقات في نظام Linux في Kiki</string>
     <string name="chat_linux_tools_title">هل تريد تفعيل أدوات Linux؟</string>
     <string name="chat_linux_tools_what">سيتمكن الوكيل حينها من تنفيذ الأوامر وتثبيت الحزم وتعديل الملفات في &#x200E;~/.buddy/work، وبالتالي إنشاء التطبيقات.</string>
     <string name="chat_linux_tools_when">في هذه المحادثة فقط، بدءًا من رسالتك التالية.</string>
@@ -372,7 +372,7 @@
     <string name="chat_approvals_info">كيف تسألك هذه المحادثة قبل أن يتصرف وكيلها. يبقى الاختيار إلى أن تغيّره؛ المحادثات الجديدة تبدأ على «اسأل».</string>
     <string name="chat_approvals_ask">اسأل</string>
     <string name="chat_approvals_ask_info">كل تطبيق يتبع ما هو محدَّد له في «%1$s».</string>
-    <string name="chat_approvals_strict_info">حتى في التطبيقات المضبوطة على «%1$s»، يسأل Elu قبل الإرسال أو النشر أو الشراء أو الحذف.</string>
+    <string name="chat_approvals_strict_info">حتى في التطبيقات المضبوطة على «%1$s»، يسأل Kiki قبل الإرسال أو النشر أو الشراء أو الحذف.</string>
     <string name="chat_approvals_apps_set">حيث تصرّف الوكيل، مع إعداد كل تطبيق في «%1$s». التغيير هنا يسري على كل الدردشات.</string>
     <string name="chat_approvals_routine">الروتيني مسموح</string>
     <string name="chat_approvals_routine_info">الخطوات الروتينية تمضي في كل تطبيق دون بطاقة: إرسال رسالة، أو خطوة كان المراجع سيسأل عنها. تُدوَّن كل واحدة في المحادثة. الدفع والشراء والحذف والتثبيت وكلمات المرور وإعدادات الأمان ما زالت تسألك، وكذلك كل شيء في تطبيقات البنوك والدفع والإعدادات ومتاجر التطبيقات.</string>
@@ -389,7 +389,7 @@
     <string name="schedule_title">الجدولة</string>
     <string name="schedule_set">ضبط جدولة</string>
     <string name="schedule_set_info">أرسل رسالة إلى هذه المحادثة تلقائيًا في أوقات محددة، مثلًا كل يوم الساعة 14:00.</string>
-    <string name="schedule_info">في الوقت المحدد يرسل Elu هذه الرسالة إلى المحادثة كأنك كتبتها، بوكيل هذه المحادثة وخياراتها. بطاقات الموافقة ما زالت تنتظرك. إذا احتاج إلى الشاشة والهاتف مقفل، يطلب منك فتح القفل.</string>
+    <string name="schedule_info">في الوقت المحدد يرسل Kiki هذه الرسالة إلى المحادثة كأنك كتبتها، بوكيل هذه المحادثة وخياراتها. بطاقات الموافقة ما زالت تنتظرك. إذا احتاج إلى الشاشة والهاتف مقفل، يطلب منك فتح القفل.</string>
     <string name="schedule_time">الوقت</string>
     <string name="schedule_add_time">إضافة وقت</string>
     <string name="schedule_remove_time">إزالة %1$s</string>
@@ -401,7 +401,7 @@
     <string name="schedule_message_hint">ما الذي يُرسل، مثلًا: افتح التطبيق وسجّل حضور اليوم</string>
     <string name="schedule_wake">إيقاظ الهاتف لهذه المهمة</string>
     <string name="schedule_wake_info">عندما يحتاج إلى الشاشة تُضاء الشاشة (وتُفتح شاشة القفل التي بلا رمز PIN أو نمط أو بصمة). أثناء التشغيل يمكن لأي شخص قريب رؤية الشاشة.</string>
-    <string name="schedule_inexact">المنبّهات الدقيقة متوقفة لـ Elu، لذا قد يبدأ متأخرًا بضع دقائق.</string>
+    <string name="schedule_inexact">المنبّهات الدقيقة متوقفة لـ Kiki، لذا قد يبدأ متأخرًا بضع دقائق.</string>
     <string name="schedule_allow_exact">السماح بالمنبّهات الدقيقة</string>
     <string name="schedule_save">حفظ</string>
     <string name="schedule_remove">إزالة</string>
@@ -417,7 +417,7 @@
     <string name="schedule_skipped_title">تم تخطي مهمة مجدولة: %1$s</string>
     <string name="schedule_stopped_title">تم إيقاف مهمة مجدولة: %1$s</string>
     <string name="schedule_skip_running">كانت هذه المحادثة ما زالت تعمل على مهمتها السابقة.</string>
-    <string name="schedule_skip_busy">كان Elu مشغولًا لمدة ساعة (مهمة أخرى أو إيقاف مؤقت أو لا إنترنت).</string>
+    <string name="schedule_skip_busy">كان Kiki مشغولًا لمدة ساعة (مهمة أخرى أو إيقاف مؤقت أو لا إنترنت).</string>
     <string name="schedule_skip_screen">بقي الهاتف مقفلًا لمدة ساعة.</string>
     <string name="schedule_marker">مجدولة</string>
 
@@ -458,7 +458,7 @@
     <string name="live_ended">انتهى الصوت المباشر.</string>
     <string name="live_ended_why">انتهى الصوت المباشر: %1$s</string>
     <string name="live_ended_screen_off">انطفأت الشاشة</string>
-    <string name="live_ended_paused">تم إيقاف Elu مؤقتًا</string>
+    <string name="live_ended_paused">تم إيقاف Kiki مؤقتًا</string>
     <string name="live_ended_idle">لم يُقل شيء لمدة 5 دقائق</string>
     <string name="live_notification_title">صوت مباشر مع %1$s</string>
     <string name="live_mic_busy">الصوت المباشر يستخدم الميكروفون. أنهِه أولًا.</string>
@@ -522,7 +522,7 @@
     <string name="chat_edited">معدّلة</string>
     <string name="setup_voice_pause">التوقف عن الاستماع بعد توقف لمدة</string>
     <string name="setup_voice_auto">تلقائي</string>
-    <string name="setup_voice_pause_info">يتوقف Elu ويرسل عندما لا تتغير الكلمات التي سمعها طوال تلك المدة، حتى مع وجود موسيقى أو ضجيج حولك. تلقائي: محرّك الصوت يقرر، وهو ينتظر الهدوء.</string>
+    <string name="setup_voice_pause_info">يتوقف Kiki ويرسل عندما لا تتغير الكلمات التي سمعها طوال تلك المدة، حتى مع وجود موسيقى أو ضجيج حولك. تلقائي: محرّك الصوت يقرر، وهو ينتظر الهدوء.</string>
     <string name="setup_voice_max">أطول تسجيل</string>
     <string name="setup_voice_no_limit">بلا حد</string>
     <string name="chat_copy_whole_reply">نسخ الرد كاملًا</string>
@@ -540,23 +540,23 @@
     <string name="hub_continuing">جارٍ متابعة جلسة سابقة من %1$s. إذا كانت لا تزال مفتوحة في طرفية، فأغلقها هناك أولًا.</string>
     <string name="hub_still_working_attachments">لا تزال هذه المحادثة قيد العمل. أرسل المرفقات عند انتهائها.</string>
     <string name="hub_service_off">الخدمة %1$s متوقفة (الإعدادات ← الوكلاء والنماذج). شغّلها أو اختر نموذجًا آخر لهذه المحادثة.</string>
-    <string name="hub_accessibility_dead">خدمة إمكانية الوصول في Elu لا تعمل رغم أنها مفعّلة: أوقف Android تطبيق Elu ولم يُعد تشغيل الخدمة، فلا يستطيع الوكلاء الوصول إلى الهاتف. أوقف Elu ثم شغّله في إعدادات Android ← إمكانية الوصول. ولكي لا يتكرر ذلك: اسمح لـ Elu بالتشغيل التلقائي في إعدادات التطبيقات إن كان هاتفك يتيح ذلك، وامنح الميكروفون «أثناء استخدام التطبيق» لا «هذه المرة فقط».</string>
-    <string name="hub_accessibility_off">خدمة إمكانية الوصول في Elu متوقفة، فلا يستطيع الوكلاء الوصول إلى الهاتف. شغّل Elu في إعدادات Android ← إمكانية الوصول.</string>
-    <string name="voice_mic_while_using">اختر «أثناء استخدام التطبيق»: مع «هذه المرة فقط» يوقف Android تطبيق Elu بعد دقيقة من مغادرتك له، حتى في منتصف مهمة.</string>
+    <string name="hub_accessibility_dead">خدمة إمكانية الوصول في Kiki لا تعمل رغم أنها مفعّلة: أوقف Android تطبيق Kiki ولم يُعد تشغيل الخدمة، فلا يستطيع الوكلاء الوصول إلى الهاتف. أوقف Kiki ثم شغّله في إعدادات Android ← إمكانية الوصول. ولكي لا يتكرر ذلك: اسمح لـ Kiki بالتشغيل التلقائي في إعدادات التطبيقات إن كان هاتفك يتيح ذلك، وامنح الميكروفون «أثناء استخدام التطبيق» لا «هذه المرة فقط».</string>
+    <string name="hub_accessibility_off">خدمة إمكانية الوصول في Kiki متوقفة، فلا يستطيع الوكلاء الوصول إلى الهاتف. شغّل Kiki في إعدادات Android ← إمكانية الوصول.</string>
+    <string name="voice_mic_while_using">اختر «أثناء استخدام التطبيق»: مع «هذه المرة فقط» يوقف Android تطبيق Kiki بعد دقيقة من مغادرتك له، حتى في منتصف مهمة.</string>
     <string name="hub_thinking">جارٍ التفكير…</string>
     <string name="hub_still_waiting">لم يردّ النموذج بعد…</string>
     <string name="hub_still_reading_local">ما زال يقرأ… قد يستغرق نموذج على حاسوبك بضع دقائق، خاصة للإجابة الأولى.</string>
     <string name="hub_no_answer">لم يردّ النموذج. قد يكون مشغولًا: حاول مرة أخرى، أو اختر نموذجًا آخر من أعلى المحادثة.</string>
-    <string name="hub_helper_gone">انقطع هذا التشغيل: توقّف المساعد الذي يشغّل الوكيل في لينكس Elu. أرسل رسالتك مرة أخرى.</string>
+    <string name="hub_helper_gone">انقطع هذا التشغيل: توقّف المساعد الذي يشغّل الوكيل في لينكس Kiki. أرسل رسالتك مرة أخرى.</string>
     <string name="hub_helper_killed">أنهى Android عمليات الوكيل. بعض الهواتف توقف عمليات التطبيق في الخلفية عندما تكثر، مثلاً مع عدة وكلاء فرعيين. لتركها تعمل: الإعدادات ← النظام ← خيارات المطوّرين ← إيقاف قيود العمليات الفرعية.</string>
     <string name="hub_model_set">النموذج: %1$s</string>
     <string name="hub_effort_set">مستوى الجهد: %1$s</string>
     <string name="hub_effort_default">مستوى الجهد: الافتراضي</string>
     <string name="hub_stopping">جارٍ الإيقاف…</string>
     <string name="hub_stopped">تم الإيقاف.</string>
-    <string name="hub_interrupted">أغلق Android تطبيق Elu بينما كان الوكيل يعمل، فتوقف.</string>
+    <string name="hub_interrupted">أغلق Android تطبيق Kiki بينما كان الوكيل يعمل، فتوقف.</string>
     <string name="hub_resume_message">تابع من حيث توقفت</string>
-    <string name="chat_interrupted">أغلق Android تطبيق Elu بينما كان %1$s يعمل على هذا. «متابعة» يتحقق مما تم ويكمل من هناك.</string>
+    <string name="chat_interrupted">أغلق Android تطبيق Kiki بينما كان %1$s يعمل على هذا. «متابعة» يتحقق مما تم ويكمل من هناك.</string>
     <string name="chat_interrupted_continue">متابعة</string>
     <string name="chat_interrupted_dismiss">تجاهل</string>
     <string name="hub_agent_stopped">توقف %1$s.</string>
@@ -650,8 +650,8 @@
     <string name="hub_tool_asking">يسأل: %1$s</string>
     <string name="hub_tool_point_out">يشير إلى: %1$s</string>
     <string name="hub_tool_point_out_any">يشير إلى شيء على الشاشة</string>
-    <string name="hub_tool_update_download">جارٍ تنزيل تحديث Elu</string>
-    <string name="hub_tool_update_check">جارٍ البحث عن تحديث لـ Elu</string>
+    <string name="hub_tool_update_download">جارٍ تنزيل تحديث Kiki</string>
+    <string name="hub_tool_update_check">جارٍ البحث عن تحديث لـ Kiki</string>
     <string name="hub_tool_web_search">جارٍ البحث في الويب: %1$s</string>
     <string name="hub_tool_web_fetch">جارٍ قراءة %1$s</string>
     <string name="hub_tool_command">جارٍ تنفيذ: %1$s</string>
@@ -663,7 +663,7 @@
 
     <!-- Transcript of an earlier agent session that isn't a Buddy chat (read-only) -->
     <string name="transcript_loading">جارٍ التحميل…</string>
-    <string name="transcript_continue">المتابعة في Elu</string>
+    <string name="transcript_continue">المتابعة في Kiki</string>
     <string name="transcript_empty">لا توجد رسائل قابلة للقراءة في هذه الجلسة.</string>
     <plurals name="transcript_last_messages">
         <item quantity="zero">آخر %1$d رسالة · للقراءة فقط</item>
@@ -678,11 +678,11 @@
     <string name="ui_no_app_for_link">لا يوجد تطبيق يمكنه فتح هذا الرابط</string>
 
     <!-- Accessibility disclosure, shown before Android's accessibility settings open (required by Google Play) -->
-    <string name="ui_a11y_title">كيف يستخدم Elu خدمة سهولة الاستخدام</string>
-    <string name="ui_a11y_what">يستخدم Elu خدمة سهولة الاستخدام في Android لتنفيذ ما تطلبه في التطبيقات الأخرى: فهو يقرأ ما على الشاشة وينقر ويكتب ويمرّر نيابةً عنك. كما يعرض الفقاعة العائمة.</string>
+    <string name="ui_a11y_title">كيف يستخدم Kiki خدمة سهولة الاستخدام</string>
+    <string name="ui_a11y_what">يستخدم Kiki خدمة سهولة الاستخدام في Android لتنفيذ ما تطلبه في التطبيقات الأخرى: فهو يقرأ ما على الشاشة وينقر ويكتب ويمرّر نيابةً عنك. كما يعرض الفقاعة العائمة.</string>
     <string name="ui_a11y_data">أثناء تنفيذ مهمة، يُرسَل محتوى الشاشة، الذي قد يتضمن معلومات شخصية مثل الرسائل أو الأسماء أو العناوين، إلى خدمة الذكاء الاصطناعي الخاصة بالوكيل الذي تختاره (Anthropic لـ Claude Code، أو OpenAI لـ Codex، أو Google لـ Antigravity، أو xAI لـ Grok، أو GitHub لـ Copilot، أو مزوّد النموذج الذي تستخدمه في OpenCode أو Pi)، وذلك لتنفيذ طلبك فقط.</string>
-    <string name="ui_a11y_no_servers">ليس لدى Elu خوادم خاصة به. ولا يجمع هذه البيانات أو يبيعها أو يشاركها، ولا يستخدمها للإعلانات.</string>
-    <string name="ui_a11y_asks">قبل أي إجراء يتضمن الإرسال أو النشر أو الشراء أو الحذف، يطلب Elu موافقتك. ويمكنك إيقاف الخدمة في أي وقت من إعدادات سهولة الاستخدام في Android.</string>
+    <string name="ui_a11y_no_servers">ليس لدى Kiki خوادم خاصة به. ولا يجمع هذه البيانات أو يبيعها أو يشاركها، ولا يستخدمها للإعلانات.</string>
+    <string name="ui_a11y_asks">قبل أي إجراء يتضمن الإرسال أو النشر أو الشراء أو الحذف، يطلب Kiki موافقتك. ويمكنك إيقاف الخدمة في أي وقت من إعدادات سهولة الاستخدام في Android.</string>
     <string name="ui_privacy_policy">سياسة الخصوصية</string>
     <string name="ui_no_thanks">لا، شكرًا</string>
     <string name="ui_agree_continue">الموافقة والمتابعة</string>
@@ -693,7 +693,7 @@
     <string name="ui_nav_settings">الإعدادات</string>
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
-    <string name="service_pause_expired">استمر الإيقاف المؤقت 5 دقائق، لذا أوقف Elu المهمة.</string>
+    <string name="service_pause_expired">استمر الإيقاف المؤقت 5 دقائق، لذا أوقف Kiki المهمة.</string>
     <string name="service_stopped_toast">تم الإيقاف. أصبح هاتفك تحت تصرفك مجددًا.</string>
     <string name="service_paused_note">متوقف مؤقتًا: الهاتف تحت تصرفك حتى تستأنف</string>
     <string name="service_paused_toast">تم الإيقاف المؤقت. استخدم هاتفك، ثم اضغط على «متوقف مؤقتًا» بجانب الفقاعة للاستئناف.</string>
@@ -702,7 +702,7 @@
     <string name="service_autopaused_call">توقف مؤقتًا بسبب مكالمة. اضغط على «متوقف مؤقتًا» بجانب الفقاعة للاستئناف.</string>
 
     <!-- Voice input and output -->
-    <string name="voice_mic_needed">يحتاج Elu إلى الميكروفون. افتح تطبيق Elu وانقر على 🎙 مرة واحدة للسماح بذلك.</string>
+    <string name="voice_mic_needed">يحتاج Kiki إلى الميكروفون. افتح تطبيق Kiki وانقر على 🎙 مرة واحدة للسماح بذلك.</string>
     <string name="voice_no_recognizer">لا تتوفر خدمة للتعرّف على الكلام على هذا الهاتف.</string>
     <string name="voice_starting">جارٍ البدء…</string>
     <string name="voice_finishing">جارٍ الإنهاء…</string>
@@ -720,16 +720,16 @@
 
     <!-- Sign-in screen: the agent isn't installed yet. -->
     <string name="signin_install">تثبيت %1$s</string>
-    <string name="signin_install_sub_claude">يشغّل Claude Code داخل Elu باستخدام اشتراكك في Claude.</string>
-    <string name="signin_install_sub_opencode">يشغّل OpenCode داخل Elu. تعمل نماذجه المجانية فورًا دون الحاجة إلى حساب، ويمكنك ربط مزوّديك (Anthropic وOpenAI وGitHub Copilot…) في أي وقت.</string>
-    <string name="signin_install_sub_codex">يشغّل Codex داخل Elu باستخدام اشتراكك في ChatGPT.</string>
-    <string name="signin_install_sub_agy">يشغّل Antigravity CLI من Google داخل Elu باستخدام حسابك في Google: الخطة المجانية أو Google AI Pro أو Ultra.</string>
-    <string name="signin_install_sub_grok">يشغّل Grok Build من xAI داخل Elu باستخدام حسابك في Grok (يمكنك تسجيل الدخول باستخدام Google أو X).</string>
-    <string name="signin_install_size_claude">يتم تنزيل نحو 235 ميغابايت مرة واحدة: نظام Linux في Elu وClaude Code من Anthropic. استخدم شبكة Wi-Fi إن أمكن.</string>
-    <string name="signin_install_size_opencode">يتم تنزيل نحو 230 ميغابايت مرة واحدة: نظام Linux في Elu وNode.js وOpenCode. استخدم شبكة Wi-Fi إن أمكن.</string>
-    <string name="signin_install_size_codex">يتم تنزيل نحو 150 ميغابايت مرة واحدة: نظام Linux في Elu وNode.js وCodex من OpenAI. استخدم شبكة Wi-Fi إن أمكن.</string>
-    <string name="signin_install_size_agy">يتم تنزيل نحو 200 ميغابايت مرة واحدة: نظام Linux في Elu وAntigravity CLI من Google. استخدم شبكة Wi-Fi إن أمكن.</string>
-    <string name="signin_install_size_grok">يتم تنزيل نحو 170 ميغابايت مرة واحدة: نظام Linux في Elu وGrok Build من xAI. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="signin_install_sub_claude">يشغّل Claude Code داخل Kiki باستخدام اشتراكك في Claude.</string>
+    <string name="signin_install_sub_opencode">يشغّل OpenCode داخل Kiki. تعمل نماذجه المجانية فورًا دون الحاجة إلى حساب، ويمكنك ربط مزوّديك (Anthropic وOpenAI وGitHub Copilot…) في أي وقت.</string>
+    <string name="signin_install_sub_codex">يشغّل Codex داخل Kiki باستخدام اشتراكك في ChatGPT.</string>
+    <string name="signin_install_sub_agy">يشغّل Antigravity CLI من Google داخل Kiki باستخدام حسابك في Google: الخطة المجانية أو Google AI Pro أو Ultra.</string>
+    <string name="signin_install_sub_grok">يشغّل Grok Build من xAI داخل Kiki باستخدام حسابك في Grok (يمكنك تسجيل الدخول باستخدام Google أو X).</string>
+    <string name="signin_install_size_claude">يتم تنزيل نحو 235 ميغابايت مرة واحدة: نظام Linux في Kiki وClaude Code من Anthropic. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="signin_install_size_opencode">يتم تنزيل نحو 230 ميغابايت مرة واحدة: نظام Linux في Kiki وNode.js وOpenCode. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="signin_install_size_codex">يتم تنزيل نحو 150 ميغابايت مرة واحدة: نظام Linux في Kiki وNode.js وCodex من OpenAI. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="signin_install_size_agy">يتم تنزيل نحو 200 ميغابايت مرة واحدة: نظام Linux في Kiki وAntigravity CLI من Google. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="signin_install_size_grok">يتم تنزيل نحو 170 ميغابايت مرة واحدة: نظام Linux في Kiki وGrok Build من xAI. استخدم شبكة Wi-Fi إن أمكن.</string>
 
     <!-- Sign-in screen: install or update in progress (screen titles). -->
     <string name="signin_installing">جارٍ التثبيت</string>
@@ -741,10 +741,10 @@
     <string name="signin_title_chatgpt">تسجيل الدخول إلى ChatGPT</string>
     <string name="signin_title_google">تسجيل الدخول إلى Google</string>
     <string name="signin_title_grok">تسجيل الدخول إلى Grok</string>
-    <string name="signin_sub_claude">استخدم حسابك في Claude (خطة Pro أو Max). سيُفتح المتصفح؛ وافِق هناك وسيعود Elu تلقائيًا.</string>
-    <string name="signin_sub_chatgpt">استخدم حسابك في ChatGPT (خطة Plus أو Pro أو Business). سيُفتح المتصفح؛ وافِق هناك وسيعود Elu تلقائيًا.</string>
-    <string name="signin_sub_agy">استخدم حسابك في Google. سيُفتح المتصفح؛ سجّل الدخول هناك وسيأخذ Elu الرمز تلقائيًا. ينتظر Antigravity نحو دقيقة.</string>
-    <string name="signin_sub_grok">استخدم حسابك في Grok؛ ويمكنك أيضًا تسجيل الدخول باستخدام Google أو X. سيُفتح المتصفح مع رمز؛ أكّده هناك وسيعود Elu تلقائيًا.</string>
+    <string name="signin_sub_claude">استخدم حسابك في Claude (خطة Pro أو Max). سيُفتح المتصفح؛ وافِق هناك وسيعود Kiki تلقائيًا.</string>
+    <string name="signin_sub_chatgpt">استخدم حسابك في ChatGPT (خطة Plus أو Pro أو Business). سيُفتح المتصفح؛ وافِق هناك وسيعود Kiki تلقائيًا.</string>
+    <string name="signin_sub_agy">استخدم حسابك في Google. سيُفتح المتصفح؛ سجّل الدخول هناك وسيأخذ Kiki الرمز تلقائيًا. ينتظر Antigravity نحو دقيقة.</string>
+    <string name="signin_sub_grok">استخدم حسابك في Grok؛ ويمكنك أيضًا تسجيل الدخول باستخدام Google أو X. سيُفتح المتصفح مع رمز؛ أكّده هناك وسيعود Kiki تلقائيًا.</string>
     <string name="signin_with_claude">تسجيل الدخول باستخدام Claude</string>
     <string name="signin_with_chatgpt">تسجيل الدخول باستخدام ChatGPT</string>
     <string name="signin_with_google">تسجيل الدخول باستخدام Google</string>
@@ -761,10 +761,10 @@
     <string name="signin_sign_in">تسجيل الدخول</string>
     <string name="signin_starting">جارٍ بدء تسجيل الدخول…</string>
     <string name="signin_approve_title">وافِق في المتصفح</string>
-    <string name="signin_approve_claude">انقر على «Authorize» في صفحة Claude. سيأخذ Elu الرمز ويعود تلقائيًا.</string>
-    <string name="signin_approve_codex">سجّل الدخول واسمح لـ Codex. ثم ارجع إلى Elu، وسيُكمل العملية تلقائيًا.</string>
-    <string name="signin_approve_agy">سجّل الدخول واسمح لـ Antigravity. سيأخذ Elu الرمز الذي تعرضه الصفحة ويعود تلقائيًا. إذا استغرق الأمر أكثر من دقيقة، فابدأ تسجيل الدخول من جديد.</string>
-    <string name="signin_approve_grok">تأكّد من أن الصفحة تعرض %1$s، ثم أكّد وسجّل الدخول. سيعود Elu تلقائيًا.</string>
+    <string name="signin_approve_claude">انقر على «Authorize» في صفحة Claude. سيأخذ Kiki الرمز ويعود تلقائيًا.</string>
+    <string name="signin_approve_codex">سجّل الدخول واسمح لـ Codex. ثم ارجع إلى Kiki، وسيُكمل العملية تلقائيًا.</string>
+    <string name="signin_approve_agy">سجّل الدخول واسمح لـ Antigravity. سيأخذ Kiki الرمز الذي تعرضه الصفحة ويعود تلقائيًا. إذا استغرق الأمر أكثر من دقيقة، فابدأ تسجيل الدخول من جديد.</string>
+    <string name="signin_approve_grok">تأكّد من أن الصفحة تعرض %1$s، ثم أكّد وسجّل الدخول. سيعود Kiki تلقائيًا.</string>
     <string name="signin_open_again">فتح صفحة تسجيل الدخول مرة أخرى</string>
     <string name="signin_signing_in">جارٍ تسجيل الدخول</string>
     <string name="signin_finishing">جارٍ إكمال تسجيل الدخول…</string>
@@ -773,9 +773,9 @@
     <!-- Sign-in screen: signing in from another device. -->
     <string name="signin_remote_claude">افتح هذا الرابط على أي جهاز ووافِق. ثم انسخ الرمز الذي تعرضه الصفحة والصقه أدناه.</string>
     <string name="signin_enter_code">أدخِل هذا الرمز</string>
-    <string name="signin_remote_codex">على أي جهاز، افتح الرابط أدناه وسجّل الدخول إلى ChatGPT وأدخِل الرمز. سيُكمل Elu العملية تلقائيًا.</string>
+    <string name="signin_remote_codex">على أي جهاز، افتح الرابط أدناه وسجّل الدخول إلى ChatGPT وأدخِل الرمز. سيُكمل Kiki العملية تلقائيًا.</string>
     <string name="signin_remote_agy">افتح هذا الرابط على أي جهاز وسجّل الدخول. ثم انسخ الرمز الذي تعرضه الصفحة والصقه أدناه خلال دقيقة تقريبًا.</string>
-    <string name="signin_remote_grok">على أي جهاز، افتح الرابط أدناه وسجّل الدخول إلى Grok وأكّد الرمز. سيُكمل Elu العملية تلقائيًا.</string>
+    <string name="signin_remote_grok">على أي جهاز، افتح الرابط أدناه وسجّل الدخول إلى Grok وأكّد الرمز. سيُكمل Kiki العملية تلقائيًا.</string>
     <string name="signin_copy_code">نسخ الرمز</string>
     <string name="signin_code_copied">تم نسخ الرمز</string>
     <string name="signin_code_expiry">الرمز صالح لمدة 15 دقيقة.</string>
@@ -789,8 +789,8 @@
 
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">لصق الرمز بدلًا من ذلك</string>
-    <string name="signin_paste_help">إذا لم يعُد Elu تلقائيًا: انقر على «Copy Code» في صفحة Claude، ثم الصق الرمز هنا.</string>
-    <string name="signin_paste_help_agy">إذا لم يعُد Elu تلقائيًا: انقر على «Copy to Clipboard» في صفحة Antigravity، ثم الصق الرمز هنا.</string>
+    <string name="signin_paste_help">إذا لم يعُد Kiki تلقائيًا: انقر على «Copy Code» في صفحة Claude، ثم الصق الرمز هنا.</string>
+    <string name="signin_paste_help_agy">إذا لم يعُد Kiki تلقائيًا: انقر على «Copy to Clipboard» في صفحة Antigravity، ثم الصق الرمز هنا.</string>
     <string name="signin_code_hint">الرمز</string>
     <string name="signin_use_code">استخدام</string>
     <string name="signin_start_again">ابدأ تسجيل الدخول من جديد أولًا.</string>
@@ -801,11 +801,11 @@
     <string name="signin_done">تم</string>
     <string name="signin_sign_out">تسجيل الخروج</string>
     <string name="signin_sign_out_title">هل تريد تسجيل الخروج من %1$s؟</string>
-    <string name="signin_sign_out_text">سيتوقف %1$s في Elu عن العمل حتى تسجّل الدخول مرة أخرى.</string>
+    <string name="signin_sign_out_text">سيتوقف %1$s في Kiki عن العمل حتى تسجّل الدخول مرة أخرى.</string>
     <string name="signin_opencode_ready">أصبح OpenCode جاهزًا</string>
     <string name="signin_opencode_free">تستخدم حاليًا نماذج OpenCode المجانية. اختر نموذجًا لكل محادثة من زر النموذج، أو اربط مزوّدك الخاص.</string>
     <string name="signin_opencode_connected">المزوّدون المرتبطون: %1$s. وتظل نماذج OpenCode المجانية متاحة أيضًا.</string>
-    <string name="signin_opencode_connect_note">يؤدي ربط مزوّد إلى فتح الطرفية في Elu مع الأمر %1$s: اختر مزوّدًا واتبع خطواته. ولإزالته لاحقًا، شغّل الأمر %2$s هناك.</string>
+    <string name="signin_opencode_connect_note">يؤدي ربط مزوّد إلى فتح الطرفية في Kiki مع الأمر %1$s: اختر مزوّدًا واتبع خطواته. ولإزالته لاحقًا، شغّل الأمر %2$s هناك.</string>
     <string name="signin_connect_provider">ربط مزوّد</string>
     <string name="signin_version">الإصدار المثبَّت: %1$s %2$s.</string>
     <string name="signin_version_old_opencode">الإصدار المثبَّت: OpenCode %1$s. صدر OpenCode 2: حدِّث لمواصلة الحصول على الإصدارات الجديدة. سيتم الاحتفاظ بالمزوّدين المرتبطين.</string>
@@ -823,14 +823,14 @@
     <string name="account_tagline_agy">يستخدم حسابك في Google</string>
     <string name="account_tagline_grok">يستخدم حسابك في Grok</string>
     <string name="agent_tag_free">مجاني · محدود</string>
-    <string name="account_setting_up_linux">جارٍ إعداد نظام Linux في Elu…</string>
+    <string name="account_setting_up_linux">جارٍ إعداد نظام Linux في Kiki…</string>
     <string name="account_installing_tools">جارٍ تثبيت الأدوات…</string>
     <string name="account_downloading_claude">جارٍ تنزيل Claude Code (نحو 230 ميغابايت)…</string>
     <string name="account_downloading">جارٍ تنزيل %1$s…</string>
     <string name="account_check_failed">تعذّر التحقق من %1$s: %2$s</string>
     <string name="account_install_failed">فشل التثبيت: %1$s</string>
     <string name="account_install_no_space">لا توجد مساحة فارغة كافية على الهاتف. حرّر نحو 1 غيغابايت وحاول مرة أخرى.</string>
-    <string name="account_install_network">تعذّر على Elu الوصول إلى خادم التنزيل. تحقّق من Wi-Fi أو بيانات الجوال (أو من VPN أو DNS خاص يحجبه) وحاول مرة أخرى.</string>
+    <string name="account_install_network">تعذّر على Kiki الوصول إلى خادم التنزيل. تحقّق من Wi-Fi أو بيانات الجوال (أو من VPN أو DNS خاص يحجبه) وحاول مرة أخرى.</string>
     <string name="account_install_refused">رفض خادم التنزيل الطلب أو طلب الإبطاء. حاول مرة أخرى بعد بضع دقائق.</string>
     <string name="account_install_space_needed">المساحة الفارغة %1$s فقط. يحتاج تثبيت وكيل إلى نحو 1 غيغابايت: حرّر بعض المساحة وحاول مرة أخرى.</string>
     <string name="signin_details">التفاصيل</string>
@@ -881,65 +881,65 @@
     <string name="remote_start_failed">تعذّر البدء: %1$s</string>
     <string name="remote_keeps_stopping">تتوقف الجلسة باستمرار. أوقفها ثم شغّلها مرة أخرى، أو تحقق من تسجيل الدخول إلى Claude Code.</string>
     <string name="codex_pair_getting">جارٍ الحصول على رمز…</string>
-    <string name="codex_pair_text">أدخل هذا الرمز في ChatGPT: في Codex على الهاتف، أو في الإعدادات ← الاتصالات ← التحكم في أجهزة أخرى على الكمبيوتر. يعمل مرة واحدة حتى %1$s. يظهر Elu هناك باسم «localhost».</string>
+    <string name="codex_pair_text">أدخل هذا الرمز في ChatGPT: في Codex على الهاتف، أو في الإعدادات ← الاتصالات ← التحكم في أجهزة أخرى على الكمبيوتر. يعمل مرة واحدة حتى %1$s. يظهر Kiki هناك باسم «localhost».</string>
     <string name="codex_pair_failed">تعذّر الحصول على رمز إقران: %1$s</string>
     <string name="codex_keeps_stopping">تتوقف جلسة Codex باستمرار: %1$s</string>
     <string name="ssh_keeps_stopping">يتوقف خادم SSH باستمرار: %1$s</string>
-    <string name="ssh_key_added">تم. لفتح Linux الخاص بـ Elu من Termux، اكتب ssh buddy.</string>
-    <string name="ssh_code_expired">سبق استخدام هذا الأمر أو مرّ عليه أكثر من 10 دقائق. انسخه مرة أخرى من الإعدادات في Elu.</string>
+    <string name="ssh_key_added">تم. لفتح Linux الخاص بـ Kiki من Termux، اكتب ssh buddy.</string>
+    <string name="ssh_code_expired">سبق استخدام هذا الأمر أو مرّ عليه أكثر من 10 دقائق. انسخه مرة أخرى من الإعدادات في Kiki.</string>
 
     <!-- ===== Settings, the built-in Linux, terminal and sessions (SetupActivity, Linux, Terminal*, MonitorActivity) ===== -->
 
     <!-- Settings screen: header. -->
     <string name="setup_settings_title">الإعدادات</string>
-    <string name="setup_settings_subtitle">يشغّل Elu داخل التطبيق Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi باستخدام اشتراكك الخاص (أو نماذج OpenCode المجانية وخطة Antigravity المجانية).</string>
+    <string name="setup_settings_subtitle">يشغّل Kiki داخل التطبيق Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi باستخدام اشتراكك الخاص (أو نماذج OpenCode المجانية وخطة Antigravity المجانية).</string>
     <string name="settings_agents">الوكلاء والنماذج</string>
     <string name="settings_agents_sub">ما تستخدمه المحادثات الجديدة، وما هو مرتبط، وإضافة اشتراك أو مفتاح أو نموذج، وGitHub، وخادم التنزيل</string>
     <string name="settings_bubble">الفقاعة والمحادثة</string>
     <string name="settings_bubble_sub">إظهار الفقاعة، ما يفعله النقر عليها، حجم اللوحة</string>
     <string name="settings_voice_sub">الإدخال والإخراج الصوتي، اللغات، الصوت المباشر، قراءة الردود بصوت عالٍ</string>
     <string name="settings_safety">الأمان والموافقات</string>
-    <string name="settings_safety_sub">أذونات التطبيقات، قواعد الإشعارات، أدوات لينكس، شاشات Elu نفسها</string>
+    <string name="settings_safety_sub">أذونات التطبيقات، قواعد الإشعارات، أدوات لينكس، شاشات Kiki نفسها</string>
     <string name="settings_background">الخلفية والأتمتة</string>
     <string name="settings_background_sub">وضع الخلفية، المهام المجدولة، متصفح الخلفية</string>
     <string name="settings_tools">الأدوات والاتصالات</string>
     <string name="settings_tools_sub">خوادم MCP، المهارات، أدوات الهاتف لطرفيات أخرى، Remote Control، ‏SSH</string>
-    <string name="settings_appearance_sub">فاتح أو داكن، لون التمييز، السطح، مظهر Elu</string>
+    <string name="settings_appearance_sub">فاتح أو داكن، لون التمييز، السطح، مظهر Kiki</string>
     <string name="settings_about">النسخ الاحتياطي وحول</string>
-    <string name="settings_about_sub">النسخ الاحتياطي والنقل، التحديثات، الدليل، فحص Elu</string>
+    <string name="settings_about_sub">النسخ الاحتياطي والنقل، التحديثات، الدليل، فحص Kiki</string>
 
     <!-- Settings screen: the setup checklist card (5 steps). -->
     <string name="setup_card_title">الإعداد</string>
     <string name="setup_open_guide">فتح الدليل خطوة بخطوة</string>
-    <string name="setup_all_set">اكتمل الإعداد. أصبح Elu جاهزًا.</string>
+    <string name="setup_all_set">اكتمل الإعداد. أصبح Kiki جاهزًا.</string>
     <string name="setup_next_step">التالي: %1$s</string>
-    <string name="setup_step_a11y_title">تفعيل خدمة سهولة الاستخدام في Elu</string>
-    <string name="setup_step_a11y_body">تعرض هذه الخدمة الفقاعة، وتتيح لـ Elu قراءة الشاشة والنقر والكتابة نيابةً عنك.</string>
+    <string name="setup_step_a11y_title">تفعيل خدمة سهولة الاستخدام في Kiki</string>
+    <string name="setup_step_a11y_body">تعرض هذه الخدمة الفقاعة، وتتيح لـ Kiki قراءة الشاشة والنقر والكتابة نيابةً عنك.</string>
     <string name="setup_step_a11y_restricted">مفتاح التبديل معطّل («إعداد محظور»)؟ يحظر Android ذلك للتطبيقات المثبَّتة من ملف. انقر على «معلومات التطبيق»، ثم على ⋮ في أعلى اليسار ← «السماح بالإعدادات المحظورة»، وحاول مرة أخرى.</string>
     <string name="setup_open_settings">فتح الإعدادات</string>
     <string name="setup_app_info">معلومات التطبيق</string>
     <string name="setup_step_install_title">تثبيت %1$s</string>
-    <string name="setup_step_install_done">تم تثبيت %1$s في Elu.</string>
-    <string name="setup_step_install_claude">ينزّل Elu نظام Linux صغيرًا خاصًا به و%1$s من Anthropic (نحو 235 ميغابايت).</string>
-    <string name="setup_step_install_opencode">ينزّل Elu نظام Linux صغيرًا خاصًا به و%1$s (نحو 230 ميغابايت مع Node.js).</string>
-    <string name="setup_step_install_codex">ينزّل Elu نظام Linux صغيرًا خاصًا به و%1$s من OpenAI (نحو 150 ميغابايت).</string>
-    <string name="setup_step_install_grok">ينزّل Elu نظام Linux صغيرًا خاصًا به و%1$s من xAI (نحو 170 ميغابايت).</string>
+    <string name="setup_step_install_done">تم تثبيت %1$s في Kiki.</string>
+    <string name="setup_step_install_claude">ينزّل Kiki نظام Linux صغيرًا خاصًا به و%1$s من Anthropic (نحو 235 ميغابايت).</string>
+    <string name="setup_step_install_opencode">ينزّل Kiki نظام Linux صغيرًا خاصًا به و%1$s (نحو 230 ميغابايت مع Node.js).</string>
+    <string name="setup_step_install_codex">ينزّل Kiki نظام Linux صغيرًا خاصًا به و%1$s من OpenAI (نحو 150 ميغابايت).</string>
+    <string name="setup_step_install_grok">ينزّل Kiki نظام Linux صغيرًا خاصًا به و%1$s من xAI (نحو 170 ميغابايت).</string>
     <string name="setup_install">تثبيت</string>
     <string name="setup_step_signin_title">تسجيل الدخول</string>
     <string name="setup_step_signin_opencode_done">لا حاجة إلى تسجيل الدخول: تعمل نماذج OpenCode المجانية فورًا. يمكنك ربط مزوّديك في أي وقت.</string>
     <string name="setup_step_signin_opencode">لا حاجة إلى تسجيل الدخول لاستخدام نماذج OpenCode المجانية.</string>
     <string name="setup_step_signin_done">تم تسجيل الدخول.</string>
     <string name="setup_step_signin_done_email">تم تسجيل الدخول بحساب %1$s.</string>
-    <string name="setup_step_signin_claude">باستخدام حسابك في Claude (خطة Pro أو Max). سيُفتح المتصفح؛ وافِق هناك وسيعود Elu تلقائيًا.</string>
-    <string name="setup_step_signin_codex">باستخدام حسابك في ChatGPT. سيُفتح المتصفح؛ وافِق هناك وسيعود Elu تلقائيًا.</string>
-    <string name="setup_step_signin_grok">باستخدام حسابك في Grok. سيُفتح المتصفح؛ أكّد الرمز هناك وسيعود Elu تلقائيًا.</string>
+    <string name="setup_step_signin_claude">باستخدام حسابك في Claude (خطة Pro أو Max). سيُفتح المتصفح؛ وافِق هناك وسيعود Kiki تلقائيًا.</string>
+    <string name="setup_step_signin_codex">باستخدام حسابك في ChatGPT. سيُفتح المتصفح؛ وافِق هناك وسيعود Kiki تلقائيًا.</string>
+    <string name="setup_step_signin_grok">باستخدام حسابك في Grok. سيُفتح المتصفح؛ أكّد الرمز هناك وسيعود Kiki تلقائيًا.</string>
     <string name="setup_sign_in">تسجيل الدخول</string>
-    <string name="setup_step_background_title">السماح لـ Elu بالعمل في الخلفية</string>
+    <string name="setup_step_background_title">السماح لـ Kiki بالعمل في الخلفية</string>
     <string name="setup_step_background_done">تم السماح.</string>
-    <string name="setup_step_background_body">حتى لا يوقف هاتفك Elu لتوفير طاقة البطارية أثناء عمل الوكيل.</string>
+    <string name="setup_step_background_body">حتى لا يوقف هاتفك Kiki لتوفير طاقة البطارية أثناء عمل الوكيل.</string>
     <string name="setup_allow">السماح</string>
-    <string name="setup_step_try_title">تجربة Elu</string>
-    <string name="setup_step_try_done">لقد أجابك Elu. انقر على الفقاعة في أي وقت لطلب المزيد.</string>
+    <string name="setup_step_try_title">تجربة Kiki</string>
+    <string name="setup_step_try_done">لقد أجابك Kiki. انقر على الفقاعة في أي وقت لطلب المزيد.</string>
     <string name="setup_step_try_body">انقر على الفقاعة على حافة الشاشة واطلب شيئًا مثل «افتح Messenger»، أو ابدأ محادثة من هنا.</string>
     <string name="setup_step_try_wait">أكمل الخطوات أعلاه أولًا.</string>
     <string name="setup_step_name_a11y">تفعيل خدمة سهولة الاستخدام</string>
@@ -951,17 +951,17 @@
     <string name="setup_theme_mode">الوضع</string>
     <string name="setup_accent">لون التمييز</string>
     <string name="setup_surface">الخلفية</string>
-    <string name="setup_surface_note">«دافئ» هو اللون الأصلي لـ Elu. ويُطبَّق «أسود» (أسود حقيقي) في الوضع الداكن فقط.</string>
-    <string name="setup_face">مظهر Elu</string>
+    <string name="setup_surface_note">«دافئ» هو اللون الأصلي لـ Kiki. ويُطبَّق «أسود» (أسود حقيقي) في الوضع الداكن فقط.</string>
+    <string name="setup_face">مظهر Kiki</string>
     <string name="setup_face_buddy">الأصلي</string>
     <string name="setup_face_picture">صورتك</string>
-    <string name="setup_face_note">يفضَّل ملف PNG أو WebP بخلفية شفافة. تظهر الصورة على الفقاعة وبجانب ردود Elu.</string>
+    <string name="setup_face_note">يفضَّل ملف PNG أو WebP بخلفية شفافة. تظهر الصورة على الفقاعة وبجانب ردود Kiki.</string>
     <string name="setup_face_change">اختر صورة أخرى</string>
     <string name="setup_face_unreadable">تعذّرت قراءة هذه الصورة. جرّب ملف PNG أو WebP.</string>
     <string name="setup_custom_colour">لون مخصص</string>
     <string name="setup_mirror">خادم التنزيل</string>
     <string name="setup_mirror_default">الافتراضي</string>
-    <string name="setup_mirror_info">من أين يُنزَّل لينكس Elu وحِزمه والوكلاء المثبَّتون عبر npm ‏(Codex وOpenCode). اتركه على «الافتراضي» ما لم تفشل عمليات التثبيت أو تكن بطيئة جدًا في مكانك. مع خادم آخر، يستخدم لينكس Elu أيضًا خوادم DNS الخاصة بشبكتك.</string>
+    <string name="setup_mirror_info">من أين يُنزَّل لينكس Kiki وحِزمه والوكلاء المثبَّتون عبر npm ‏(Codex وOpenCode). اتركه على «الافتراضي» ما لم تفشل عمليات التثبيت أو تكن بطيئة جدًا في مكانك. مع خادم آخر، يستخدم لينكس Kiki أيضًا خوادم DNS الخاصة بشبكتك.</string>
     <string name="setup_mirror_default_sub">خوادم Alpine وnpm نفسها</string>
     <string name="setup_mirror_china">الصين القارية</string>
     <string name="setup_mirror_russia">روسيا</string>
@@ -993,7 +993,7 @@
 
     <!-- Settings screen: Phone tools in your own sessions (MCP server). -->
     <string name="setup_phone_tools">أدوات الهاتف في جلساتك الخاصة</string>
-    <string name="setup_phone_tools_info">أدوات الهاتف في Elu هي خادم MCP عادي على هذا الهاتف. شغّل هذا الأمر مرة واحدة في طرفية على الهاتف (Termux مثلًا)، وسيحصل ذلك الوكيل على أدوات الهاتف في كل جلسة، حتى بدون الفقاعة.</string>
+    <string name="setup_phone_tools_info">أدوات الهاتف في Kiki هي خادم MCP عادي على هذا الهاتف. شغّل هذا الأمر مرة واحدة في طرفية على الهاتف (Termux مثلًا)، وسيحصل ذلك الوكيل على أدوات الهاتف في كل جلسة، حتى بدون الفقاعة.</string>
     <string name="setup_copy_command">نسخ الأمر</string>
     <string name="setup_command_copied">تم النسخ. الصقه في الطرفية.</string>
     <string name="setup_outside_background">العمل في الخلفية</string>
@@ -1004,12 +1004,12 @@
     <string name="setup_tailnet_no_address">Tailscale غير متصل على هذا الهاتف، فلا تستطيع الحواسيب الوصول إليه الآن.</string>
     <string name="setup_tailnet_computer">حاسوب %1$d</string>
     <string name="setup_tailnet_pair_info">على الحاسوب، مع تشغيل Tailscale، شغّل هذا في طرفية. يطلب منك هذا الهاتف بعدها الموافقة، ويحصل Claude Code على الحاسوب على أدوات الهاتف بمفتاح خاص به.</string>
-    <string name="tools_card_pair">إقران الحاسوب “%1$s” (Tailscale %2$s)؟ يحصل على أدوات هاتف Elu بمفتاح خاص به، يمكنك إزالته من الإعدادات.</string>
+    <string name="tools_card_pair">إقران الحاسوب “%1$s” (Tailscale %2$s)؟ يحصل على أدوات هاتف Kiki بمفتاح خاص به، يمكنك إزالته من الإعدادات.</string>
 
     <!-- Settings screen: Voice. -->
     <string name="setup_voice">الصوت</string>
-    <string name="setup_assist">عندما يكون Elu مساعد الهاتف</string>
-    <string name="setup_assist_info">اختر Elu في إعدادات أندرويد ← التطبيقات ← التطبيقات الافتراضية ← تطبيق المساعد الرقمي. بعدها يبدأ Elu عند الضغط المطوّل على زر التشغيل: «تحدّث» يرسل طلبًا واحدًا، و«صوت مباشر» يبدأ محادثة منطوقة (يحتاج تسجيل الدخول إلى Codex، وإلا يكون «تحدّث»).</string>
+    <string name="setup_assist">عندما يكون Kiki مساعد الهاتف</string>
+    <string name="setup_assist_info">اختر Kiki في إعدادات أندرويد ← التطبيقات ← التطبيقات الافتراضية ← تطبيق المساعد الرقمي. بعدها يبدأ Kiki عند الضغط المطوّل على زر التشغيل: «تحدّث» يرسل طلبًا واحدًا، و«صوت مباشر» يبدأ محادثة منطوقة (يحتاج تسجيل الدخول إلى Codex، وإلا يكون «تحدّث»).</string>
     <string name="setup_assist_unlocked">فقط عندما يكون الهاتف مفتوح القفل</string>
     <string name="setup_assist_unlocked_info">الضغط المطوّل على زر التشغيل لا يفعل شيئًا على شاشة القفل أو في وضع الاستعداد.</string>
     <string name="setup_live_agent">الصوت المباشر يستخدم</string>
@@ -1019,7 +1019,7 @@
     <string name="setup_live_continue_info">مفعّل: يكمل الصوت المباشر آخر محادثة مع هذا الوكيل. معطّل: محادثة جديدة في كل مرة.</string>
     <string name="setup_voice_input">الإدخال الصوتي</string>
     <string name="setup_voice_phone">الهاتف</string>
-    <string name="setup_voice_input_claude">الإملاء الصوتي في Claude Code باستخدام اشتراكك في Claude: دقيق جدًا. يدعم الإنجليزية والفرنسية والألمانية والإسبانية والإيطالية والبرتغالية والهولندية والتركية والروسية واليابانية وغيرها، لكنه لا يدعم العربية: فللعربية يستخدم Elu أداة التعرّف على الكلام في الهاتف. تظهر الكلمات عندما تتوقف عن الكلام.</string>
+    <string name="setup_voice_input_claude">الإملاء الصوتي في Claude Code باستخدام اشتراكك في Claude: دقيق جدًا. يدعم الإنجليزية والفرنسية والألمانية والإسبانية والإيطالية والبرتغالية والهولندية والتركية والروسية واليابانية وغيرها، لكنه لا يدعم العربية: فللعربية يستخدم Kiki أداة التعرّف على الكلام في الهاتف. تظهر الكلمات عندما تتوقف عن الكلام.</string>
     <string name="setup_voice_input_chatgpt">صوت ChatGPT عبر Codex، باستخدام اشتراكك في ChatGPT. يفهم أي لغة، حتى لو خلطت بين لغتين في جملة واحدة. تُستخدم كلماتك فقط: ردود ChatGPT الصوتية مكتومة، ولا يمكنه تشغيل أي شيء.</string>
     <string name="setup_voice_input_phone">خدمة التعرّف على الكلام في هاتفك (Google في معظم الهواتف). يظهر النص مباشرةً أثناء حديثك، وتكتشف الخدمة أيّ لغاتك تتحدث بها.</string>
     <string name="setup_voice_output">الإخراج الصوتي</string>
@@ -1029,17 +1029,17 @@
     <string name="voice_elevenlabs_sign_in">تسجيل الدخول إلى ElevenLabs</string>
     <string name="voice_elevenlabs_signed_in">تم تسجيل الدخول إلى ElevenLabs</string>
     <string name="voice_elevenlabs_cancel">إلغاء تسجيل الدخول</string>
-    <string name="voice_elevenlabs_signing_in">تُفتح صفحة ElevenLabs: وافق هناك ثم عُد. يبقى المفتاح الذي يُنشئه في تخزين Elu المشفّر.</string>
+    <string name="voice_elevenlabs_signing_in">تُفتح صفحة ElevenLabs: وافق هناك ثم عُد. يبقى المفتاح الذي يُنشئه في تخزين Kiki المشفّر.</string>
     <string name="voice_elevenlabs_not_signed_in">لم يتم تسجيل الدخول إلى ElevenLabs</string>
     <string name="voice_elevenlabs_paste_key">الصق مفتاحًا بدلًا من ذلك</string>
-    <string name="voice_elevenlabs_paste_info">مفتاح API من elevenlabs.io ← Developers ← API keys. يحفظه Elu مشفّرًا بعيدًا عن متناول الوكلاء.</string>
+    <string name="voice_elevenlabs_paste_info">مفتاح API من elevenlabs.io ← Developers ← API keys. يحفظه Kiki مشفّرًا بعيدًا عن متناول الوكلاء.</string>
     <string name="voice_elevenlabs_save_key">حفظ المفتاح</string>
     <string name="voice_elevenlabs_voice">صوت ElevenLabs</string>
     <string name="voice_elevenlabs_pick">اختر صوتًا</string>
     <string name="voice_elevenlabs_sign_out">تسجيل الخروج من ElevenLabs</string>
-    <string name="voice_elevenlabs_sign_out_info">ينسى Elu المفتاح. يبقى المفتاح نفسه في حسابك على ElevenLabs حتى تحذفه هناك.</string>
+    <string name="voice_elevenlabs_sign_out_info">ينسى Kiki المفتاح. يبقى المفتاح نفسه في حسابك على ElevenLabs حتى تحذفه هناك.</string>
     <string name="voice_elevenlabs_failed">تعذّر على ElevenLabs قراءة هذا: %1$s</string>
-    <string name="setup_voice_sample">Bonjour ! مرحبًا، أنا Elu. هكذا يبدو صوتي.</string>
+    <string name="setup_voice_sample">Bonjour ! مرحبًا، أنا Kiki. هكذا يبدو صوتي.</string>
     <string name="setup_languages">اللغات</string>
     <string name="setup_languages_hint">انقر لاختيار اللغات التي تتحدث بها. اضغط مطولًا على إحداها لجعلها اللغة الافتراضية. وفي المحادثة، اضغط مطولًا على الميكروفون لتبديل اللغة.</string>
     <string name="setup_sign_in_first">سجّل الدخول إلى %1$s أولًا</string>
@@ -1050,7 +1050,7 @@
     <!-- Settings screen: Remote Control (a Claude Code session you continue from the Claude app). -->
     <string name="setup_remote_control">التحكم عن بُعد</string>
     <string name="setup_remote_session">جلسة Claude Code</string>
-    <string name="setup_remote_session_info">جلسة Claude Code تعمل داخل Elu مع أدوات الهاتف. تابِعها من تطبيق Claude (قسم Code) على هذا الهاتف أو من أي مكان.</string>
+    <string name="setup_remote_session_info">جلسة Claude Code تعمل داخل Kiki مع أدوات الهاتف. تابِعها من تطبيق Claude (قسم Code) على هذا الهاتف أو من أي مكان.</string>
     <string name="setup_remote_sign_in_first">سجّل الدخول إلى Claude Code أولًا.</string>
     <string name="setup_remote_active">نشطة · «%1$s» في تطبيق Claude</string>
     <string name="setup_remote_starting">جارٍ البدء…</string>
@@ -1058,13 +1058,13 @@
     <string name="setup_remote_open">فتح في تطبيق Claude</string>
     <string name="setup_remote_open_failed">تعذّر فتحها.</string>
     <string name="setup_codex_session">جلسة Codex</string>
-    <string name="setup_codex_session_info">Codex مع أدوات الهاتف، يعمل داخل Elu. استخدمه من تطبيق ChatGPT (قسم Codex) على هذا الهاتف أو على كمبيوتر. لا يمكن تشغيل بيئة Codex المعزولة هنا، لذا مع الأذونات الافتراضية يسأل قبل كل أمر.</string>
+    <string name="setup_codex_session_info">Codex مع أدوات الهاتف، يعمل داخل Kiki. استخدمه من تطبيق ChatGPT (قسم Codex) على هذا الهاتف أو على كمبيوتر. لا يمكن تشغيل بيئة Codex المعزولة هنا، لذا مع الأذونات الافتراضية يسأل قبل كل أمر.</string>
     <string name="setup_codex_active">يعمل · «localhost» في ChatGPT</string>
     <string name="setup_codex_pair">إقران جهاز</string>
     <string name="setup_ssh">SSH من Termux</string>
-    <string name="setup_ssh_info">استخدم Linux الخاص بـ Elu من Termux عبر SSH. لا يمكن الاتصال إلا من تطبيقات هذا الهاتف، وبمفتاح فقط.</string>
+    <string name="setup_ssh_info">استخدم Linux الخاص بـ Kiki من Termux عبر SSH. لا يمكن الاتصال إلا من تطبيقات هذا الهاتف، وبمفتاح فقط.</string>
     <string name="setup_ssh_active">يعمل · المنفذ %1$d</string>
-    <string name="setup_ssh_how">انسخ هذا الأمر وشغّله مرة واحدة في Termux خلال 10 دقائق. بعد ذلك، اكتب ssh buddy في Termux لفتح Linux الخاص بـ Elu.</string>
+    <string name="setup_ssh_how">انسخ هذا الأمر وشغّله مرة واحدة في Termux خلال 10 دقائق. بعد ذلك، اكتب ssh buddy في Termux لفتح Linux الخاص بـ Kiki.</string>
 
     <!-- Settings screen: chats left over from when Buddy ran its agents in Termux. -->
     <string name="setup_old_chats_title">إزالة محادثات Termux القديمة</string>
@@ -1084,51 +1084,51 @@
         <item quantity="many">هل تريد إزالة %1$d محادثة قديمة؟</item>
         <item quantity="other">هل تريد إزالة %1$d محادثة قديمة؟</item>
     </plurals>
-    <string name="setup_old_chats_remove_body">ستُزال من قائمة المحادثات في Elu. لا يمكن التراجع عن ذلك.</string>
+    <string name="setup_old_chats_remove_body">ستُزال من قائمة المحادثات في Kiki. لا يمكن التراجع عن ذلك.</string>
     <string name="setup_remove">إزالة</string>
     <string name="setup_removed">تمت الإزالة.</string>
 
     <!-- Settings screen: Experience. -->
     <string name="setup_chat_bubble">فقاعة المحادثة</string>
     <string name="setup_chat_bubble_info">تطفو فوق التطبيقات الأخرى. اسحبها إلى ✕ لإخفائها؛ وستظل بطاقات الموافقة تظهر عندما يحتاج الوكيل إلى موافقتك.</string>
-    <string name="setup_bubble_hide_in_app">إخفاؤها أثناء فتح Elu</string>
-    <string name="setup_bubble_hide_in_app_info">لا تظهر الفقاعة فوق شاشات Elu نفسها. ستظهر هناك مع ذلك عند وجود بطاقة موافقة أو سؤال، وتعود عندما تغادر Elu.</string>
+    <string name="setup_bubble_hide_in_app">إخفاؤها أثناء فتح Kiki</string>
+    <string name="setup_bubble_hide_in_app_info">لا تظهر الفقاعة فوق شاشات Kiki نفسها. ستظهر هناك مع ذلك عند وجود بطاقة موافقة أو سؤال، وتعود عندما تغادر Kiki.</string>
     <string name="setup_tap_action">النقر على الفقاعة</string>
     <string name="setup_tap_panel">اللوحة</string>
     <string name="setup_tap_talk">الصوت</string>
     <string name="setup_tap_app">التطبيق</string>
     <string name="setup_tap_panel_info">يفتح المحادثة العائمة فوق التطبيق الذي تستخدمه. اضغط مطولًا على الفقاعة للمزيد من الخيارات.</string>
-    <string name="setup_tap_app_info">يفتح المحادثة بملء الشاشة في Elu. اضغط مطولًا على الفقاعة للمزيد من الخيارات.</string>
+    <string name="setup_tap_app_info">يفتح المحادثة بملء الشاشة في Kiki. اضغط مطولًا على الفقاعة للمزيد من الخيارات.</string>
     <string name="setup_panel_size">حجم لوحة المحادثة</string>
     <string name="setup_panel_full">كامل</string>
     <string name="setup_panel_compact">مضغوط</string>
     <string name="setup_panel_size_info">«كامل» يمتد من الحافة إلى الحافة. أما «مضغوط» فهو أصغر ويبتعد عن حواف الشاشة، لتظل الإيماءات الجانبية تعمل.</string>
     <string name="setup_tap_to_talk_info">تفتح نقرة واحدة الميكروفون: قل ما تريد وسيُرسَل عندما تتوقف عن الكلام. اضغط مطولًا على الفقاعة لفتح المحادثة والمزيد.</string>
     <string name="setup_read_aloud">قراءة الردود بصوت عالٍ</string>
-    <string name="setup_read_aloud_info">يقرأ Elu ردود الوكلاء بصوت عالٍ، بالصوت الذي تختاره في قسم «الصوت».</string>
+    <string name="setup_read_aloud_info">يقرأ Kiki ردود الوكلاء بصوت عالٍ، بالصوت الذي تختاره في قسم «الصوت».</string>
     <string name="setup_pause_media">إيقاف الوسائط مؤقتًا أثناء القراءة بصوت عالٍ</string>
-    <string name="setup_pause_media_info">تتوقف الموسيقى أو الفيديو مؤقتًا أثناء قراءة Elu للرد، ثم تُستأنف بعد ذلك. لا يستأنف Elu إلا ما أوقفه هو، ولا يفعل ذلك إذا غيّرت التشغيل في هذه الأثناء. يتطلب «قراءة الردود بصوت عالٍ» والوصول إلى الإشعارات.</string>
+    <string name="setup_pause_media_info">تتوقف الموسيقى أو الفيديو مؤقتًا أثناء قراءة Kiki للرد، ثم تُستأنف بعد ذلك. لا يستأنف Kiki إلا ما أوقفه هو، ولا يفعل ذلك إذا غيّرت التشغيل في هذه الأثناء. يتطلب «قراءة الردود بصوت عالٍ» والوصول إلى الإشعارات.</string>
     <string name="setup_pause_listening">إيقاف الوسائط مؤقتًا أثناء الاستماع</string>
-    <string name="setup_pause_listening_info">تتوقف الموسيقى أو الفيديو مؤقتًا بينما يستمع إليك Elu، فيسمع صوتك لا صوت الفيديو، ثم تعود للتشغيل بعد ذلك. وإذا كان «إيقاف الوسائط مؤقتًا أثناء القراءة بصوت عالٍ» مفعّلًا أيضًا، تبقى متوقفة حتى تُقرأ الإجابة. لا يعيد Elu تشغيل إلا ما أوقفه، ولا يفعل ذلك إن غيّرت التشغيل في الأثناء. يتطلب الوصول إلى الإشعارات.</string>
+    <string name="setup_pause_listening_info">تتوقف الموسيقى أو الفيديو مؤقتًا بينما يستمع إليك Kiki، فيسمع صوتك لا صوت الفيديو، ثم تعود للتشغيل بعد ذلك. وإذا كان «إيقاف الوسائط مؤقتًا أثناء القراءة بصوت عالٍ» مفعّلًا أيضًا، تبقى متوقفة حتى تُقرأ الإجابة. لا يعيد Kiki تشغيل إلا ما أوقفه، ولا يفعل ذلك إن غيّرت التشغيل في الأثناء. يتطلب الوصول إلى الإشعارات.</string>
     <string name="setup_voice_cards">الرد على البطاقات بالصوت</string>
-    <string name="setup_voice_cards_info">بعد قراءة البطاقة بصوت عالٍ يستمع Elu: قل «موافق» أو «رفض»، أو الخيار الذي تريده. يتطلب تشغيل «قراءة الردود بصوت عالٍ». لا يعمل والهاتف مقفل. يمكن لأي شخص على مسمع أن يجيب.</string>
-    <string name="voice_card_approval">يحتاج Elu إلى موافقتك. %1$s</string>
-    <string name="voice_card_question">يسأل Elu: %1$s الخيارات: %2$s</string>
+    <string name="setup_voice_cards_info">بعد قراءة البطاقة بصوت عالٍ يستمع Kiki: قل «موافق» أو «رفض»، أو الخيار الذي تريده. يتطلب تشغيل «قراءة الردود بصوت عالٍ». لا يعمل والهاتف مقفل. يمكن لأي شخص على مسمع أن يجيب.</string>
+    <string name="voice_card_approval">يحتاج Kiki إلى موافقتك. %1$s</string>
+    <string name="voice_card_question">يسأل Kiki: %1$s الخيارات: %2$s</string>
     <string name="voice_card_hint">قل موافق أو رفض.</string>
     <string name="voice_card_yes">موافق,أوافق,نعم,تمام,أوكي,نفّذ,نفذ</string>
     <string name="voice_card_no">رفض,أرفض,لا,توقف,إلغاء,ألغِ</string>
     <string name="setup_update_notices">إشعارات التحديث</string>
-    <string name="setup_update_notices_info">يتحقق Elu من GitHub مرة يوميًا ويُعلمك عند صدور إصدار جديد.</string>
+    <string name="setup_update_notices_info">يتحقق Kiki من GitHub مرة يوميًا ويُعلمك عند صدور إصدار جديد.</string>
     <string name="setup_check_updates">البحث عن تحديثات</string>
-    <string name="setup_check_updates_info">لديك Elu %1$s. أو اطلب من أي وكيل: «حدِّث نفسك».</string>
+    <string name="setup_check_updates_info">لديك Kiki %1$s. أو اطلب من أي وكيل: «حدِّث نفسك».</string>
     <string name="setup_app_permissions">أذونات التطبيقات</string>
-    <string name="setup_app_permissions_info">اختر لكل تطبيق: «موثوق» يتيح للوكيل العمل فيه دون نوافذ منبثقة، و«صارم» يعني أن Elu نفسه يسألك قبل «إرسال» و«دفع» و«حذف»…</string>
+    <string name="setup_app_permissions_info">اختر لكل تطبيق: «موثوق» يتيح للوكيل العمل فيه دون نوافذ منبثقة، و«صارم» يعني أن Kiki نفسه يسألك قبل «إرسال» و«دفع» و«حذف»…</string>
     <string name="setup_dev_mode">أدوات Linux في المحادثات الجديدة</string>
     <string name="setup_dev_mode_info">تتيح أدوات Linux للوكيل تنفيذ الأوامر وتثبيت الحزم وتعديل الملفات في &#x200E;~/.buddy/work، ليتمكن من إنشاء التطبيقات. تبدأ المحادثات الجديدة بهذا الإعداد، ويمكن تغييره لكل محادثة أسفل عنوانها.</string>
-    <string name="setup_agents_tap">السماح للوكلاء بالنقر على شاشات Elu</string>
-    <string name="setup_agents_tap_info">لاختبار Elu مع وكيل (مثل Claude Code في Termux مع أدوات الهاتف). عندها يستطيع الوكلاء استخدام قائمة المحادثات ومحادثة وشاشة الإعدادات هذه. وكل ما يحدد ما يُسمح لهم به يبقى لك: الفقاعة وبطاقات الموافقة وأدوات Linux وخيارات المحادثة والجداول، وشاشات أذونات التطبيقات والمفاتيح والقواعد والمهارات ووضع الخلفية والنسخ الاحتياطي.</string>
+    <string name="setup_agents_tap">السماح للوكلاء بالنقر على شاشات Kiki</string>
+    <string name="setup_agents_tap_info">لاختبار Kiki مع وكيل (مثل Claude Code في Termux مع أدوات الهاتف). عندها يستطيع الوكلاء استخدام قائمة المحادثات ومحادثة وشاشة الإعدادات هذه. وكل ما يحدد ما يُسمح لهم به يبقى لك: الفقاعة وبطاقات الموافقة وأدوات Linux وخيارات المحادثة والجداول، وشاشات أذونات التطبيقات والمفاتيح والقواعد والمهارات ووضع الخلفية والنسخ الاحتياطي.</string>
     <string name="setup_ask_new_apps">السؤال عن كل تطبيق جديد</string>
-    <string name="setup_ask_new_apps_info">في أول مرة يعمل فيها وكيل في تطبيق لم تضبطه في «%1$s»، يسألك Elu هل يعمل هناك بمفرده أم يسألك أولًا، ويحتفظ بإجابتك لذلك التطبيق. فقط في المحادثات على وضع «اسأل»، وليس أبدًا لتطبيقات البنوك والدفع والإعدادات ومتاجر التطبيقات، فهي تسأل دائمًا.</string>
+    <string name="setup_ask_new_apps_info">في أول مرة يعمل فيها وكيل في تطبيق لم تضبطه في «%1$s»، يسألك Kiki هل يعمل هناك بمفرده أم يسألك أولًا، ويحتفظ بإجابتك لذلك التطبيق. فقط في المحادثات على وضع «اسأل»، وليس أبدًا لتطبيقات البنوك والدفع والإعدادات ومتاجر التطبيقات، فهي تسأل دائمًا.</string>
     <string name="first_app_question">هذه أول مرة يعمل فيها وكيل في %1$s. هل يعمل هناك بمفرده أم يسألك أولًا؟ يمكنك تغيير ذلك لاحقًا في «%2$s».</string>
     <string name="first_app_trust">%1$s: يعمل بمفرده</string>
     <string name="first_app_hard">%1$s: يسألني أولًا</string>
@@ -1141,7 +1141,7 @@
     <!-- Errors while installing Buddy's built-in Linux (Alpine). Shown after "Install failed:". -->
     <string name="linux_download_corrupt">ملف Alpine الذي تم تنزيله تالف (sha256 %1$s)</string>
     <string name="linux_move_failed">تعذّر نقل Alpine إلى موضعه</string>
-    <string name="linux_install_busy">ما زالت عملية تثبيت أخرى جارية في Linux الخاص بـ Elu (مثل Chromium للمتصفح في الخلفية، أو أدوات أحد الوكلاء). حاول مرة أخرى بعد انتهائها.</string>
+    <string name="linux_install_busy">ما زالت عملية تثبيت أخرى جارية في Linux الخاص بـ Kiki (مثل Chromium للمتصفح في الخلفية، أو أدوات أحد الوكلاء). حاول مرة أخرى بعد انتهائها.</string>
     <string name="linux_download_failed_http">فشل التنزيل: HTTP %1$d</string>
     <string name="linux_unsafe_path">مسار غير آمن في الأرشيف: &#x200E;%1$s</string>
     <string name="linux_symlink_failed">تعذّر إنشاء الرابط الرمزي &#x200E;%1$s: %2$s</string>
@@ -1165,7 +1165,7 @@
     <string name="terminal_session_ended_code">انتهت الجلسة · رمز الخروج %1$d</string>
     <string name="terminal_close">إغلاق</string>
     <string name="terminal_restart">إعادة التشغيل</string>
-    <string name="terminal_needs_linux">ثبّت Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi من الإعدادات أولًا: سيؤدي ذلك إلى إعداد نظام Linux في Elu.</string>
+    <string name="terminal_needs_linux">ثبّت Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi من الإعدادات أولًا: سيؤدي ذلك إلى إعداد نظام Linux في Kiki.</string>
     <string name="terminal_start_failed">تعذّر تشغيل الطرفية: %1$s</string>
     <string name="terminal_close_title">هل تريد إغلاق %1$s؟</string>
     <string name="terminal_close_running">لا تزال قيد التشغيل. سيؤدي إغلاقها إلى إيقافها وإيقاف كل ما بدأته.</string>
@@ -1189,15 +1189,15 @@
     <string name="monitor_title">الجلسات</string>
     <string name="monitor_subtitle">كل جلسات Claude Code وCodex وOpenCode وAntigravity وGrok وCopilot وPi على هذا الهاتف.</string>
     <string name="monitor_terminal_running">توجد صدفة قيد التشغيل · انقر للعودة</string>
-    <string name="monitor_terminal_idle">صدفة ضمن نظام Linux في Elu</string>
+    <string name="monitor_terminal_idle">صدفة ضمن نظام Linux في Kiki</string>
     <string name="monitor_running_now">قيد التشغيل الآن</string>
     <string name="monitor_refresh">تحديث كل 3 ثوانٍ</string>
     <string name="monitor_checking">جارٍ التحقق…</string>
     <string name="monitor_recent">الأخيرة</string>
     <string name="monitor_loading">جارٍ التحميل…</string>
-    <string name="monitor_service_off">خدمة سهولة الاستخدام في Elu متوقفة، لذا لا يمكن التحقق من الجلسات. فعّلها من الإعدادات.</string>
+    <string name="monitor_service_off">خدمة سهولة الاستخدام في Kiki متوقفة، لذا لا يمكن التحقق من الجلسات. فعّلها من الإعدادات.</string>
     <string name="monitor_nothing_running">لا شيء قيد التشغيل.</string>
-    <string name="monitor_deleted_chat">محادثة Elu محذوفة</string>
+    <string name="monitor_deleted_chat">محادثة Kiki محذوفة</string>
     <string name="monitor_background_session">جلسة في الخلفية</string>
     <string name="monitor_terminal_session">جلسة في الطرفية</string>
     <string name="monitor_tag_background">خلفية</string>
@@ -1207,8 +1207,8 @@
     <string name="monitor_open_chat">فتح المحادثة</string>
     <string name="monitor_stop">إيقاف</string>
     <string name="monitor_stop_title">هل تريد إيقاف جلسة %1$s هذه؟</string>
-    <string name="monitor_stop_background_body">تعمل هذه الجلسة في الخلفية، مثل محادثة تتابعها من تطبيق Claude. بل قد تكون هي الجلسة التي تتحكم في Elu. سيؤدي إيقافها إلى إنهاء العمل الجاري في تلك المحادثة.</string>
-    <string name="monitor_stop_terminal_body">قد تكون جلسة تستخدمها في طرفية الآن. بل قد تكون هي الجلسة التي تتحكم في Elu. سيؤدي إيقافها إلى إنهاء العمل الجاري في تلك المحادثة.</string>
+    <string name="monitor_stop_background_body">تعمل هذه الجلسة في الخلفية، مثل محادثة تتابعها من تطبيق Claude. بل قد تكون هي الجلسة التي تتحكم في Kiki. سيؤدي إيقافها إلى إنهاء العمل الجاري في تلك المحادثة.</string>
+    <string name="monitor_stop_terminal_body">قد تكون جلسة تستخدمها في طرفية الآن. بل قد تكون هي الجلسة التي تتحكم في Kiki. سيؤدي إيقافها إلى إنهاء العمل الجاري في تلك المحادثة.</string>
     <string name="monitor_stopping">جارٍ الإيقاف…</string>
     <string name="monitor_service_title">خدمة الخلفية لـ Claude Code</string>
     <string name="monitor_service_meta">المعرّف %1$d · يعمل منذ %2$s · يستضيف جلسات الخلفية</string>
@@ -1223,7 +1223,7 @@
     <string name="perms_mode_trust">موثوق</string>
     <string name="perms_mode_hard">صارم</string>
     <string name="perms_mode_smart">ذكي</string>
-    <string name="perms_modes_intro">موثوق: يعمل الوكيل هنا بمفرده، دون نوافذ منبثقة للموافقة.\nصارم: قواعد الأزرار التي وضعتها هي التي تقرر. تتطلب أزرار مثل «إرسال» و«دفع» و«حذف»… موافقتك على بطاقة.\nذكي: القواعد أولًا، ثم يفحص ذكاء اصطناعي مراجِع مستقل كل نقرة أخرى مقارنةً بطلبك.\nلا يمكن للوكيل أبدًا النقر على فقاعة Elu أو بطاقاته أو إعداداته.</string>
+    <string name="perms_modes_intro">موثوق: يعمل الوكيل هنا بمفرده، دون نوافذ منبثقة للموافقة.\nصارم: قواعد الأزرار التي وضعتها هي التي تقرر. تتطلب أزرار مثل «إرسال» و«دفع» و«حذف»… موافقتك على بطاقة.\nذكي: القواعد أولًا، ثم يفحص ذكاء اصطناعي مراجِع مستقل كل نقرة أخرى مقارنةً بطلبك.\nلا يمكن للوكيل أبدًا النقر على فقاعة Kiki أو بطاقاته أو إعداداته.</string>
     <string name="perms_smart_reviewer">المراجِع الذكي</string>
     <string name="perms_reviewer_same">مثل المحادثة</string>
     <string name="perms_reviewer_sign_in">سجّل الدخول إلى %1$s أولًا (من الإعدادات).</string>
@@ -1240,7 +1240,7 @@
     <!-- Button rules screen: buttons that always or never need the user's OK. -->
     <string name="perms_rules_intro">للتطبيقات المضبوطة على «صارم» أو «ذكي». القاعدة التي تختارها من الاقتراحات تنطبق على ذلك التطبيق، أما النص الذي تكتبه فينطبق على كل التطبيقات. انقر على قاعدة لإزالتها.</string>
     <string name="perms_builtin_title">كلمات الخطر المدمجة</string>
-    <string name="perms_builtin_sub">تتطلب أزرار مثل إرسال ونشر ودفع وشراء وطلب وحذف واتصال وتسجيل الخروج… موافقتك دائمًا، بكل اللغات التي يدعمها Elu.</string>
+    <string name="perms_builtin_sub">تتطلب أزرار مثل إرسال ونشر ودفع وشراء وطلب وحذف واتصال وتسجيل الخروج… موافقتك دائمًا، بكل اللغات التي يدعمها Kiki.</string>
     <string name="perms_always_ask">اسأل دائمًا</string>
     <string name="perms_never_ask">لا تسأل أبدًا</string>
     <string name="perms_ask">اسأل</string>
@@ -1267,7 +1267,7 @@
     <string name="tools_card_enter_in">الضغط على Enter للإرسال في %1$s</string>
     <string name="tools_card_detail">%1$s:\n%2$s</string>
     <string name="tools_card_quote">«%1$s»</string>
-    <string name="tools_card_no_reviewer">لم يسجّل أي مراجِع الدخول، لذا يسألك Elu.</string>
+    <string name="tools_card_no_reviewer">لم يسجّل أي مراجِع الدخول، لذا يسألك Kiki.</string>
     <string name="tools_card_reviewer_block">ينصح %1$s بعدم التنفيذ: %2$s</string>
     <string name="tools_card_reviewer_ask">يرى %1$s أنه يجب سؤالك: %2$s</string>
 
@@ -1276,7 +1276,7 @@
     <string name="tools_status_tap_install">انقر على «تثبيت»، ثم أكِّد</string>
     <string name="tools_status_tap_update">انقر على «تحديث»، ثم أكِّد</string>
     <string name="tools_status_installed">تم التثبيت</string>
-    <string name="tools_status_downloading">جارٍ تنزيل Elu %1$s…</string>
+    <string name="tools_status_downloading">جارٍ تنزيل Kiki %1$s…</string>
 
     <!-- Smart reviewer: its reason when it fails, shown on the approval card. -->
     <string name="reviewer_failed">تعذّر على المراجِع الرد (%1$s)</string>
@@ -1284,7 +1284,7 @@
     <string name="reviewer_timed_out">انتهت المهلة</string>
 
     <!-- Error when a chat can't start because Buddy's built-in Linux isn't set up yet. -->
-    <string name="helper_linux_missing">لم يتم تثبيت نظام Linux في Elu بعد. افتح الإعدادات لإعداده.</string>
+    <string name="helper_linux_missing">لم يتم تثبيت نظام Linux في Kiki بعد. افتح الإعدادات لإعداده.</string>
 
     <!-- Voice input (dictation). Status lines show in the voice bar, errors as toasts. -->
     <string name="dictation_claude_sign_in">سجّل الدخول إلى Claude Code من الإعدادات لاستخدام صوت Claude.</string>
@@ -1326,11 +1326,11 @@
     <string name="tools_card_clipboard">السماح للوكيل بقراءة آخر ما نسخته؟</string>
     <string name="tools_card_location">مشاركة موقع هذا الهاتف مع الوكيل؟</string>
     <string name="tools_photo_why">التقط صورة: %1$s</string>
-    <string name="rules_service_label">قواعد الإشعارات في Elu</string>
+    <string name="rules_service_label">قواعد الإشعارات في Kiki</string>
     <string name="rules_title">قواعد الإشعارات</string>
-    <string name="rules_intro">عند وصول إشعار اخترته، يرسل Elu توجيهك إلى وكيل، كأنه رسالة كتبتها بنفسك. أما الإشعارات التي لا تطابق أي قاعدة فيتم تجاهلها.</string>
+    <string name="rules_intro">عند وصول إشعار اخترته، يرسل Kiki توجيهك إلى وكيل، كأنه رسالة كتبتها بنفسك. أما الإشعارات التي لا تطابق أي قاعدة فيتم تجاهلها.</string>
     <string name="rules_access_off_title">الوصول إلى الإشعارات غير مفعّل</string>
-    <string name="rules_access_off_text">يحتاج Elu إليه لرؤية الإشعارات التي تراقبها قواعدك.</string>
+    <string name="rules_access_off_text">يحتاج Kiki إليه لرؤية الإشعارات التي تراقبها قواعدك.</string>
     <string name="rules_access_turn_on">تفعيل</string>
     <string name="rules_run">تشغيل القواعد</string>
     <string name="rules_run_info">عند إيقافه، تتوقف جميع القواعد مؤقتًا.</string>
@@ -1376,12 +1376,12 @@
     <string name="waiting_open_chat">فتح المحادثة</string>
     <string name="waiting_state_wrote_again">كتب %1$s مرة أخرى منذ ذلك الحين: قد يكون هذا الرد قديمًا.</string>
     <string name="waiting_state_answered">لقد رددت بالفعل في %1$s.</string>
-    <string name="waiting_state_gone">اختفى الإشعار: ينسخ Elu الرد ويفتح %1$s لتلصقه.</string>
+    <string name="waiting_state_gone">اختفى الإشعار: ينسخ Kiki الرد ويفتح %1$s لتلصقه.</string>
     <string name="waiting_sent">تم الإرسال إلى %1$s</string>
     <string name="waiting_copied">تم النسخ. الصقه في %1$s.</string>
     <string name="waiting_note_sent">✓ تم الإرسال من «بانتظارك»: %1$s</string>
     <string name="rules_log_error">لم يتم التشغيل: %1$s</string>
-    <string name="rules_log_no_service">خدمة سهولة الاستخدام في Elu متوقفة</string>
+    <string name="rules_log_no_service">خدمة سهولة الاستخدام في Kiki متوقفة</string>
     <string name="rules_log_not_signed_in">لم يتم تسجيل الدخول إلى %1$s</string>
     <string name="rules_new">قاعدة جديدة</string>
     <string name="rules_edit">تعديل القاعدة</string>
@@ -1392,7 +1392,7 @@
     <string name="rules_from_hint">أي شخص، أو أسماء مفصولة بفواصل</string>
     <string name="rules_words">يحتوي على (اختياري)</string>
     <string name="rules_words_hint">أي شيء، أو كلمات مفصولة بفواصل</string>
-    <string name="rules_instruction">ماذا يجب أن يفعل Elu؟</string>
+    <string name="rules_instruction">ماذا يجب أن يفعل Kiki؟</string>
     <string name="rules_instruction_hint">مثلًا: رُدّ بأسلوبي. نعمل من 8 صباحًا حتى 6 مساءً، ونُغلق يوم الأحد.</string>
     <string name="rules_example_reply">الرد نيابةً عني</string>
     <string name="rules_example_reply_text">رُدّ بأسلوبي، باختصار وبطريقة ودّية.</string>
@@ -1415,11 +1415,11 @@
     <string name="rules_delete">حذف</string>
     <string name="rules_delete_title">هل تريد حذف هذه القاعدة؟</string>
     <string name="rules_need_app">اختر تطبيقًا أولًا.</string>
-    <string name="rules_need_instruction">اكتب ما يجب أن يفعله Elu.</string>
+    <string name="rules_need_instruction">اكتب ما يجب أن يفعله Kiki.</string>
     <string name="rules_access_title">هل تريد السماح بالوصول إلى الإشعارات؟</string>
-    <string name="rules_access_what">يقارن Elu كل إشعار بقواعدك. أما الإشعارات التي لا تطابق أي قاعدة فيتم تجاهلها فورًا: لا تُخزَّن ولا تُرسَل إلى أي مكان.</string>
+    <string name="rules_access_what">يقارن Kiki كل إشعار بقواعدك. أما الإشعارات التي لا تطابق أي قاعدة فيتم تجاهلها فورًا: لا تُخزَّن ولا تُرسَل إلى أي مكان.</string>
     <string name="rules_access_data">عندما يطابق إشعارٌ قاعدةً ما، يُرسَل اسم تطبيقه ومرسِله ونصه إلى وكيل القاعدة (Claude Code أو Codex أو OpenCode) مع توجيهك.</string>
-    <string name="rules_access_reply">يمكن لـ Elu الرد عبر زر «رد» في الإشعار. ويسألك أولًا، ما لم تحدد عدًّا تنازليًا للقاعدة.</string>
+    <string name="rules_access_reply">يمكن لـ Kiki الرد عبر زر «رد» في الإشعار. ويسألك أولًا، ما لم تحدد عدًّا تنازليًا للقاعدة.</string>
     <string name="rules_chat_shown">🔔 %1$s · %2$s: %3$s\n⚡ %4$s</string>
     <string name="rules_status_checking">جارٍ التحقق من مطابقته لقاعدتك…</string>
     <string name="rules_channel_results">قواعد الإشعارات: النتائج</string>
@@ -1432,7 +1432,7 @@
     <!-- Background browser -->
     <string name="browser_section">المتصفح في الخلفية</string>
     <string name="browser_switch">المتصفح في الخلفية</string>
-    <string name="browser_switch_info">متصفح داخل Elu يستخدمه الوكلاء لصفحات الويب، دون أن يتحكم في هاتفك. يمكنك مشاهدته واستخدامه في المحادثة. في المرة الأولى، ينزّل Elu متصفح Chromium (نحو 300 ميغابايت).</string>
+    <string name="browser_switch_info">متصفح داخل Kiki يستخدمه الوكلاء لصفحات الويب، دون أن يتحكم في هاتفك. يمكنك مشاهدته واستخدامه في المحادثة. في المرة الأولى، ينزّل Kiki متصفح Chromium (نحو 300 ميغابايت).</string>
     <string name="browser_state_installing">جارٍ تثبيت Chromium…</string>
     <string name="browser_state_starting">جارٍ البدء…</string>
     <string name="browser_state_running">قيد التشغيل</string>
@@ -1485,8 +1485,8 @@
     <string name="hub_tool_cancel_scheduled">يلغي رسالة مجدولة</string>
     <string name="later_title">رسالة الوكيل في %1$s</string>
     <string name="later_cancel">إلغاء الرسالة</string>
-    <string name="share_label">اسأل Elu</string>
-    <string name="share_title">مشاركة مع Elu</string>
+    <string name="share_label">اسأل Kiki</string>
+    <string name="share_title">مشاركة مع Kiki</string>
     <string name="share_new_chat">محادثة جديدة مع %1$s</string>
     <string name="usage_five">5 ساعات %1$d%% · يُعاد ضبطه %2$s</string>
     <string name="usage_week">أسبوعيًا %1$d%% · يُعاد ضبطه %2$s</string>
@@ -1494,24 +1494,24 @@
     <string name="usage_week_short">أسبوع %1$d%%</string>
     <string name="usage_warn_five">استخدمت %1$d%% من حد الخمس ساعات في خطتك. يُعاد ضبطه في %2$s.</string>
     <string name="usage_warn_week">استخدمت %1$d%% من الحد الأسبوعي في خطتك. يُعاد ضبطه %2$s.</string>
-    <string name="check_title">فحص Elu</string>
-    <string name="check_info">يختبر كل جزء من Elu الآن ويخبرك كيف تصلح ما لا يعمل</string>
+    <string name="check_title">فحص Kiki</string>
+    <string name="check_info">يختبر كل جزء من Kiki الآن ويخبرك كيف تصلح ما لا يعمل</string>
     <string name="check_running">جارٍ الفحص…</string>
     <string name="check_all_ok">كل شيء يعمل</string>
     <string name="check_a11y">خدمة تسهيل الاستخدام</string>
-    <string name="check_a11y_bad">لا تعمل، لذلك لا يستطيع Elu رؤية الشاشة أو استخدامها. فعّل Elu في إعدادات تسهيل الاستخدام.</string>
+    <string name="check_a11y_bad">لا تعمل، لذلك لا يستطيع Kiki رؤية الشاشة أو استخدامها. فعّل Kiki في إعدادات تسهيل الاستخدام.</string>
     <string name="check_notifications">الوصول إلى الإشعارات</string>
     <string name="check_notifications_bad">تحتاجه قواعد الإشعارات لديك، وهو متوقف.</string>
     <string name="check_battery">تحسين البطارية</string>
-    <string name="check_battery_bad">مفعّل لـ Elu: قد يوقفه Android في الخلفية، وقد لا تعمل المهام المجدولة.</string>
-    <string name="check_linux">Linux في Elu</string>
+    <string name="check_battery_bad">مفعّل لـ Kiki: قد يوقفه Android في الخلفية، وقد لا تعمل المهام المجدولة.</string>
+    <string name="check_linux">Linux في Kiki</string>
     <string name="check_linux_ok">يبدأ خلال %1$.1f ث</string>
     <string name="check_linux_bad">لا يبدأ: %1$s</string>
     <string name="check_linux_missing">غير مثبّت بعد. جهّزه من الإعدادات.</string>
-    <string name="check_helper">مساعد Elu</string>
-    <string name="check_helper_bad">في Linux نسخة أقدم من هذا الإصدار من Elu.</string>
+    <string name="check_helper">مساعد Kiki</string>
+    <string name="check_helper_bad">في Linux نسخة أقدم من هذا الإصدار من Kiki.</string>
     <string name="check_server">خادم أدوات الهاتف</string>
-    <string name="check_server_bad">لا يستجيب على 127.0.0.1:%1$d. أوقف Elu ثم شغّله مجددًا في إعدادات تسهيل الاستخدام.</string>
+    <string name="check_server_bad">لا يستجيب على 127.0.0.1:%1$d. أوقف Kiki ثم شغّله مجددًا في إعدادات تسهيل الاستخدام.</string>
     <string name="check_agent_version">الإصدار %1$s</string>
     <string name="check_network">الإنترنت</string>
     <string name="check_network_bad">تعذّر العثور على %1$s. تحقّق من Wi-Fi أو بيانات الجوال، أو من VPN أو DNS خاص يحجبه.</string>
@@ -1539,33 +1539,33 @@
     <string name="background_title">وضع الخلفية</string>
     <string name="background_row">يعمل الوكلاء على شاشة خاصة بهم بينما تستخدم هاتفك</string>
     <string name="background_intro">في وضع الخلفية يعمل الوكيل على شاشة خاصة به لا تراها. تبقى لك شاشتك ولوحة مفاتيحك وزر الرجوع، ويستمر في العمل حتى عندما يكون الهاتف مقفلًا.</string>
-    <string name="background_how">لا يسمح Android بإنشاء شاشة كهذه إلا عبر «تصحيح الأخطاء اللاسلكي»، لذا يقترن Elu به مرة واحدة، هنا على هذا الهاتف. لا حاجة إلى كمبيوتر.</string>
-    <string name="background_step1">1. انقر على «إعداد». يفتح Elu «خيارات المطورين» ويعثر لك على «تصحيح الأخطاء اللاسلكي».</string>
+    <string name="background_how">لا يسمح Android بإنشاء شاشة كهذه إلا عبر «تصحيح الأخطاء اللاسلكي»، لذا يقترن Kiki به مرة واحدة، هنا على هذا الهاتف. لا حاجة إلى كمبيوتر.</string>
+    <string name="background_step1">1. انقر على «إعداد». يفتح Kiki «خيارات المطورين» ويعثر لك على «تصحيح الأخطاء اللاسلكي».</string>
     <string name="background_step2">2. يفعّل «تصحيح الأخطاء اللاسلكي» (يجب أن يكون الهاتف متصلًا بشبكة Wi-Fi) ويفتح «إقران الجهاز باستخدام رمز الإقران».</string>
-    <string name="background_step3">3. يقرأ الرمز ويُجري الإقران ثم يعيدك إلى هنا. إذا توقف عند خطوة ما، فنفّذها بنفسك وسيكمل Elu.</string>
+    <string name="background_step3">3. يقرأ الرمز ويُجري الإقران ثم يعيدك إلى هنا. إذا توقف عند خطوة ما، فنفّذها بنفسك وسيكمل Kiki.</string>
     <string name="background_setup">إعداد</string>
     <string name="background_open_options">فتح خيارات المطورين</string>
-    <string name="background_installing">جارٍ جلب adb لنظام Linux في Elu…</string>
+    <string name="background_installing">جارٍ جلب adb لنظام Linux في Kiki…</string>
     <string name="background_waiting">في انتظار «إقران الجهاز باستخدام رمز الإقران» في «تصحيح الأخطاء اللاسلكي»…</string>
     <string name="background_pairing">جارٍ الإقران…</string>
     <string name="background_starting">جارٍ تشغيل البرنامج المساعد…</string>
     <string name="background_ready">جاهز</string>
     <string name="background_ready_info">فعّله لكل محادثة على حدة: خيارات المحادثة ← العمل في الخلفية.</string>
     <string name="background_paired">مقترن</string>
-    <string name="background_asleep">برنامجه المساعد لا يعمل. يبدأ مع أول مهمة في الخلفية، أو الآن. بعد إعادة تشغيل الهاتف، انقر على «البدء الآن»: يفعّل Elu «تصحيح الأخطاء اللاسلكي» لأجل ذلك (يجب أن يكون الهاتف متصلًا بشبكة Wi-Fi).</string>
+    <string name="background_asleep">برنامجه المساعد لا يعمل. يبدأ مع أول مهمة في الخلفية، أو الآن. بعد إعادة تشغيل الهاتف، انقر على «البدء الآن»: يفعّل Kiki «تصحيح الأخطاء اللاسلكي» لأجل ذلك (يجب أن يكون الهاتف متصلًا بشبكة Wi-Fi).</string>
     <string name="background_start_now">البدء الآن</string>
     <string name="background_failed">لم ينجح ذلك: %1$s</string>
-    <string name="background_needs_linux">وضع الخلفية يحتاج إلى نظام Linux في Elu. ثبّت وكيلًا أولًا.</string>
+    <string name="background_needs_linux">وضع الخلفية يحتاج إلى نظام Linux في Kiki. ثبّت وكيلًا أولًا.</string>
     <string name="background_needs_dev">فعّل «خيارات المطورين» أولًا: الإعدادات ← لمحة عن الهاتف ← انقر على «رقم الإصدار» 7 مرات.</string>
-    <string name="background_needs_service">فعّل خدمة سهولة الاستخدام في Elu أولًا.</string>
-    <string name="background_no_dialog">لم يرَ Elu مربع حوار الإقران في الوقت المناسب. أعد المحاولة.</string>
+    <string name="background_needs_service">فعّل خدمة سهولة الاستخدام في Kiki أولًا.</string>
+    <string name="background_no_dialog">لم يرَ Kiki مربع حوار الإقران في الوقت المناسب. أعد المحاولة.</string>
     <string name="background_remove">إزالة</string>
-    <string name="background_remove_text">ينسى Elu الإقران ويوقف برنامجه المساعد. تعود المحادثات إلى العمل على الشاشة الحقيقية.</string>
+    <string name="background_remove_text">ينسى Kiki الإقران ويوقف برنامجه المساعد. تعود المحادثات إلى العمل على الشاشة الحقيقية.</string>
     <string name="background_default">المحادثات الجديدة تعمل في الخلفية</string>
     <string name="background_default_info">يبقى لكل محادثة مفتاحها الخاص في خيارات المحادثة.</string>
     <string name="background_restart">البدء من جديد بعد إعادة التشغيل</string>
-    <string name="background_restart_info">بعد إعادة تشغيل الهاتف، يفعّل Elu «تصحيح الأخطاء اللاسلكي» ويشغّل البرنامج المساعد بنفسه، بعد فتح قفل الهاتف. يحتاج ذلك إلى Wi-Fi بعد إعادة التشغيل، على شبكة يُسمح فيها دائمًا بتصحيح الأخطاء اللاسلكي. إذا لم ينجح ذلك، انقر على «البدء الآن».</string>
-    <string name="background_restart_cant">هذا الهاتف لا يسمح لـ Elu بتفعيل «تصحيح الأخطاء اللاسلكي» بنفسه، لذلك لا يعمل هذا هنا: بعد إعادة التشغيل، انقر على «البدء الآن».</string>
+    <string name="background_restart_info">بعد إعادة تشغيل الهاتف، يفعّل Kiki «تصحيح الأخطاء اللاسلكي» ويشغّل البرنامج المساعد بنفسه، بعد فتح قفل الهاتف. يحتاج ذلك إلى Wi-Fi بعد إعادة التشغيل، على شبكة يُسمح فيها دائمًا بتصحيح الأخطاء اللاسلكي. إذا لم ينجح ذلك، انقر على «البدء الآن».</string>
+    <string name="background_restart_cant">هذا الهاتف لا يسمح لـ Kiki بتفعيل «تصحيح الأخطاء اللاسلكي» بنفسه، لذلك لا يعمل هذا هنا: بعد إعادة التشغيل، انقر على «البدء الآن».</string>
     <string name="chat_bg_connected">متصل</string>
     <string name="chat_bg_disconnected">غير متصل</string>
     <string name="chat_bg_not_set_up">غير مُعَدّ</string>
@@ -1583,20 +1583,20 @@
     <string name="helper_stopped">أُوقف</string>
     <string name="helper_of">وكيل فرعي لـ «%1$s»</string>
     <string name="helper_this_chat">هذه المحادثة</string>
-    <string name="background_security">يتيح «تصحيح الأخطاء اللاسلكي» للأجهزة المقترنة التحكم في هذا الهاتف. يقرن Elu نفسه فقط، على هذا الهاتف، وبرنامجه المساعد لا يستمع إلا هنا.</string>
+    <string name="background_security">يتيح «تصحيح الأخطاء اللاسلكي» للأجهزة المقترنة التحكم في هذا الهاتف. يقرن Kiki نفسه فقط، على هذا الهاتف، وبرنامجه المساعد لا يستمع إلا هنا.</string>
     <string name="background_brought">تم النقل إلى شاشتك: هذه الخطوة تحتاج إليك. وضع الخلفية متوقف الآن لهذه المحادثة.</string>
     <string name="chat_background">العمل في الخلفية</string>
     <string name="chat_background_info">يستخدم الوكيل شاشة خاصة به وتواصل أنت استخدام هاتفك. الخطوة التي تحتاج إليك، مثل تسجيل الدخول، تنتقل إلى شاشتك.</string>
     <string name="background_preview">شاشة الخلفية</string>
     <string name="background_show">عرض على شاشتي</string>
-    <string name="background_usb_note">يفعّل Elu أيضًا «تصحيح أخطاء USB». بفضله يستمر البرنامج المساعد في العمل عندما ينقطع اتصال Wi-Fi ويوقف Android «تصحيح الأخطاء اللاسلكي». اتركه مفعّلًا.</string>
+    <string name="background_usb_note">يفعّل Kiki أيضًا «تصحيح أخطاء USB». بفضله يستمر البرنامج المساعد في العمل عندما ينقطع اتصال Wi-Fi ويوقف Android «تصحيح الأخطاء اللاسلكي». اتركه مفعّلًا.</string>
     <string name="background_shell">أوامر الهاتف</string>
     <string name="background_shell_switch">يمكن للوكلاء تنفيذ أوامر على الهاتف</string>
     <string name="background_shell_info">في المحادثات التي تستخدم أدوات Linux، يستطيع الوكيل تنفيذ أوامر على الهاتف نفسه، كما يفعل «adb shell»: تثبيت التطبيقات وتشغيلها، وتغيير الإعدادات، وقراءة السجلات والملفات. قد تحاول رسالة أو صفحة ويب يقرؤها خداعه لتنفيذ أمر.</string>
     <string name="background_shell_ask">السؤال قبل كل أمر</string>
     <string name="background_shell_ask_info">تعرض بطاقة موافقة الأمر أولًا. من دونها لا شيء يقف بين وكيل مخدوع وهاتفك: يستطيع الأمر حتى النقر على بطاقة موافقة.</string>
     <string name="background_install">تثبيت التطبيقات بدون نافذة Android</string>
-    <string name="background_install_info">التطبيق القادم من Linux الخاص بـ Elu يثبّته المساعد بعد موافقتك على بطاقة Elu نفسها. لا يُفتح مثبّت Android، فتكون تلك البطاقة هي السؤال الوحيد. تحديثات Elu نفسه تُثبَّت بالطريقة نفسها بعد أن تنقر على «تحديث». يتطلب أن يكون المساعد قيد التشغيل.</string>
+    <string name="background_install_info">التطبيق القادم من Linux الخاص بـ Kiki يثبّته المساعد بعد موافقتك على بطاقة Kiki نفسها. لا يُفتح مثبّت Android، فتكون تلك البطاقة هي السؤال الوحيد. تحديثات Kiki نفسه تُثبَّت بالطريقة نفسها بعد أن تنقر على «تحديث». يتطلب أن يكون المساعد قيد التشغيل.</string>
     <string name="tools_card_install">التثبيت على هذا الهاتف، بدون نافذة Android نفسها؟\n\n%1$s</string>
     <string name="chat_shell_ask_info">لهذه المحادثة فقط: تعرض بطاقة موافقة كل أمر للهاتف أولًا. عند إيقافه لا يبقى شيء بين وكيل مخدوع في هذه المحادثة وهاتفك. وتتبع المحادثات الأخرى الإعدادات ← وضع الخلفية.</string>
     <string name="tools_card_shell">التنفيذ على الهاتف:\n%1$s</string>
@@ -1608,7 +1608,7 @@
     <string name="chat_earlier_gone">لم تعد الرسائل الأقدم محفوظة: تحتفظ المحادثة بآخر %1$d رسالة.</string>
     <string name="rules_recheck">التحقق مرة أخرى</string>
     <string name="setup_help">المساعدة</string>
-    <string name="setup_help_info">دليل Elu على GitHub. يمكنك أيضًا سؤال أي وكيل عن طريقة عمل Elu.</string>
+    <string name="setup_help_info">دليل Kiki على GitHub. يمكنك أيضًا سؤال أي وكيل عن طريقة عمل Kiki.</string>
     <string name="signin_api_key">استخدام مفتاح API بدلًا من ذلك</string>
     <string name="signin_api_base_bad">أدخل عنوانًا يبدأ بـ https://‏ (أو http://‏ على هذا الهاتف أو على شبكتك الخاصة)</string>
     <string name="account_plan_api_key_at">يعمل عبر %1$s</string>
@@ -1620,7 +1620,7 @@
     <string name="skills_title">المهارات</string>
     <string name="skills_row_none">تعليمات يتشاركها الوكلاء</string>
     <string name="skills_intro">المهارات تعليمات يتبعها الوكيل في نوع معيّن من المهام: أسلوب كتابة، أو قائمة تحقق، أو خطوات في تطبيق. يستخدم Claude Code وCodex وOpenCode مهارةً حين تناسب المهمة، أو حين تكتب / في مربع الرسالة وتختارها. وهي بصيغة SKILL.md، لذا تعمل هنا أيضًا المهارات القادمة من Claude أو ChatGPT.</string>
-    <string name="skills_need_linux">المهارات موجودة في نظام Linux في Elu: أعدّ وكيلًا أولًا.</string>
+    <string name="skills_need_linux">المهارات موجودة في نظام Linux في Kiki: أعدّ وكيلًا أولًا.</string>
     <string name="skills_none">لا توجد مهارات بعد.</string>
     <string name="skills_import">استيراد</string>
     <string name="skills_write">اكتب واحدة</string>
@@ -1639,7 +1639,7 @@
     <string name="skills_bad_file">هذه ليست مهارة: يلزم ملف SKILL.md فيه اسم.</string>
     <string name="skills_slash_none">لا توجد مهارة بهذا الاسم. اضغط لإضافة مهارات.</string>
     <string name="github_row_none">اسمح للوكلاء بالدفع إلى مستودعاتك</string>
-    <string name="github_intro">سجّل الدخول إلى GitHub لأدوات Linux: يثبّت Elu أداتي git وGitHub CLI في نظام Linux الخاص به، ويربطهما بحسابك، ويضبط git على اسمك وبريدك الخاص noreply.</string>
+    <string name="github_intro">سجّل الدخول إلى GitHub لأدوات Linux: يثبّت Kiki أداتي git وGitHub CLI في نظام Linux الخاص به، ويربطهما بحسابك، ويضبط git على اسمك وبريدك الخاص noreply.</string>
     <string name="github_risk">بعدها يستطيع الوكلاء في المحادثات التي فيها أدوات Linux استنساخ المستودعات وعمل commit وpush بحسابك، وفتح issues وpull requests. وقد طُلب منهم أن يسألوك قبل أي دفع أو نشر.</string>
     <string name="github_sign_in">تسجيل الدخول عبر GitHub</string>
     <string name="github_installing">جارٍ تثبيت git وGitHub CLI…</string>
@@ -1651,24 +1651,24 @@
     <string name="github_signed_in">مسجّل الدخول باسم @%1$s</string>
     <string name="github_signed_in_info">يمكن للوكلاء في المحادثات التي فيها أدوات Linux استخدام git وgh بهذا الحساب.</string>
     <string name="github_sign_out_title">تسجيل الخروج من GitHub؟</string>
-    <string name="github_sign_out_text">يفقد git وGitHub CLI في نظام Linux في Elu الوصول إلى حسابك.</string>
+    <string name="github_sign_out_text">يفقد git وGitHub CLI في نظام Linux في Kiki الوصول إلى حسابك.</string>
     <string name="backup_title">النسخ الاحتياطي والنقل</string>
     <string name="backup_row">محادثاتك وإعداداتك في ملف واحد</string>
-    <string name="backup_intro">يحفظ محادثاتك وإعداداتك وقواعدك وصورك ومهاراتك ومشاريع الوكلاء وما يحتفظون به من كل محادثة في ملف واحد داخل Downloads/Elu. استعده هنا أو على هاتف آخر.</string>
+    <string name="backup_intro">يحفظ محادثاتك وإعداداتك وقواعدك وصورك ومهاراتك ومشاريع الوكلاء وما يحتفظون به من كل محادثة في ملف واحد داخل Downloads/Kiki. استعده هنا أو على هاتف آخر.</string>
     <string name="backup_left_out">لا يتضمن تسجيلات الدخول ولا مفاتيح API: بعد الاستعادة سجّل الدخول من جديد وأضف مفاتيحك. ولا تُحفظ مجلدات البناء في المشاريع.</string>
     <string name="backup_now">انسخ احتياطيًا الآن</string>
     <string name="backup_restore">الاستعادة من نسخة احتياطية</string>
     <string name="backup_restore_title">استعادة هذه النسخة الاحتياطية؟</string>
-    <string name="backup_restore_text">تُستبدل محادثاتك وإعداداتك على هذا الهاتف بما في النسخة الاحتياطية. يُعاد تشغيل Elu عند الانتهاء.</string>
+    <string name="backup_restore_text">تُستبدل محادثاتك وإعداداتك على هذا الهاتف بما في النسخة الاحتياطية. يُعاد تشغيل Kiki عند الانتهاء.</string>
     <string name="backup_making">جارٍ النسخ الاحتياطي… (قد تستغرق المشاريع بعض الوقت)</string>
     <string name="backup_restoring">جارٍ الاستعادة…</string>
-    <string name="backup_made">تم الحفظ في Downloads/Elu/%1$s.</string>
-    <string name="backup_restored">تمت الاستعادة. يُعاد تشغيل Elu الآن.</string>
-    <string name="backup_restored_no_linux">تمت استعادة محادثاتك وإعداداتك. أما جزء Linux (المهارات والمشاريع وسجلات الوكلاء) فيحتاج إلى نظام Linux في Elu: أعدّ وكيلًا ثم استعد النسخة مرة أخرى. يُعاد تشغيل Elu الآن.</string>
+    <string name="backup_made">تم الحفظ في Downloads/Kiki/%1$s.</string>
+    <string name="backup_restored">تمت الاستعادة. يُعاد تشغيل Kiki الآن.</string>
+    <string name="backup_restored_no_linux">تمت استعادة محادثاتك وإعداداتك. أما جزء Linux (المهارات والمشاريع وسجلات الوكلاء) فيحتاج إلى نظام Linux في Kiki: أعدّ وكيلًا ثم استعد النسخة مرة أخرى. يُعاد تشغيل Kiki الآن.</string>
     <string name="backup_failed">لم ينجح ذلك: %1$s</string>
-    <string name="backup_not_one">هذا الملف ليس نسخة احتياطية من Elu.</string>
+    <string name="backup_not_one">هذا الملف ليس نسخة احتياطية من Kiki.</string>
     <string name="chat_incognito">التصفح المتخفي</string>
-    <string name="chat_incognito_info">تُحذف هذه المحادثة، مع ما احتفظ به وكيلها منها، عند إعادة تشغيل Elu.</string>
+    <string name="chat_incognito_info">تُحذف هذه المحادثة، مع ما احتفظ به وكيلها منها، عند إعادة تشغيل Kiki.</string>
     <string name="chat_lite">الوضع الخفيف</string>
     <string name="chat_lite_info">للنماذج الصغيرة: بداية قصيرة مع نحو اثنتي عشرة أداة من أدوات الهاتف، ويحمّل الوكيل المزيد عند الحاجة. يعمل تلقائيًا لنموذج على هذا الهاتف. لا أدوات Linux أثناء تشغيله.</string>
     <string name="api_keys_remove_title">إزالة %1$s؟</string>
@@ -1710,13 +1710,13 @@
     <string name="search_messages">الرسائل: %1$d</string>
     <string name="mcp_title">خوادم MCP</string>
     <string name="mcp_row_none">أدوات من خوادمك الخاصة</string>
-    <string name="mcp_intro">اربط خوادم MCP الخاصة بك، فيحصل كل وكيل على أدواتها إلى جانب أدوات الهاتف. يُوصَل إلى الخادم بعنوانه، عبر الإنترنت أو شبكتك الخاصة. تُحفظ المفاتيح مشفّرة على هذا الهاتف ولا تصل إلى الوكلاء أبدًا: يضيفها Elu إلى كل استدعاء.</string>
+    <string name="mcp_intro">اربط خوادم MCP الخاصة بك، فيحصل كل وكيل على أدواتها إلى جانب أدوات الهاتف. يُوصَل إلى الخادم بعنوانه، عبر الإنترنت أو شبكتك الخاصة. تُحفظ المفاتيح مشفّرة على هذا الهاتف ولا تصل إلى الوكلاء أبدًا: يضيفها Kiki إلى كل استدعاء.</string>
     <string name="mcp_none">لا توجد خوادم بعد.</string>
     <string name="mcp_add">إضافة خادم</string>
     <string name="mcp_import">استيراد قائمة</string>
     <string name="mcp_export">نسخ القائمة</string>
     <string name="mcp_exported">تم النسخ، بدون المفاتيح.</string>
-    <string name="mcp_note">تعمل هذه الأدوات خارج هاتفك، لذا لا تشملها بطاقات الموافقة في Elu: أضف فقط الخوادم التي تثق بها. ولا تُستخدم عند تشغيل قاعدة إشعارات.</string>
+    <string name="mcp_note">تعمل هذه الأدوات خارج هاتفك، لذا لا تشملها بطاقات الموافقة في Kiki: أضف فقط الخوادم التي تثق بها. ولا تُستخدم عند تشغيل قاعدة إشعارات.</string>
     <string name="mcp_name_hint">الاسم (حروف وأرقام)</string>
     <string name="mcp_url_hint">العنوان (https://…/mcp)</string>
     <string name="mcp_key_hint">مفتاح أو رمز (اختياري)</string>
@@ -1733,7 +1733,7 @@
     <string name="mcp_import_info">الصق قائمة كما تحفظها التطبيقات الأخرى («mcpServers»). تُضاف الخوادم التي لها عنوان، وتُتخطى التي تعمل كأمر على حاسوب.</string>
     <string name="mcp_imported">أُضيف: %1$d · تُخطّي: %2$d</string>
     <string name="api_keys_add">إضافة خدمة</string>
-    <string name="signin_api_keys">الخدمات المحفوظة في Elu</string>
+    <string name="signin_api_keys">الخدمات المحفوظة في Kiki</string>
     <string name="models_context">سياق %1$s</string>
     <string name="models_chip_context">%1$d%% من السياق</string>
     <string name="chat_context">السياق</string>
@@ -1744,11 +1744,11 @@
     <string name="hub_compacted">تم ضغط المحادثة: %1$s ← %2$s رمز</string>
     <string name="signin_api_models_none">لم تعرض الخدمة أي نماذج.</string>
     <string name="setup_step_signin_api_key">أو استخدم مفتاح API أو خادم نماذج خاصًّا بك: الإعدادات ← الوكلاء والنماذج ← إضافة اتصال.</string>
-    <string name="setup_step_signin_others">‏%1$s هو العقل الافتراضي لديك، لكن هذه جاهزة: %2$s. اجعل أحدها الافتراضي وسيعمل Elu فورًا.</string>
+    <string name="setup_step_signin_others">‏%1$s هو العقل الافتراضي لديك، لكن هذه جاهزة: %2$s. اجعل أحدها الافتراضي وسيعمل Kiki فورًا.</string>
     <string name="setup_switch_default">تغيير الافتراضي</string>
     <string name="setup_switch_default_title">العقل الافتراضي</string>
-    <string name="signin_api_key_on">يعمل %1$s عبر الخدمات المحفوظة في Elu: اختر نموذجًا من قائمة نماذج المحادثة، أو نموذجه الافتراضي من الإعدادات ← الوكلاء والنماذج.</string>
-    <string name="signin_api_key_on_plan">يمكن للمحادثات أيضًا استخدام نماذج الخدمات المحفوظة في Elu (اختر واحدًا من قائمة نماذج المحادثة). الصوت وميزات الاشتراك الأخرى تستخدم اشتراكك.</string>
+    <string name="signin_api_key_on">يعمل %1$s عبر الخدمات المحفوظة في Kiki: اختر نموذجًا من قائمة نماذج المحادثة، أو نموذجه الافتراضي من الإعدادات ← الوكلاء والنماذج.</string>
+    <string name="signin_api_key_on_plan">يمكن للمحادثات أيضًا استخدام نماذج الخدمات المحفوظة في Kiki (اختر واحدًا من قائمة نماذج المحادثة). الصوت وميزات الاشتراك الأخرى تستخدم اشتراكك.</string>
     <string name="fdroid_download_note">هذه التنزيلات تأتي من صانعيها، لا من F-Droid، لذا لم يفحصها F-Droid.</string>
     <string name="api_keys_local_info">لخادم خاص بك (Ollama أو LM Studio أو llama.cpp): اترك مفتاح API فارغًا. على الكمبيوتر، ضع عنوانه على شبكة Wi-Fi بدلًا من localhost، مثل http://192.168.1.20:11434/v1.</string>
     <string name="main_section_pinned">مثبّتة</string>
@@ -1769,7 +1769,7 @@
     <string name="chat_rename_save">حفظ</string>
     <string name="onphone_title">النماذج على هذا الهاتف</string>
     <string name="onphone_row_none">شغّل نموذجًا على الهاتف نفسه، بلا إنترنت</string>
-    <string name="onphone_intro">نزّل نموذجًا وسيشغّله Elu على الهاتف نفسه: لا يغادر شيء الهاتف، ويعمل دون إنترنت. النماذج الصغيرة تتعامل مع الطلبات البسيطة (البطارية، مؤقّت، نظرة سريعة على تطبيق) وتخطئ في المهام الأطول. اختره من قائمة النماذج في محادثة OpenCode، تحت «على هذا الهاتف»؛ تستخدم هذه المحادثات الوضع الخفيف.</string>
+    <string name="onphone_intro">نزّل نموذجًا وسيشغّله Kiki على الهاتف نفسه: لا يغادر شيء الهاتف، ويعمل دون إنترنت. النماذج الصغيرة تتعامل مع الطلبات البسيطة (البطارية، مؤقّت، نظرة سريعة على تطبيق) وتخطئ في المهام الأطول. اختره من قائمة النماذج في محادثة OpenCode، تحت «على هذا الهاتف»؛ تستخدم هذه المحادثات الوضع الخفيف.</string>
     <string name="onphone_runs_on">يعمل على</string>
     <string name="onphone_dev_auto">تلقائي</string>
     <string name="onphone_dev_npu">NPU</string>
@@ -1792,7 +1792,7 @@
     <string name="onphone_no_space">لا توجد مساحة كافية: يحتاج %1$s، والمتاح %2$s.</string>
     <string name="onphone_delete_title">إزالة %s؟</string>
     <string name="onphone_delete_text">سيُحذف من الهاتف. يمكنك تنزيله مجددًا في أي وقت.</string>
-    <string name="onphone_source">المحرّك هو إصدار llama.cpp الرسمي لأندرويد (%s) من GitHub؛ والنماذج من Hugging Face. يتحقق Elu من كل تنزيل بمجموعه الاختباري.</string>
+    <string name="onphone_source">المحرّك هو إصدار llama.cpp الرسمي لأندرويد (%s) من GitHub؛ والنماذج من Hugging Face. يتحقق Kiki من كل تنزيل بمجموعه الاختباري.</string>
     <string name="onphone_service">على هذا الهاتف</string>
     <string name="onphone_note_gemma_e2b">من Google. سريع على وحدة NPU في Snapdragon: للطلبات البسيطة ذات الخطوة الواحدة.</string>
     <string name="onphone_note_gemma_e4b">من Google. أكبر وأبطأ بنحو النصف من E2B. يحتاج إلى ذاكرة حرة كثيرة.</string>
@@ -1852,13 +1852,13 @@
     <string name="tool_share">مشاركة</string>
     <string name="tool_share_info">تفتح قائمة المشاركة في Android مع نص أو ملف</string>
     <string name="tool_save_to_downloads">الحفظ في Downloads</string>
-    <string name="tool_save_to_downloads_info">تنسخ ملفًا من نظام Linux في Elu إلى مجلد Downloads</string>
+    <string name="tool_save_to_downloads_info">تنسخ ملفًا من نظام Linux في Kiki إلى مجلد Downloads</string>
     <string name="tool_install_apk">تثبيت تطبيق</string>
     <string name="tool_install_apk_info">تفتح أداة التثبيت في Android لتطبيق بناه وكيل؛ وأنت تنقر على «تثبيت»</string>
     <string name="tool_wait_for_install">انتظار التثبيت</string>
     <string name="tool_wait_for_install_info">تنتظر حتى تثبّت تطبيقًا أو تحدّثه</string>
-    <string name="tool_update_buddy">تحديث Elu</string>
-    <string name="tool_update_buddy_info">تبحث عن إصدار جديد من Elu وتفتح تحديثه</string>
+    <string name="tool_update_buddy">تحديث Kiki</string>
+    <string name="tool_update_buddy_info">تبحث عن إصدار جديد من Kiki وتفتح تحديثه</string>
     <string name="tool_device_status">حالة الهاتف</string>
     <string name="tool_device_status_info">البطارية والشبكة والتاريخ والوقت والمساحة الفارغة</string>
     <string name="tool_notifications">قراءة الإشعارات</string>
@@ -1874,7 +1874,7 @@
     <string name="tool_media">التحكم في الوسائط</string>
     <string name="tool_media_info">تشغّل الموسيقى والفيديو أو توقفها مؤقتًا أو تتخطاها</string>
     <string name="tool_clipboard_read">قراءة الحافظة</string>
-    <string name="tool_clipboard_read_info">تقرأ آخر ما نسخته؛ يسألك Elu في كل مرة</string>
+    <string name="tool_clipboard_read_info">تقرأ آخر ما نسخته؛ يسألك Kiki في كل مرة</string>
     <string name="tool_clipboard_write">النسخ إلى الحافظة</string>
     <string name="tool_clipboard_write_info">تضع نصًا في الحافظة لتلصقه</string>
     <string name="tool_set_alarm">ضبط منبّه</string>
@@ -1938,7 +1938,7 @@
     <string name="hub_tool_call_log">جارٍ قراءة سجل المكالمات</string>
     <string name="hub_tool_sms_list">جارٍ قراءة الرسائل النصية</string>
     <string name="setup_face_too_big">حجم هذه الصورة المتحركة أكبر من 16 ميغابايت، لذا تعرضها الفقاعة كصورة ثابتة.</string>
-    <string name="background_older">المساعد من قبل التحديث ما زال يعمل، لذا قد تعمل محادثات الخلفية. لتشغيل المساعد الجديد يحتاج Elu مرة واحدة إلى تصحيح الأخطاء اللاسلكي: اضغط البدء الآن.</string>
+    <string name="background_older">المساعد من قبل التحديث ما زال يعمل، لذا قد تعمل محادثات الخلفية. لتشغيل المساعد الجديد يحتاج Kiki مرة واحدة إلى تصحيح الأخطاء اللاسلكي: اضغط البدء الآن.</string>
 
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">الإجراءات المحفوظة</string>
@@ -1968,7 +1968,7 @@
     <string name="routines_step_wait">انتظار</string>
     <string name="routines_blanks_info">ماذا يكتب هذه المرة؟</string>
     <string name="routines_blanks_need">املأ كل الفراغات.</string>
-    <string name="routines_need_access">خدمة إمكانية الوصول في Elu متوقفة، لذا لا يمكنه استخدام الشاشة.</string>
+    <string name="routines_need_access">خدمة إمكانية الوصول في Kiki متوقفة، لذا لا يمكنه استخدام الشاشة.</string>
     <string name="routines_done_title">اكتمل «%1$s»</string>
     <string name="routines_done_text">نجحت كل الخطوات.</string>
     <string name="routines_stopped_title">توقف «%1$s»</string>
@@ -2008,7 +2008,7 @@
     <string name="linux_file_write_failed">لم يُرسل %1$s إلى أدوات Linux: %2$s. حُذف الجزء المنسوخ.</string>
     <string name="linux_file_gone">لم يُرسل %1$s إلى أدوات Linux: اختفى الملف أثناء قراءته (أغلقه التطبيق الذي جاء منه، أو نُقل). حُذف الجزء المنسوخ.</string>
     <string name="share_linux_title">أكبر من أن يُرفق</string>
-    <string name="share_linux_text">%1$s: أكبر من 25 ميغابايت المسموح بها للمرفق. هل ترسله بدلاً من ذلك مباشرة إلى مجلد هذه المحادثة في Linux الخاص بـ Elu؟ يحصل الوكيل على مساره، لأدوات مثل unzip.</string>
+    <string name="share_linux_text">%1$s: أكبر من 25 ميغابايت المسموح بها للمرفق. هل ترسله بدلاً من ذلك مباشرة إلى مجلد هذه المحادثة في Linux الخاص بـ Kiki؟ يحصل الوكيل على مساره، لأدوات مثل unzip.</string>
     <string name="share_linux_send">إرسال إلى Linux</string>
     <string name="chat_linux_files_keep">الاحتفاظ بالملفات المرسلة إلى Linux بعد المحادثة</string>
     <string name="chat_linux_files_keep_info">عند حذف المحادثة تنتقل إلى ~/.buddy/work/incoming بدلاً من أن تُحذف معها</string>
@@ -2054,23 +2054,23 @@
     <string name="computers_title">حواسيب يمكن للوكلاء العمل عليها</string>
     <string name="computers_intro">ينفّذ الوكلاء أوامر على حواسيبك الخاصة عبر SSH، كما تفعل أنت في الطرفية. تظهر الأوامر على بطاقة أولًا.</string>
     <string name="computers_mode_each">يسأل قبل كل أمر</string>
-    <string name="computers_remove_text">لن يستطيع الوكلاء الوصول إليه بعد الآن. يبقى مفتاح Elu في ملف authorized_keys الخاص به حتى تزيله من هناك.</string>
+    <string name="computers_remove_text">لن يستطيع الوكلاء الوصول إليه بعد الآن. يبقى مفتاح Kiki في ملف authorized_keys الخاص به حتى تزيله من هناك.</string>
     <string name="computers_add">إضافة حاسوب</string>
-    <string name="computers_need_linux">إضافة حاسوب تحتاج إلى أدوات Linux في Elu: ثبّتها من الإعدادات أولًا.</string>
+    <string name="computers_need_linux">إضافة حاسوب تحتاج إلى أدوات Linux في Kiki: ثبّتها من الإعدادات أولًا.</string>
     <string name="computers_name">الاسم</string>
     <string name="computers_name_default">حاسوبي</string>
     <string name="computers_host">العنوان (اسم Tailscale أو IP)</string>
     <string name="computers_user">المستخدم على ذلك الحاسوب</string>
     <string name="computers_port">منفذ SSH</string>
     <string name="computers_key_info">أضف هذا السطر إلى ملف ~/.ssh/authorized_keys على الحاسوب (على Windows: فعّل OpenSSH Server، ثم الملف نفسه في مجلد المستخدم، أو administrators_authorized_keys لحساب مسؤول):</string>
-    <string name="computers_key_making">جارٍ إنشاء مفتاح Elu…</string>
-    <string name="computers_key_failed">تعذّر على Elu إنشاء مفتاحه: %1$s</string>
+    <string name="computers_key_making">جارٍ إنشاء مفتاح Kiki…</string>
+    <string name="computers_key_failed">تعذّر على Kiki إنشاء مفتاحه: %1$s</string>
     <string name="computers_copy_key">نسخ المفتاح</string>
     <string name="computers_key_copied">تم نسخ المفتاح</string>
     <string name="computers_check_add">تحقّق وأضف</string>
     <string name="computers_fill_in">املأ الاسم والعنوان والمستخدم.</string>
-    <string name="computers_checking">جارٍ التحقق من أن الحاسوب يسمح بدخول Elu…</string>
-    <string name="computers_check_failed">لم يسمح بدخول Elu:\n%1$s</string>
+    <string name="computers_checking">جارٍ التحقق من أن الحاسوب يسمح بدخول Kiki…</string>
+    <string name="computers_check_failed">لم يسمح بدخول Kiki:\n%1$s</string>
     <string name="computers_added">تمت إضافة %1$s</string>
     <string name="tools_card_computer">التنفيذ على %1$s:\n%2$s</string>
     <string name="activity_computer">على %1$s</string>
@@ -2085,7 +2085,7 @@
     <string name="cmd_sheet_ended">هذه المحادثة لا تعمل الآن.</string>
     <string name="cmd_sheet_processes">يعمل تحت %1$s</string>
     <string name="cmd_sheet_loading">جارٍ البحث…</string>
-    <string name="cmd_sheet_no_agent">لا يعمل %1$s في Linux الخاص بـ Elu الآن.</string>
+    <string name="cmd_sheet_no_agent">لا يعمل %1$s في Linux الخاص بـ Kiki الآن.</string>
     <string name="cmd_sheet_none">لا شيء يعمل تحت %1$s الآن.</string>
     <string name="cmd_sheet_proc_line">pid %1$d · مدة التشغيل %2$s · CPU %3$s</string>
     <string name="cmd_sheet_proc_line_idle">pid %1$d · مدة التشغيل %2$s</string>
@@ -2096,10 +2096,10 @@
     <string name="cmd_sheet_stop_text">تتوقف مع كل ما بدأته. يواصل %1$s العمل ويرى أنها فشلت.</string>
     <string name="cmd_sheet_done">انتهى هذا الأمر.</string>
     <string name="walk_button">إعداد ما ينقص (%1$d)</string>
-    <string name="walk_step">%1$s (%2$d من %3$d): اسمح به، ثم عُد إلى Elu</string>
+    <string name="walk_step">%1$s (%2$d من %3$d): اسمح به، ثم عُد إلى Kiki</string>
     <string name="walk_all_set">كل شيء جاهز</string>
     <string name="walk_left_title">ما زال ناقصًا</string>
-    <string name="walk_left_text">هذه ما زالت متوقفة: %1$s. يعمل Elu من دونها، لكن بقدرات أقل.</string>
+    <string name="walk_left_text">هذه ما زالت متوقفة: %1$s. يعمل Kiki من دونها، لكن بقدرات أقل.</string>
     <string name="walk_again">المرور عليها مرة أخرى</string>
     <string name="walk_notify">الإشعارات</string>
     <string name="walk_exact">المنبّهات والتذكيرات</string>
@@ -2116,9 +2116,9 @@
     <string name="schedule_events_info">تُرسل الرسالة أيضًا عند وقوع أحد هذه الأحداث، بفاصل 10 دقائق على الأقل.</string>
     <string name="schedule_wifi_any">أي شبكة</string>
     <string name="schedule_wifi_location">اسمح بالموقع لاختيار شبكة: لا يعرض Android أسماء شبكات Wi-Fi إلا للتطبيقات التي لديها إذن الموقع.</string>
-    <string name="schedule_wifi_named_note">عندما لا يستطيع Elu قراءة اسم الشبكة (الموقع متوقف)، لا يعمل هذا.</string>
+    <string name="schedule_wifi_named_note">عندما لا يستطيع Kiki قراءة اسم الشبكة (الموقع متوقف)، لا يعمل هذا.</string>
     <string name="schedule_bt_any">أي جهاز</string>
-    <string name="schedule_bt_allow">اسمح بالأجهزة المجاورة: لا يُخبر Android تطبيق Elu بأجهزة البلوتوث إلا بهذا الإذن.</string>
+    <string name="schedule_bt_allow">اسمح بالأجهزة المجاورة: لا يُخبر Android تطبيق Kiki بأجهزة البلوتوث إلا بهذا الإذن.</string>
     <string name="schedule_bt_none">لا توجد أجهزة مقترنة.</string>
     <string name="schedule_cap">عدد مرات التشغيل من الأحداث يوميًا</string>
     <string name="schedule_cap_info">هذا العدد كحدّ أقصى، حتى لا تستهلك شبكة Wi-Fi متقطعة اشتراكك.</string>
@@ -2130,36 +2130,36 @@
     <string name="walk_bluetooth">الأجهزة المجاورة</string>
     <string name="walk_location">الموقع</string>
     <string name="background_mute">كتم التطبيقات على الشاشات المخفية</string>
-    <string name="background_mute_info">لا يُصدر التطبيق الظاهر على شاشة مخفية أي صوت (مثل فيديو يبدأ وحده)، إلا إذا كان على شاشتك أيضًا. يعيد Elu صوته عندما يغادر الشاشة المخفية، ولا يلمس أبدًا تطبيقًا كتمته بنفسك. يحتاج إلى أن يكون المساعد قيد التشغيل.</string>
+    <string name="background_mute_info">لا يُصدر التطبيق الظاهر على شاشة مخفية أي صوت (مثل فيديو يبدأ وحده)، إلا إذا كان على شاشتك أيضًا. يعيد Kiki صوته عندما يغادر الشاشة المخفية، ولا يلمس أبدًا تطبيقًا كتمته بنفسك. يحتاج إلى أن يكون المساعد قيد التشغيل.</string>
 
     <!-- Keep Wireless debugging on (DebugLock). -->
     <string name="debug_lock">إبقاء تصحيح الأخطاء اللاسلكي مفعّلاً</string>
-    <string name="debug_lock_info">عندما يوقفه الهاتف، يعيد Elu تفعيله (على Wi-Fi)، ليتمكن المساعد دائماً من البدء من جديد.</string>
+    <string name="debug_lock_info">عندما يوقفه الهاتف، يعيد Kiki تفعيله (على Wi-Fi)، ليتمكن المساعد دائماً من البدء من جديد.</string>
     <string name="debug_lock_channel">تصحيح الأخطاء اللاسلكي</string>
     <string name="debug_lock_off_title">تصحيح الأخطاء اللاسلكي متوقف</string>
-    <string name="debug_lock_off_text">أوقفه الهاتف ولم يتمكن Elu من إعادة تفعيله. يتوقف الوضع في الخلفية حتى يُفعَّل من جديد: انقر لتشغيله.</string>
+    <string name="debug_lock_off_text">أوقفه الهاتف ولم يتمكن Kiki من إعادة تفعيله. يتوقف الوضع في الخلفية حتى يُفعَّل من جديد: انقر لتشغيله.</string>
 
     <!-- Copilot and Pi as agents: setup, sign-in, account and model strings. -->
     <string name="onboarding_brain_copilot">يستخدم اشتراكك في GitHub Copilot (يعمل Copilot Free أيضًا).</string>
-    <string name="onboarding_agent_sign_in_copilot">سجّل الدخول بحسابك في GitHub: يعرض Elu رمزًا، تُدخله في صفحة GitHub، ثم يُكمل Elu العملية تلقائيًا.</string>
-    <string name="onboarding_agent_download_copilot">يتم تنزيل نحو 190 ميغابايت مرة واحدة (نظام Linux في Elu وNode.js وGitHub Copilot CLI).</string>
-    <string name="signin_install_sub_copilot">يشغّل GitHub Copilot CLI داخل Elu باستخدام اشتراكك في GitHub Copilot (يعمل Copilot Free أيضًا).</string>
-    <string name="signin_install_size_copilot">يتم تنزيل نحو 190 ميغابايت مرة واحدة: نظام Linux في Elu وNode.js وGitHub Copilot CLI. ويشغل نحو 300 ميغابايت بعد التثبيت. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="onboarding_agent_sign_in_copilot">سجّل الدخول بحسابك في GitHub: يعرض Kiki رمزًا، تُدخله في صفحة GitHub، ثم يُكمل Kiki العملية تلقائيًا.</string>
+    <string name="onboarding_agent_download_copilot">يتم تنزيل نحو 190 ميغابايت مرة واحدة (نظام Linux في Kiki وNode.js وGitHub Copilot CLI).</string>
+    <string name="signin_install_sub_copilot">يشغّل GitHub Copilot CLI داخل Kiki باستخدام اشتراكك في GitHub Copilot (يعمل Copilot Free أيضًا).</string>
+    <string name="signin_install_size_copilot">يتم تنزيل نحو 190 ميغابايت مرة واحدة: نظام Linux في Kiki وNode.js وGitHub Copilot CLI. ويشغل نحو 300 ميغابايت بعد التثبيت. استخدم شبكة Wi-Fi إن أمكن.</string>
     <string name="signin_title_github">تسجيل الدخول إلى GitHub</string>
-    <string name="signin_sub_copilot">استخدم حساب GitHub الذي لديك Copilot عليه. يعرض Elu رمزًا؛ أدخِله في صفحة GitHub وسيُكمل Elu العملية تلقائيًا.</string>
+    <string name="signin_sub_copilot">استخدم حساب GitHub الذي لديك Copilot عليه. يعرض Kiki رمزًا؛ أدخِله في صفحة GitHub وسيُكمل Kiki العملية تلقائيًا.</string>
     <string name="signin_with_github">تسجيل الدخول باستخدام GitHub</string>
-    <string name="signin_remote_copilot">افتح الرابط هنا أو على أي جهاز، وسجّل الدخول إلى GitHub وأدخِل الرمز. ينسخ زر «الفتح هنا» الرمز نيابةً عنك. سيُكمل Elu العملية تلقائيًا.</string>
+    <string name="signin_remote_copilot">افتح الرابط هنا أو على أي جهاز، وسجّل الدخول إلى GitHub وأدخِل الرمز. ينسخ زر «الفتح هنا» الرمز نيابةً عنك. سيُكمل Kiki العملية تلقائيًا.</string>
     <string name="signin_copilot_via_gh">يستخدم Copilot تسجيل الدخول إلى GitHub من الإعدادات ← الوكلاء والنماذج ← GitHub. لتسجيل خروج Copilot، سجّل الخروج من GitHub هناك.</string>
     <string name="account_tagline_copilot">يستخدم اشتراكك في GitHub Copilot</string>
     <string name="models_default_copilot">النموذج الافتراضي في Copilot</string>
-    <string name="setup_step_install_copilot">ينزّل Elu نظام Linux صغيرًا خاصًا به و%1$s من GitHub (نحو 190 ميغابايت مع Node.js).</string>
-    <string name="setup_step_signin_copilot">باستخدام حسابك في GitHub. يعرض Elu رمزًا لتُدخله في صفحة GitHub، ثم يُكمل العملية تلقائيًا.</string>
+    <string name="setup_step_install_copilot">ينزّل Kiki نظام Linux صغيرًا خاصًا به و%1$s من GitHub (نحو 190 ميغابايت مع Node.js).</string>
+    <string name="setup_step_signin_copilot">باستخدام حسابك في GitHub. يعرض Kiki رمزًا لتُدخله في صفحة GitHub، ثم يُكمل العملية تلقائيًا.</string>
     <string name="onboarding_brain_pi">يستخدم اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API، تربطه في شاشة Pi نفسها.</string>
     <string name="onboarding_pi_provider">المزوّد الذي تربطه به</string>
     <string name="onboarding_agent_sign_in_pi">اربط مزوّدًا في شاشة Pi نفسها: اكتب /login هناك واختر اشتراكك أو مفتاح API.</string>
-    <string name="onboarding_agent_download_pi">يتم تنزيل نحو 220 ميغابايت مرة واحدة (نظام Linux في Elu وNode.js وPi).</string>
-    <string name="signin_install_sub_pi">يشغّل Pi داخل Elu عبر مزوّد تربطه به: اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
-    <string name="signin_install_size_pi">يتم تنزيل نحو 220 ميغابايت مرة واحدة: نظام Linux في Elu وNode.js وPi. استخدم شبكة Wi-Fi إن أمكن.</string>
+    <string name="onboarding_agent_download_pi">يتم تنزيل نحو 220 ميغابايت مرة واحدة (نظام Linux في Kiki وNode.js وPi).</string>
+    <string name="signin_install_sub_pi">يشغّل Pi داخل Kiki عبر مزوّد تربطه به: اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
+    <string name="signin_install_size_pi">يتم تنزيل نحو 220 ميغابايت مرة واحدة: نظام Linux في Kiki وNode.js وPi. استخدم شبكة Wi-Fi إن أمكن.</string>
     <string name="signin_pi_ready">أصبح Pi جاهزًا</string>
     <string name="signin_pi_connected">المزوّدون المرتبطون: %1$s. اختر نموذجًا لكل محادثة من زر النموذج.</string>
     <string name="signin_pi_connect_title">ربط مزوّد</string>
@@ -2167,7 +2167,7 @@
     <string name="signin_pi_connect_note">سجّل الدخول هنا إلى خطة Claude أو ChatGPT أو GitHub Copilot. لمزوّد آخر أو مفتاح API تُفتح شاشة Pi: اكتب %1$s هناك. ‏%2$s هناك يزيل واحداً.</string>
     <string name="account_tagline_pi">يستخدم اشتراكًا أو مفتاح API تربطه به</string>
     <string name="models_default_pi">النموذج الافتراضي في Pi</string>
-    <string name="setup_step_install_pi">ينزّل Elu نظام Linux صغيرًا خاصًا به و%1$s (نحو 220 ميغابايت مع Node.js).</string>
+    <string name="setup_step_install_pi">ينزّل Kiki نظام Linux صغيرًا خاصًا به و%1$s (نحو 220 ميغابايت مع Node.js).</string>
     <string name="setup_step_signin_pi">اربط مزوّدًا في شاشة Pi نفسها (/login هناك): اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
@@ -2212,7 +2212,7 @@
     <string name="agents_add">إضافة اتصال</string>
     <string name="agents_installed">الوكلاء المثبّتون</string>
     <string name="agents_not_installed">%1$s، غير مثبّت</string>
-    <string name="agents_installed_info">هذه هي برامج الوكلاء نفسها، تعمل داخل Elu. ولهذا يعمل اشتراكاك في Claude وChatGPT هنا.</string>
+    <string name="agents_installed_info">هذه هي برامج الوكلاء نفسها، تعمل داخل Kiki. ولهذا يعمل اشتراكاك في Claude وChatGPT هنا.</string>
     <string name="agents_more">المزيد</string>
     <string name="agents_github_none">غير مرتبط</string>
     <plurals name="agents_defaults_set">
@@ -2247,14 +2247,14 @@
     <string name="conn_signed_in">تم تسجيل الدخول</string>
     <string name="conn_ready">جاهز</string>
     <string name="conn_add_foot">تسجيل الدخول إلى اشتراك يثبّت وكيله أولًا إن لم يكن موجودًا بعد.</string>
-    <string name="conn_or_choice_info">سجّل الدخول وسينشئ OpenRouter مفتاحًا خاصًا بـ Elu: لا شيء لتنسخه. أو الصق مفتاحًا أنشأته على OpenRouter.</string>
+    <string name="conn_or_choice_info">سجّل الدخول وسينشئ OpenRouter مفتاحًا خاصًا بـ Kiki: لا شيء لتنسخه. أو الصق مفتاحًا أنشأته على OpenRouter.</string>
     <string name="conn_or_sign_in">تسجيل الدخول باستخدام OpenRouter</string>
     <string name="conn_or_paste">لصق مفتاح</string>
-    <string name="conn_or_needs_service_title">خدمة Elu متوقفة</string>
-    <string name="conn_or_needs_service">يعيدك OpenRouter إلى Elu عبر عنوان على هذا الهاتف، ولا يستجيب هذا العنوان إلا عندما تكون خدمة إمكانية الوصول في Elu قيد التشغيل. شغّلها وحاول مرة أخرى، أو الصق مفتاحًا بدلًا من ذلك.</string>
+    <string name="conn_or_needs_service_title">خدمة Kiki متوقفة</string>
+    <string name="conn_or_needs_service">يعيدك OpenRouter إلى Kiki عبر عنوان على هذا الهاتف، ولا يستجيب هذا العنوان إلا عندما تكون خدمة إمكانية الوصول في Kiki قيد التشغيل. شغّلها وحاول مرة أخرى، أو الصق مفتاحًا بدلًا من ذلك.</string>
     <string name="conn_or_busy">جارٍ جلب المفتاح من OpenRouter…</string>
-    <string name="conn_or_page_done">يمكنك العودة إلى Elu.</string>
-    <string name="conn_or_page_expired">انتهت صلاحية تسجيل الدخول هذا أو سبق استخدامه. ابدأ من جديد في Elu.</string>
+    <string name="conn_or_page_done">يمكنك العودة إلى Kiki.</string>
+    <string name="conn_or_page_expired">انتهت صلاحية تسجيل الدخول هذا أو سبق استخدامه. ابدأ من جديد في Kiki.</string>
     <string name="conn_or_failed">فشل تسجيل الدخول إلى OpenRouter: %1$s</string>
     <string name="conn_or_no_free">لم يعرض OpenRouter أي نماذج مجانية الآن، لذا تعرض قوائم الاختيار كل نماذجه. تنتهي المجانية منها بـ «:free».</string>
     <string name="conn_status_signed_in">تم تسجيل الدخول</string>
@@ -2266,16 +2266,16 @@
     <string name="conn_status_no_tools">لا يمكنه استخدام الأدوات</string>
     <string name="conn_balance_left">المتبقي: %1$s</string>
     <string name="conn_free_left">الطلبات المتبقية اليوم للنماذج المجانية: %1$d.</string>
-    <string name="conn_or_own_key">أنشأ OpenRouter مفتاحًا خاصًا بـ Elu. احذفه من صفحة Keys في OpenRouter لقطع وصول Elu.</string>
+    <string name="conn_or_own_key">أنشأ OpenRouter مفتاحًا خاصًا بـ Kiki. احذفه من صفحة Keys في OpenRouter لقطع وصول Kiki.</string>
     <string name="conn_checked">تم التحقق عند الربط</string>
     <string name="conn_checking">جارٍ التحقق…</string>
     <string name="conn_not_checked">لم يتم التحقق بعد.</string>
     <string name="conn_check_answers">النموذج يجيب</string>
     <string name="conn_check_tools">يمكنه استدعاء أداة، لذا يمكنه استخدام الهاتف</string>
     <string name="conn_check_tools_failed">لم يستدعِ أداة عندما طُلب منه ذلك</string>
-    <string name="conn_no_tools_warning">أجاب %1$s، لكنه لم يتمكن من استدعاء أداة عندما اختبره Elu. لا يمكنه استخدام الهاتف بهذا الشكل.</string>
-    <string name="conn_check_fits">أدوات Elu وتعليماته (نحو %1$s توكن) تتسع لها ذاكرته البالغة %2$s. وتُضاف فوقها التعليمات الخاصة بالوكيل.</string>
-    <string name="conn_check_fits_not">أدوات Elu وتعليماته وحدها (نحو %1$s توكن) لا تتسع لها ذاكرته البالغة %2$s.</string>
+    <string name="conn_no_tools_warning">أجاب %1$s، لكنه لم يتمكن من استدعاء أداة عندما اختبره Kiki. لا يمكنه استخدام الهاتف بهذا الشكل.</string>
+    <string name="conn_check_fits">أدوات Kiki وتعليماته (نحو %1$s توكن) تتسع لها ذاكرته البالغة %2$s. وتُضاف فوقها التعليمات الخاصة بالوكيل.</string>
+    <string name="conn_check_fits_not">أدوات Kiki وتعليماته وحدها (نحو %1$s توكن) لا تتسع لها ذاكرته البالغة %2$s.</string>
     <string name="conn_check_no_model">لا يعرض أي نموذج للتحقق منه.</string>
     <string name="conn_check_no_call">أجاب بكلمات بدلًا من استدعاء الأداة.</string>
     <string name="conn_checked_how">%1$s، سُئل كما يفعل %2$s، %3$s</string>
@@ -2304,7 +2304,7 @@
     <string name="signin_pi_paste_hint">الرمز الذي تعرضه الصفحة</string>
     <string name="signin_pi_send_code">إرسال الرمز</string>
     <string name="signin_pi_enter_code">أدخل هذا الرمز في الصفحة (يُنسخ عند فتحها):</string>
-    <string name="signin_pi_copy_code">سجّل الدخول في الصفحة، ثم انسخ الرمز الذي تعرضه وعُد: يتولى Elu الباقي.</string>
+    <string name="signin_pi_copy_code">سجّل الدخول في الصفحة، ثم انسخ الرمز الذي تعرضه وعُد: يتولى Kiki الباقي.</string>
     <string name="signin_pi_checking">جارٍ التحقق…</string>
     <string name="signin_pi_signed_in">سجّل Pi الدخول باستخدام %1$s</string>
     <string name="signin_pi_failed">لم يتم تسجيل الدخول:\n%1$s</string>
@@ -2315,7 +2315,7 @@
     <string name="api_keys_key_optional_hint">مفتاح API (اختياري)</string>
     <string name="conn_shown">المعروضة في قوائم الاختيار</string>
     <string name="conn_shown_count">%1$d من %2$d</string>
-    <string name="signin_services_also">يمكن لمحادثات %1$s أيضًا استخدام نماذج الخدمات المحفوظة في Elu: اختر واحدًا من قائمة نماذج المحادثة.</string>
+    <string name="signin_services_also">يمكن لمحادثات %1$s أيضًا استخدام نماذج الخدمات المحفوظة في Kiki: اختر واحدًا من قائمة نماذج المحادثة.</string>
     <string name="chat_attach_files_linux_sub">ملفات PDF والمستندات وأي شيء. ما يزيد على 25 ميغابايت يذهب مباشرة إلى أدوات Linux لهذه المحادثة، بأي حجم.</string>
     <string name="chat_attach_big_to_linux">أكبر من أن يُرفق: يُرسل إلى أدوات Linux لهذه المحادثة. عند وصوله، تجده في «الملفات» (خيارات المحادثة).</string>
     <string name="chat_attach_in_linux">في أدوات Linux</string>
@@ -2332,7 +2332,7 @@
     <string name="conn_fact_opencode_account">بلا حساب وبلا تسجيل دخول: تعمل فور تثبيت OpenCode.</string>
     <string name="conn_fact_opencode_privacy">بعض النماذج المجانية تحتفظ بما ترسله وتستخدمه لتحسين النموذج. صفحة Zen لدى OpenCode توضّح أيّها.</string>
     <string name="conn_agy_free">اشتراك Antigravity المجاني</string>
-    <string name="conn_fact_agy_get">اشتراك Google بسعر $0، بحصة تتجدّد كل أسبوع. في استخدام Elu نفسه توقّف بعد نحو 300 طلب وعاد بعد نحو أسبوع. Google تحدّد الحصة ويمكنها تغييرها.</string>
+    <string name="conn_fact_agy_get">اشتراك Google بسعر $0، بحصة تتجدّد كل أسبوع. في استخدام Kiki نفسه توقّف بعد نحو 300 طلب وعاد بعد نحو أسبوع. Google تحدّد الحصة ويمكنها تغييرها.</string>
     <string name="conn_fact_agy_account">تسجّل الدخول بحساب Google.</string>
     <string name="conn_fact_agy_privacy">تستخدم Google ما ترسله لتحسين منتجاتها، وقد يقرؤه أشخاص في Google. لا ترسل أي شيء سرّي.</string>
     <string name="conn_fact_or_get">النماذج التي ينتهي اسمها بـ «:free»: 50 طلبًا في اليوم، و20 في الدقيقة. 1000 في اليوم بعد أن يشتري الحساب 10 أرصدة.</string>
@@ -2348,7 +2348,7 @@
     <string name="conn_fact_gemini_privacy">تستخدم Google ما ترسله لتحسين منتجاتها، وقد يقرؤه مراجعون: لا ترسل شيئًا شخصيًا أو سرّيًا. في المنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة تنطبق الشروط المدفوعة، ولا يُستخدم بتلك الطريقة.</string>
     <string name="conn_fact_gemini_region">فقط في البلدان التي تدرجها Google لـ Gemini API.</string>
     <string name="conn_plans_lead">سجّل الدخول بالاشتراك الذي تدفع ثمنه أصلًا: بلا مفتاح API وبلا فاتورة ثانية.</string>
-    <string name="conn_keys_lead">مفتاح من خدمة تحاسب حسب الاستخدام، على الحساب التابع له المفتاح. يحتفظ Elu بالمفاتيح مشفّرة على الهاتف، ولا يراها الوكلاء أبدًا.</string>
+    <string name="conn_keys_lead">مفتاح من خدمة تحاسب حسب الاستخدام، على الحساب التابع له المفتاح. يحتفظ Kiki بالمفاتيح مشفّرة على الهاتف، ولا يراها الوكلاء أبدًا.</string>
     <string name="conn_keys_many">نماذج كثيرة خلف مفتاح واحد</string>
     <string name="conn_keys_makers">من الشركة التي تصنع النماذج</string>
     <string name="conn_keys_fast">سريعة</string>
@@ -2365,17 +2365,17 @@
     <string name="conn_servers_yours">خوادمك</string>
     <string name="conn_servers_title">خادم نماذج خاص بك</string>
     <string name="conn_servers_what">أي خادم يتحدث بتنسيق OpenAI: %1$s وغيرها.</string>
-    <string name="conn_servers_address">أدخل عنوانه وسيحمّل Elu النماذج التي يقدّمها. إذا كان الخادم على حاسوب، فهو عنوان الحاسوب على شبكتك، وليس localhost.</string>
+    <string name="conn_servers_address">أدخل عنوانه وسيحمّل Kiki النماذج التي يقدّمها. إذا كان الخادم على حاسوب، فهو عنوان الحاسوب على شبكتك، وليس localhost.</string>
     <string name="conn_servers_private">خاص: ما ترسله يذهب إلى خادمك ويبقى على شبكتك.</string>
     <string name="conn_servers_key">لا حاجة إلى مفتاح، إلا إذا طلب خادمك مفتاحًا.</string>
     <string name="conn_servers_start">مع تعبئة عنوانه المعتاد:</string>
     <string name="conn_servers_add">إضافة خادم</string>
     <!-- Files (2.4.0): the browser of Buddy's Linux (Projects and a chat's own folders), its rows in Settings and in a chat's options. -->
     <string name="files_title">الملفات</string>
-    <string name="files_row_info">محتويات نظام Linux في Elu: ارفع ملفات بأي حجم، وافتحها أو شاركها أو احذفها</string>
-    <string name="chat_files_row">المشاريع وملفات هذه المحادثة في نظام Linux في Elu</string>
+    <string name="files_row_info">محتويات نظام Linux في Kiki: ارفع ملفات بأي حجم، وافتحها أو شاركها أو احذفها</string>
+    <string name="chat_files_row">المشاريع وملفات هذه المحادثة في نظام Linux في Kiki</string>
     <string name="chat_files_row_size">المشاريع وملفات هذه المحادثة · أُرسل %1$s إلى هذه المحادثة</string>
-    <string name="files_intro">محتويات نظام Linux في Elu، حيث يعمل الوكلاء الذين لديهم أدوات Linux. ارفع ملفًا إلى مجلد من أجلهم، أو أخرج ما أنشؤوه.</string>
+    <string name="files_intro">محتويات نظام Linux في Kiki، حيث يعمل الوكلاء الذين لديهم أدوات Linux. ارفع ملفًا إلى مجلد من أجلهم، أو أخرج ما أنشؤوه.</string>
     <string name="files_projects">مساحة العمل</string>
     <string name="files_projects_info">مساحة عمل الوكلاء، مجلد لكل مشروع</string>
     <string name="files_projects_shared_info">تعمل هذه المحادثة هنا، مثل كل محادثة بلا مجلد مشروع</string>
@@ -2430,7 +2430,7 @@
     <string name="files_show_more">عرض المزيد (بقي %1$d)</string>
     <string name="files_list_failed">تعذّر عرض هذا المجلد: %1$s</string>
     <string name="files_link">رابط إلى %1$s</string>
-    <string name="files_link_info">رابط أُنشئ داخل نظام Linux في Elu. لا يفتح Elu الروابط هنا ولا يتبعها أبدًا: قد تشير إلى مكان خارج هذه المجلدات.</string>
+    <string name="files_link_info">رابط أُنشئ داخل نظام Linux في Kiki. لا يفتح Kiki الروابط هنا ولا يتبعها أبدًا: قد تشير إلى مكان خارج هذه المجلدات.</string>
     <string name="files_open">فتح</string>
     <string name="files_share">مشاركة</string>
     <string name="files_save">حفظ في Downloads</string>
@@ -2485,7 +2485,7 @@
     <string name="files_attachments_hint">هذه نسخ مما أرفقته في هذه المحادثة. لإعطاء الوكيل ملفاً آخر، ارفعه إلى مساحة العمل أو إلى الملفات المرسلة إلى أدوات Linux.</string>
     <string name="debug_lock_settings_text">لا يمكن للوضع في الخلفية أن يبدأ من جديد حتى يُفعَّل. إذا سأل الهاتف، حدّد «السماح دائماً على هذه الشبكة» ثم انقر على سماح.</string>
     <string name="debug_lock_turn_on">تفعيل</string>
-    <string name="debug_lock_by_hand">شغّل «تصحيح الأخطاء اللاسلكي» هنا، ثم ارجع إلى Elu.</string>
+    <string name="debug_lock_by_hand">شغّل «تصحيح الأخطاء اللاسلكي» هنا، ثم ارجع إلى Kiki.</string>
 
     <!-- A chat's team (Team): Chat options, the setup sheet, the chat -->
     <string name="chat_team">الفريق</string>
@@ -2566,7 +2566,7 @@
     <string name="team_card_change">تغيير الفريق؟</string>
     <string name="hub_tool_team_start">جارٍ اقتراح فريق</string>
     <string name="tool_team_start">بدء فريق</string>
-    <string name="tool_team_start_info">وكيل المحادثة يفتح إعداد الفريق في Elu بما طلبته؛ ويبدأ الفريق عندما تضغط «بدء الفريق» هناك</string>
+    <string name="tool_team_start_info">وكيل المحادثة يفتح إعداد الفريق في Kiki بما طلبته؛ ويبدأ الفريق عندما تضغط «بدء الفريق» هناك</string>
     <string name="team_card_add">إضافة %1$s على %2$s</string>
     <string name="team_card_remove">إزالة %1$s</string>
     <string name="team_card_rename">إعادة تسمية %1$s إلى %2$s</string>
@@ -2622,7 +2622,7 @@
     <string name="team_started_busy_agent">الفريق يعمل. كان القائد لا يزال يعمل، فلم يتغير الوكيل والنموذج اللذان اخترتهما له (غيّرهما من الأعلى بعد انتهائه).</string>
     <string name="team_changed_busy_agent">كان القائد لا يزال يعمل، فلم يتغير الوكيل والنموذج اللذان اخترتهما له (غيّرهما من الأعلى بعد انتهائه).</string>
     <string name="team_carry_on">أجاب %1$s: القائد يتابع.</string>
-    <string name="background_type_code">لم يلتقط Elu رمز الإقران. إذا كانت نافذة «إقران الجهاز باستخدام رمز إقران» مفتوحة، أبقِها مفتوحة واكتب هنا رمزها المكوّن من 6 أرقام.</string>
+    <string name="background_type_code">لم يلتقط Kiki رمز الإقران. إذا كانت نافذة «إقران الجهاز باستخدام رمز إقران» مفتوحة، أبقِها مفتوحة واكتب هنا رمزها المكوّن من 6 أرقام.</string>
     <string name="background_no_code">ليست مفتوحة بعد</string>
     <string name="takeover_nothing">لا شيء مفتوح على شاشته المخفية.</string>
     <string name="takeover_bar_title">شاشة %1$s معك</string>

@@ -67,7 +67,8 @@ public class PhoneToolActivity extends Activity {
             requestPermissions(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION,
                     android.Manifest.permission.ACCESS_COARSE_LOCATION}, REQ);
         } else if (CALENDAR_PERMISSION.equals(job)) {
-            requestPermissions(new String[]{android.Manifest.permission.READ_CALENDAR}, REQ);
+            requestPermissions(new String[]{android.Manifest.permission.READ_CALENDAR,
+                    android.Manifest.permission.WRITE_CALENDAR}, REQ);
         } else if (!CLIPBOARD.equals(job)) {
             finish(null);
         }

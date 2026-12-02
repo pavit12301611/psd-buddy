@@ -103,6 +103,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         shown = true;
         bubbleFollows();
         hub.addListener(this);
+        KikiCompanion.addListener(waitingChanged);
         Waiting.listener = waitingChanged;
         Providers.refresh(this); // fresh model lists before a picker opens (a local server's every time)
         render();
@@ -133,6 +134,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         shown = false;
         bubbleFollows();
         hub.removeListener(this);
+        KikiCompanion.removeListener(waitingChanged);
         if (Waiting.listener == waitingChanged) Waiting.listener = null;
         Account.removeListener(this);
         super.onPause();
@@ -203,7 +205,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         LinearLayout name = column(this);
         name.setPaddingRelative(dp(this, 12), 0, 0, 0);
         LinearLayout brandRow = row(this);
-        brandRow.addView(title(this, "Elu", 16));
+        brandRow.addView(title(this, "Kiki", 16));
         TextView badge = monoText(this, Account.nameOf(Prefs.backend(this))
                 + ("opencode".equals(Prefs.backend(this)) && Prefs.warmDaemon(this) ? " · turbo" : ""), 11, ACCENT_TEXT);
         badge.setPaddingRelative(dp(this, 7), dp(this, 2), dp(this, 7), dp(this, 2));
@@ -233,6 +235,9 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             arch.setOnClickListener(v -> setArchivedView(!showArchived));
             top.addView(arch, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
         }
+        android.widget.ImageButton myDayBtn = iconButton(this, R.drawable.ms_auto_awesome, "Kiki · My Day & Routines", ACCENT);
+        myDayBtn.setOnClickListener(v -> go(KikiHubActivity.class));
+        top.addView(myDayBtn, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
         android.widget.ImageButton search = iconButton(this, R.drawable.ms_search, getString(R.string.search_title));
         search.setOnClickListener(v -> go(SearchActivity.class));
         top.addView(search, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
@@ -242,6 +247,76 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             if (!archived.isEmpty()) list.addView(chatGroup(archived), inset(this));
             return;
         }
+
+        // Kiki · My Day & Routines Personal Companion Card
+        LinearLayout kikiCard = column(this);
+        kikiCard.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 16), dp(this, 14));
+        kikiCard.setBackground(outlined(this, CARD, 20, Theme.withAlpha(ACCENT, 0x45), 1));
+        LinearLayout kcTop = row(this);
+        kcTop.setGravity(Gravity.CENTER_VERTICAL);
+        kcTop.addView(icon(this, R.drawable.ms_auto_awesome, ACCENT, 20));
+        LinearLayout kcTexts = column(this);
+        kcTexts.setPaddingRelative(dp(this, 10), 0, dp(this, 8), 0);
+        kcTexts.addView(title(this, "My Day with Kiki", 15));
+        int openTasks = KikiCompanion.openTaskCount(this);
+        int[] hp = KikiCompanion.habitProgressToday(this);
+        int streak = KikiCompanion.maxStreak(this);
+        int activeRoutines = 0;
+        for (Sessions.Session rs : hub.sessions.all)
+            if (rs.schedule != null && !rs.schedule.paused) activeRoutines++;
+        String summaryLine = openTasks + " task" + (openTasks == 1 ? "" : "s")
+                + " · " + hp[0] + "/" + hp[1] + " habits"
+                + (streak > 0 ? " · 🔥 " + streak + "d" : "")
+                + (activeRoutines > 0 ? " · ⏰ " + activeRoutines + " routine" + (activeRoutines == 1 ? "" : "s") : " · Calendar & routines");
+        kcTexts.addView(text(this, summaryLine, 12, MUTED));
+        kcTop.addView(kcTexts, weight1());
+        kcTop.addView(icon(this, R.drawable.ms_chevron_right, MUTED, 20));
+        kcTop.setOnClickListener(v -> go(KikiHubActivity.class));
+        kikiCard.addView(kcTop, full());
+
+        LinearLayout kcActions = row(this);
+        kcActions.setPaddingRelative(0, dp(this, 10), 0, 0);
+        String[][] kikiChips = {
+                {"☀️ Brief Me", "brief"},
+                {"🎙️ Talk Live", "talk"},
+                {"📅 Planner & Habits", "hub"},
+        };
+        for (int ki = 0; ki < kikiChips.length; ki++) {
+            final String mode = kikiChips[ki][1];
+            TextView pill = new TextView(this);
+            pill.setText(kikiChips[ki][0]);
+            pill.setTextColor(ki == 0 ? ON_ACCENT : ACCENT_TEXT);
+            pill.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
+            pill.setTypeface(sans(this, 600));
+            pill.setGravity(Gravity.CENTER);
+            pill.setSingleLine(true);
+            pill.setPaddingRelative(dp(this, 10), dp(this, 7), dp(this, 10), dp(this, 7));
+            pill.setBackground(rounded(this, ki == 0 ? ACCENT : ACCENT_SOFT, 999));
+            pill.setOnClickListener(v -> {
+                if ("hub".equals(mode)) {
+                    go(KikiHubActivity.class);
+                } else if ("brief".equals(mode)) {
+                    Sessions.Session s = hub.create(Prefs.backend(this));
+                    startActivity(new Intent(this, ChatActivity.class)
+                            .putExtra("id", s.id)
+                            .putExtra("draft", "Give me my Kiki daily briefing out loud! Check my calendar, tasks, and habits and help me plan today.")
+                            .putExtra("autoSend", true));
+                } else {
+                    Sessions.Session s = hub.create(Prefs.backend(this));
+                    startActivity(new Intent(this, ChatActivity.class)
+                            .putExtra("id", s.id)
+                            .putExtra("startVoice", true));
+                }
+            });
+            LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+            if (ki > 0) klp.setMarginStart(dp(this, 8));
+            kcActions.addView(pill, klp);
+        }
+        kikiCard.addView(kcActions, full());
+        LinearLayout.LayoutParams kcp = full();
+        kcp.leftMargin = kcp.rightMargin = dp(this, 16);
+        kcp.topMargin = dp(this, 10);
+        list.addView(kikiCard, kcp);
 
         if (!ready || setup.next() >= 0 && setup.next() < 3) {
             LinearLayout warn = row(this);

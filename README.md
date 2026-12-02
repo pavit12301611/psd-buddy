@@ -1,61 +1,51 @@
 <p align="center">
-  <img src="docs/elu-logo.png" width="144" alt="Elu mascot logo" />
+  <img src="docs/kiki-logo.png" width="144" alt="Kiki mascot logo" />
 </p>
 
-<h1 align="center">Elu v3.0.0</h1>
+<h1 align="center">Kiki v3.1.0</h1>
 
 <p align="center">
-  <b>Your cute, icy-blue AI phone companion & Linux coding agent for Android — powered by OpenCode Turbo.</b><br/>
-  Package: <code>app.elu.assistant</code> · Version: <code>3.0.0</code> (<code>400</code>) · Signed APK: <a href="elu-v3.0.0.apk"><code>elu-v3.0.0.apk</code></a>
+  <b>Your talking AI best friend, proactive personal assistant & Linux coding agent for Android — powered by OpenCode Turbo.</b><br/>
+  Package: <code>app.elu.assistant</code> · Version: <code>3.1.0</code> (<code>401</code> — in-place update!) · Signed APK: <a href="kiki-v3.1.0.apk"><code>kiki-v3.1.0.apk</code></a>
 </p>
 
 ---
 
-## Highlights in Elu v3.0.0
+## What's New in Kiki v3.1.0
 
-### 1. Cute Blueish **Elu** Identity & Mascot
-- **Rebranded to Elu (`app.elu.assistant`)**: Installs cleanly side-by-side with older Buddy installs (`app.buddy.assistant`) with its own FileProvider (`app.elu.assistant.files`), notification channels, Downloads folder (`Downloads/Elu`), and localized strings across all 19 languages.
-- **Kawaii Blue Mascot Artwork**: Custom rounded speech-spirit mascot with fluffy ears, starry sapphire eyes, rosy-sky cheeks, and glowing 4-point star (`docs/elu-logo.png` + adaptive vector launcher icon `ic_launcher_foreground.xml` / `ic_launcher_background.xml`).
-- **6 Expressive Floating Bubble States**:
-  - `bubble_face.xml` — Cheerful starry sapphire eyes + `:3` smile
-  - `bubble_face_thinking.xml` — Curious upward gaze with twinkling thought stars
-  - `bubble_face_speaking.xml` — Happy talking oval mouth with cheerful open eyes
-  - `bubble_face_listening.xml` — Attentive wide eyes with cyan soundwave arcs during voice dictation
-  - `bubble_face_waiting.xml` — Gentle raised-brow waiting look when an approval card needs your tap
-  - `bubble_face_done.xml` — Joyful `^ ^` curved eyes when a task finishes
+### 1. Meet **Kiki** — Your Talking AI Best Friend & Chief-of-Staff
+- **Renamed & Upgraded to Kiki (`v3.1.0`, code `401`)**: Signed with the same release key (`app.elu.assistant`) so you can **tap "Update"** directly over v3.0.0 without losing your Linux environment, OpenCode setup, API keys, or chats.
+- **Kawaii Blue Cloud-Spirit Mascot (`docs/kiki-logo.png`)**: Updated adaptive launcher icon featuring Kiki's signature glowing cyan star voice headset and 6 expressive animated floating bubble states (`idle`, `listening`, `thinking`, `speaking`, `waiting`, `done`).
 
-### 2. Airy **Sky Ice** & **Deep Ocean** Redesign (App + Floating Bubble)
-- **Sky Ice & Deep Ocean Themes**: Crisp electric-blue default accent (`#3B82F6`) paired with **Sky Ice** (`#F4F8FF` surface, `#FFFFFF` cards) in light mode and **Deep Ocean** (`#0B1120` surface, `#152038` cards) in dark mode, plus classic **Paper** and pure **OLED** surface options.
-- **Always-Visible Floating Bubble (No Edge-Peek)**: Elu stays 100% visible on screen without tucking or hiding half off-screen, surrounded by a smooth multi-tone cyan/sky/sapphire orbital halo (`RingView`) while working.
-- **Redesigned Floating Bubble Panel**:
-  - **1-Tap Quick Screen Actions Bar**: Tap **✨ Summarize**, **🔍 Explain**, **💬 Draft reply**, or **🌐 Translate** to act on whatever is currently on your phone screen in one tap.
-  - **Inline Brain · Model · Effort Chip**: Switch models and reasoning effort right from the bubble header without opening the full app.
-- **Upgraded Home & Chat Experience**:
-  - **Elu · turbo Header** + instant **All / OpenCode / Pinned / Working** filter pills alongside full-text chat search (long-press any chat to **Pin** it to the top).
-  - **Welcome Hero & Starter Cards**: Empty home and new-chat screens greet you with Elu and 4 one-tap starter prompts (**✨ Summarize my screen**, **💬 Draft a smart reply**, **⚡ Automate a phone task**, **💻 Build in Linux**).
+### 2. Kiki Talks! — Hands-Free Live Conversation & Proactive Voice
+- **Speaks Out of the Box**: Replies are spoken naturally with tuned conversational prosody (Android Neural TTS, ElevenLabs, or ChatGPT Voice) while animating Kiki's talking face (`bubble_face_speaking`).
+- **Universal Hands-Free Live Talk (`ms_graphic_eq` Live button)**: Unlocked for **OpenCode & ALL agents** in both the Floating Bubble and Chat screen! Tap **Live Talk** to talk back-and-forth hands-free — Kiki listens (`VoiceWaves`), executes phone/calendar/task tools, speaks her answer, and automatically re-opens the mic for your reply until you say *"bye Kiki"* or *"stop listening"*.
+- **`speak_aloud` MCP Tool**: Kiki can speak to you proactively mid-task or during morning/evening briefings.
 
-### 3. OpenCode First — Every Locked Feature Unlocked
-OpenCode (`opencode`) is now the **#1 default recommended agent** across onboarding, new chats, floating bubble, and small background jobs, with full feature parity across features previously locked to Codex or Claude Code:
-- **Effort / Variant Selector**: Full `low` / `medium` / `high` / `max` reasoning effort pills mapped to OpenCode `--variant`.
-- **Live Context `%` Meter & `/compact`**: Real-time token usage (`input + output + reasoning + cache.read` vs model context window) streamed from OpenCode `step_finish` events, plus full `/compact` conversation summarization & session rotation.
-- **Smart Safety Reviewer**: OpenCode can now serve as the on-phone AI safety reviewer (`Settings → Safety`) for risky taps and actions.
-- **Sessions History, Full Transcripts & Resume**: `Monitor → Sessions` discovers OpenCode sessions (`~/.local/share/opencode/storage/session/global/ses_*.json` and SQLite storage), renders full transcripts via `opencode export`, supports **Continue in a new chat** (`adopt` with `ses_...` IDs), and supports **Load earlier messages** for truncated histories.
-- **OpenCode Web Studio (`Settings → Remote Control`)**: Toggle **OpenCode Web Studio** (`opencode web --hostname 0.0.0.0 --port 4096`) on or off to use OpenCode from any browser on your Wi-Fi or Tailscale network.
-- **In-App 1-Tap API Key Setup**: Configure **OpenRouter**, **Google Gemini**, **Anthropic**, **OpenAI**, **DeepSeek**, **Groq**, or **xAI** keys directly inside the OpenCode setup screen — automatically synced to both `/root/.local/share/opencode/auth.json` (`0600`) and `/root/.buddy/opencode-keys.env` (`0600`) for OpenCode 1.x & 2.x compatibility.
+### 3. Calendar, Daily Briefing, Tasks, Habit Streaks & Best-Friend Memory
+- **`KikiHubActivity` ("My Day with Kiki" Dashboard)**: Accessible in 1 tap from the Home screen banner (**☀️ Brief Me**, **🎙️ Talk Live**, **📅 Planner & Habits**):
+  - **📅 Live Calendar Agenda**: Shows Today & Tomorrow's Android Calendar events and lets Kiki schedule directly.
+  - **🔥 Daily Habits & Streaks**: 1-tap daily check-ins with automatic consecutive-day streak tracking (`🔥 Xd`).
+  - **✅ Personal Tasks & Commitments**: Priority & due-date tracking synced directly with Kiki's tools.
+  - **⏰ 1-Tap Proactive Check-ins**: Toggle **☀️ Morning Briefing (8:30 AM)** and **🌙 Nightly Best-Friend Check-in (9:30 PM)** autonomous scheduled runs.
+  - **💙 Best-Friend Memory Vault**: View/edit personal facts Kiki remembers about you across all chats.
+- **6 New Personal-Assistant MCP Tools**:
+  - `daily_briefing`: Pulls calendar, conflict warnings, open tasks, habit streaks, personal memories, scheduled routines, and device status in one instant call.
+  - `manage_calendar_event`: Checks calendar conflicts and directly creates (with reminders) or deletes events in Android Calendar (`READ_CALENDAR` + `WRITE_CALENDAR`).
+  - `kiki_memory`: Remembers your profile, preferences, people, and goals across every chat (auto-injected on Turn 1).
+  - `kiki_tasks`: Adds, completes, reopens, and tracks personal tasks & deadlines.
+  - `kiki_habits`: Tracks daily habits and streaks.
+  - `set_recurring_routine`: Lets Kiki configure daily/weekday/unlock recurring check-ins directly from conversation.
 
-### 4. OpenCode **Full Turbo** Engine
-- **Persistent Warm Daemon (`OpenCodeDaemon` + `linux/opencode-warm`)**: Keeps `opencode serve --hostname 127.0.0.1 --port 4097` pre-warmed inside Alpine Linux with MCP phone tools already initialized, and dynamically binds each active chat turn via `POST /warm-bind` so `opencode run --attach http://127.0.0.1:4097` starts responding immediately without cold Node/Bun + MCP startup lag.
-- **Turn-1 Instant Screen Pre-Read**: Automatically attaches a scrubbed accessibility snapshot of the foreground app (`[Current phone screen — pre-read to save a tool round-trip]`) on the first bubble turn (skipping password fields, lockscreens, and blocked apps) to eliminate an entire `read_screen` tool round-trip.
-- **Cached Model Discovery & Concise Tool Prompt**: Caches `opencode models` for 10 minutes instead of blocking every `ping`, trims redundant prompt overhead when MCP schemas are already attached, and automatically retries transient Turn-1 free-tier rate limits (`429` / `ProviderModelNotFoundError`).
+### 4. OpenCode Default + Full Turbo Engine
+- **OpenCode #1 Default Everywhere** with all locked features unlocked (`--variant` effort, live context `%` meter, `/compact`, Smart Safety Reviewer, Sessions transcripts & resume, OpenCode Web Studio `:4096`, and 1-tap API key setup).
+- **Persistent Warm Daemon (`:4097`) + Turn-1 Instant Screen Pre-Read** for near-zero bubble startup latency.
 
 ---
 
 ## Building from Source
 
 ```bash
-# Run the Linux helper & OpenCode integration test suite (50 fixtures and runs)
 bash linux/test/run.sh
-
-# Build & sign the release APK (outputs build/elu-release.apk)
 ./build.sh
 ```

@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.View;
 
 /**
- * Luminous multi-tone sky/azure/indigo orbital arcs swirling around Elu while working; calm (fainter, slower)
+ * Luminous multi-tone sky/azure/indigo orbital arcs swirling around Kiki while working; calm (fainter, slower)
  * while the agent works only in the background and the phone is free.
  */
 final class RingView extends View {

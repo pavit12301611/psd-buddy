@@ -711,6 +711,7 @@ public final class Schedules extends BroadcastReceiver {
             listen(c);
             switch (name) {
                 case "schedule_message": return scheduleMessage(c, s, a);
+                case "set_recurring_routine": return recurringRoutine(c, s, a);
                 case "cancel_scheduled": {
                     Later l = later(s, a.optString("id"));
                     if (l == null) return "No scheduled message " + a.optString("id") + " in this chat. " + list(s);
@@ -756,10 +757,85 @@ public final class Schedules extends BroadcastReceiver {
     }
 
     private static String list(Sessions.Session s) {
-        if (s.later.isEmpty()) return "No scheduled messages in this chat.";
-        StringBuilder b = new StringBuilder("Scheduled in this chat:");
-        for (Later l : s.later) b.append("\n").append(l.id).append(": ").append(english(l.at)).append(": ").append(l.text);
-        return b.toString();
+        StringBuilder b = new StringBuilder();
+        if (s.schedule != null) {
+            b.append("Recurring routine in this chat").append(s.schedule.paused ? " (paused)" : "")
+                    .append(": ").append(s.schedule.english()).append(" → ").append(s.schedule.text);
+        }
+        if (!s.later.isEmpty()) {
+            if (b.length() > 0) b.append("\n");
+            b.append("One-time scheduled messages:");
+            for (Later l : s.later) b.append("\n").append(l.id).append(": ").append(english(l.at)).append(": ").append(l.text);
+        }
+        return b.length() == 0 ? "No scheduled messages or recurring routines in this chat." : b.toString();
+    }
+
+    private static String recurringRoutine(Context c, Sessions.Session s, JSONObject a) {
+        String action = a.optString("action", "set").trim().toLowerCase(java.util.Locale.ROOT);
+        if ("status".equals(action)) return list(s);
+        if ("clear".equals(action) || "delete".equals(action) || "remove".equals(action)) {
+            ChatHub.get(c).setSchedule(s, null);
+            return "Cleared recurring routine for this chat.";
+        }
+        if ("pause".equals(action) || "resume".equals(action)) {
+            if (s.schedule == null) return "This chat has no recurring routine set yet.";
+            Plan p = s.schedule.copy();
+            p.paused = "pause".equals(action);
+            ChatHub.get(c).setSchedule(s, p);
+            return p.paused ? "Paused recurring routine (" + p.english() + ")."
+                    : "Resumed recurring routine (" + p.english() + ").";
+        }
+        String instruction = a.optString("instruction", a.optString("message", "")).trim();
+        if (instruction.isEmpty()) return "Provide instruction (what Kiki should check or say on each run).";
+        Plan p = s.schedule != null ? s.schedule.copy() : new Plan();
+        p.paused = false;
+        p.text = instruction;
+        p.quiet = a.optBoolean("quiet", false);
+        String timesRaw = a.optString("times", a.optString("time", "")).trim();
+        boolean firstUnlock = a.optBoolean("on_first_unlock", false);
+        boolean onCharger = a.optBoolean("on_charger", false);
+        p.events.clear();
+        if (firstUnlock) p.events.add(Events.UNLOCK);
+        if (onCharger) p.events.add(Events.CHARGER_ON);
+        if (!timesRaw.isEmpty()) {
+            List<Integer> mins = new ArrayList<>();
+            for (String part : timesRaw.split("[,;\\s]+")) {
+                if (part.isEmpty()) continue;
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(\\d{1,2}):(\\d{2})$").matcher(part);
+                if (!m.matches()) return "Give times as 24h HH:mm, e.g. \"08:30\" or \"08:30,21:30\".";
+                int hh = Integer.parseInt(m.group(1)), mm = Integer.parseInt(m.group(2));
+                if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return "Invalid time \"" + part + "\".";
+                int total = hh * 60 + mm;
+                if (!mins.contains(total)) mins.add(total);
+            }
+            java.util.Collections.sort(mins);
+            if (!mins.isEmpty()) {
+                p.minutes = new int[mins.size()];
+                for (int i = 0; i < mins.size(); i++) p.minutes[i] = mins.get(i);
+                p.timed = true;
+            }
+        } else if (!p.events.isEmpty()) {
+            p.timed = false;
+        }
+        String daysRaw = a.optString("days", "daily").trim().toLowerCase(java.util.Locale.ROOT);
+        if ("weekdays".equals(daysRaw)) {
+            p.days = Plan.WEEKDAYS;
+        } else if ("weekends".equals(daysRaw)) {
+            p.days = (1 << (Calendar.SATURDAY - 1)) | (1 << (Calendar.SUNDAY - 1));
+        } else if ("daily".equals(daysRaw) || "everyday".equals(daysRaw) || daysRaw.isEmpty()) {
+            p.days = Plan.EVERY_DAY;
+        } else {
+            int mask = 0;
+            String[] map = {"sun", "mon", "tue", "wed", "thu", "fri", "sat"};
+            for (String tok : daysRaw.split("[,;\\s]+")) {
+                for (int d = 0; d < 7; d++) {
+                    if (tok.startsWith(map[d])) mask |= (1 << d);
+                }
+            }
+            p.days = mask != 0 ? mask : Plan.EVERY_DAY;
+        }
+        ChatHub.get(c).setSchedule(s, p);
+        return "Recurring routine active for this chat: " + p.english() + " → \"" + p.text + "\".";
     }
 
     /** "2026-10-28 09:00", "2026-10-28T09:00" or "09:00" (the next one), the phone's time; 0 if unreadable. */

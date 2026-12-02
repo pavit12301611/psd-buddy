@@ -118,7 +118,7 @@ final class ControlIndicator {
                 .setContentIntent(open)
                 .addExtras(extras)
                 .addAction(new Notification.Action.Builder(null, svc.getString(R.string.control_stop), stop).build());
-        if (android.os.Build.VERSION.SDK_INT >= 36) b.setShortCriticalText("Elu");
+        if (android.os.Build.VERSION.SDK_INT >= 36) b.setShortCriticalText("Kiki");
         try {
             nm.notify(NOTIFICATION_ID, b.build());
         } catch (SecurityException ignored) {

@@ -262,7 +262,7 @@ public class SignInActivity extends Screen implements Account.Listener {
             {"xai", "xAI Grok", "XAI_API_KEY", "xai-…"},
     };
 
-    /** OpenCode is installed: works right away with free models, plus 1-tap API-key provider cards right in Elu. */
+    /** OpenCode is installed: works right away with free models, plus 1-tap API-key provider cards right in Kiki. */
     private void openCodeReady() {
         boolean free = acc.plan.isEmpty() || "free models".equals(acc.plan);
         header(R.drawable.ms_check, getString(R.string.signin_opencode_ready), free
@@ -302,7 +302,7 @@ public class SignInActivity extends Screen implements Account.Listener {
     private void openCodeKeySheet(final String id, final String label, final String envName, String hint) {
         LinearLayout c = column(this);
         c.addView(title(this, label + " API key", 18));
-        TextView info = text(this, "Saved privately inside Elu's Linux (/root/.local/share/opencode/auth.json). Leave empty and tap Remove to disconnect.", 13, MUTED);
+        TextView info = text(this, "Saved privately inside Kiki's Linux (/root/.local/share/opencode/auth.json). Leave empty and tap Remove to disconnect.", 13, MUTED);
         c.addView(info, piGap(6));
         final EditText keyBox = new EditText(this);
         keyBox.setHint(hint);

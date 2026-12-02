@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.Window;
 
 /**
- * Computes Elu's palette from the user's appearance settings (mode, accent, surface style) and
+ * Computes Kiki's palette from the user's appearance settings (mode, accent, surface style) and
  * writes it into the {@link Ui} colour fields. Every screen calls {@link #apply(Activity)} in onCreate.
  */
 final class Theme {

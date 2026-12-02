@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Every text Buddy shows, in German (du). Source and translator notes: res/values/strings.xml. -->
 <resources>
-    <string name="service_label">Elu-Assistent</string>
-    <string name="service_description">Zeigt die Chat-Bubble von Elu an und lässt den von dir gewählten Agenten (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot oder Pi), der in Elu auf diesem Smartphone läuft, den Bildschirm lesen und für dich tippen, Text eingeben und scrollen. Nichts verlässt das Smartphone, außer dem, was der Agent selbst an seinen KI-Dienst sendet (Anthropic, OpenAI, Google, xAI, GitHub oder den Anbieter deines OpenCode- oder Pi-Modells).</string>
+    <string name="service_label">Kiki-Assistent</string>
+    <string name="service_description">Zeigt die Chat-Bubble von Kiki an und lässt den von dir gewählten Agenten (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot oder Pi), der in Kiki auf diesem Smartphone läuft, den Bildschirm lesen und für dich tippen, Text eingeben und scrollen. Nichts verlässt das Smartphone, außer dem, was der Agent selbst an seinen KI-Dienst sendet (Anthropic, OpenAI, Google, xAI, GitHub oder den Anbieter deines OpenCode- oder Pi-Modells).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
 
@@ -16,7 +16,7 @@
     <string name="onboarding_stuck">Hängst du fest?</string>
 
     <!-- Guide, welcome screen. -->
-    <string name="onboarding_welcome_title">Das ist Elu</string>
+    <string name="onboarding_welcome_title">Das ist Kiki</string>
     <string name="onboarding_welcome_text">Eine Chat-Bubble, die dein Smartphone für dich bedienen kann.</string>
     <string name="onboarding_welcome_ask_title">Frag ganz normal</string>
     <string name="onboarding_welcome_ask_text">„Antworte Sam, dass ich mich verspäte“, „leg Milch in meinen Warenkorb“.</string>
@@ -47,13 +47,13 @@
     <string name="onboarding_recommended">empfohlen</string>
 
     <!-- Guide, step: turn on Buddy's accessibility service. -->
-    <string name="onboarding_access_title">Lass Elu sehen und tippen</string>
+    <string name="onboarding_access_title">Lass Kiki sehen und tippen</string>
     <string name="onboarding_access_done">Die Bedienungshilfe ist aktiviert.</string>
-    <string name="onboarding_access_text">Die Bedienungshilfe von Elu zeigt die Bubble an und lässt den Agenten den Bildschirm lesen, tippen und Text eingeben – nur wenn du ihn um etwas bittest.</string>
+    <string name="onboarding_access_text">Die Bedienungshilfe von Kiki zeigt die Bubble an und lässt den Agenten den Bildschirm lesen, tippen und Text eingeben – nur wenn du ihn um etwas bittest.</string>
     <string name="onboarding_access_privacy">Nichts verlässt das Smartphone, außer dem, was %1$s an %2$s sendet, um dir zu antworten. Senden, Posten, Kaufen und Löschen brauchen immer zuerst dein OK.</string>
     <string name="onboarding_access_privacy_both">Nichts verlässt das Smartphone, außer dem, was Claude Code und Codex an Anthropic und OpenAI senden, um dir zu antworten. Senden, Posten, Kaufen und Löschen brauchen immer zuerst dein OK.</string>
     <string name="onboarding_access_privacy_opencode">Nichts verlässt das Smartphone, außer dem, was %1$s an den Anbieter des Modells sendet, um dir zu antworten. Senden, Posten, Kaufen und Löschen brauchen immer zuerst dein OK.</string>
-    <string name="onboarding_access_list_hint">In der Liste: Heruntergeladene Apps → Elu-Assistent → aktivieren.</string>
+    <string name="onboarding_access_list_hint">In der Liste: Heruntergeladene Apps → Kiki-Assistent → aktivieren.</string>
     <string name="onboarding_access_open">Bedienungshilfen öffnen</string>
     <string name="onboarding_access_greyed_title">Schalter ausgegraut?</string>
     <string name="onboarding_access_greyed_text">Android blockiert das bei Apps, die aus einer Datei installiert wurden. Tippe auf App-Info (unten), dann oben rechts auf ⋮ → Eingeschränkte Einstellungen zulassen und versuche es noch einmal.</string>
@@ -65,7 +65,7 @@
     <string name="onboarding_agents_done_title">Bereit</string>
     <string name="onboarding_agents_done">%1$s ist installiert und angemeldet.</string>
     <string name="onboarding_agents_done_both">Claude Code und Codex sind installiert und angemeldet.</string>
-    <string name="onboarding_agents_text">Elu installiert %1$s direkt in der App, dann meldest du dich einmal an. Termux ist nicht nötig.</string>
+    <string name="onboarding_agents_text">Kiki installiert %1$s direkt in der App, dann meldest du dich einmal an. Termux ist nicht nötig.</string>
     <string name="onboarding_agent_names_both">Claude Code und Codex</string>
     <!-- Agent card status lines: small lowercase mono text, one line. -->
     <string name="onboarding_agent_ready">bereit · %1$s</string>
@@ -75,11 +75,11 @@
     <string name="onboarding_agent_installing">wird installiert…</string>
     <string name="onboarding_agent_installed">installiert · nicht angemeldet</string>
     <string name="onboarding_agent_not_installed">nicht installiert</string>
-    <string name="onboarding_agent_sign_in_claude">Melde dich mit deinem Claude-Konto an. Dein Browser öffnet sich; tippe auf „Autorisieren“ und Elu kommt von selbst zurück.</string>
+    <string name="onboarding_agent_sign_in_claude">Melde dich mit deinem Claude-Konto an. Dein Browser öffnet sich; tippe auf „Autorisieren“ und Kiki kommt von selbst zurück.</string>
     <string name="onboarding_agent_checking_opencode">OpenCode wird geprüft…</string>
     <string name="onboarding_agent_sign_in_codex">Melde dich im Browser mit deinem ChatGPT-Konto an und komm dann zurück.</string>
-    <string name="onboarding_agent_sign_in_agy">Melde dich mit deinem Google-Konto an. Dein Browser öffnet sich; melde dich dort an und Elu übernimmt den Code von selbst.</string>
-    <string name="onboarding_agent_sign_in_grok">Melde dich mit deinem Grok-Konto an. Dein Browser öffnet sich; bestätige dort den Code und Elu kommt von selbst zurück.</string>
+    <string name="onboarding_agent_sign_in_agy">Melde dich mit deinem Google-Konto an. Dein Browser öffnet sich; melde dich dort an und Kiki übernimmt den Code von selbst.</string>
+    <string name="onboarding_agent_sign_in_grok">Melde dich mit deinem Grok-Konto an. Dein Browser öffnet sich; bestätige dort den Code und Kiki kommt von selbst zurück.</string>
     <string name="onboarding_agent_download_claude">Lädt einmalig etwa 235 MB herunter (Buddys Linux und Claude Code von Anthropic).</string>
     <string name="onboarding_agent_download_opencode">Lädt einmalig etwa 230 MB herunter (Buddys Linux, Node.js und OpenCode). Kein Konto nötig.</string>
     <string name="onboarding_agent_download_codex">Lädt einmalig etwa 150 MB herunter (Buddys Linux, Node.js und Codex von OpenAI).</string>
@@ -92,29 +92,29 @@
     <string name="onboarding_install_agent">%1$s installieren</string>
     <string name="onboarding_agents_wifi">Nutze am besten WLAN. Du kannst diesen Bildschirm während der Installation verlassen.</string>
     <string name="onboarding_stuck_sign_in_q">Nach der Anmeldung nicht zurückgekommen?</string>
-    <string name="onboarding_stuck_sign_in_a">Claude: Tippe auf der Claude-Seite auf „Code kopieren“ und komm dann zurück zu Elu; Elu übernimmt den Code aus der Zwischenablage.</string>
+    <string name="onboarding_stuck_sign_in_a">Claude: Tippe auf der Claude-Seite auf „Code kopieren“ und komm dann zurück zu Kiki; Kiki übernimmt den Code aus der Zwischenablage.</string>
     <string name="onboarding_stuck_install_q">Installation fehlgeschlagen?</string>
     <string name="onboarding_stuck_install_a">Prüfe deine Verbindung und starte die Installation noch einmal; sie macht dort weiter, wo sie aufgehört hat.</string>
 
     <!-- Guide, step: let Buddy run in the background (Android's battery optimization). -->
     <string name="onboarding_background_title">Weiterlaufen lassen</string>
-    <string name="onboarding_background_done">Elu darf im Hintergrund laufen.</string>
-    <string name="onboarding_background_text">Damit dein Smartphone Elu nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
+    <string name="onboarding_background_done">Kiki darf im Hintergrund laufen.</string>
+    <string name="onboarding_background_text">Damit dein Smartphone Kiki nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
     <string name="onboarding_allow">Zulassen</string>
     <string name="onboarding_skip_for_now">Vorerst überspringen</string>
 
     <!-- Guide, step: how much the agent asks before acting. -->
     <string name="onboarding_safety_title">Wie oft soll der Agent fragen?</string>
-    <string name="onboarding_safety_text">Apps für Nachrichten, soziale Medien, Shopping, Zahlungen und Banking brauchen immer dein OK, bevor Elu etwas sendet, postet, kauft oder löscht. Für deine anderen Apps:</string>
+    <string name="onboarding_safety_text">Apps für Nachrichten, soziale Medien, Shopping, Zahlungen und Banking brauchen immer dein OK, bevor Kiki etwas sendet, postet, kauft oder löscht. Für deine anderen Apps:</string>
     <string name="onboarding_safety_ask_title">Frag mich zuerst</string>
     <string name="onboarding_safety_ask_text">Der Agent fragt vor jedem riskanten Schritt, etwa bevor er eine Einstellung ändert. Sicherer, aber mehr Rückfragen.</string>
     <string name="onboarding_safety_auto_title">Selbstständig arbeiten</string>
     <string name="onboarding_safety_auto_text">Keine Rückfragen: Der Agent erledigt einfach, worum du gebeten hast, etwa eine Kamera oder ein Licht einschalten.</string>
-    <string name="onboarding_safety_note">Du kannst das jederzeit pro App ändern: Einstellungen → Sicherheit und Freigaben → App-Berechtigungen. Stelle eine App auf „Frei“, damit der Agent dort ohne Rückfragen arbeitet, oder auf „Streng“, damit Elu dich selbst fragt.</string>
+    <string name="onboarding_safety_note">Du kannst das jederzeit pro App ändern: Einstellungen → Sicherheit und Freigaben → App-Berechtigungen. Stelle eine App auf „Frei“, damit der Agent dort ohne Rückfragen arbeitet, oder auf „Streng“, damit Kiki dich selbst fragt.</string>
 
     <!-- Guide, last step: try a first task. -->
     <string name="onboarding_try_title">Alles bereit</string>
-    <string name="onboarding_try_text">Probiere eine erste Aufgabe aus. Elu öffnet die Einstellungen und schaut für dich nach.</string>
+    <string name="onboarding_try_text">Probiere eine erste Aufgabe aus. Kiki öffnet die Einstellungen und schaut für dich nach.</string>
     <string name="onboarding_try_prompt">Öffne die Einstellungen und sag mir meine Android-Version</string>
     <string name="onboarding_try_prompt_quoted">„%1$s“</string>
     <string name="onboarding_try_tip">Tipp: Die Bubble schwebt über anderen Apps. Ziehe sie auf das ✕, um sie auszublenden.</string>
@@ -127,7 +127,7 @@
     <string name="main_status_setup">Einrichtung %1$d/%2$d</string>
     <string name="main_setup_title">Schließe die Einrichtung ab, um Chats zu nutzen</string>
     <string name="main_setup_next">Als Nächstes: %1$s</string>
-    <string name="main_setup_next_accessibility">Als Nächstes: Bedienungshilfe von Elu öffnen</string>
+    <string name="main_setup_next_accessibility">Als Nächstes: Bedienungshilfe von Kiki öffnen</string>
     <string name="main_section_working">Aktiv</string>
     <string name="main_section_recent">Kürzlich</string>
     <string name="main_empty_title">Noch keine Chats</string>
@@ -158,27 +158,27 @@
 
     <!-- Notification shown after the bubble is dragged away to hide it. -->
     <string name="notice_channel_name">Ausgeblendete Bubble</string>
-    <string name="notice_hidden_title">Elu ist ausgeblendet</string>
+    <string name="notice_hidden_title">Kiki ist ausgeblendet</string>
     <string name="notice_hidden_text">Tippe, um die Bubble wieder anzuzeigen.</string>
     <string name="notice_open_chats">Chats öffnen</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">Elu-Updates</string>
-    <string name="update_available_title">Elu %1$s ist verfügbar</string>
+    <string name="update_channel_name">Kiki-Updates</string>
+    <string name="update_available_title">Kiki %1$s ist verfügbar</string>
     <string name="update_notification_text">Du hast %1$s. Tippe, um die Neuerungen zu sehen und zu aktualisieren; deine Chats bleiben erhalten.</string>
     <string name="update_action">Aktualisieren</string>
     <string name="update_mute">Stummschalten</string>
     <string name="update_muted">Keine Update-Hinweise mehr. Du kannst sie in den Einstellungen wieder einschalten.</string>
     <string name="update_checking">Suche nach Updates…</string>
     <string name="update_check_failed">GitHub ist nicht erreichbar. Versuche es später noch einmal.</string>
-    <string name="update_up_to_date">Elu %1$s ist auf dem neuesten Stand.</string>
+    <string name="update_up_to_date">Kiki %1$s ist auf dem neuesten Stand.</string>
     <string name="update_sheet_text">Du hast %1$s. Beim Aktualisieren bleiben deine Chats, Einstellungen und Anmeldungen erhalten.</string>
     <string name="update_later">Später</string>
     <string name="update_downloading">Lädt herunter…</string>
-    <string name="update_needs_permission">Erlaube Elu, Apps zu installieren, und tippe dann noch einmal auf „Aktualisieren“.</string>
+    <string name="update_needs_permission">Erlaube Kiki, Apps zu installieren, und tippe dann noch einmal auf „Aktualisieren“.</string>
     <string name="update_error_no_apk">Das Release enthält noch keine elu.apk.</string>
     <string name="update_error_download">Der Download ist fehlgeschlagen (%1$s).</string>
-    <string name="update_error_not_newer">Die heruntergeladene Datei ist keine neuere Elu-Version und wurde daher nicht geöffnet.</string>
+    <string name="update_error_not_newer">Die heruntergeladene Datei ist keine neuere Kiki-Version und wurde daher nicht geöffnet.</string>
     <string name="update_failed_manual">%1$s Du bekommst das Update auch unter %2$s (elu.apk) oder über Obtainium mit automatischen Updates (siehe %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
@@ -199,7 +199,7 @@
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
 
     <!-- Floating bubble, read by TalkBack. -->
-    <string name="bubble_face_description">Elu. Tippen zum Öffnen, gedrückt halten für Aktionen</string>
+    <string name="bubble_face_description">Kiki. Tippen zum Öffnen, gedrückt halten für Aktionen</string>
     <string name="bubble_show_actions">Aktionen anzeigen</string>
 
     <!-- Status pill beside the bubble: at most two lines, about 250dp wide. -->
@@ -246,8 +246,8 @@
     <string name="bubble_stopping">Wird gestoppt…</string>
     <string name="bubble_nothing_running">In Buddys Chats läuft gerade nichts.</string>
     <string name="bubble_nothing_running_chat">In diesem Chat läuft gerade nichts.</string>
-    <string name="bubble_allow_mic_tap_mic">Erlaube Elu den Mikrofonzugriff und tippe dann noch einmal auf das Mikrofon.</string>
-    <string name="bubble_allow_mic_tap_bubble">Erlaube Elu den Mikrofonzugriff und tippe dann noch einmal auf die Bubble.</string>
+    <string name="bubble_allow_mic_tap_mic">Erlaube Kiki den Mikrofonzugriff und tippe dann noch einmal auf das Mikrofon.</string>
+    <string name="bubble_allow_mic_tap_bubble">Erlaube Kiki den Mikrofonzugriff und tippe dann noch einmal auf die Bubble.</string>
     <string name="bubble_note_added">Verstanden: %1$s berücksichtigt das</string>
     <string name="bubble_copied">Kopiert</string>
 
@@ -302,7 +302,7 @@
     <string name="card_label_from">%1$s · VON %2$s</string>
     <string name="outside_terminal">Terminal dieses Handys</string>
     <string name="outside_computer">Ein Computer</string>
-    <string name="monitor_outside">Außerhalb von Elu</string>
+    <string name="monitor_outside">Außerhalb von Kiki</string>
     <string name="monitor_outside_hidden">Auf seinem eigenen versteckten Bildschirm · letzter Schritt %1$s</string>
     <string name="monitor_outside_screen">Auf deinem Bildschirm · letzter Schritt %1$s</string>
     <string name="monitor_outside_bring">Auf meinen Bildschirm holen</string>
@@ -324,13 +324,13 @@
     <string name="card_note_skipped">Frage übersprungen</string>
 
     <!-- Notification while an agent operates the phone; on Android 16 also a chip in the status bar. -->
-    <string name="control_channel_name">Elu bedient dein Smartphone</string>
+    <string name="control_channel_name">Kiki bedient dein Smartphone</string>
     <string name="control_channel_description">Wird in der Statusleiste angezeigt, während ein Agent das Smartphone bedient.</string>
-    <string name="control_title">Elu bedient dein Smartphone</string>
-    <string name="control_text">Berühre den Bildschirm nicht, bis Elu fertig ist, oder tippe auf „Stoppen“, um selbst zu übernehmen.</string>
+    <string name="control_title">Kiki bedient dein Smartphone</string>
+    <string name="control_text">Berühre den Bildschirm nicht, bis Kiki fertig ist, oder tippe auf „Stoppen“, um selbst zu übernehmen.</string>
     <string name="control_stop">Stoppen</string>
-    <string name="work_title">Elu arbeitet im Hintergrund</string>
-    <string name="pause_call_ended_title">Anruf beendet · Elu ist pausiert</string>
+    <string name="work_title">Kiki arbeitet im Hintergrund</string>
+    <string name="pause_call_ended_title">Anruf beendet · Kiki ist pausiert</string>
     <string name="pause_call_ended_text">Tippe, um die Aufgabe fortzusetzen</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -359,7 +359,7 @@
     <string name="chat_approvals_info">Wie dieser Chat dich fragt, bevor sein Agent etwas tut. Das bleibt so, bis du es änderst; neue Chats beginnen mit Fragen.</string>
     <string name="chat_approvals_ask">Fragen</string>
     <string name="chat_approvals_ask_info">Jede App folgt dem, was unter %1$s für sie festgelegt ist.</string>
-    <string name="chat_approvals_strict_info">Auch in Apps, die auf %1$s stehen, fragt Elu vor dem Senden, Posten, Kaufen oder Löschen.</string>
+    <string name="chat_approvals_strict_info">Auch in Apps, die auf %1$s stehen, fragt Kiki vor dem Senden, Posten, Kaufen oder Löschen.</string>
     <string name="chat_approvals_apps_set">Wo der Agent etwas getan hat, mit der Einstellung jeder App unter %1$s. Eine Änderung hier gilt in jedem Chat.</string>
     <string name="chat_approvals_routine">Routine erlaubt</string>
     <string name="chat_approvals_routine_info">Routineschritte laufen in jeder App ohne Karte: eine Nachricht senden oder ein Schritt, bei dem der Prüfer nachfragen würde. Jeder wird im Chat vermerkt. Bezahlen, Kaufen, Löschen, Installieren, Passwörter und Sicherheitseinstellungen fragen dich weiterhin, ebenso alles in Banking- und Bezahl-Apps, den Einstellungen und App-Stores.</string>
@@ -376,7 +376,7 @@
     <string name="schedule_title">Zeitplan</string>
     <string name="schedule_set">Zeitplan festlegen</string>
     <string name="schedule_set_info">Schick diesem Chat zu festen Zeiten von selbst eine Nachricht, z. B. jeden Tag um 14:00.</string>
-    <string name="schedule_info">Zur festgelegten Zeit schickt Elu diese Nachricht in den Chat, als hättest du sie getippt, mit dem Agenten und den Optionen dieses Chats. Freigabekarten warten weiterhin auf dich. Braucht es den Bildschirm, während das Handy gesperrt ist, bittet es dich zu entsperren.</string>
+    <string name="schedule_info">Zur festgelegten Zeit schickt Kiki diese Nachricht in den Chat, als hättest du sie getippt, mit dem Agenten und den Optionen dieses Chats. Freigabekarten warten weiterhin auf dich. Braucht es den Bildschirm, während das Handy gesperrt ist, bittet es dich zu entsperren.</string>
     <string name="schedule_time">Uhrzeit</string>
     <string name="schedule_add_time">Uhrzeit hinzufügen</string>
     <string name="schedule_remove_time">%1$s entfernen</string>
@@ -388,7 +388,7 @@
     <string name="schedule_message_hint">Was gesendet wird, z. B. Öffne die App und mach den heutigen Check-in</string>
     <string name="schedule_wake">Handy für diese Aufgabe wecken</string>
     <string name="schedule_wake_info">Wenn es den Bildschirm braucht, geht er an (und ein Sperrbildschirm ohne PIN, Muster oder Fingerabdruck öffnet sich). Solange es läuft, kann jeder in der Nähe den Bildschirm sehen.</string>
-    <string name="schedule_inexact">Genaue Wecker sind für Elu aus, daher kann es ein paar Minuten später starten.</string>
+    <string name="schedule_inexact">Genaue Wecker sind für Kiki aus, daher kann es ein paar Minuten später starten.</string>
     <string name="schedule_allow_exact">Genaue Wecker erlauben</string>
     <string name="schedule_save">Speichern</string>
     <string name="schedule_remove">Entfernen</string>
@@ -404,7 +404,7 @@
     <string name="schedule_skipped_title">Geplante Aufgabe übersprungen: %1$s</string>
     <string name="schedule_stopped_title">Geplante Aufgabe gestoppt: %1$s</string>
     <string name="schedule_skip_running">Dieser Chat war noch mit seiner letzten Aufgabe beschäftigt.</string>
-    <string name="schedule_skip_busy">Elu war eine Stunde lang beschäftigt (eine andere Aufgabe, eine Pause oder kein Internet).</string>
+    <string name="schedule_skip_busy">Kiki war eine Stunde lang beschäftigt (eine andere Aufgabe, eine Pause oder kein Internet).</string>
     <string name="schedule_skip_screen">Das Handy blieb eine Stunde lang gesperrt.</string>
     <string name="schedule_marker">Geplant</string>
 
@@ -445,7 +445,7 @@
     <string name="live_ended">Live-Stimme beendet.</string>
     <string name="live_ended_why">Live-Stimme beendet: %1$s</string>
     <string name="live_ended_screen_off">der Bildschirm ging aus</string>
-    <string name="live_ended_paused">Elu wurde pausiert</string>
+    <string name="live_ended_paused">Kiki wurde pausiert</string>
     <string name="live_ended_idle">5 Minuten lang wurde nichts gesagt</string>
     <string name="live_notification_title">Live-Stimme mit %1$s</string>
     <string name="live_mic_busy">Die Live-Stimme nutzt das Mikrofon. Beende sie zuerst.</string>
@@ -505,7 +505,7 @@
     <string name="chat_edited">bearbeitet</string>
     <string name="setup_voice_pause">Zuhören beenden nach einer Pause von</string>
     <string name="setup_voice_auto">Auto</string>
-    <string name="setup_voice_pause_info">Elu hört auf und sendet, wenn sich die gehörten Wörter so lange nicht geändert haben, auch mit Musik oder Verkehr im Hintergrund. Auto: Die Sprach-Engine entscheidet und wartet auf Stille.</string>
+    <string name="setup_voice_pause_info">Kiki hört auf und sendet, wenn sich die gehörten Wörter so lange nicht geändert haben, auch mit Musik oder Verkehr im Hintergrund. Auto: Die Sprach-Engine entscheidet und wartet auf Stille.</string>
     <string name="setup_voice_max">Längste Aufnahme</string>
     <string name="setup_voice_no_limit">Kein Limit</string>
     <string name="chat_copy_whole_reply">Ganze Antwort kopieren</string>
@@ -519,9 +519,9 @@
     <string name="hub_continuing">Eine frühere Sitzung von %1$s wird fortgesetzt. Wenn sie noch in einem Terminal offen ist, schließe sie dort zuerst.</string>
     <string name="hub_still_working_attachments">In diesem Chat läuft noch eine Aufgabe. Sende Anhänge, wenn sie fertig ist.</string>
     <string name="hub_service_off">%1$s ist ausgeschaltet (Einstellungen → Agenten und Modelle). Schalte den Dienst ein oder wähle ein anderes Modell für diesen Chat.</string>
-    <string name="hub_accessibility_dead">Buddys Bedienungshilfe-Dienst läuft nicht, obwohl er eingeschaltet ist: Android hat Elu beendet und den Dienst nicht wieder gestartet, daher erreichen Agenten das Handy nicht. Schalte Elu unter Android-Einstellungen → Bedienungshilfen aus und wieder ein. Damit es nicht wieder passiert: Erlaube Elu den Autostart in den App-Einstellungen des Handys, falls es das gibt, und gib dem Mikrofon „Während der App-Nutzung“, nicht „Nur dieses Mal“.</string>
-    <string name="hub_accessibility_off">Buddys Bedienungshilfe-Dienst ist aus, daher erreichen Agenten das Handy nicht. Schalte Elu unter Android-Einstellungen → Bedienungshilfen ein.</string>
-    <string name="voice_mic_while_using">Wähle „Während der App-Nutzung“: Bei „Nur dieses Mal“ beendet Android Elu eine Minute, nachdem du es verlassen hast, auch mitten in einer Aufgabe.</string>
+    <string name="hub_accessibility_dead">Buddys Bedienungshilfe-Dienst läuft nicht, obwohl er eingeschaltet ist: Android hat Kiki beendet und den Dienst nicht wieder gestartet, daher erreichen Agenten das Handy nicht. Schalte Kiki unter Android-Einstellungen → Bedienungshilfen aus und wieder ein. Damit es nicht wieder passiert: Erlaube Kiki den Autostart in den App-Einstellungen des Handys, falls es das gibt, und gib dem Mikrofon „Während der App-Nutzung“, nicht „Nur dieses Mal“.</string>
+    <string name="hub_accessibility_off">Buddys Bedienungshilfe-Dienst ist aus, daher erreichen Agenten das Handy nicht. Schalte Kiki unter Android-Einstellungen → Bedienungshilfen ein.</string>
+    <string name="voice_mic_while_using">Wähle „Während der App-Nutzung“: Bei „Nur dieses Mal“ beendet Android Kiki eine Minute, nachdem du es verlassen hast, auch mitten in einer Aufgabe.</string>
     <string name="hub_thinking">Denkt nach…</string>
     <string name="hub_still_waiting">Wartet noch auf die Antwort des Modells…</string>
     <string name="hub_still_reading_local">Liest noch… Ein Modell auf deinem eigenen Computer kann ein paar Minuten brauchen, vor allem für die erste Antwort.</string>
@@ -533,9 +533,9 @@
     <string name="hub_effort_default">Aufwand: Standard</string>
     <string name="hub_stopping">Wird gestoppt…</string>
     <string name="hub_stopped">Gestoppt.</string>
-    <string name="hub_interrupted">Android hat Elu geschlossen, während der Agent arbeitete, daher hat er aufgehört.</string>
+    <string name="hub_interrupted">Android hat Kiki geschlossen, während der Agent arbeitete, daher hat er aufgehört.</string>
     <string name="hub_resume_message">Mach dort weiter, wo du aufgehört hast</string>
-    <string name="chat_interrupted">Android hat Elu geschlossen, während %1$s daran arbeitete. Weiter prüft, was erledigt ist, und macht dort weiter.</string>
+    <string name="chat_interrupted">Android hat Kiki geschlossen, während %1$s daran arbeitete. Weiter prüft, was erledigt ist, und macht dort weiter.</string>
     <string name="chat_interrupted_continue">Weiter</string>
     <string name="chat_interrupted_dismiss">Schließen</string>
     <string name="hub_agent_stopped">%1$s wurde beendet.</string>
@@ -625,8 +625,8 @@
     <string name="hub_tool_asking">Fragt: %1$s</string>
     <string name="hub_tool_point_out">Zeigt dir: %1$s</string>
     <string name="hub_tool_point_out_any">Zeigt dir etwas auf dem Bildschirm</string>
-    <string name="hub_tool_update_download">Lädt das Elu-Update herunter</string>
-    <string name="hub_tool_update_check">Sucht nach einem Elu-Update</string>
+    <string name="hub_tool_update_download">Lädt das Kiki-Update herunter</string>
+    <string name="hub_tool_update_check">Sucht nach einem Kiki-Update</string>
     <string name="hub_tool_web_search">Sucht im Web: %1$s</string>
     <string name="hub_tool_web_fetch">Liest %1$s</string>
     <string name="hub_tool_command">Führt aus: %1$s</string>
@@ -638,7 +638,7 @@
 
     <!-- Transcript of an earlier agent session that isn't a Buddy chat (read-only) -->
     <string name="transcript_loading">Wird geladen…</string>
-    <string name="transcript_continue">In Elu fortsetzen</string>
+    <string name="transcript_continue">In Kiki fortsetzen</string>
     <string name="transcript_empty">Keine lesbaren Nachrichten in dieser Sitzung.</string>
     <plurals name="transcript_last_messages">
         <item quantity="one">letzte Nachricht · nur lesen</item>
@@ -649,11 +649,11 @@
     <string name="ui_no_app_for_link">Keine App kann diesen Link öffnen</string>
 
     <!-- Accessibility disclosure, shown before Android's accessibility settings open (required by Google Play) -->
-    <string name="ui_a11y_title">Wie Elu die Bedienungshilfen nutzt</string>
-    <string name="ui_a11y_what">Elu nutzt den Bedienungshilfen-Dienst von Android, um in anderen Apps zu erledigen, worum du bittest: Elu liest, was auf dem Bildschirm zu sehen ist, und tippt, schreibt und scrollt für dich. Außerdem zeigt Elu die schwebende Bubble an.</string>
+    <string name="ui_a11y_title">Wie Kiki die Bedienungshilfen nutzt</string>
+    <string name="ui_a11y_what">Kiki nutzt den Bedienungshilfen-Dienst von Android, um in anderen Apps zu erledigen, worum du bittest: Kiki liest, was auf dem Bildschirm zu sehen ist, und tippt, schreibt und scrollt für dich. Außerdem zeigt Kiki die schwebende Bubble an.</string>
     <string name="ui_a11y_data">Während eine Aufgabe läuft, werden die Bildschirminhalte, die persönliche Informationen wie Nachrichten, Namen oder Adressen enthalten können, an den KI-Dienst des von dir gewählten Agenten gesendet (Anthropic für Claude Code, OpenAI für Codex, Google für Antigravity, xAI für Grok, GitHub für Copilot oder der Anbieter deines OpenCode- oder Pi-Modells), und zwar ausschließlich, um deine Anfrage auszuführen.</string>
-    <string name="ui_a11y_no_servers">Elu hat keine eigenen Server. Elu erhebt, verkauft oder teilt diese Daten nicht und nutzt sie nicht für Werbung.</string>
-    <string name="ui_a11y_asks">Bevor etwas gesendet, gepostet, gekauft oder gelöscht wird, fragt Elu nach deinem OK. Du kannst den Dienst jederzeit in den Android-Einstellungen unter „Bedienungshilfen“ deaktivieren.</string>
+    <string name="ui_a11y_no_servers">Kiki hat keine eigenen Server. Kiki erhebt, verkauft oder teilt diese Daten nicht und nutzt sie nicht für Werbung.</string>
+    <string name="ui_a11y_asks">Bevor etwas gesendet, gepostet, gekauft oder gelöscht wird, fragt Kiki nach deinem OK. Du kannst den Dienst jederzeit in den Android-Einstellungen unter „Bedienungshilfen“ deaktivieren.</string>
     <string name="ui_privacy_policy">Datenschutzerklärung</string>
     <string name="ui_no_thanks">Nein danke</string>
     <string name="ui_agree_continue">Zustimmen und weiter</string>
@@ -664,7 +664,7 @@
     <string name="ui_nav_settings">Einstellungen</string>
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
-    <string name="service_pause_expired">Nach 5 Minuten Pause hat Elu die Aufgabe beendet.</string>
+    <string name="service_pause_expired">Nach 5 Minuten Pause hat Kiki die Aufgabe beendet.</string>
     <string name="service_stopped_toast">Gestoppt. Dein Smartphone gehört wieder dir.</string>
     <string name="service_paused_note">Pausiert: Das Smartphone gehört dir, bis du die Aufgabe fortsetzt</string>
     <string name="service_paused_toast">Pausiert. Nutze dein Smartphone und tippe dann neben der Bubble auf „Pausiert“, um die Aufgabe fortzusetzen.</string>
@@ -673,7 +673,7 @@
     <string name="service_autopaused_call">Pausiert wegen eines Anrufs. Tippe neben der Bubble auf „Pausiert“, um die Aufgabe fortzusetzen.</string>
 
     <!-- Voice input and output -->
-    <string name="voice_mic_needed">Elu braucht das Mikrofon. Öffne die Elu-App und tippe einmal auf 🎙, um den Zugriff zu erlauben.</string>
+    <string name="voice_mic_needed">Kiki braucht das Mikrofon. Öffne die Kiki-App und tippe einmal auf 🎙, um den Zugriff zu erlauben.</string>
     <string name="voice_no_recognizer">Auf diesem Smartphone gibt es keinen Spracherkennungsdienst.</string>
     <string name="voice_starting">Startet…</string>
     <string name="voice_finishing">Gleich fertig…</string>
@@ -691,11 +691,11 @@
 
     <!-- Sign-in screen: the agent isn't installed yet. -->
     <string name="signin_install">%1$s installieren</string>
-    <string name="signin_install_sub_claude">Führt Claude Code in Elu aus – mit deinem Claude-Abo.</string>
-    <string name="signin_install_sub_opencode">Führt OpenCode in Elu aus. Die kostenlosen Modelle funktionieren sofort, ohne Konto; eigene Anbieter (Anthropic, OpenAI, GitHub Copilot …) kannst du jederzeit verbinden.</string>
-    <string name="signin_install_sub_codex">Führt Codex in Elu aus – mit deinem ChatGPT-Abo.</string>
-    <string name="signin_install_sub_agy">Führt Googles Antigravity CLI in Elu aus – mit deinem Google-Konto: im kostenlosen Tarif oder mit Google AI Pro bzw. Ultra.</string>
-    <string name="signin_install_sub_grok">Führt Grok Build von xAI in Elu aus – mit deinem Grok-Konto (Anmeldung mit Google oder X geht auch).</string>
+    <string name="signin_install_sub_claude">Führt Claude Code in Kiki aus – mit deinem Claude-Abo.</string>
+    <string name="signin_install_sub_opencode">Führt OpenCode in Kiki aus. Die kostenlosen Modelle funktionieren sofort, ohne Konto; eigene Anbieter (Anthropic, OpenAI, GitHub Copilot …) kannst du jederzeit verbinden.</string>
+    <string name="signin_install_sub_codex">Führt Codex in Kiki aus – mit deinem ChatGPT-Abo.</string>
+    <string name="signin_install_sub_agy">Führt Googles Antigravity CLI in Kiki aus – mit deinem Google-Konto: im kostenlosen Tarif oder mit Google AI Pro bzw. Ultra.</string>
+    <string name="signin_install_sub_grok">Führt Grok Build von xAI in Kiki aus – mit deinem Grok-Konto (Anmeldung mit Google oder X geht auch).</string>
     <string name="signin_install_size_claude">Lädt einmalig etwa 235 MB herunter: Buddys Linux und Claude Code von Anthropic. Nutze am besten WLAN.</string>
     <string name="signin_install_size_opencode">Lädt einmalig etwa 230 MB herunter: Buddys Linux, Node.js und OpenCode. Nutze am besten WLAN.</string>
     <string name="signin_install_size_codex">Lädt einmalig etwa 150 MB herunter: Buddys Linux, Node.js und Codex von OpenAI. Nutze am besten WLAN.</string>
@@ -712,10 +712,10 @@
     <string name="signin_title_chatgpt">Bei ChatGPT anmelden</string>
     <string name="signin_title_google">Bei Google anmelden</string>
     <string name="signin_title_grok">Bei Grok anmelden</string>
-    <string name="signin_sub_claude">Nutze dein Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Elu kommt von selbst zurück.</string>
-    <string name="signin_sub_chatgpt">Nutze dein ChatGPT-Konto (Plus, Pro oder Business). Dein Browser öffnet sich; bestätige dort und Elu kommt von selbst zurück.</string>
-    <string name="signin_sub_agy">Nutze dein Google-Konto. Dein Browser öffnet sich; melde dich dort an und Elu übernimmt den Code von selbst. Antigravity wartet etwa eine Minute.</string>
-    <string name="signin_sub_grok">Nutze dein Grok-Konto; die Anmeldung mit Google oder X geht auch. Dein Browser öffnet sich mit einem Code; bestätige ihn dort und Elu kommt von selbst zurück.</string>
+    <string name="signin_sub_claude">Nutze dein Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Kiki kommt von selbst zurück.</string>
+    <string name="signin_sub_chatgpt">Nutze dein ChatGPT-Konto (Plus, Pro oder Business). Dein Browser öffnet sich; bestätige dort und Kiki kommt von selbst zurück.</string>
+    <string name="signin_sub_agy">Nutze dein Google-Konto. Dein Browser öffnet sich; melde dich dort an und Kiki übernimmt den Code von selbst. Antigravity wartet etwa eine Minute.</string>
+    <string name="signin_sub_grok">Nutze dein Grok-Konto; die Anmeldung mit Google oder X geht auch. Dein Browser öffnet sich mit einem Code; bestätige ihn dort und Kiki kommt von selbst zurück.</string>
     <string name="signin_with_claude">Mit Claude anmelden</string>
     <string name="signin_with_chatgpt">Mit ChatGPT anmelden</string>
     <string name="signin_with_google">Mit Google anmelden</string>
@@ -732,10 +732,10 @@
     <string name="signin_sign_in">Anmelden</string>
     <string name="signin_starting">Anmeldung wird gestartet…</string>
     <string name="signin_approve_title">Im Browser bestätigen</string>
-    <string name="signin_approve_claude">Tippe auf der Claude-Seite auf „Autorisieren“. Elu übernimmt den Code und kommt von selbst zurück.</string>
-    <string name="signin_approve_codex">Melde dich an und erlaube Codex den Zugriff. Komm dann zurück zu Elu; der Rest geht automatisch.</string>
-    <string name="signin_approve_agy">Melde dich an und erlaube Antigravity den Zugriff. Elu übernimmt den Code, den die Seite anzeigt, und kommt von selbst zurück. Dauert es länger als eine Minute, starte die Anmeldung neu.</string>
-    <string name="signin_approve_grok">Prüfe, ob die Seite %1$s anzeigt, dann bestätige und melde dich an. Elu kommt von selbst zurück.</string>
+    <string name="signin_approve_claude">Tippe auf der Claude-Seite auf „Autorisieren“. Kiki übernimmt den Code und kommt von selbst zurück.</string>
+    <string name="signin_approve_codex">Melde dich an und erlaube Codex den Zugriff. Komm dann zurück zu Kiki; der Rest geht automatisch.</string>
+    <string name="signin_approve_agy">Melde dich an und erlaube Antigravity den Zugriff. Kiki übernimmt den Code, den die Seite anzeigt, und kommt von selbst zurück. Dauert es länger als eine Minute, starte die Anmeldung neu.</string>
+    <string name="signin_approve_grok">Prüfe, ob die Seite %1$s anzeigt, dann bestätige und melde dich an. Kiki kommt von selbst zurück.</string>
     <string name="signin_open_again">Anmeldeseite noch einmal öffnen</string>
     <string name="signin_signing_in">Anmeldung läuft</string>
     <string name="signin_finishing">Anmeldung wird abgeschlossen…</string>
@@ -744,9 +744,9 @@
     <!-- Sign-in screen: signing in from another device. -->
     <string name="signin_remote_claude">Öffne diesen Link auf einem beliebigen Gerät und bestätige. Kopiere dann den Code, den die Seite anzeigt, und füge ihn unten ein.</string>
     <string name="signin_enter_code">Gib diesen Code ein</string>
-    <string name="signin_remote_codex">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei ChatGPT an und gib den Code ein. Elu erledigt den Rest von selbst.</string>
+    <string name="signin_remote_codex">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei ChatGPT an und gib den Code ein. Kiki erledigt den Rest von selbst.</string>
     <string name="signin_remote_agy">Öffne diesen Link auf einem beliebigen Gerät und melde dich an. Kopiere dann den Code, den die Seite anzeigt, und füge ihn innerhalb von etwa einer Minute unten ein.</string>
-    <string name="signin_remote_grok">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei Grok an und bestätige den Code. Elu erledigt den Rest von selbst.</string>
+    <string name="signin_remote_grok">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei Grok an und bestätige den Code. Kiki erledigt den Rest von selbst.</string>
     <string name="signin_copy_code">Code kopieren</string>
     <string name="signin_code_copied">Code kopiert</string>
     <string name="signin_code_expiry">Der Code ist 15 Minuten lang gültig.</string>
@@ -760,8 +760,8 @@
 
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Code manuell einfügen</string>
-    <string name="signin_paste_help">Falls Elu nicht von selbst zurückkommt: Tippe auf der Claude-Seite auf „Code kopieren“ und füge den Code hier ein.</string>
-    <string name="signin_paste_help_agy">Falls Elu nicht von selbst zurückkommt: Tippe auf der Antigravity-Seite auf „Copy to Clipboard“ und füge den Code hier ein.</string>
+    <string name="signin_paste_help">Falls Kiki nicht von selbst zurückkommt: Tippe auf der Claude-Seite auf „Code kopieren“ und füge den Code hier ein.</string>
+    <string name="signin_paste_help_agy">Falls Kiki nicht von selbst zurückkommt: Tippe auf der Antigravity-Seite auf „Copy to Clipboard“ und füge den Code hier ein.</string>
     <string name="signin_code_hint">Code</string>
     <string name="signin_use_code">Nutzen</string>
     <string name="signin_start_again">Starte die Anmeldung zuerst neu.</string>
@@ -772,7 +772,7 @@
     <string name="signin_done">Fertig</string>
     <string name="signin_sign_out">Abmelden</string>
     <string name="signin_sign_out_title">Bei %1$s abmelden?</string>
-    <string name="signin_sign_out_text">%1$s funktioniert in Elu erst wieder, wenn du dich erneut anmeldest.</string>
+    <string name="signin_sign_out_text">%1$s funktioniert in Kiki erst wieder, wenn du dich erneut anmeldest.</string>
     <string name="signin_opencode_ready">OpenCode ist bereit</string>
     <string name="signin_opencode_free">Nutzt die kostenlosen Modelle von OpenCode. Wähle in jedem Chat oben ein Modell aus oder verbinde einen eigenen Anbieter.</string>
     <string name="signin_opencode_connected">Verbunden: %1$s. Die kostenlosen Modelle von OpenCode bleiben ebenfalls verfügbar.</string>
@@ -801,7 +801,7 @@
     <string name="account_check_failed">%1$s konnte nicht geprüft werden: %2$s</string>
     <string name="account_install_failed">Installation fehlgeschlagen: %1$s</string>
     <string name="account_install_no_space">Auf dem Telefon ist nicht genug Speicher frei. Gib etwa 1 GB frei und versuche es erneut.</string>
-    <string name="account_install_network">Elu hat den Download-Server nicht erreicht. Prüfe WLAN oder mobile Daten (oder ein VPN bzw. privates DNS, das ihn blockiert) und versuche es erneut.</string>
+    <string name="account_install_network">Kiki hat den Download-Server nicht erreicht. Prüfe WLAN oder mobile Daten (oder ein VPN bzw. privates DNS, das ihn blockiert) und versuche es erneut.</string>
     <string name="account_install_refused">Der Download-Server hat die Anfrage abgelehnt oder um eine Pause gebeten. Versuche es in ein paar Minuten erneut.</string>
     <string name="account_install_space_needed">Nur %1$s frei. Ein Agent braucht zum Installieren etwa 1 GB: Gib Speicher frei und versuche es erneut.</string>
     <string name="signin_details">Details</string>
@@ -849,7 +849,7 @@
     <string name="remote_start_failed">Start fehlgeschlagen: %1$s</string>
     <string name="remote_keeps_stopping">Die Sitzung bricht immer wieder ab. Schalte sie aus und wieder ein oder prüfe die Anmeldung bei Claude Code.</string>
     <string name="codex_pair_getting">Code wird geholt…</string>
-    <string name="codex_pair_text">Gib diesen Code in ChatGPT ein: auf einem Smartphone in Codex, auf einem Computer unter Einstellungen → Verbindungen → Andere Geräte steuern. Er funktioniert einmal, bis %1$s. Elu erscheint dort als „localhost“.</string>
+    <string name="codex_pair_text">Gib diesen Code in ChatGPT ein: auf einem Smartphone in Codex, auf einem Computer unter Einstellungen → Verbindungen → Andere Geräte steuern. Er funktioniert einmal, bis %1$s. Kiki erscheint dort als „localhost“.</string>
     <string name="codex_pair_failed">Kopplungscode nicht erhalten: %1$s</string>
     <string name="codex_keeps_stopping">Die Sitzung mit Codex bricht immer wieder ab: %1$s</string>
     <string name="ssh_keeps_stopping">Der SSH-Server stoppt immer wieder: %1$s</string>
@@ -860,7 +860,7 @@
 
     <!-- Settings screen: header. -->
     <string name="setup_settings_title">Einstellungen</string>
-    <string name="setup_settings_subtitle">Elu führt Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot oder Pi direkt in der App aus, mit deinem eigenen Abo (oder den kostenlosen Modellen von OpenCode und dem kostenlosen Tarif von Antigravity).</string>
+    <string name="setup_settings_subtitle">Kiki führt Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot oder Pi direkt in der App aus, mit deinem eigenen Abo (oder den kostenlosen Modellen von OpenCode und dem kostenlosen Tarif von Antigravity).</string>
     <string name="settings_agents">Agenten und Modelle</string>
     <string name="settings_agents_sub">Was neue Chats nutzen, was verbunden ist, Abo, Schlüssel oder Modell hinzufügen, GitHub, Download-Server</string>
     <string name="settings_bubble">Bubble und Chat</string>
@@ -874,40 +874,40 @@
     <string name="settings_tools_sub">MCP-Server, Skills, Telefon-Tools für andere Terminals, Remote Control, SSH</string>
     <string name="settings_appearance_sub">Hell oder dunkel, Akzentfarbe, Oberfläche, Buddys Aussehen</string>
     <string name="settings_about">Backup und Info</string>
-    <string name="settings_about_sub">Backup und Umzug, Updates, Anleitung, Elu prüfen</string>
+    <string name="settings_about_sub">Backup und Umzug, Updates, Anleitung, Kiki prüfen</string>
 
     <!-- Settings screen: the setup checklist card (5 steps). -->
     <string name="setup_card_title">Einrichtung</string>
     <string name="setup_open_guide">Schritt-für-Schritt-Anleitung öffnen</string>
-    <string name="setup_all_set">Alles eingerichtet. Elu ist bereit.</string>
+    <string name="setup_all_set">Alles eingerichtet. Kiki ist bereit.</string>
     <string name="setup_next_step">Als Nächstes: %1$s</string>
-    <string name="setup_step_a11y_title">Bedienungshilfe von Elu aktivieren</string>
-    <string name="setup_step_a11y_body">Damit erscheint die Bubble und Elu kann den Bildschirm lesen sowie für dich tippen und Text eingeben.</string>
+    <string name="setup_step_a11y_title">Bedienungshilfe von Kiki aktivieren</string>
+    <string name="setup_step_a11y_body">Damit erscheint die Bubble und Kiki kann den Bildschirm lesen sowie für dich tippen und Text eingeben.</string>
     <string name="setup_step_a11y_restricted">Schalter ausgegraut („Eingeschränkte Einstellung“)? Android blockiert das bei Apps, die aus einer Datei installiert wurden. Tippe auf App-Info, dann oben rechts auf ⋮ → Eingeschränkte Einstellungen zulassen und versuche es noch einmal.</string>
     <string name="setup_open_settings">Einstellungen öffnen</string>
     <string name="setup_app_info">App-Info</string>
     <string name="setup_step_install_title">%1$s installieren</string>
-    <string name="setup_step_install_done">%1$s ist in Elu installiert.</string>
-    <string name="setup_step_install_claude">Elu lädt sein eigenes kleines Linux und %1$s von Anthropic herunter (etwa 235 MB).</string>
-    <string name="setup_step_install_opencode">Elu lädt sein eigenes kleines Linux und %1$s herunter (etwa 230 MB mit Node.js).</string>
-    <string name="setup_step_install_codex">Elu lädt sein eigenes kleines Linux und %1$s von OpenAI herunter (etwa 150 MB).</string>
-    <string name="setup_step_install_grok">Elu lädt sein eigenes kleines Linux und %1$s von xAI herunter (etwa 170 MB).</string>
+    <string name="setup_step_install_done">%1$s ist in Kiki installiert.</string>
+    <string name="setup_step_install_claude">Kiki lädt sein eigenes kleines Linux und %1$s von Anthropic herunter (etwa 235 MB).</string>
+    <string name="setup_step_install_opencode">Kiki lädt sein eigenes kleines Linux und %1$s herunter (etwa 230 MB mit Node.js).</string>
+    <string name="setup_step_install_codex">Kiki lädt sein eigenes kleines Linux und %1$s von OpenAI herunter (etwa 150 MB).</string>
+    <string name="setup_step_install_grok">Kiki lädt sein eigenes kleines Linux und %1$s von xAI herunter (etwa 170 MB).</string>
     <string name="setup_install">Installieren</string>
     <string name="setup_step_signin_title">Anmelden</string>
     <string name="setup_step_signin_opencode_done">Keine Anmeldung nötig: Die kostenlosen Modelle von OpenCode funktionieren sofort. Eigene Anbieter kannst du jederzeit verbinden.</string>
     <string name="setup_step_signin_opencode">Für die kostenlosen Modelle von OpenCode ist keine Anmeldung nötig.</string>
     <string name="setup_step_signin_done">Angemeldet.</string>
     <string name="setup_step_signin_done_email">Angemeldet als %1$s.</string>
-    <string name="setup_step_signin_claude">Mit deinem Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Elu kommt von selbst zurück.</string>
-    <string name="setup_step_signin_codex">Mit deinem ChatGPT-Konto. Dein Browser öffnet sich; bestätige dort und Elu kommt von selbst zurück.</string>
-    <string name="setup_step_signin_grok">Mit deinem Grok-Konto. Dein Browser öffnet sich; bestätige dort den Code und Elu kommt von selbst zurück.</string>
+    <string name="setup_step_signin_claude">Mit deinem Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Kiki kommt von selbst zurück.</string>
+    <string name="setup_step_signin_codex">Mit deinem ChatGPT-Konto. Dein Browser öffnet sich; bestätige dort und Kiki kommt von selbst zurück.</string>
+    <string name="setup_step_signin_grok">Mit deinem Grok-Konto. Dein Browser öffnet sich; bestätige dort den Code und Kiki kommt von selbst zurück.</string>
     <string name="setup_sign_in">Anmelden</string>
-    <string name="setup_step_background_title">Elu im Hintergrund laufen lassen</string>
+    <string name="setup_step_background_title">Kiki im Hintergrund laufen lassen</string>
     <string name="setup_step_background_done">Zugelassen.</string>
-    <string name="setup_step_background_body">Damit dein Smartphone Elu nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
+    <string name="setup_step_background_body">Damit dein Smartphone Kiki nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
     <string name="setup_allow">Zulassen</string>
     <string name="setup_step_try_title">Ausprobieren</string>
-    <string name="setup_step_try_done">Elu hat dir geantwortet. Tippe jederzeit auf die Bubble, um mehr zu fragen.</string>
+    <string name="setup_step_try_done">Kiki hat dir geantwortet. Tippe jederzeit auf die Bubble, um mehr zu fragen.</string>
     <string name="setup_step_try_body">Tippe auf die Bubble am Bildschirmrand und frag etwas wie „Öffne Messenger“ oder starte hier einen Chat.</string>
     <string name="setup_step_try_wait">Schließe zuerst die Schritte oben ab.</string>
     <!-- Short names of the setup steps, shown after "Next:" in the Chats header. -->
@@ -920,7 +920,7 @@
     <string name="setup_theme_mode">Modus</string>
     <string name="setup_accent">Akzentfarbe</string>
     <string name="setup_surface">Hintergrund</string>
-    <string name="setup_surface_note">Warm ist der ursprüngliche Farbton von Elu. Schwarz (echtes Schwarz) gilt nur im dunklen Modus.</string>
+    <string name="setup_surface_note">Warm ist der ursprüngliche Farbton von Kiki. Schwarz (echtes Schwarz) gilt nur im dunklen Modus.</string>
     <string name="setup_face">Buddys Aussehen</string>
     <string name="setup_face_buddy">Original</string>
     <string name="setup_face_picture">Eigenes Bild</string>
@@ -978,8 +978,8 @@
 
     <!-- Settings screen: Voice. -->
     <string name="setup_voice">Stimme</string>
-    <string name="setup_assist">Wenn Elu der Assistent des Handys ist</string>
-    <string name="setup_assist_info">Wähle Elu in Androids Einstellungen → Apps → Standard-Apps → App für digitalen Assistenten. Langes Drücken der Ein-/Aus-Taste startet dann Elu: Sprechen schickt eine Anfrage, Live-Stimme startet ein gesprochenes Gespräch (braucht ein angemeldetes Codex, sonst Sprechen).</string>
+    <string name="setup_assist">Wenn Kiki der Assistent des Handys ist</string>
+    <string name="setup_assist_info">Wähle Kiki in Androids Einstellungen → Apps → Standard-Apps → App für digitalen Assistenten. Langes Drücken der Ein-/Aus-Taste startet dann Kiki: Sprechen schickt eine Anfrage, Live-Stimme startet ein gesprochenes Gespräch (braucht ein angemeldetes Codex, sonst Sprechen).</string>
     <string name="setup_assist_unlocked">Nur bei entsperrtem Handy</string>
     <string name="setup_assist_unlocked_info">Langes Drücken der Ein/Aus-Taste bewirkt auf dem Sperrbildschirm und im Standby nichts.</string>
     <string name="setup_live_agent">Live-Stimme nutzt</string>
@@ -989,7 +989,7 @@
     <string name="setup_live_continue_info">An: Live-Stimme macht im neuesten Chat mit diesem Agenten weiter. Aus: jedes Mal ein neuer Chat.</string>
     <string name="setup_voice_input">Spracheingabe</string>
     <string name="setup_voice_phone">Gerät</string>
-    <string name="setup_voice_input_claude">Die Diktierfunktion von Claude Code über dein Claude-Abo: sehr genau. Unterstützt Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Russisch, Japanisch und mehr, aber kein Arabisch: Dafür nutzt Elu die Spracherkennung des Smartphones. Der Text erscheint, sobald du eine Pause machst.</string>
+    <string name="setup_voice_input_claude">Die Diktierfunktion von Claude Code über dein Claude-Abo: sehr genau. Unterstützt Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Russisch, Japanisch und mehr, aber kein Arabisch: Dafür nutzt Kiki die Spracherkennung des Smartphones. Der Text erscheint, sobald du eine Pause machst.</string>
     <string name="setup_voice_input_chatgpt">Die Stimme von ChatGPT über Codex, mit deinem ChatGPT-Abo. Versteht jede Sprache, sogar gemischt in einem Satz. Nur deine Worte werden genutzt: Die gesprochenen Antworten von ChatGPT sind stummgeschaltet und es kann nichts ausführen.</string>
     <string name="setup_voice_input_phone">Die Spracherkennung deines Smartphones (auf den meisten Geräten von Google). Live-Text beim Sprechen; erkennt, welche deiner Sprachen du sprichst.</string>
     <string name="setup_voice_output">Sprachausgabe</string>
@@ -1002,14 +1002,14 @@
     <string name="voice_elevenlabs_signing_in">Die Seite von ElevenLabs öffnet sich: dort bestätigen, dann zurückkommen. Der erstellte Schlüssel bleibt in Buddys verschlüsseltem Speicher.</string>
     <string name="voice_elevenlabs_not_signed_in">Nicht bei ElevenLabs angemeldet</string>
     <string name="voice_elevenlabs_paste_key">Stattdessen Schlüssel einfügen</string>
-    <string name="voice_elevenlabs_paste_info">Ein API-Schlüssel von elevenlabs.io → Developers → API keys. Elu bewahrt ihn verschlüsselt auf, außer Reichweite der Agenten.</string>
+    <string name="voice_elevenlabs_paste_info">Ein API-Schlüssel von elevenlabs.io → Developers → API keys. Kiki bewahrt ihn verschlüsselt auf, außer Reichweite der Agenten.</string>
     <string name="voice_elevenlabs_save_key">Schlüssel speichern</string>
     <string name="voice_elevenlabs_voice">ElevenLabs-Stimme</string>
     <string name="voice_elevenlabs_pick">Stimme wählen</string>
     <string name="voice_elevenlabs_sign_out">Von ElevenLabs abmelden</string>
-    <string name="voice_elevenlabs_sign_out_info">Elu vergisst den Schlüssel. Der Schlüssel selbst bleibt in deinem ElevenLabs-Konto, bis du ihn dort löschst.</string>
+    <string name="voice_elevenlabs_sign_out_info">Kiki vergisst den Schlüssel. Der Schlüssel selbst bleibt in deinem ElevenLabs-Konto, bis du ihn dort löschst.</string>
     <string name="voice_elevenlabs_failed">ElevenLabs konnte das nicht vorlesen: %1$s</string>
-    <string name="setup_voice_sample">Bonjour ! Hallo, ich bin Elu. So klinge ich.</string>
+    <string name="setup_voice_sample">Bonjour ! Hallo, ich bin Kiki. So klinge ich.</string>
     <string name="setup_languages">Sprachen</string>
     <string name="setup_languages_hint">Tippe, um die Sprachen auszuwählen, die du sprichst. Halte eine gedrückt, um sie als Standard festzulegen. Halte im Chat das Mikrofon gedrückt, um die Sprache zu wechseln.</string>
     <string name="setup_sign_in_first">Melde dich zuerst bei %1$s an</string>
@@ -1020,7 +1020,7 @@
     <!-- Settings screen: Remote Control (a Claude Code session you continue from the Claude app). -->
     <string name="setup_remote_control">Remote Control</string>
     <string name="setup_remote_session">Sitzung mit Claude Code</string>
-    <string name="setup_remote_session_info">Eine Sitzung mit Claude Code, die mit den Smartphone-Tools in Elu läuft. Setze sie in der Claude-App (Code) fort, auf diesem Smartphone oder auf jedem anderen Gerät.</string>
+    <string name="setup_remote_session_info">Eine Sitzung mit Claude Code, die mit den Smartphone-Tools in Kiki läuft. Setze sie in der Claude-App (Code) fort, auf diesem Smartphone oder auf jedem anderen Gerät.</string>
     <string name="setup_remote_sign_in_first">Melde dich zuerst bei Claude Code an.</string>
     <string name="setup_remote_active">aktiv · „%1$s“ in der Claude-App</string>
     <string name="setup_remote_starting">startet…</string>
@@ -1028,7 +1028,7 @@
     <string name="setup_remote_open">In der Claude-App öffnen</string>
     <string name="setup_remote_open_failed">Öffnen fehlgeschlagen.</string>
     <string name="setup_codex_session">Sitzung mit Codex</string>
-    <string name="setup_codex_session_info">Codex mit den Smartphone-Tools, in Elu. Nutze es in der ChatGPT-App (Codex) auf diesem Smartphone oder auf einem Computer. Die Sandbox von Codex läuft hier nicht, daher fragt es mit Standardberechtigungen vor jedem Befehl.</string>
+    <string name="setup_codex_session_info">Codex mit den Smartphone-Tools, in Kiki. Nutze es in der ChatGPT-App (Codex) auf diesem Smartphone oder auf einem Computer. Die Sandbox von Codex läuft hier nicht, daher fragt es mit Standardberechtigungen vor jedem Befehl.</string>
     <string name="setup_codex_active">läuft · „localhost“ in ChatGPT</string>
     <string name="setup_codex_pair">Gerät koppeln</string>
     <string name="setup_ssh">SSH aus Termux</string>
@@ -1053,44 +1053,44 @@
     <!-- Settings screen: Experience. -->
     <string name="setup_chat_bubble">Chat-Bubble</string>
     <string name="setup_chat_bubble_info">Schwebt über anderen Apps. Ziehe sie auf das ✕, um sie auszublenden; Freigabekarten erscheinen trotzdem, wenn ein Agent dein OK braucht.</string>
-    <string name="setup_bubble_hide_in_app">Ausblenden, solange Elu geöffnet ist</string>
-    <string name="setup_bubble_hide_in_app_info">Keine Bubble über Buddys eigenen Bildschirmen. Für eine Freigabekarte oder eine Frage erscheint sie dort trotzdem, und sie ist wieder da, sobald du Elu verlässt.</string>
+    <string name="setup_bubble_hide_in_app">Ausblenden, solange Kiki geöffnet ist</string>
+    <string name="setup_bubble_hide_in_app_info">Keine Bubble über Buddys eigenen Bildschirmen. Für eine Freigabekarte oder eine Frage erscheint sie dort trotzdem, und sie ist wieder da, sobald du Kiki verlässt.</string>
     <string name="setup_tap_action">Tippen auf die Bubble</string>
     <string name="setup_tap_panel">Chatfenster</string>
     <string name="setup_tap_talk">Sprechen</string>
     <string name="setup_tap_app">Vollbild</string>
     <string name="setup_tap_panel_info">Öffnet den schwebenden Chat über der App, in der du gerade bist. Halte die Bubble gedrückt für weitere Optionen.</string>
-    <string name="setup_tap_app_info">Öffnet den Chat im Vollbild in Elu. Halte die Bubble gedrückt für weitere Optionen.</string>
+    <string name="setup_tap_app_info">Öffnet den Chat im Vollbild in Kiki. Halte die Bubble gedrückt für weitere Optionen.</string>
     <string name="setup_panel_size">Größe des Chatfensters</string>
     <string name="setup_panel_full">Groß</string>
     <string name="setup_panel_compact">Kompakt</string>
     <string name="setup_panel_size_info">„Groß“ reicht von Rand zu Rand. „Kompakt“ ist kleiner und hält Abstand zu den Bildschirmrändern, damit Wischgesten am Rand weiterhin funktionieren.</string>
     <string name="setup_tap_to_talk_info">Einmal tippen öffnet das Mikrofon: Sag, was du möchtest, und es wird gesendet, sobald du eine Pause machst. Halte die Bubble gedrückt für den Chat und mehr.</string>
     <string name="setup_read_aloud">Antworten vorlesen</string>
-    <string name="setup_read_aloud_info">Elu liest die Antworten der Agenten vor, mit der Stimme, die du unter „Stimme“ auswählst.</string>
+    <string name="setup_read_aloud_info">Kiki liest die Antworten der Agenten vor, mit der Stimme, die du unter „Stimme“ auswählst.</string>
     <string name="setup_pause_media">Medien beim Vorlesen pausieren</string>
-    <string name="setup_pause_media_info">Laufende Musik oder ein Video wird pausiert, während Elu eine Antwort vorliest, und läuft danach weiter. Elu startet nur, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Benötigt „Antworten vorlesen“ und den Benachrichtigungszugriff.</string>
+    <string name="setup_pause_media_info">Laufende Musik oder ein Video wird pausiert, während Kiki eine Antwort vorliest, und läuft danach weiter. Kiki startet nur, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Benötigt „Antworten vorlesen“ und den Benachrichtigungszugriff.</string>
     <string name="setup_pause_listening">Medien beim Zuhören pausieren</string>
-    <string name="setup_pause_listening_info">Musik oder ein Video wird pausiert, während Elu dir zuhört, damit es deine Stimme hört und nicht das Video, und danach fortgesetzt. Ist auch „Medien beim Vorlesen pausieren“ an, bleibt es pausiert, bis die Antwort vorgelesen ist. Elu setzt nur fort, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Braucht Benachrichtigungszugriff.</string>
+    <string name="setup_pause_listening_info">Musik oder ein Video wird pausiert, während Kiki dir zuhört, damit es deine Stimme hört und nicht das Video, und danach fortgesetzt. Ist auch „Medien beim Vorlesen pausieren“ an, bleibt es pausiert, bis die Antwort vorgelesen ist. Kiki setzt nur fort, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Braucht Benachrichtigungszugriff.</string>
     <string name="setup_voice_cards">Karten per Stimme beantworten</string>
-    <string name="setup_voice_cards_info">Nachdem eine Karte vorgelesen wurde, hört Elu zu: Sag „genehmigen“ oder „ablehnen“ oder die gewünschte Option. Benötigt „Antworten vorlesen“. Nicht bei gesperrtem Handy. Jeder in Hörweite könnte antworten.</string>
-    <string name="voice_card_approval">Elu braucht dein OK. %1$s</string>
-    <string name="voice_card_question">Elu fragt: %1$s Optionen: %2$s</string>
+    <string name="setup_voice_cards_info">Nachdem eine Karte vorgelesen wurde, hört Kiki zu: Sag „genehmigen“ oder „ablehnen“ oder die gewünschte Option. Benötigt „Antworten vorlesen“. Nicht bei gesperrtem Handy. Jeder in Hörweite könnte antworten.</string>
+    <string name="voice_card_approval">Kiki braucht dein OK. %1$s</string>
+    <string name="voice_card_question">Kiki fragt: %1$s Optionen: %2$s</string>
     <string name="voice_card_hint">Sag genehmigen oder ablehnen.</string>
     <string name="voice_card_yes">genehmigen,genehmigt,ja,okay,ok,mach das,in ordnung</string>
     <string name="voice_card_no">ablehnen,abgelehnt,nein,stopp,abbrechen,nicht</string>
     <string name="setup_update_notices">Update-Hinweise</string>
-    <string name="setup_update_notices_info">Elu prüft einmal täglich GitHub und benachrichtigt dich, wenn eine neue Version da ist.</string>
+    <string name="setup_update_notices_info">Kiki prüft einmal täglich GitHub und benachrichtigt dich, wenn eine neue Version da ist.</string>
     <string name="setup_check_updates">Nach Updates suchen</string>
-    <string name="setup_check_updates_info">Du hast Elu %1$s. Oder sag einem beliebigen Agenten: „Aktualisiere dich selbst“.</string>
+    <string name="setup_check_updates_info">Du hast Kiki %1$s. Oder sag einem beliebigen Agenten: „Aktualisiere dich selbst“.</string>
     <string name="setup_app_permissions">App-Berechtigungen</string>
-    <string name="setup_app_permissions_info">Wähle pro App: Bei „Frei“ arbeitet der Agent dort ohne Rückfragen; bei „Streng“ fragt Elu dich selbst vor Senden, Bezahlen, Löschen …</string>
+    <string name="setup_app_permissions_info">Wähle pro App: Bei „Frei“ arbeitet der Agent dort ohne Rückfragen; bei „Streng“ fragt Kiki dich selbst vor Senden, Bezahlen, Löschen …</string>
     <string name="setup_dev_mode">Linux-Tools in neuen Chats</string>
     <string name="setup_dev_mode_info">Mit Linux-Tools darf der Agent Befehle ausführen, Pakete installieren und Dateien in ~/.buddy/work bearbeiten, also Apps bauen. Neue Chats starten mit dieser Einstellung; jeder Chat kann sie unter seinem Titel ändern.</string>
     <string name="setup_agents_tap">Agenten auf Buddys Bildschirmen tippen lassen</string>
-    <string name="setup_agents_tap_info">Zum Testen von Elu mit einem Agenten (zum Beispiel Claude Code in Termux mit den Handy-Tools). Agenten können dann die Chatliste, einen Chat und diesen Einstellungsbildschirm bedienen. Alles, was bestimmt, was sie dürfen, bleibt bei dir: die Blase, Freigabekarten, Linux-Tools, Chat-Optionen und Zeitpläne sowie die Bildschirme für App-Berechtigungen, Schlüssel, Regeln, Skills, Hintergrundmodus und Backup.</string>
+    <string name="setup_agents_tap_info">Zum Testen von Kiki mit einem Agenten (zum Beispiel Claude Code in Termux mit den Handy-Tools). Agenten können dann die Chatliste, einen Chat und diesen Einstellungsbildschirm bedienen. Alles, was bestimmt, was sie dürfen, bleibt bei dir: die Blase, Freigabekarten, Linux-Tools, Chat-Optionen und Zeitpläne sowie die Bildschirme für App-Berechtigungen, Schlüssel, Regeln, Skills, Hintergrundmodus und Backup.</string>
     <string name="setup_ask_new_apps">Bei jeder neuen App fragen</string>
-    <string name="setup_ask_new_apps_info">Wenn ein Agent zum ersten Mal in einer App arbeitet, die du unter %1$s nicht eingestellt hast, fragt Elu, ob er dort selbstständig arbeiten darf oder dich erst fragen soll, und merkt sich die Antwort für diese App. Nur in Chats auf Fragen, und nie bei Banking- und Bezahl-Apps, Einstellungen und App-Stores, die immer fragen.</string>
+    <string name="setup_ask_new_apps_info">Wenn ein Agent zum ersten Mal in einer App arbeitet, die du unter %1$s nicht eingestellt hast, fragt Kiki, ob er dort selbstständig arbeiten darf oder dich erst fragen soll, und merkt sich die Antwort für diese App. Nur in Chats auf Fragen, und nie bei Banking- und Bezahl-Apps, Einstellungen und App-Stores, die immer fragen.</string>
     <string name="first_app_question">Zum ersten Mal arbeitet ein Agent in %1$s. Darf er dort selbstständig arbeiten oder soll er dich erst fragen? Du kannst das später unter %2$s ändern.</string>
     <string name="first_app_trust">%1$s: arbeitet selbstständig</string>
     <string name="first_app_hard">%1$s: fragt mich zuerst</string>
@@ -1153,9 +1153,9 @@
     <string name="monitor_checking">Wird geprüft…</string>
     <string name="monitor_recent">Kürzlich</string>
     <string name="monitor_loading">Wird geladen…</string>
-    <string name="monitor_service_off">Die Bedienungshilfe von Elu ist aus, daher können Sitzungen nicht geprüft werden. Aktiviere sie in den Einstellungen.</string>
+    <string name="monitor_service_off">Die Bedienungshilfe von Kiki ist aus, daher können Sitzungen nicht geprüft werden. Aktiviere sie in den Einstellungen.</string>
     <string name="monitor_nothing_running">Gerade läuft nichts.</string>
-    <string name="monitor_deleted_chat">Gelöschter Elu-Chat</string>
+    <string name="monitor_deleted_chat">Gelöschter Kiki-Chat</string>
     <string name="monitor_background_session">Hintergrundsitzung</string>
     <string name="monitor_terminal_session">Terminalsitzung</string>
     <string name="monitor_tag_background">Hintergrund</string>
@@ -1165,8 +1165,8 @@
     <string name="monitor_open_chat">Chat öffnen</string>
     <string name="monitor_stop">Stoppen</string>
     <string name="monitor_stop_title">Diese Sitzung von %1$s stoppen?</string>
-    <string name="monitor_stop_background_body">Sie läuft im Hintergrund, zum Beispiel ein Chat, den du in der Claude-App fortsetzt. Es könnte sogar die Sitzung sein, die Elu gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
-    <string name="monitor_stop_terminal_body">Vielleicht nutzt du diese Sitzung gerade in einem Terminal. Es könnte sogar die Sitzung sein, die Elu gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
+    <string name="monitor_stop_background_body">Sie läuft im Hintergrund, zum Beispiel ein Chat, den du in der Claude-App fortsetzt. Es könnte sogar die Sitzung sein, die Kiki gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
+    <string name="monitor_stop_terminal_body">Vielleicht nutzt du diese Sitzung gerade in einem Terminal. Es könnte sogar die Sitzung sein, die Kiki gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
     <string name="monitor_stopping">Wird gestoppt…</string>
     <string name="monitor_service_title">Hintergrunddienst von Claude Code</string>
     <string name="monitor_service_meta">pid %1$d · Laufzeit %2$s · für Hintergrundsitzungen</string>
@@ -1199,7 +1199,7 @@
     <!-- Button rules screen: buttons that always or never need the user's OK. -->
     <string name="perms_rules_intro">Für Apps auf „Streng“ oder „Smart“. Eine Regel aus den Vorschlägen gilt für diese App; eingegebener Text gilt für alle Apps. Tippe auf eine Regel, um sie zu entfernen.</string>
     <string name="perms_builtin_title">Integrierte Risikowörter</string>
-    <string name="perms_builtin_sub">Bei Buttons wie Senden, Posten, Bezahlen, Kaufen, Bestellen, Löschen, Anrufen, Abmelden … wird immer gefragt, in jeder Sprache von Elu.</string>
+    <string name="perms_builtin_sub">Bei Buttons wie Senden, Posten, Bezahlen, Kaufen, Bestellen, Löschen, Anrufen, Abmelden … wird immer gefragt, in jeder Sprache von Kiki.</string>
     <string name="perms_always_ask">Immer fragen</string>
     <string name="perms_never_ask">Nie fragen</string>
     <string name="perms_ask">Fragen</string>
@@ -1226,7 +1226,7 @@
     <string name="tools_card_enter_in">In %1$s Enter drücken, um zu senden</string>
     <string name="tools_card_detail">%1$s:\n%2$s</string>
     <string name="tools_card_quote">„%1$s“</string>
-    <string name="tools_card_no_reviewer">Kein Prüfer ist angemeldet, daher fragt Elu dich.</string>
+    <string name="tools_card_no_reviewer">Kein Prüfer ist angemeldet, daher fragt Kiki dich.</string>
     <string name="tools_card_reviewer_block">%1$s rät ab: %2$s</string>
     <string name="tools_card_reviewer_ask">%1$s rät, dich zu fragen: %2$s</string>
 
@@ -1235,7 +1235,7 @@
     <string name="tools_status_tap_install">Tippe auf „Installieren“ und bestätige dann</string>
     <string name="tools_status_tap_update">Tippe auf „Aktualisieren“ und bestätige dann</string>
     <string name="tools_status_installed">Installiert</string>
-    <string name="tools_status_downloading">Elu %1$s wird heruntergeladen…</string>
+    <string name="tools_status_downloading">Kiki %1$s wird heruntergeladen…</string>
 
     <!-- Smart reviewer: its reason when it fails, shown on the approval card after "Claude says ask you:". -->
     <string name="reviewer_failed">Der Prüfer konnte nicht antworten (%1$s)</string>
@@ -1285,16 +1285,16 @@
     <string name="tools_card_clipboard">Darf der Agent lesen, was du zuletzt kopiert hast?</string>
     <string name="tools_card_location">Den Standort dieses Handys mit dem Agenten teilen?</string>
     <string name="tools_photo_why">Mach ein Foto: %1$s</string>
-    <string name="rules_service_label">Elu-Benachrichtigungsregeln</string>
+    <string name="rules_service_label">Kiki-Benachrichtigungsregeln</string>
     <string name="rules_title">Benachrichtigungsregeln</string>
-    <string name="rules_intro">Wenn eine Benachrichtigung eintrifft, die du ausgewählt hast, gibt Elu deine Anweisung an einen Agenten weiter, als hättest du sie selbst getippt. Benachrichtigungen, auf die keine Regel passt, werden ignoriert.</string>
+    <string name="rules_intro">Wenn eine Benachrichtigung eintrifft, die du ausgewählt hast, gibt Kiki deine Anweisung an einen Agenten weiter, als hättest du sie selbst getippt. Benachrichtigungen, auf die keine Regel passt, werden ignoriert.</string>
     <string name="rules_access_off_title">Zugriff auf Benachrichtigungen ist aus</string>
-    <string name="rules_access_off_text">Elu braucht diesen Zugriff, um die Benachrichtigungen zu sehen, auf die deine Regeln achten.</string>
+    <string name="rules_access_off_text">Kiki braucht diesen Zugriff, um die Benachrichtigungen zu sehen, auf die deine Regeln achten.</string>
     <string name="rules_access_turn_on">Aktivieren</string>
     <string name="rules_run">Regeln ausführen</string>
     <string name="rules_run_info">Ausschalten, um alle Regeln zu pausieren.</string>
     <string name="rules_section">Regeln</string>
-    <string name="rules_empty">Noch keine Regeln. Zum Beispiel: Wenn dir ein Kunde auf WhatsApp schreibt, antwortet Elu mit deinen Öffnungszeiten.</string>
+    <string name="rules_empty">Noch keine Regeln. Zum Beispiel: Wenn dir ein Kunde auf WhatsApp schreibt, antwortet Kiki mit deinen Öffnungszeiten.</string>
     <string name="rules_add">Regel hinzufügen</string>
     <string name="rules_any">Jede Benachrichtigung</string>
     <string name="rules_from_summary">Von %1$s</string>
@@ -1335,12 +1335,12 @@
     <string name="waiting_open_chat">Chat öffnen</string>
     <string name="waiting_state_wrote_again">%1$s hat seitdem wieder geschrieben: Diese Antwort ist vielleicht veraltet.</string>
     <string name="waiting_state_answered">Du hast in %1$s schon geantwortet.</string>
-    <string name="waiting_state_gone">Die Benachrichtigung ist weg: Elu kopiert die Antwort und öffnet %1$s zum Einfügen.</string>
+    <string name="waiting_state_gone">Die Benachrichtigung ist weg: Kiki kopiert die Antwort und öffnet %1$s zum Einfügen.</string>
     <string name="waiting_sent">An %1$s gesendet</string>
     <string name="waiting_copied">Kopiert. Füge sie in %1$s ein.</string>
     <string name="waiting_note_sent">✓ Aus „Wartet auf dich“ gesendet: %1$s</string>
     <string name="rules_log_error">Nicht ausgeführt: %1$s</string>
-    <string name="rules_log_no_service">Die Bedienungshilfe von Elu ist aus</string>
+    <string name="rules_log_no_service">Die Bedienungshilfe von Kiki ist aus</string>
     <string name="rules_log_not_signed_in">%1$s ist nicht angemeldet</string>
     <string name="rules_new">Neue Regel</string>
     <string name="rules_edit">Regel bearbeiten</string>
@@ -1351,7 +1351,7 @@
     <string name="rules_from_hint">Alle oder Namen, durch Kommas getrennt</string>
     <string name="rules_words">Enthält (optional)</string>
     <string name="rules_words_hint">Beliebiger Text oder Wörter, durch Kommas getrennt</string>
-    <string name="rules_instruction">Was soll Elu tun?</string>
+    <string name="rules_instruction">Was soll Kiki tun?</string>
     <string name="rules_instruction_hint">Zum Beispiel: Antworte in meinem Stil. Wir haben von 8 bis 18 Uhr geöffnet, sonntags geschlossen.</string>
     <string name="rules_example_reply">Für mich antworten</string>
     <string name="rules_example_reply_text">Antworte in meinem Stil, kurz und freundlich.</string>
@@ -1374,11 +1374,11 @@
     <string name="rules_delete">Löschen</string>
     <string name="rules_delete_title">Diese Regel löschen?</string>
     <string name="rules_need_app">Wähle zuerst eine App aus.</string>
-    <string name="rules_need_instruction">Schreib, was Elu tun soll.</string>
+    <string name="rules_need_instruction">Schreib, was Kiki tun soll.</string>
     <string name="rules_access_title">Zugriff auf Benachrichtigungen zulassen?</string>
-    <string name="rules_access_what">Elu prüft jede Benachrichtigung anhand deiner Regeln. Benachrichtigungen, auf die keine Regel passt, werden sofort ignoriert: nicht gespeichert, nirgendwohin gesendet.</string>
+    <string name="rules_access_what">Kiki prüft jede Benachrichtigung anhand deiner Regeln. Benachrichtigungen, auf die keine Regel passt, werden sofort ignoriert: nicht gespeichert, nirgendwohin gesendet.</string>
     <string name="rules_access_data">Passt eine, gehen ihre App, ihr Absender und ihr Text zusammen mit deiner Anweisung an den Agenten der Regel (Claude Code, Codex oder OpenCode).</string>
-    <string name="rules_access_reply">Elu kann über den Button „Antworten“ einer Benachrichtigung antworten. Vorher fragt Elu dich, außer du stellst für die Regel einen Countdown ein.</string>
+    <string name="rules_access_reply">Kiki kann über den Button „Antworten“ einer Benachrichtigung antworten. Vorher fragt Kiki dich, außer du stellst für die Regel einen Countdown ein.</string>
     <string name="rules_chat_shown">🔔 %1$s · %2$s: %3$s\n⚡ %4$s</string>
     <string name="rules_status_checking">Wird anhand deiner Regel geprüft…</string>
     <string name="rules_channel_results">Benachrichtigungsregeln: Ergebnisse</string>
@@ -1391,7 +1391,7 @@
     <!-- Background browser -->
     <string name="browser_section">Hintergrund-Browser</string>
     <string name="browser_switch">Hintergrund-Browser</string>
-    <string name="browser_switch_info">Ein Browser in Elu, den Agenten für Webseiten nutzen, ohne dein Smartphone zu übernehmen. Du kannst ihn im Chat beobachten und selbst bedienen. Beim ersten Mal lädt Elu Chromium herunter (etwa 300 MB).</string>
+    <string name="browser_switch_info">Ein Browser in Kiki, den Agenten für Webseiten nutzen, ohne dein Smartphone zu übernehmen. Du kannst ihn im Chat beobachten und selbst bedienen. Beim ersten Mal lädt Kiki Chromium herunter (etwa 300 MB).</string>
     <string name="browser_state_installing">Chromium wird installiert…</string>
     <string name="browser_state_starting">startet…</string>
     <string name="browser_state_running">läuft</string>
@@ -1444,8 +1444,8 @@
     <string name="hub_tool_cancel_scheduled">Entfernt eine geplante Nachricht</string>
     <string name="later_title">Nachricht des Agenten für %1$s</string>
     <string name="later_cancel">Nachricht abbrechen</string>
-    <string name="share_label">Elu fragen</string>
-    <string name="share_title">Mit Elu teilen</string>
+    <string name="share_label">Kiki fragen</string>
+    <string name="share_title">Mit Kiki teilen</string>
     <string name="share_new_chat">Neuer Chat mit %1$s</string>
     <string name="usage_five">5 Std. %1$d%% · neu ab %2$s</string>
     <string name="usage_week">Woche %1$d%% · neu ab %2$s</string>
@@ -1453,24 +1453,24 @@
     <string name="usage_week_short">Woche %1$d%%</string>
     <string name="usage_warn_five">Du hast %1$d%% des 5-Stunden-Limits deines Plans verbraucht. Es wird um %2$s zurückgesetzt.</string>
     <string name="usage_warn_week">Du hast %1$d%% des Wochenlimits deines Plans verbraucht. Es wird %2$s zurückgesetzt.</string>
-    <string name="check_title">Elu prüfen</string>
-    <string name="check_info">Testet jetzt jeden Teil von Elu und sagt, wie du Fehler behebst</string>
+    <string name="check_title">Kiki prüfen</string>
+    <string name="check_info">Testet jetzt jeden Teil von Kiki und sagt, wie du Fehler behebst</string>
     <string name="check_running">Wird geprüft…</string>
     <string name="check_all_ok">Alles funktioniert</string>
     <string name="check_a11y">Bedienungshilfe-Dienst</string>
-    <string name="check_a11y_bad">Läuft nicht, daher kann Elu den Bildschirm weder sehen noch bedienen. Schalte Elu in den Bedienungshilfen ein.</string>
+    <string name="check_a11y_bad">Läuft nicht, daher kann Kiki den Bildschirm weder sehen noch bedienen. Schalte Kiki in den Bedienungshilfen ein.</string>
     <string name="check_notifications">Benachrichtigungszugriff</string>
     <string name="check_notifications_bad">Deine Benachrichtigungsregeln brauchen ihn, und er ist aus.</string>
     <string name="check_battery">Akku-Optimierung</string>
-    <string name="check_battery_bad">Für Elu an: Android kann es im Hintergrund beenden, und geplante Aufgaben laufen eventuell nicht.</string>
+    <string name="check_battery_bad">Für Kiki an: Android kann es im Hintergrund beenden, und geplante Aufgaben laufen eventuell nicht.</string>
     <string name="check_linux">Buddys Linux</string>
     <string name="check_linux_ok">Startet in %1$.1f s</string>
     <string name="check_linux_bad">Startet nicht: %1$s</string>
     <string name="check_linux_missing">Noch nicht installiert. Richte es in den Einstellungen ein.</string>
     <string name="check_helper">Buddys Helfer</string>
-    <string name="check_helper_bad">Linux hat eine ältere Kopie als diese Elu-Version.</string>
+    <string name="check_helper_bad">Linux hat eine ältere Kopie als diese Kiki-Version.</string>
     <string name="check_server">Server für die Telefon-Tools</string>
-    <string name="check_server_bad">Antwortet nicht auf 127.0.0.1:%1$d. Schalte Elu in den Bedienungshilfen aus und wieder ein.</string>
+    <string name="check_server_bad">Antwortet nicht auf 127.0.0.1:%1$d. Schalte Kiki in den Bedienungshilfen aus und wieder ein.</string>
     <string name="check_agent_version">Version %1$s</string>
     <string name="check_network">Internet</string>
     <string name="check_network_bad">%1$s nicht gefunden. Prüfe WLAN oder mobile Daten oder ein VPN bzw. privates DNS, das es blockiert.</string>
@@ -1494,10 +1494,10 @@
     <string name="background_title">Hintergrundmodus</string>
     <string name="background_row">Agenten arbeiten auf einem eigenen Bildschirm, während du dein Handy benutzt</string>
     <string name="background_intro">Im Hintergrundmodus arbeitet ein Agent auf einem eigenen Bildschirm, den du nicht siehst. Dein Bildschirm, deine Tastatur und deine Zurück-Taste bleiben bei dir, und er arbeitet weiter, auch wenn das Handy gesperrt ist.</string>
-    <string name="background_how">Android lässt so einen Bildschirm nur über „Debugging über WLAN“ zu, deshalb koppelt sich Elu einmal damit, direkt auf diesem Handy. Kein Computer nötig.</string>
-    <string name="background_step1">1. Tippe auf „Einrichten“. Elu öffnet die Entwickleroptionen und sucht „Debugging über WLAN“ für dich.</string>
-    <string name="background_step2">2. Elu schaltet „Debugging über WLAN“ ein (das WLAN muss verbunden sein) und öffnet „Gerät über einen Kopplungscode koppeln“.</string>
-    <string name="background_step3">3. Elu liest den Code, koppelt und bringt dich hierher zurück. Bleibt es irgendwo hängen, mach diesen Schritt selbst, und Elu macht weiter.</string>
+    <string name="background_how">Android lässt so einen Bildschirm nur über „Debugging über WLAN“ zu, deshalb koppelt sich Kiki einmal damit, direkt auf diesem Handy. Kein Computer nötig.</string>
+    <string name="background_step1">1. Tippe auf „Einrichten“. Kiki öffnet die Entwickleroptionen und sucht „Debugging über WLAN“ für dich.</string>
+    <string name="background_step2">2. Kiki schaltet „Debugging über WLAN“ ein (das WLAN muss verbunden sein) und öffnet „Gerät über einen Kopplungscode koppeln“.</string>
+    <string name="background_step3">3. Kiki liest den Code, koppelt und bringt dich hierher zurück. Bleibt es irgendwo hängen, mach diesen Schritt selbst, und Kiki macht weiter.</string>
     <string name="background_setup">Einrichten</string>
     <string name="background_open_options">Entwickleroptionen öffnen</string>
     <string name="background_installing">adb für Buddys Linux wird geholt…</string>
@@ -1507,20 +1507,20 @@
     <string name="background_ready">Bereit</string>
     <string name="background_ready_info">Schalte ihn pro Chat ein: Chat-Optionen → Im Hintergrund arbeiten.</string>
     <string name="background_paired">Gekoppelt</string>
-    <string name="background_asleep">Sein Helfer läuft nicht. Er startet mit der ersten Hintergrundaufgabe oder jetzt. Tippe nach einem Neustart des Handys auf „Jetzt starten“: Elu schaltet dafür „Debugging über WLAN“ ein (das WLAN muss verbunden sein).</string>
+    <string name="background_asleep">Sein Helfer läuft nicht. Er startet mit der ersten Hintergrundaufgabe oder jetzt. Tippe nach einem Neustart des Handys auf „Jetzt starten“: Kiki schaltet dafür „Debugging über WLAN“ ein (das WLAN muss verbunden sein).</string>
     <string name="background_start_now">Jetzt starten</string>
     <string name="background_failed">Das hat nicht geklappt: %1$s</string>
     <string name="background_needs_linux">Der Hintergrundmodus braucht Buddys Linux. Installiere zuerst einen Agenten.</string>
     <string name="background_needs_dev">Aktiviere zuerst die Entwickleroptionen: Einstellungen → Über das Telefon → 7-mal auf „Build-Nummer“ tippen.</string>
-    <string name="background_needs_service">Aktiviere zuerst die Bedienungshilfe von Elu.</string>
-    <string name="background_no_dialog">Elu hat den Kopplungsdialog nicht rechtzeitig gesehen. Versuch es noch einmal.</string>
+    <string name="background_needs_service">Aktiviere zuerst die Bedienungshilfe von Kiki.</string>
+    <string name="background_no_dialog">Kiki hat den Kopplungsdialog nicht rechtzeitig gesehen. Versuch es noch einmal.</string>
     <string name="background_remove">Entfernen</string>
-    <string name="background_remove_text">Elu vergisst die Kopplung und beendet seinen Helfer. Chats arbeiten wieder auf dem echten Bildschirm.</string>
+    <string name="background_remove_text">Kiki vergisst die Kopplung und beendet seinen Helfer. Chats arbeiten wieder auf dem echten Bildschirm.</string>
     <string name="background_default">Neue Chats arbeiten im Hintergrund</string>
     <string name="background_default_info">Jeder Chat hat weiterhin seinen eigenen Schalter in den Chat-Optionen.</string>
     <string name="background_restart">Nach einem Neustart wieder starten</string>
-    <string name="background_restart_info">Nach einem Neustart des Handys schaltet Elu „Debugging über WLAN“ selbst ein und startet den Helfer, sobald das Handy entsperrt ist. Dafür braucht es nach dem Neustart WLAN, und zwar ein Netzwerk, in dem Debugging über WLAN immer erlaubt ist. Hat es nicht geklappt, tippe auf „Jetzt starten“.</string>
-    <string name="background_restart_cant">Dieses Handy lässt Elu „Debugging über WLAN“ nicht selbst einschalten, deshalb funktioniert das hier nicht: Tippe nach einem Neustart auf „Jetzt starten“.</string>
+    <string name="background_restart_info">Nach einem Neustart des Handys schaltet Kiki „Debugging über WLAN“ selbst ein und startet den Helfer, sobald das Handy entsperrt ist. Dafür braucht es nach dem Neustart WLAN, und zwar ein Netzwerk, in dem Debugging über WLAN immer erlaubt ist. Hat es nicht geklappt, tippe auf „Jetzt starten“.</string>
+    <string name="background_restart_cant">Dieses Handy lässt Kiki „Debugging über WLAN“ nicht selbst einschalten, deshalb funktioniert das hier nicht: Tippe nach einem Neustart auf „Jetzt starten“.</string>
     <string name="chat_bg_connected">Verbunden</string>
     <string name="chat_bg_disconnected">Nicht verbunden</string>
     <string name="chat_bg_not_set_up">Nicht eingerichtet</string>
@@ -1538,13 +1538,13 @@
     <string name="helper_stopped">Gestoppt</string>
     <string name="helper_of">Sub-Agent von „%1$s“</string>
     <string name="helper_this_chat">Dieser Chat</string>
-    <string name="background_security">Über „Debugging über WLAN“ können gekoppelte Geräte dieses Handy steuern. Elu koppelt nur sich selbst, auf diesem Handy, und sein Helfer lauscht nur hier.</string>
+    <string name="background_security">Über „Debugging über WLAN“ können gekoppelte Geräte dieses Handy steuern. Kiki koppelt nur sich selbst, auf diesem Handy, und sein Helfer lauscht nur hier.</string>
     <string name="background_brought">Auf deinen Bildschirm geholt: Dieser Schritt braucht dich. Der Hintergrundmodus ist für diesen Chat jetzt aus.</string>
     <string name="chat_background">Im Hintergrund arbeiten</string>
     <string name="chat_background_info">Der Agent nutzt einen eigenen Bildschirm, und du benutzt dein Handy weiter. Ein Schritt, der dich braucht, etwa eine Anmeldung, kommt auf deinen Bildschirm.</string>
     <string name="background_preview">Hintergrundbildschirm</string>
     <string name="background_show">Auf meinem Bildschirm zeigen</string>
-    <string name="background_usb_note">Elu schaltet auch „USB-Debugging“ ein. Damit läuft der Helfer weiter, wenn das WLAN abbricht und Android „Debugging über WLAN“ ausschaltet. Lass es eingeschaltet.</string>
+    <string name="background_usb_note">Kiki schaltet auch „USB-Debugging“ ein. Damit läuft der Helfer weiter, wenn das WLAN abbricht und Android „Debugging über WLAN“ ausschaltet. Lass es eingeschaltet.</string>
     <string name="background_shell">Handy-Befehle</string>
     <string name="background_shell_switch">Agenten dürfen Befehle auf dem Handy ausführen</string>
     <string name="background_shell_info">In Chats mit Linux-Tools kann der Agent Befehle direkt auf dem Handy ausführen, so wie „adb shell“: Apps installieren und starten, Einstellungen ändern, Logs und Dateien lesen. Eine Nachricht oder Webseite, die er liest, könnte versuchen, ihn zum Ausführen eines Befehls zu verleiten.</string>
@@ -1563,7 +1563,7 @@
     <string name="chat_earlier_gone">Ältere Nachrichten werden nicht mehr aufbewahrt: Ein Chat behält seine letzten %1$d.</string>
     <string name="rules_recheck">Erneut prüfen</string>
     <string name="setup_help">Hilfe</string>
-    <string name="setup_help_info">Buddys Anleitung auf GitHub. Du kannst auch jeden Agenten fragen, wie Elu funktioniert.</string>
+    <string name="setup_help_info">Buddys Anleitung auf GitHub. Du kannst auch jeden Agenten fragen, wie Kiki funktioniert.</string>
     <string name="signin_api_key">Stattdessen einen API-Schlüssel nutzen</string>
     <string name="signin_api_base_bad">Gib eine Adresse ein, die mit https:// beginnt (oder http:// auf diesem Handy oder in deinem eigenen Netzwerk)</string>
     <string name="account_plan_api_key_at">Läuft über %1$s</string>
@@ -1594,7 +1594,7 @@
     <string name="skills_bad_file">Das ist kein Skill: Er braucht eine SKILL.md mit einem Namen.</string>
     <string name="skills_slash_none">Kein Skill mit diesem Namen. Tippe, um Skills hinzuzufügen.</string>
     <string name="github_row_none">Lass Agenten in deine Repositorys pushen</string>
-    <string name="github_intro">Melde dich für die Linux-Tools bei GitHub an: Elu installiert git und die GitHub CLI in seinem Linux, meldet sie bei deinem Konto an und stellt git auf deinen Namen und deine private noreply-E-Mail ein.</string>
+    <string name="github_intro">Melde dich für die Linux-Tools bei GitHub an: Kiki installiert git und die GitHub CLI in seinem Linux, meldet sie bei deinem Konto an und stellt git auf deinen Namen und deine private noreply-E-Mail ein.</string>
     <string name="github_risk">Agenten in Chats mit Linux-Tools können dann mit deinem Konto klonen, committen und pushen sowie Issues und Pull Requests öffnen. Sie sollen dich fragen, bevor sie etwas pushen oder posten.</string>
     <string name="github_sign_in">Mit GitHub anmelden</string>
     <string name="github_installing">git und die GitHub CLI werden installiert…</string>
@@ -1609,21 +1609,21 @@
     <string name="github_sign_out_text">git und die GitHub CLI in Buddys Linux verlieren den Zugriff auf dein Konto.</string>
     <string name="backup_title">Sichern und umziehen</string>
     <string name="backup_row">Deine Chats und Einstellungen in einer Datei</string>
-    <string name="backup_intro">Speichert deine Chats, Einstellungen, Regeln, Bilder, Skills, die Projekte der Agenten und das, was sie von jedem Gespräch behalten, in einer Datei in Downloads/Elu. Stell sie hier oder auf einem anderen Handy wieder her.</string>
+    <string name="backup_intro">Speichert deine Chats, Einstellungen, Regeln, Bilder, Skills, die Projekte der Agenten und das, was sie von jedem Gespräch behalten, in einer Datei in Downloads/Kiki. Stell sie hier oder auf einem anderen Handy wieder her.</string>
     <string name="backup_left_out">Anmeldungen und API-Schlüssel sind nicht enthalten: Melde dich nach der Wiederherstellung neu an und füge deine Schlüssel wieder hinzu. Bei Projekten fehlen die Build-Ordner.</string>
     <string name="backup_now">Jetzt sichern</string>
     <string name="backup_restore">Aus einer Sicherung wiederherstellen</string>
     <string name="backup_restore_title">Diese Sicherung wiederherstellen?</string>
-    <string name="backup_restore_text">Deine Chats und Einstellungen auf diesem Handy werden durch die aus der Sicherung ersetzt. Elu startet danach neu.</string>
+    <string name="backup_restore_text">Deine Chats und Einstellungen auf diesem Handy werden durch die aus der Sicherung ersetzt. Kiki startet danach neu.</string>
     <string name="backup_making">Wird gesichert… (Projekte können etwas dauern)</string>
     <string name="backup_restoring">Wird wiederhergestellt…</string>
-    <string name="backup_made">In Downloads/Elu/%1$s gespeichert.</string>
-    <string name="backup_restored">Wiederhergestellt. Elu startet jetzt neu.</string>
-    <string name="backup_restored_no_linux">Deine Chats und Einstellungen sind wiederhergestellt. Der Linux-Teil (Skills, Projekte, die Aufzeichnungen der Agenten) braucht Buddys Linux: Richte einen Agenten ein und stell dann noch mal wieder her. Elu startet jetzt neu.</string>
+    <string name="backup_made">In Downloads/Kiki/%1$s gespeichert.</string>
+    <string name="backup_restored">Wiederhergestellt. Kiki startet jetzt neu.</string>
+    <string name="backup_restored_no_linux">Deine Chats und Einstellungen sind wiederhergestellt. Der Linux-Teil (Skills, Projekte, die Aufzeichnungen der Agenten) braucht Buddys Linux: Richte einen Agenten ein und stell dann noch mal wieder her. Kiki startet jetzt neu.</string>
     <string name="backup_failed">Hat nicht geklappt: %1$s</string>
-    <string name="backup_not_one">Diese Datei ist keine Elu-Sicherung.</string>
+    <string name="backup_not_one">Diese Datei ist keine Kiki-Sicherung.</string>
     <string name="chat_incognito">Inkognito</string>
-    <string name="chat_incognito_info">Dieser Chat wird gelöscht, wenn Elu neu startet, zusammen mit dem, was sein Agent davon behalten hat.</string>
+    <string name="chat_incognito_info">Dieser Chat wird gelöscht, wenn Kiki neu startet, zusammen mit dem, was sein Agent davon behalten hat.</string>
     <string name="chat_lite">Lite-Modus</string>
     <string name="chat_lite_info">Für kleine Modelle: ein kurzer Start mit einem Dutzend Telefon-Tools, der Agent lädt weitere bei Bedarf. Von selbst an für ein Modell auf diesem Telefon. Keine Linux-Tools, solange er an ist.</string>
     <string name="api_keys_remove_title">%1$s entfernen?</string>
@@ -1665,7 +1665,7 @@
     <string name="search_messages">Nachrichten: %1$d</string>
     <string name="mcp_title">MCP-Server</string>
     <string name="mcp_row_none">Tools von deinen eigenen Servern</string>
-    <string name="mcp_intro">Verbinde deine eigenen MCP-Server, und jeder Agent bekommt ihre Tools zusätzlich zu denen des Handys. Ein Server wird über seine Adresse erreicht, im Internet oder in deinem eigenen Netzwerk. Schlüssel werden verschlüsselt auf diesem Handy gespeichert und erreichen die Agenten nie: Elu fügt sie jedem Aufruf hinzu.</string>
+    <string name="mcp_intro">Verbinde deine eigenen MCP-Server, und jeder Agent bekommt ihre Tools zusätzlich zu denen des Handys. Ein Server wird über seine Adresse erreicht, im Internet oder in deinem eigenen Netzwerk. Schlüssel werden verschlüsselt auf diesem Handy gespeichert und erreichen die Agenten nie: Kiki fügt sie jedem Aufruf hinzu.</string>
     <string name="mcp_none">Noch keine Server.</string>
     <string name="mcp_add">Server hinzufügen</string>
     <string name="mcp_import">Liste importieren</string>
@@ -1688,7 +1688,7 @@
     <string name="mcp_import_info">Füge eine Liste ein, wie andere Apps sie speichern („mcpServers“). Server mit einer Adresse werden hinzugefügt; solche, die als Befehl auf einem Computer laufen, werden übersprungen.</string>
     <string name="mcp_imported">Hinzugefügt: %1$d · übersprungen: %2$d</string>
     <string name="api_keys_add">Dienst hinzufügen</string>
-    <string name="signin_api_keys">In Elu gespeicherte Dienste</string>
+    <string name="signin_api_keys">In Kiki gespeicherte Dienste</string>
     <string name="models_context">%1$s Kontext</string>
     <string name="models_chip_context">%1$d%% Kontext</string>
     <string name="chat_context">Kontext</string>
@@ -1699,11 +1699,11 @@
     <string name="hub_compacted">Unterhaltung komprimiert: %1$s → %2$s Tokens</string>
     <string name="signin_api_models_none">Der Dienst hat keine Modelle aufgelistet.</string>
     <string name="setup_step_signin_api_key">Oder nutze einen API-Schlüssel oder einen eigenen Modell-Server: Einstellungen → Agenten und Modelle → Verbindung hinzufügen.</string>
-    <string name="setup_step_signin_others">%1$s ist dein Standard-Gehirn, aber diese sind bereit: %2$s. Mach eines davon zum Standard und Elu funktioniert sofort.</string>
+    <string name="setup_step_signin_others">%1$s ist dein Standard-Gehirn, aber diese sind bereit: %2$s. Mach eines davon zum Standard und Kiki funktioniert sofort.</string>
     <string name="setup_switch_default">Standard wechseln</string>
     <string name="setup_switch_default_title">Standard-Gehirn</string>
-    <string name="signin_api_key_on">%1$s läuft über die in Elu gespeicherten Dienste: Wähle ein Modell im Modellmenü eines Chats oder den Standard unter Einstellungen → Agenten und Modelle.</string>
-    <string name="signin_api_key_on_plan">Chats können auch die Modelle der in Elu gespeicherten Dienste nutzen (wähle eines im Modellmenü eines Chats). Sprache und die anderen Abo-Funktionen nutzen dein Abo.</string>
+    <string name="signin_api_key_on">%1$s läuft über die in Kiki gespeicherten Dienste: Wähle ein Modell im Modellmenü eines Chats oder den Standard unter Einstellungen → Agenten und Modelle.</string>
+    <string name="signin_api_key_on_plan">Chats können auch die Modelle der in Kiki gespeicherten Dienste nutzen (wähle eines im Modellmenü eines Chats). Sprache und die anderen Abo-Funktionen nutzen dein Abo.</string>
     <string name="fdroid_download_note">Diese Downloads kommen direkt von ihren Herstellern, nicht von F-Droid, daher hat F-Droid sie nicht geprüft.</string>
     <string name="api_keys_local_info">Für einen eigenen Server (Ollama, LM Studio, llama.cpp): Lass den API-Schlüssel leer. Auf einem PC ersetze localhost durch seine Adresse im WLAN, z. B. http://192.168.1.20:11434/v1.</string>
     <string name="main_section_pinned">Angeheftet</string>
@@ -1724,7 +1724,7 @@
     <string name="chat_rename_save">Speichern</string>
     <string name="onphone_title">Modelle auf diesem Telefon</string>
     <string name="onphone_row_none">Ein Modell auf dem Telefon selbst ausführen, offline</string>
-    <string name="onphone_intro">Lade ein Modell herunter und Elu führt es auf dem Telefon selbst aus: Nichts verlässt das Telefon, und es funktioniert ohne Internet. Kleine Modelle schaffen einfache Anfragen (der Akku, ein Timer, ein kurzer Blick in eine App) und machen bei längeren Aufgaben Fehler. Wähle eins im Modellmenü eines OpenCode-Chats unter „Auf diesem Telefon“; diese Chats nutzen den Lite-Modus.</string>
+    <string name="onphone_intro">Lade ein Modell herunter und Kiki führt es auf dem Telefon selbst aus: Nichts verlässt das Telefon, und es funktioniert ohne Internet. Kleine Modelle schaffen einfache Anfragen (der Akku, ein Timer, ein kurzer Blick in eine App) und machen bei längeren Aufgaben Fehler. Wähle eins im Modellmenü eines OpenCode-Chats unter „Auf diesem Telefon“; diese Chats nutzen den Lite-Modus.</string>
     <string name="onphone_runs_on">Läuft auf</string>
     <string name="onphone_dev_auto">Auto</string>
     <string name="onphone_dev_npu">NPU</string>
@@ -1747,7 +1747,7 @@
     <string name="onphone_no_space">Nicht genug Platz: Es braucht %1$s, frei sind %2$s.</string>
     <string name="onphone_delete_title">%s entfernen?</string>
     <string name="onphone_delete_text">Es wird vom Telefon gelöscht. Du kannst es jederzeit neu laden.</string>
-    <string name="onphone_source">Die Engine ist der offizielle Android-Build von llama.cpp (%s) von GitHub; die Modelle kommen von Hugging Face. Elu prüft jeden Download anhand seiner Prüfsumme.</string>
+    <string name="onphone_source">Die Engine ist der offizielle Android-Build von llama.cpp (%s) von GitHub; die Modelle kommen von Hugging Face. Kiki prüft jeden Download anhand seiner Prüfsumme.</string>
     <string name="onphone_service">Auf diesem Telefon</string>
     <string name="onphone_note_gemma_e2b">Von Google. Schnell auf einer Snapdragon-NPU: für einfache Anfragen in einem Schritt.</string>
     <string name="onphone_note_gemma_e4b">Von Google. Größer und etwa halb so schnell wie E2B. Braucht viel freien Speicher.</string>
@@ -1812,8 +1812,8 @@
     <string name="tool_install_apk_info">Öffnet den Android-Installer für eine App, die ein Agent gebaut hat; du tippst auf „Installieren“</string>
     <string name="tool_wait_for_install">Auf Installation warten</string>
     <string name="tool_wait_for_install_info">Wartet, bis du eine App installiert oder aktualisiert hast</string>
-    <string name="tool_update_buddy">Elu aktualisieren</string>
-    <string name="tool_update_buddy_info">Sucht nach einem neuen Elu und öffnet das Update</string>
+    <string name="tool_update_buddy">Kiki aktualisieren</string>
+    <string name="tool_update_buddy_info">Sucht nach einem neuen Kiki und öffnet das Update</string>
     <string name="tool_device_status">Handy-Status</string>
     <string name="tool_device_status_info">Akku, Netzwerk, Datum und Uhrzeit, freier Speicher</string>
     <string name="tool_notifications">Benachrichtigungen lesen</string>
@@ -1829,7 +1829,7 @@
     <string name="tool_media">Mediensteuerung</string>
     <string name="tool_media_info">Spielt Musik und Videos ab, pausiert oder überspringt sie</string>
     <string name="tool_clipboard_read">Zwischenablage lesen</string>
-    <string name="tool_clipboard_read_info">Liest, was du zuletzt kopiert hast; Elu fragt dich jedes Mal</string>
+    <string name="tool_clipboard_read_info">Liest, was du zuletzt kopiert hast; Kiki fragt dich jedes Mal</string>
     <string name="tool_clipboard_write">In die Zwischenablage kopieren</string>
     <string name="tool_clipboard_write_info">Legt einen Text in die Zwischenablage, damit du ihn einfügen kannst</string>
     <string name="tool_set_alarm">Wecker stellen</string>
@@ -1893,7 +1893,7 @@
     <string name="hub_tool_call_log">Liest die Anrufliste</string>
     <string name="hub_tool_sms_list">Liest SMS</string>
     <string name="setup_face_too_big">Die Animation ist größer als 16 MB, deshalb zeigt die Bubble sie als Standbild.</string>
-    <string name="background_older">Der Helfer von vor dem Update läuft noch, Hintergrund-Chats können also noch funktionieren. Für den neuen braucht Elu einmal Drahtloses Debugging: Tippe auf Jetzt starten.</string>
+    <string name="background_older">Der Helfer von vor dem Update läuft noch, Hintergrund-Chats können also noch funktionieren. Für den neuen braucht Kiki einmal Drahtloses Debugging: Tippe auf Jetzt starten.</string>
 
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">Routinen</string>
@@ -1995,7 +1995,7 @@
     <string name="computers_mode_each">Fragt vor jedem Befehl</string>
     <string name="computers_remove_text">Agenten erreichen ihn nicht mehr. Buddys Schlüssel bleibt in seiner authorized_keys, bis du ihn dort entfernst.</string>
     <string name="computers_add">Computer hinzufügen</string>
-    <string name="computers_need_linux">Zum Hinzufügen eines Computers braucht Elu seine Linux-Tools: Installiere sie zuerst in den Einstellungen.</string>
+    <string name="computers_need_linux">Zum Hinzufügen eines Computers braucht Kiki seine Linux-Tools: Installiere sie zuerst in den Einstellungen.</string>
     <string name="computers_name">Name</string>
     <string name="computers_name_default">Mein PC</string>
     <string name="computers_host">Adresse (Tailscale-Name oder IP)</string>
@@ -2003,13 +2003,13 @@
     <string name="computers_port">SSH-Port</string>
     <string name="computers_key_info">Füge diese Zeile in ~/.ssh/authorized_keys des Computers ein (unter Windows: OpenSSH Server einschalten, dann dieselbe Datei in deinem Benutzerordner, oder administrators_authorized_keys für ein Administratorkonto):</string>
     <string name="computers_key_making">Buddys Schlüssel wird erstellt…</string>
-    <string name="computers_key_failed">Elu konnte seinen Schlüssel nicht erstellen: %1$s</string>
+    <string name="computers_key_failed">Kiki konnte seinen Schlüssel nicht erstellen: %1$s</string>
     <string name="computers_copy_key">Schlüssel kopieren</string>
     <string name="computers_key_copied">Schlüssel kopiert</string>
     <string name="computers_check_add">Prüfen und hinzufügen</string>
     <string name="computers_fill_in">Gib den Namen, die Adresse und den Benutzer ein.</string>
-    <string name="computers_checking">Prüfe, ob der Computer Elu hereinlässt…</string>
-    <string name="computers_check_failed">Er hat Elu nicht hereingelassen:\n%1$s</string>
+    <string name="computers_checking">Prüfe, ob der Computer Kiki hereinlässt…</string>
+    <string name="computers_check_failed">Er hat Kiki nicht hereingelassen:\n%1$s</string>
     <string name="computers_added">%1$s hinzugefügt</string>
     <string name="tools_card_computer">Auf %1$s ausführen:\n%2$s</string>
     <string name="activity_computer">Auf %1$s</string>
@@ -2035,10 +2035,10 @@
     <string name="cmd_sheet_stop_text">Er stoppt mitsamt dem, was er gestartet hat. %1$s arbeitet weiter und sieht, dass er fehlschlägt.</string>
     <string name="cmd_sheet_done">Dieser Befehl ist fertig.</string>
     <string name="walk_button">Fehlendes einrichten (%1$d)</string>
-    <string name="walk_step">%1$s (%2$d von %3$d): Erlaube es und kehre dann zu Elu zurück</string>
+    <string name="walk_step">%1$s (%2$d von %3$d): Erlaube es und kehre dann zu Kiki zurück</string>
     <string name="walk_all_set">Alles eingerichtet</string>
     <string name="walk_left_title">Fehlt noch</string>
-    <string name="walk_left_text">Diese sind noch aus: %1$s. Elu funktioniert auch ohne sie, nur mit weniger.</string>
+    <string name="walk_left_text">Diese sind noch aus: %1$s. Kiki funktioniert auch ohne sie, nur mit weniger.</string>
     <string name="walk_again">Noch einmal durchgehen</string>
     <string name="walk_notify">Benachrichtigungen</string>
     <string name="walk_exact">Wecker und Erinnerungen</string>
@@ -2055,9 +2055,9 @@
     <string name="schedule_events_info">Die Nachricht wird auch gesendet, wenn eines davon eintritt, mit mindestens 10 Minuten Abstand.</string>
     <string name="schedule_wifi_any">Beliebiges Netzwerk</string>
     <string name="schedule_wifi_location">Erlaube den Standort, um ein Netzwerk auszuwählen: Android zeigt WLAN-Namen nur Apps mit Standortzugriff.</string>
-    <string name="schedule_wifi_named_note">Wenn Elu den Namen des Netzwerks nicht lesen kann (Standort aus), läuft das nicht.</string>
+    <string name="schedule_wifi_named_note">Wenn Kiki den Namen des Netzwerks nicht lesen kann (Standort aus), läuft das nicht.</string>
     <string name="schedule_bt_any">Beliebiges Gerät</string>
-    <string name="schedule_bt_allow">Erlaube Geräte in der Nähe: Nur damit sagt Android Elu, welche Bluetooth-Geräte verbunden sind.</string>
+    <string name="schedule_bt_allow">Erlaube Geräte in der Nähe: Nur damit sagt Android Kiki, welche Bluetooth-Geräte verbunden sind.</string>
     <string name="schedule_bt_none">Keine gekoppelten Geräte.</string>
     <string name="schedule_cap">Läufe durch Ereignisse pro Tag</string>
     <string name="schedule_cap_info">Höchstens so viele, damit ein ständig wechselndes WLAN nicht dein Abo aufbraucht.</string>
@@ -2069,35 +2069,35 @@
     <string name="walk_bluetooth">Geräte in der Nähe</string>
     <string name="walk_location">Standort</string>
     <string name="background_mute">Apps auf versteckten Bildschirmen stummschalten</string>
-    <string name="background_mute_info">Eine App im Vordergrund eines versteckten Bildschirms macht keinen Ton (etwa ein Video, das von selbst startet), außer sie ist auch auf deinem Bildschirm. Elu gibt ihr den Ton zurück, wenn sie den versteckten Bildschirm verlässt, und rührt nie eine App an, die du selbst stummgeschaltet hast. Dafür muss der Helfer laufen.</string>
+    <string name="background_mute_info">Eine App im Vordergrund eines versteckten Bildschirms macht keinen Ton (etwa ein Video, das von selbst startet), außer sie ist auch auf deinem Bildschirm. Kiki gibt ihr den Ton zurück, wenn sie den versteckten Bildschirm verlässt, und rührt nie eine App an, die du selbst stummgeschaltet hast. Dafür muss der Helfer laufen.</string>
 
     <!-- Keep Wireless debugging on (DebugLock). -->
     <string name="debug_lock">WLAN-Debugging anlassen</string>
-    <string name="debug_lock_info">Schaltet das Handy es aus, schaltet Elu es wieder ein (im WLAN), damit der Helfer immer wieder starten kann.</string>
+    <string name="debug_lock_info">Schaltet das Handy es aus, schaltet Kiki es wieder ein (im WLAN), damit der Helfer immer wieder starten kann.</string>
     <string name="debug_lock_channel">WLAN-Debugging</string>
     <string name="debug_lock_off_title">WLAN-Debugging ist aus</string>
-    <string name="debug_lock_off_text">Das Handy hat es ausgeschaltet und Elu konnte es nicht wieder einschalten. Der Hintergrundmodus pausiert, bis es wieder an ist: Tippe, um ihn zu starten.</string>
+    <string name="debug_lock_off_text">Das Handy hat es ausgeschaltet und Kiki konnte es nicht wieder einschalten. Der Hintergrundmodus pausiert, bis es wieder an ist: Tippe, um ihn zu starten.</string>
 
     <!-- Copilot and Pi as agents: setup, sign-in, account and model strings. -->
     <string name="onboarding_brain_copilot">Nutzt dein GitHub-Copilot-Abo (Copilot Free geht auch).</string>
-    <string name="onboarding_agent_sign_in_copilot">Melde dich mit deinem GitHub-Konto an: Elu zeigt einen Code, du gibst ihn auf der Seite von GitHub ein und Elu erledigt den Rest von selbst.</string>
+    <string name="onboarding_agent_sign_in_copilot">Melde dich mit deinem GitHub-Konto an: Kiki zeigt einen Code, du gibst ihn auf der Seite von GitHub ein und Kiki erledigt den Rest von selbst.</string>
     <string name="onboarding_agent_download_copilot">Lädt einmalig etwa 190 MB herunter (Buddys Linux, Node.js und GitHub Copilot CLI).</string>
-    <string name="signin_install_sub_copilot">Führt GitHub Copilot CLI in Elu aus – mit deinem GitHub-Copilot-Abo (Copilot Free geht auch).</string>
+    <string name="signin_install_sub_copilot">Führt GitHub Copilot CLI in Kiki aus – mit deinem GitHub-Copilot-Abo (Copilot Free geht auch).</string>
     <string name="signin_install_size_copilot">Lädt einmalig etwa 190 MB herunter: Buddys Linux, Node.js und GitHub Copilot CLI. Installiert belegt es etwa 300 MB. Nutze am besten WLAN.</string>
     <string name="signin_title_github">Bei GitHub anmelden</string>
-    <string name="signin_sub_copilot">Nutze das GitHub-Konto, mit dem du Copilot hast. Elu zeigt einen Code; gib ihn auf der Seite von GitHub ein und Elu erledigt den Rest von selbst.</string>
+    <string name="signin_sub_copilot">Nutze das GitHub-Konto, mit dem du Copilot hast. Kiki zeigt einen Code; gib ihn auf der Seite von GitHub ein und Kiki erledigt den Rest von selbst.</string>
     <string name="signin_with_github">Mit GitHub anmelden</string>
-    <string name="signin_remote_copilot">Öffne den Link hier oder auf einem beliebigen Gerät, melde dich bei GitHub an und gib den Code ein. „Hier öffnen“ kopiert den Code für dich. Elu erledigt den Rest von selbst.</string>
+    <string name="signin_remote_copilot">Öffne den Link hier oder auf einem beliebigen Gerät, melde dich bei GitHub an und gib den Code ein. „Hier öffnen“ kopiert den Code für dich. Kiki erledigt den Rest von selbst.</string>
     <string name="signin_copilot_via_gh">Copilot nutzt die GitHub-Anmeldung unter Einstellungen → Agenten und Modelle → GitHub. Um Copilot abzumelden, melde dich dort von GitHub ab.</string>
     <string name="account_tagline_copilot">Nutzt dein GitHub-Copilot-Abo</string>
     <string name="models_default_copilot">Standardmodell von Copilot</string>
-    <string name="setup_step_install_copilot">Elu lädt sein eigenes kleines Linux und %1$s von GitHub herunter (etwa 190 MB mit Node.js).</string>
-    <string name="setup_step_signin_copilot">Mit deinem GitHub-Konto. Elu zeigt einen Code, den du auf der Seite von GitHub eingibst, und erledigt dann den Rest von selbst.</string>
+    <string name="setup_step_install_copilot">Kiki lädt sein eigenes kleines Linux und %1$s von GitHub herunter (etwa 190 MB mit Node.js).</string>
+    <string name="setup_step_signin_copilot">Mit deinem GitHub-Konto. Kiki zeigt einen Code, den du auf der Seite von GitHub eingibst, und erledigt dann den Rest von selbst.</string>
     <string name="onboarding_brain_pi">Nutzt dein Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einen API-Schlüssel, den du im eigenen Bildschirm von Pi verbindest.</string>
     <string name="onboarding_pi_provider">den Anbieter, den du damit verbindest,</string>
     <string name="onboarding_agent_sign_in_pi">Verbinde einen Anbieter im eigenen Bildschirm von Pi: Gib dort /login ein und wähle dein Abo oder einen API-Schlüssel.</string>
     <string name="onboarding_agent_download_pi">Lädt einmalig etwa 220 MB herunter (Buddys Linux, Node.js und Pi).</string>
-    <string name="signin_install_sub_pi">Führt Pi in Elu aus – mit einem Anbieter, den du verbindest: deinem Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einem API-Schlüssel.</string>
+    <string name="signin_install_sub_pi">Führt Pi in Kiki aus – mit einem Anbieter, den du verbindest: deinem Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einem API-Schlüssel.</string>
     <string name="signin_install_size_pi">Lädt einmalig etwa 220 MB herunter: Buddys Linux, Node.js und Pi. Nutze am besten WLAN.</string>
     <string name="signin_pi_ready">Pi ist bereit</string>
     <string name="signin_pi_connected">Verbunden: %1$s. Wähle in jedem Chat oben ein Modell aus.</string>
@@ -2106,7 +2106,7 @@
     <string name="signin_pi_connect_note">Melde dich hier mit deinem Claude-, ChatGPT- oder GitHub-Copilot-Abo an. Für einen anderen Anbieter oder einen API-Schlüssel öffnet sich Pis eigener Bildschirm: Gib dort %1$s ein. %2$s dort entfernt einen.</string>
     <string name="account_tagline_pi">Nutzt ein Abo oder einen API-Schlüssel, den du verbindest</string>
     <string name="models_default_pi">Standardmodell von Pi</string>
-    <string name="setup_step_install_pi">Elu lädt sein eigenes kleines Linux und %1$s herunter (etwa 220 MB mit Node.js).</string>
+    <string name="setup_step_install_pi">Kiki lädt sein eigenes kleines Linux und %1$s herunter (etwa 220 MB mit Node.js).</string>
     <string name="setup_step_signin_pi">Verbinde einen Anbieter im eigenen Bildschirm von Pi (dort /login): dein Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einen API-Schlüssel.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
@@ -2151,7 +2151,7 @@
     <string name="agents_add">Verbindung hinzufügen</string>
     <string name="agents_installed">Installierte Agenten</string>
     <string name="agents_not_installed">%1$s, nicht installiert</string>
-    <string name="agents_installed_info">Das sind die eigenen Programme der Agenten, die in Elu laufen. Deshalb funktionieren deine Claude- und ChatGPT-Abos hier.</string>
+    <string name="agents_installed_info">Das sind die eigenen Programme der Agenten, die in Kiki laufen. Deshalb funktionieren deine Claude- und ChatGPT-Abos hier.</string>
     <string name="agents_more">Mehr</string>
     <string name="agents_github_none">Nicht verbunden</string>
     <plurals name="agents_defaults_set">
@@ -2182,14 +2182,14 @@
     <string name="conn_signed_in">Angemeldet</string>
     <string name="conn_ready">Bereit</string>
     <string name="conn_add_foot">Beim Anmelden für ein Abo wird zuerst sein Agent installiert, falls er noch fehlt.</string>
-    <string name="conn_or_choice_info">Meldest du dich an, erstellt OpenRouter einen eigenen Schlüssel für Elu: nichts zu kopieren. Oder füge einen Schlüssel ein, den du auf OpenRouter erstellt hast.</string>
+    <string name="conn_or_choice_info">Meldest du dich an, erstellt OpenRouter einen eigenen Schlüssel für Kiki: nichts zu kopieren. Oder füge einen Schlüssel ein, den du auf OpenRouter erstellt hast.</string>
     <string name="conn_or_sign_in">Mit OpenRouter anmelden</string>
     <string name="conn_or_paste">Schlüssel einfügen</string>
     <string name="conn_or_needs_service_title">Buddys Dienst ist aus</string>
-    <string name="conn_or_needs_service">OpenRouter schickt dich an eine Adresse auf diesem Telefon zurück zu Elu, und die antwortet nur, solange Buddys Bedienungshilfe-Dienst an ist. Schalte ihn ein und versuch es noch mal, oder füge stattdessen einen Schlüssel ein.</string>
+    <string name="conn_or_needs_service">OpenRouter schickt dich an eine Adresse auf diesem Telefon zurück zu Kiki, und die antwortet nur, solange Buddys Bedienungshilfe-Dienst an ist. Schalte ihn ein und versuch es noch mal, oder füge stattdessen einen Schlüssel ein.</string>
     <string name="conn_or_busy">Schlüssel wird von OpenRouter geholt…</string>
-    <string name="conn_or_page_done">Du kannst zu Elu zurückgehen.</string>
-    <string name="conn_or_page_expired">Diese Anmeldung ist abgelaufen oder wurde schon benutzt. Starte in Elu neu.</string>
+    <string name="conn_or_page_done">Du kannst zu Kiki zurückgehen.</string>
+    <string name="conn_or_page_expired">Diese Anmeldung ist abgelaufen oder wurde schon benutzt. Starte in Kiki neu.</string>
     <string name="conn_or_failed">Anmeldung bei OpenRouter fehlgeschlagen: %1$s</string>
     <string name="conn_or_no_free">OpenRouter hat gerade keine kostenlosen Modelle gelistet, daher zeigen seine Auswahllisten alle Modelle. Kostenlose enden auf „:free“.</string>
     <string name="conn_status_signed_in">Angemeldet</string>
@@ -2201,14 +2201,14 @@
     <string name="conn_status_no_tools">Kann keine Tools nutzen</string>
     <string name="conn_balance_left">%1$s übrig</string>
     <string name="conn_free_left">Heute noch %1$d Anfragen an kostenlose Modelle.</string>
-    <string name="conn_or_own_key">OpenRouter hat Elu einen eigenen Schlüssel erstellt. Lösch ihn auf der Keys-Seite von OpenRouter, um Elu den Zugang zu nehmen.</string>
+    <string name="conn_or_own_key">OpenRouter hat Kiki einen eigenen Schlüssel erstellt. Lösch ihn auf der Keys-Seite von OpenRouter, um Kiki den Zugang zu nehmen.</string>
     <string name="conn_checked">Geprüft beim Verbinden</string>
     <string name="conn_checking">Wird geprüft…</string>
     <string name="conn_not_checked">Noch nicht geprüft.</string>
     <string name="conn_check_answers">Das Modell antwortet</string>
     <string name="conn_check_tools">Es kann ein Tool aufrufen, also das Telefon bedienen</string>
     <string name="conn_check_tools_failed">Es hat auf Anfrage kein Tool aufgerufen</string>
-    <string name="conn_no_tools_warning">%1$s hat geantwortet, konnte aber beim Test von Elu kein Tool aufrufen. So kann es das Telefon nicht bedienen.</string>
+    <string name="conn_no_tools_warning">%1$s hat geantwortet, konnte aber beim Test von Kiki kein Tool aufrufen. So kann es das Telefon nicht bedienen.</string>
     <string name="conn_check_fits">Buddys Tools und Anweisungen (etwa %1$s Tokens) passen in sein Gedächtnis von %2$s. Der eigene Prompt des Agenten kommt noch dazu.</string>
     <string name="conn_check_fits_not">Schon Buddys Tools und Anweisungen allein (etwa %1$s Tokens) passen nicht in sein Gedächtnis von %2$s.</string>
     <string name="conn_check_no_model">Es listet kein Modell zum Prüfen.</string>
@@ -2239,7 +2239,7 @@
     <string name="signin_pi_paste_hint">Der Code, den die Seite zeigt</string>
     <string name="signin_pi_send_code">Code senden</string>
     <string name="signin_pi_enter_code">Gib diesen Code auf der Seite ein (er wird beim Öffnen kopiert):</string>
-    <string name="signin_pi_copy_code">Melde dich auf der Seite an, kopiere den angezeigten Code und komm zurück: Elu übernimmt ihn.</string>
+    <string name="signin_pi_copy_code">Melde dich auf der Seite an, kopiere den angezeigten Code und komm zurück: Kiki übernimmt ihn.</string>
     <string name="signin_pi_checking">Wird geprüft…</string>
     <string name="signin_pi_signed_in">Pi ist mit %1$s angemeldet</string>
     <string name="signin_pi_failed">Nicht angemeldet:\n%1$s</string>
@@ -2250,7 +2250,7 @@
     <string name="api_keys_key_optional_hint">API-Schlüssel (optional)</string>
     <string name="conn_shown">In Auswahllisten angezeigt</string>
     <string name="conn_shown_count">%1$d von %2$d</string>
-    <string name="signin_services_also">Chats mit %1$s können auch die Modelle der in Elu gespeicherten Dienste nutzen: Wähle eines im Modellmenü des Chats.</string>
+    <string name="signin_services_also">Chats mit %1$s können auch die Modelle der in Kiki gespeicherten Dienste nutzen: Wähle eines im Modellmenü des Chats.</string>
     <string name="chat_attach_files_linux_sub">PDFs, Dokumente, alles. Über 25 MB geht die Datei direkt an die Linux-Tools dieses Chats, in jeder Größe.</string>
     <string name="chat_attach_big_to_linux">Zu groß zum Anhängen: Die Datei geht stattdessen an die Linux-Tools dieses Chats. Wenn sie dort ist, findest du sie in Dateien (Chat-Optionen).</string>
     <string name="chat_attach_in_linux">In den Linux-Tools</string>
@@ -2283,7 +2283,7 @@
     <string name="conn_fact_gemini_privacy">Google nutzt, was du sendest, um seine Produkte zu verbessern, und Prüfer können es lesen: nichts Persönliches oder Vertrauliches. Im EWR, in der Schweiz und im Vereinigten Königreich gelten die Bedingungen der kostenpflichtigen Dienste, und es wird nicht so verwendet.</string>
     <string name="conn_fact_gemini_region">Nur in den Ländern, die Google für die Gemini API aufführt.</string>
     <string name="conn_plans_lead">Melde dich mit dem Abo an, für das du schon zahlst: kein API-Schlüssel und keine zweite Rechnung.</string>
-    <string name="conn_keys_lead">Ein Schlüssel von einem Dienst, der nach Verbrauch abrechnet, über das Konto des Schlüssels. Elu bewahrt Schlüssel verschlüsselt auf dem Telefon auf, und die Agenten sehen sie nie.</string>
+    <string name="conn_keys_lead">Ein Schlüssel von einem Dienst, der nach Verbrauch abrechnet, über das Konto des Schlüssels. Kiki bewahrt Schlüssel verschlüsselt auf dem Telefon auf, und die Agenten sehen sie nie.</string>
     <string name="conn_keys_many">Viele Modelle hinter einem Schlüssel</string>
     <string name="conn_keys_makers">Vom Hersteller der Modelle</string>
     <string name="conn_keys_fast">Schnell</string>
@@ -2300,7 +2300,7 @@
     <string name="conn_servers_yours">Deine Server</string>
     <string name="conn_servers_title">Dein eigener Modell-Server</string>
     <string name="conn_servers_what">Jeder Server, der das Format von OpenAI spricht: %1$s und andere.</string>
-    <string name="conn_servers_address">Gib seine Adresse ein, und Elu lädt die Modelle, die er bereitstellt. Bei einem Server auf einem Computer ist das die Adresse des Computers in deinem Netzwerk, nicht localhost.</string>
+    <string name="conn_servers_address">Gib seine Adresse ein, und Kiki lädt die Modelle, die er bereitstellt. Bei einem Server auf einem Computer ist das die Adresse des Computers in deinem Netzwerk, nicht localhost.</string>
     <string name="conn_servers_private">Privat: Was du sendest, geht an deinen Server und bleibt in deinem Netzwerk.</string>
     <string name="conn_servers_key">Kein Schlüssel nötig, außer dein Server verlangt einen.</string>
     <string name="conn_servers_start">Mit der üblichen Adresse schon ausgefüllt:</string>
@@ -2361,7 +2361,7 @@
     <string name="files_show_more">Mehr anzeigen (noch %1$d)</string>
     <string name="files_list_failed">Dieser Ordner kann nicht angezeigt werden: %1$s</string>
     <string name="files_link">Verknüpfung mit %1$s</string>
-    <string name="files_link_info">Eine Verknüpfung, die in Buddys Linux angelegt wurde. Elu öffnet Verknüpfungen hier nie und folgt ihnen nicht: Ihr Ziel kann außerhalb dieser Ordner liegen.</string>
+    <string name="files_link_info">Eine Verknüpfung, die in Buddys Linux angelegt wurde. Kiki öffnet Verknüpfungen hier nie und folgt ihnen nicht: Ihr Ziel kann außerhalb dieser Ordner liegen.</string>
     <string name="files_open">Öffnen</string>
     <string name="files_share">Teilen</string>
     <string name="files_save">In Downloads speichern</string>
@@ -2400,7 +2400,7 @@
     <string name="files_attachments_hint">Das sind Kopien dessen, was du in diesem Chat angehängt hast. Um dem Agenten eine weitere Datei zu geben, lade sie in den Arbeitsbereich oder nach „An Linux-Tools gesendet“ hoch.</string>
     <string name="debug_lock_settings_text">Der Hintergrundmodus kann erst wieder starten, wenn es an ist. Fragt das Handy, setze den Haken bei „In diesem Netzwerk immer zulassen“ und tippe auf Zulassen.</string>
     <string name="debug_lock_turn_on">Einschalten</string>
-    <string name="debug_lock_by_hand">Schalte hier „Debugging über WLAN“ ein und kehre dann zu Elu zurück.</string>
+    <string name="debug_lock_by_hand">Schalte hier „Debugging über WLAN“ ein und kehre dann zu Kiki zurück.</string>
 
     <!-- A chat's team (Team): Chat options, the setup sheet, the chat -->
     <string name="chat_team">Team</string>
@@ -2529,7 +2529,7 @@
     <string name="team_started_busy_agent">Das Team ist an. Der Leiter arbeitete noch, daher wurden Agent und Modell, die du für ihn gewählt hast, nicht geändert (ändere sie oben, wenn er fertig ist).</string>
     <string name="team_changed_busy_agent">Der Leiter arbeitete noch, daher wurden Agent und Modell, die du für ihn gewählt hast, nicht geändert (ändere sie oben, wenn er fertig ist).</string>
     <string name="team_carry_on">%1$s hat geantwortet: der Leiter macht weiter.</string>
-    <string name="background_type_code">Elu hat den Kopplungscode nicht erfasst. Wenn „Gerät über einen Kopplungscode koppeln“ offen ist, lass es offen und tippe den 6-stelligen Code hier ein.</string>
+    <string name="background_type_code">Kiki hat den Kopplungscode nicht erfasst. Wenn „Gerät über einen Kopplungscode koppeln“ offen ist, lass es offen und tippe den 6-stelligen Code hier ein.</string>
     <string name="background_no_code">Es ist noch nicht offen</string>
     <string name="takeover_nothing">Auf seinem versteckten Bildschirm ist nichts offen.</string>
     <string name="takeover_bar_title">Du hast den Bildschirm von %1$s</string>

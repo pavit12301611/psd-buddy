@@ -50,8 +50,8 @@ final class CodexLive {
     private static final long CONNECT_MS = 30_000, IDLE_MS = 5 * 60_000;
     /** No new words for this long after the user spoke: they're done, even if the call hasn't said so yet. */
     private static final long PAUSE_MS = 2_500;
-    private static final String PROMPT = "You are only the voice of Elu, an assistant that operates the user's "
-            + "Android phone. You don't decide or do anything yourself: everything the user says goes to Elu's phone "
+    private static final String PROMPT = "You are only the voice of Kiki, an assistant that operates the user's "
+            + "Android phone. You don't decide or do anything yourself: everything the user says goes to Kiki's phone "
             + "agent automatically, and the agent does the work and gives the answers. So when the user asks for "
             + "something, don't answer it and never say it's done; call remain_silent, or say only a very short "
             + "acknowledgement such as \"On it\" or \"Okay\". Messages starting with " + AGENT.trim() + " are the agent "

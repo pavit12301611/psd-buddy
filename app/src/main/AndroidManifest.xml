@@ -23,8 +23,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- set_alarm and set_timer: the Clock app's alarms and timers, without opening it -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
-    <!-- calendar_events: read the phone's calendars, asked for the first time it's used -->
+    <!-- calendar_events & manage_calendar_event: read and manage the phone's calendars -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <!-- the location tool, asked for the first time it's used (not in the Play build) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -116,6 +117,11 @@
         <activity
             android:name="app.buddy.assistant.CheckActivity"
             android:exported="false" />
+
+        <activity
+            android:name="app.buddy.assistant.KikiHubActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name="app.buddy.assistant.MonitorActivity"

@@ -289,7 +289,7 @@ final class Account {
                     }
                 } else if (opencode()) {
                     // no sign-in needed: installed means ready. Connected providers (if any) are shown as the plan.
-                    // 1.x keeps connected providers in auth.json; 2 in its database (and Elu's API-key card writes auth.json + opencode-keys.env)
+                    // 1.x keeps connected providers in auth.json; 2 in its database (and Kiki's API-key card writes auth.json + opencode-keys.env)
                     String out = Linux.exec(app, "[ -f /root/.buddy/opencode-keys.env ] && . /root/.buddy/opencode-keys.env; "
                             + "command -v opencode >/dev/null || { echo NOTINSTALLED; exit 0; }; "
                             + "v2=0; if readlink -f \"$(command -v opencode)\" | grep -q /@opencode/cli/; then v2=1; fi; "

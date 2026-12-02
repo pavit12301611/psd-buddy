@@ -222,7 +222,7 @@ final class Bubble implements ChatHub.Listener {
         face.setBackground(null);
         face.setElevation(dp(5));
         showFace(R.drawable.bubble_face);
-        face.setContentDescription("Elu");
+        face.setContentDescription("Kiki");
         // room around the face for the working ring
         bubbleFrame.setPaddingRelative(dp(4), dp(4), dp(4), dp(4));
         bubbleFrame.setClipToPadding(false);
@@ -334,7 +334,7 @@ final class Bubble implements ChatHub.Listener {
         titles.setPaddingRelative(dp(4), dp(2), dp(4), dp(2));
         titles.setOnClickListener(v -> toggleSessionList());
         header = new TextView(svc);
-        header.setText("Elu");
+        header.setText("Kiki");
         header.setTextColor(Ui.TEXT);
         header.setTypeface(Ui.sans(svc, 600));
         header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
@@ -580,18 +580,19 @@ final class Bubble implements ChatHub.Listener {
         clp.bottomMargin = dp(8);
         panel.addView(confirmCard, clp);
 
-        // 1-Tap Quick Screen Actions bar: Summarize, Reply, Translate, Explain, Help
+        // 1-Tap Personal Assistant & Screen Actions bar
         android.widget.HorizontalScrollView qScroll = new android.widget.HorizontalScrollView(svc);
         qScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout qRow = new LinearLayout(svc);
         qRow.setOrientation(LinearLayout.HORIZONTAL);
         qRow.setPaddingRelative(dp(2), dp(2), dp(2), dp(6));
         String[][] quicks = {
-                {"✦ Summarize", "Summarize what is currently on my screen in concise bullet points."},
-                {"💬 Reply", "Read the chat on my screen and draft a natural, helpful reply (confirm with me before sending)."},
+                {"☀️ My Day", "Give me my Kiki daily briefing: check my calendar, tasks, and habits for today and tell me what to focus on."},
+                {"📅 Calendar", "Look at my screen and add any upcoming date, meeting, or deadline to my calendar after checking conflicts."},
+                {"✦ Summarize", "Summarize what is currently on my screen in concise, friendly points."},
+                {"💬 Reply", "Read the chat on my screen and draft a natural reply matching my style (confirm before sending)."},
+                {"✅ Add Task", "Save what's on my screen into Kiki's task list with a smart due date so I don't forget it."},
                 {"🌐 Translate", "Translate the text visible on my screen into clear English."},
-                {"🔍 Explain", "Explain what is shown on my screen simply and clearly."},
-                {"⚡ Help", "Look at my screen and help me with the next step or fix what's wrong."},
         };
         for (int qi = 0; qi < quicks.length; qi++) {
             final String promptText = quicks[qi][1];
@@ -637,7 +638,7 @@ final class Bubble implements ChatHub.Listener {
         RichEditText field = new RichEditText(svc);
         field.onImages(this::pasteImages); // from the keyboard's clipboard, say (issue #6)
         input = field;
-        input.setHint(svc.getString(R.string.bubble_input_hint, "Elu"));
+        input.setHint(svc.getString(R.string.bubble_input_hint, "Kiki"));
         input.setHintTextColor(Ui.MUTED);
         input.setTextColor(Ui.TEXT);
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
@@ -771,7 +772,9 @@ final class Bubble implements ChatHub.Listener {
         if (root != null && CodexLive.on() != liveUp) applyEnabled(); // a call began or ended: the bubble stays up for it (see there)
         if (liveBar == null) return;
         Sessions.Session ses = sessions.current;
-        live.setVisibility(CodexLive.available(svc, ses) ? View.VISIBLE : View.GONE);
+        live.setVisibility(View.VISIBLE);
+        boolean hf = Prefs.handsFreeTalk(svc);
+        live.setImageTintList(android.content.res.ColorStateList.valueOf(hf || CodexLive.on(ses) ? Ui.ACCENT : Ui.MUTED));
         boolean on = CodexLive.on(ses) && !showingList;
         boolean shown = liveBar.getVisibility() == View.VISIBLE;
         if (on) {
@@ -791,19 +794,34 @@ final class Bubble implements ChatHub.Listener {
         }
     }
 
-    /** The live button: talk with this chat's Codex out loud (see CodexLive). */
+    /** The live button: Codex Realtime when available, or Kiki Hands-Free Live Talk for OpenCode & all agents. */
     private void startLive() {
         if (!Voice.micAllowed(svc)) {
-            // only an activity can ask for the microphone permission
             toast(svc.getString(R.string.bubble_allow_mic_tap_mic));
             svc.startActivity(new android.content.Intent(svc, MainActivity.class)
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("askMic", true));
             collapse();
             return;
         }
-        String err = CodexLive.start(svc, sessions.current);
-        if (err != null) toast(err);
+        Sessions.Session ses = sessions.current;
+        if (CodexLive.available(svc, ses)) {
+            String err = CodexLive.start(svc, ses);
+            if (err != null) toast(err);
+            paintLive();
+            return;
+        }
+        boolean next = !Prefs.handsFreeTalk(svc);
+        Prefs.setHandsFreeTalk(svc, next);
+        updateHeader();
         paintLive();
+        if (next) {
+            toast("🎙️ Kiki Hands-Free Talk ON — speak naturally (say 'bye Kiki' to stop)");
+            if (!Voice.listening()) toggleMic();
+        } else {
+            if (Voice.listening()) Voice.stopListening();
+            Voice.stopSpeaking();
+            toast("Hands-Free Talk OFF");
+        }
     }
 
     private void showVoiceBar(boolean on) {
@@ -1720,9 +1738,9 @@ final class Bubble implements ChatHub.Listener {
         } else if (!talkListening) talk();
     }
 
-    /** Live voice can start: it goes through Codex, which must be signed in (see CodexLive.available). */
+    /** Live voice can start on any configured agent (OpenCode Hands-Free Talk or Codex Realtime). */
     private boolean liveReady() {
-        return SetupState.planSignedIn(svc, "codex");
+        return new SetupState(svc).canRun();
     }
 
     /**
@@ -1765,6 +1783,12 @@ final class Bubble implements ChatHub.Listener {
             @Override
             public void onFinal(String text) {
                 talkDone();
+                if (Voice.isStopVoicePhrase(text)) {
+                    Prefs.setHandsFreeTalk(svc, false);
+                    paintLive();
+                    Voice.speak(svc, "Okay, going quiet!");
+                    return;
+                }
                 Sessions.Session ses = sessions.current;
                 if (ses == null) {
                     ses = hub.create(Prefs.backend(svc));
@@ -1918,6 +1942,13 @@ final class Bubble implements ChatHub.Listener {
 
             @Override
             public void onFinal(String text) {
+                if (Voice.isStopVoicePhrase(text)) {
+                    micIdle();
+                    Prefs.setHandsFreeTalk(svc, false);
+                    paintLive();
+                    Voice.speak(svc, "Okay, going quiet!");
+                    return;
+                }
                 input.setText(before.isEmpty() ? text : before + " " + text);
                 micIdle();
                 send();
@@ -3537,12 +3568,26 @@ final class Bubble implements ChatHub.Listener {
         if (!expanded && !showingList) renderCurrent();
     }
 
+    void refreshSpeechFace() {
+        if (face == null) return;
+        boolean working = sessions.current != null && sessions.current.running;
+        setWorking(working, false);
+    }
+
+    void resumeHandsFreeMic() {
+        if (!Prefs.handsFreeTalk(svc) || !Voice.micAllowed(svc) || Voice.listening() || Voice.isSpeaking()) return;
+        if (pendingConfirm != null || hub.runningCount() > 0) return;
+        if (expanded && !showingList) toggleMic();
+        else if (!talkListening) talk();
+    }
+
     private void setWorking(boolean on, boolean force) {
         ring.setSpinning(on);
         // keep the fired-up / bracing face while the bubble is being dragged
         if (force || !faceDragging()) showFace(on ? R.drawable.bubble_face_thinking
                 : svc.paused() ? R.drawable.bubble_face_paused
                 : (noteListening || Voice.listening()) ? R.drawable.bubble_face_listening
+                : Voice.isSpeaking() ? R.drawable.bubble_face_speaking
                 : R.drawable.bubble_face);
         if (on && breathing == null) {
             breathing = ValueAnimator.ofFloat(1f, 0.9f);

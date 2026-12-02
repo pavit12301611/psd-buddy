@@ -76,6 +76,18 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
     private BackgroundPanel backgroundPanel;
     private Button recheck;
     private boolean resumed;
+    private static volatile ChatActivity activeInstance;
+
+    static ChatActivity activeHandsFreeTarget() {
+        ChatActivity a = activeInstance;
+        return a != null && a.resumed && !a.isFinishing() ? a : null;
+    }
+
+    void resumeHandsFreeMic() {
+        if (!resumed || isFinishing() || ses == null || ses.running) return;
+        if (!Prefs.handsFreeTalk(this) || !Voice.micAllowed(this) || Voice.listening() || Voice.isSpeaking()) return;
+        toggleMic();
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -417,10 +429,11 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         qbp.setMargins(dp(this, 8), dp(this, 6), dp(this, 6), 0);
         pill.addView(quoteBox, qbp);
         pill.addView(input, full());
-        live = iconButton(this, R.drawable.ms_graphic_eq, getString(R.string.live_option), MUTED);
+        live = iconButton(this, R.drawable.ms_graphic_eq, getString(R.string.live_option),
+                Prefs.handsFreeTalk(this) ? ACCENT : MUTED);
         live.setLayoutParams(new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
         live.setOnClickListener(v -> startLive());
-        live.setVisibility(CodexLive.available(this, ses) ? View.VISIBLE : View.GONE);
+        live.setVisibility(View.VISIBLE);
         bar.addView(live);
         mic = button(this, "", false);
         mic.setContentDescription(getString(R.string.chat_talk));
@@ -533,6 +546,16 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         }
         // from the Files screen, when it was opened by an upload's notification rather than from this chat
         if (state == null) mention(getIntent().getStringArrayListExtra(FilesActivity.EXTRA_MENTION));
+        if (state == null && getIntent().getBooleanExtra("autoSend", false) && draft != null && !draft.isEmpty()) {
+            input.post(this::send);
+        } else if (state == null && getIntent().getBooleanExtra("startVoice", false)) {
+            input.postDelayed(() -> {
+                Prefs.setHandsFreeTalk(this, true);
+                live.setImageTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+                if (!Voice.micAllowed(this)) Voice.askMic(this, 3);
+                else if (!Voice.listening()) toggleMic();
+            }, 250);
+        }
     }
 
     /** The chat's messages from scratch. */
@@ -558,7 +581,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             Face.set(wf, R.drawable.bubble_face);
             hero.addView(wf, new FrameLayout.LayoutParams(dp(this, 46), dp(this, 46), Gravity.CENTER));
             welcome.addView(hero, new LinearLayout.LayoutParams(dp(this, 64), dp(this, 64)));
-            TextView wt = title(this, "Hi, I'm Elu!", 19);
+            TextView wt = title(this, "Hi, I'm Kiki!", 19);
             wt.setPaddingRelative(0, dp(this, 12), 0, dp(this, 4));
             welcome.addView(wt);
             hint = text(this, hintText(), 14, MUTED);
@@ -566,10 +589,10 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             hint.setPaddingRelative(dp(this, 12), 0, dp(this, 12), dp(this, 18));
             welcome.addView(hint, full());
             String[][] starters = {
-                    {"✦ Check my Settings", "Open Android Settings and give me a quick summary of battery and storage."},
-                    {"📱 Guide me step by step", "Show me step by step how to check which apps used the most battery today."},
-                    {"⏰ Schedule a daily check", "Schedule a reminder for tomorrow at 9:00 AM to review my morning notifications."},
-                    {"🛠️ Build in Linux workspace", "Set up a small Python helper script in the workspace and show me what it outputs."},
+                    {"☀️ Brief my day & calendar", "Give me my Kiki daily briefing: check my calendar, open tasks, and daily habits, and tell me how my day looks!"},
+                    {"📅 Plan & schedule for me", "Check my calendar for today and tomorrow, find my free windows, and help me block focus time and tasks."},
+                    {"🔥 Set up daily check-ins", "Set up a recurring morning check-in at 8:30 AM to brief me on my calendar, tasks, and habit streaks."},
+                    {"💬 Talk & get work done", "Hey Kiki! Let's catch up — ask me my name, top priorities, and daily routines so you remember them."},
             };
             for (final String[] stItem : starters) {
                 LinearLayout sc = row(this);
@@ -691,6 +714,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         if (ses == null || isFinishing()) return;
         hub.addListener(this);
         resumed = true;
+        activeInstance = this;
         Providers.refresh(this); // fresh model lists before the picker opens (a local server's every time)
         Browser.addListener(this);
         Waiting.listener = waitingChanged;
@@ -699,9 +723,10 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         hub.select(ses);
         Voice.prepare(this); // so the mic is quick
         CodexLive.addUi(liveUi);
-        boolean canLive = CodexLive.available(this, ses);
-        live.setVisibility(canLive ? View.VISIBLE : View.GONE);
-        if (canLive && !Prefs.liveHintShown(this)) { // once: the first chat opened with live voice
+        live.setVisibility(View.VISIBLE);
+        live.setImageTintList(android.content.res.ColorStateList.valueOf(
+                Prefs.handsFreeTalk(this) || CodexLive.on(ses) ? ACCENT : MUTED));
+        if (!Prefs.liveHintShown(this)) { // once: the first chat opened with live voice
             Prefs.setLiveHintShown(this);
             liveHint.setVisibility(View.VISIBLE);
             liveHint.postDelayed(() -> liveHint.setVisibility(View.GONE), 10_000);
@@ -738,6 +763,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             // "Waiting for you" say it still waits; a tap on either shows it)
         }
         resumed = false;
+        if (activeInstance == this) activeInstance = null;
         Browser.removeListener(this);
         if (browser != null) browser.setShown(false);
         if (backgroundPanel != null) backgroundPanel.setShown(false);
@@ -2869,6 +2895,13 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
 
             @Override
             public void onFinal(String text) {
+                if (Voice.isStopVoicePhrase(text)) {
+                    micIdle();
+                    Prefs.setHandsFreeTalk(ChatActivity.this, false);
+                    live.setImageTintList(android.content.res.ColorStateList.valueOf(MUTED));
+                    Voice.speak(ChatActivity.this, "Okay, going quiet!");
+                    return;
+                }
                 input.setText(join(before, text));
                 micIdle();
                 send();
@@ -2949,15 +2982,30 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         }
     }
 
-    /** Go live: talk with Codex out loud in this chat (long-press the mic). */
+    /** Go live: Codex Realtime when available, or Kiki Hands-Free Live Talk for OpenCode & all agents. */
     private void startLive() {
         liveHint.setVisibility(View.GONE);
         if (!Voice.micAllowed(this)) {
             Voice.askMic(this, 4);
             return;
         }
-        String err = CodexLive.start(this, ses);
-        if (err != null) Toast.makeText(this, err, Toast.LENGTH_LONG).show();
+        if (CodexLive.available(this, ses)) {
+            String err = CodexLive.start(this, ses);
+            if (err != null) Toast.makeText(this, err, Toast.LENGTH_LONG).show();
+            refresh();
+            return;
+        }
+        boolean next = !Prefs.handsFreeTalk(this);
+        Prefs.setHandsFreeTalk(this, next);
+        live.setImageTintList(android.content.res.ColorStateList.valueOf(next ? ACCENT : MUTED));
+        if (next) {
+            Toast.makeText(this, "🎙️ Kiki Hands-Free Talk ON — speak naturally (say 'bye Kiki' to stop)", Toast.LENGTH_SHORT).show();
+            if (!Voice.listening()) toggleMic();
+        } else {
+            if (Voice.listening()) Voice.stopListening();
+            Voice.stopSpeaking();
+            Toast.makeText(this, "Hands-Free Talk OFF", Toast.LENGTH_SHORT).show();
+        }
         refresh();
     }
 
