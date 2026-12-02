@@ -5,6 +5,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 SDK_JAR=${SDK_JAR:-$HOME/android-sdk/android-36/android.jar}
+# aapt2 may be too old to parse the newest platform jar's resources.arsc;
+# allow a separate (older, parseable) jar just for resource linking.
+AAPT_SDK_JAR=${AAPT_SDK_JAR:-$SDK_JAR}
+# d8 may be too old to read the newest platform jar as --lib; allow a separate
+# (older, readable) jar for the dexing lib path.
+D8_LIB=${D8_LIB:-$SDK_JAR}
 KEYSTORE=${KEYSTORE:-$(pwd)/.buddy-keys/release.jks}
 APP_ID=${APP_ID:-app.elu.assistant}
 JAVA_NAMESPACE=app.buddy.assistant
@@ -35,7 +41,7 @@ echo "2/6 Linking resources and manifest"
 sed "s|<manifest |<manifest package=\"$APP_ID\" |" "$SRC/AndroidManifest.xml" > "$OUT/AndroidManifest.xml"
 cp -rL "$SRC/assets/"* "$OUT/assets/"
 rm -rf "$OUT/assets/linux/test"
-aapt2 link -I "$SDK_JAR" --manifest "$OUT/AndroidManifest.xml" \
+aapt2 link -I "$AAPT_SDK_JAR" --manifest "$OUT/AndroidManifest.xml" \
   --custom-package "$JAVA_NAMESPACE" \
   --min-sdk-version 30 --target-sdk-version 36 \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
@@ -53,7 +59,7 @@ else
 fi
 
 echo "4/6 Dexing"
-d8 --release --min-api 30 --lib "$SDK_JAR" --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
+d8 --release --min-api 30 --lib "$D8_LIB" --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 
 echo "5/6 Packaging and aligning"
 cp "$OUT/base.apk" "$OUT/unaligned.apk"
