@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 SDK_JAR=${SDK_JAR:-$HOME/android-sdk/android-36/android.jar}
-KEYSTORE=${KEYSTORE:-$HOME/.buddy-keys/release.jks}
+KEYSTORE=${KEYSTORE:-$(pwd)/.buddy-keys/release.jks}
 APP_ID=${APP_ID:-app.elu.assistant}
 JAVA_NAMESPACE=app.buddy.assistant
 INFO=app/src/main/java/app/buddy/assistant/BuildInfo.java
