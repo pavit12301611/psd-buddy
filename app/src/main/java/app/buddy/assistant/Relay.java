@@ -50,7 +50,8 @@ final class Relay {
         Uri u = Uri.parse(b);
         String origin = u.getScheme() + "://" + u.getEncodedAuthority();
         java.util.Set<String> tries = new java.util.LinkedHashSet<>(java.util.Arrays.asList(
-                b + "/v1/models", b + "/models", origin + "/v1/models", origin + "/models"));
+                b + "/v1/models", b + "/models", origin + "/v1/models", origin + "/models",
+                origin + "/api/v1/models", origin + "/api/models"));
         String error = null;
         for (String t : tries) {
             HttpURLConnection con = (HttpURLConnection) new URL(t).openConnection();
@@ -73,6 +74,9 @@ final class Relay {
                     runningContext(list, origin, anthropic, key, b);
                     return list;
                 }
+                // 200 but no recognizable models: remember a sample of the body so the final
+                // message says what the service actually returned (key hidden), not just "none"
+                if (error == null) error = "200 " + hideKey(body.trim(), key);
             } catch (org.json.JSONException ignored) { // not a model list
             } finally {
                 con.disconnect();
@@ -226,14 +230,18 @@ final class Relay {
             org.json.JSONObject o = new org.json.JSONObject(t);
             a = o.optJSONArray("data");
             if (a == null) a = o.optJSONArray("models");
+            if (a == null) a = o.optJSONArray("result");
+            if (a == null) a = o.optJSONArray("items");
         }
         org.json.JSONArray out = new org.json.JSONArray();
         if (a == null) return out;
         for (int i = 0; i < a.length() && out.length() < 300; i++) {
             org.json.JSONObject m = a.optJSONObject(i);
-            String id = m == null ? "" : m.optString("id", "");
+            // the identifier is "id" for most services, but several (Ollama's native list, some
+            // OpenAI-compatible gateways) use "name"/"model"/"key" instead — take whichever is there
+            String id = m == null ? "" : firstNonEmpty(m, "id", "name", "model", "key");
             if (id.isEmpty()) continue;
-            String name = m.optString("display_name", m.optString("name", id));
+            String name = firstNonEmpty(m, "display_name", "name", "title", id);
             long window = 0;
             for (String k : new String[]{"context_window", "context_length", "max_input_tokens", "max_context_length"}) {
                 window = m.optLong(k, 0);
@@ -250,6 +258,15 @@ final class Relay {
             out.put(o);
         }
         return out;
+    }
+
+    /** The first of these keys whose value is a non-empty string, or "". */
+    private static String firstNonEmpty(org.json.JSONObject o, String... keys) {
+        for (String k : keys) {
+            String v = o.optString(k, "");
+            if (!v.isEmpty()) return v;
+        }
+        return "";
     }
 
     /**
