@@ -77,7 +77,8 @@ final class Relay {
                 // 200 but no recognizable models: remember a sample of the body so the final
                 // message says what the service actually returned (key hidden), not just "none"
                 if (error == null) error = "200 " + hideKey(body.trim(), key);
-            } catch (org.json.JSONException ignored) { // not a model list
+            } catch (Exception e) { // an IO/SSL/JSON error on this URL: try the next, remember why
+                if (error == null) error = e.getMessage();
             } finally {
                 con.disconnect();
             }

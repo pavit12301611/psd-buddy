@@ -96,6 +96,19 @@ final class Connections {
         return a != null && !a.optBoolean("ok");
     }
 
+    /** A models-list fetch that failed (key accepted, but the list couldn't be read): kept so the service's own
+     * status can say why instead of showing an empty list with nothing to explain it. */
+    static String modelsError(Context c, String id) {
+        return sp(c).getString("models_err_" + id, null);
+    }
+
+    static void setModelsError(Context c, String id, String msg) {
+        SharedPreferences.Editor e = sp(c).edit();
+        if (msg == null || msg.isEmpty()) e.remove("models_err_" + id);
+        else e.putString("models_err_" + id, msg);
+        e.apply();
+    }
+
     static boolean isOpenRouter(Providers.P p) {
         String h = p.host().toLowerCase(Locale.ROOT);
         return h.equals("openrouter.ai") || h.endsWith(".openrouter.ai");
@@ -194,7 +207,7 @@ final class Connections {
         for (Sessions.Session s : new ArrayList<>(hub.sessions.all)) {
             if (id.equals(Providers.idOf(s.model))) hub.setModel(s, "");
         }
-        sp(c).edit().remove("check_" + id).remove("oauth_" + id).apply();
+        sp(c).edit().remove("check_" + id).remove("oauth_" + id).remove("models_err_" + id).apply();
         balances.remove(id);
         refreshAgents(c);
         changed();
@@ -229,6 +242,9 @@ final class Connections {
             try {
                 JSONObject r = run(app, p);
                 sp(app).edit().putString("check_" + p.id, r.toString()).apply();
+                // the service answered: any old "models list couldn't be read" reason is stale
+                if (r.optJSONObject("answers") != null && r.optJSONObject("answers").optBoolean("ok"))
+                    setModelsError(app, p.id, null);
             } catch (Exception ignored) {
             } finally {
                 checking.remove(p.id);

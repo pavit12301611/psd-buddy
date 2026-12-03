@@ -228,15 +228,18 @@ final class ServiceEditor {
                     if (a.isFinishing() || a.isDestroyed()) return;
                     if (m != null) {
                         q.models = m;
+                        Connections.setModelsError(a, q.id, null); // the list came back: drop any old reason
                         try { Providers.save(a, q, null); } catch (Exception ignored) { } // keep the models
                     }
                     // a new key, or new addresses, is checked (see Connections.check)
                     Connections.saved(a, q, adding || newKey || !an.equals(oldAn) || !oa.equals(oldOa));
                     d.dismiss();
                     if (after != null) after.onSaved(q);
-                    if (m == null) { // key is saved; only the model list couldn't be fetched
-                        Toast.makeText(a, a.getString(R.string.api_keys_saved_models_failed, error),
-                                Toast.LENGTH_LONG).show();
+                    if (m == null) { // key is saved; only the model list couldn't be fetched. Keep the reason so the
+                        // service's own status can show it (an empty list with no explanation is the bug we're fixing).
+                        String why = error == null ? a.getString(R.string.api_keys_saved_models_failed) : error;
+                        if (why.length() > 120) why = why.substring(0, 120) + "…";
+                        Connections.setModelsError(a, q.id, why);
                     }
                 });
             }, "service-save").start();

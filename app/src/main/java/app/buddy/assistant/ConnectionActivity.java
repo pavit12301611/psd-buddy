@@ -172,6 +172,9 @@ public class ConnectionActivity extends Screen implements Connections.Listener, 
     static String[] status(android.content.Context c, Providers.P p) {
         if (p.off) return new String[]{c.getString(R.string.conn_status_off), "muted"};
         if (Connections.checking(p.id)) return new String[]{c.getString(R.string.conn_status_checking), "muted"};
+        // models list couldn't be read (key accepted): show why here so an empty list has an explanation
+        String me = Connections.modelsError(c, p.id);
+        if (me != null) return new String[]{me, "err"};
         if (Connections.failed(c, p.id)) return new String[]{c.getString(R.string.conn_status_failed), "err"};
         if (Connections.noTools(c, p.id)) return new String[]{c.getString(R.string.conn_status_no_tools), "err"};
         if (Connections.signedIn(c, p.id)) return new String[]{c.getString(R.string.conn_status_signed_in), "ok"};
