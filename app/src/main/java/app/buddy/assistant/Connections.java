@@ -96,6 +96,16 @@ final class Connections {
         return a != null && !a.optBoolean("ok");
     }
 
+    /** The service's own words for why the last check failed (empty when it passed or hasn't run). */
+    static String failReason(Context c, String id) {
+        JSONObject j = lastCheck(c, id);
+        JSONObject a = j == null ? null : j.optJSONObject("answers");
+        if (a == null || a.optBoolean("ok")) return "";
+        String said = a.optString("said");
+        if (said.isEmpty()) return BuddyApp.str(R.string.conn_status_failed);
+        return said.length() > 80 ? said.substring(0, 80) + "…" : said;
+    }
+
     /** A models-list fetch that failed (key accepted, but the list couldn't be read): kept so the service's own
      * status can say why instead of showing an empty list with nothing to explain it. */
     static String modelsError(Context c, String id) {
