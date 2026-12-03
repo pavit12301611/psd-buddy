@@ -12,23 +12,17 @@ local.properties
 .idea/
 *.iml
 
-# signing keys — NEVER commit (private signing key, keep local only)
-# ⚠️ DO NOT commit any key/cert/secret — licensing + signing keys stay local.
-# These patterns are the final guard: if a key file ever shows up in
-# `git status`, it is ignored here. Use `git add -f` ONLY if you truly mean it.
-*.jks
-*.jks.*
-*.keystore
-*.keystore.*
+# ⚠️ The Kiki RELEASE signing keystore (.buddy-keys/release.jks + password) is
+# intentionally COMMITTED to this branch, per the user's explicit decision — so
+# builds are reproducible and in-place APK updates never break from a lost key.
+# (The repo is public: treat this signing identity as public. Rotate to a fresh
+#  key before signing any release you want users to trust long-term.)
+# Other key/cert/secret types stay local and ignored:
 *.pem
 *.p12
 *.key
 *.p8
 *.jks.bak
-.buddy-keys/
-**/.buddy-keys/**
-**/*.jks
-**/*.keystore
 
 # design exports (kept locally)
 design/
