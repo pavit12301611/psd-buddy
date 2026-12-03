@@ -85,6 +85,32 @@ final class Ui {
         return t;
     }
 
+    /**
+     * A friendly rounded face (Quicksand) for headings, at a static weight.
+     * The bundled files are static-weight TTFs, so they are loaded directly
+     * (no 'wght' variation). Falls back to the system font if missing.
+     */
+    static Typeface rounded(Context c, int weight) {
+        String path;
+        switch (weight) {
+            case 700: path = "fonts/quicksand-700.ttf"; break;
+            case 600: path = "fonts/quicksand-600.ttf"; break;
+            default:  path = "fonts/quicksand-400.ttf";
+        }
+        String k = "rounded" + weight;
+        Typeface t = FONTS.get(k);
+        if (t == null) {
+            try {
+                t = Typeface.createFromAsset(c.getAssets(), path);
+            } catch (Exception e) {
+                t = null;
+            }
+            if (t == null) t = weight >= 600 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT;
+            FONTS.put(k, t);
+        }
+        return t;
+    }
+
     static TextView text(Context c, String s, int sp, int color) {
         TextView t = new TextView(c);
         t.setText(s);
@@ -1709,6 +1735,11 @@ final class Ui {
             iconBox.addView(icon(a, (Integer) items[i][0], on ? TEXT : MUTED, 20),
                     new FrameLayout.LayoutParams(dp(a, 20), dp(a, 20), Gravity.CENTER));
             it.addView(iconBox, new LinearLayout.LayoutParams(dp(a, 28), dp(a, 28)));
+            if (on) { // a little bounce on the active icon when the bar is built
+                iconBox.setTranslationY(dp(a, -4));
+                iconBox.animate().translationY(0f).setDuration(420)
+                        .setInterpolator(new android.view.animation.OvershootInterpolator(1.6f)).start();
+            }
             TextView label = single(text(a, (String) items[i][1], 14, on ? TEXT : MUTED));
             label.setTypeface(sans(a, on ? 600 : 500));
             label.setPaddingRelative(dp(a, 6), 0, 0, 0);
@@ -1726,6 +1757,7 @@ final class Ui {
             }
             it.setSelected(on);
             it.setOnClickListener(v -> {
+                v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);
                 if (idx == active) return;
                 Intent in = new Intent(a, (Class<?>) items[idx][2]).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
                 // Chats is the root: go back to it instead of stacking another copy

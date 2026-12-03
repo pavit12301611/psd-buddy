@@ -375,6 +375,32 @@ final class Models {
         return BuddyApp.str(R.string.models_default_model);
     }
 
+    /**
+     * A compact alias for a chat card's model line — e.g. "DeepSeek V4.1" instead
+     * of the full "deepseek v4.1 flash 10…" that would truncate. Takes the core
+     * model tokens, title-cases them, and caps the length so it always fits.
+     */
+    static String shortModel(Sessions.Session s) {
+        String full = shownModel(s);
+        // strip a trailing " via <provider>" so we keep the model itself
+        int via = full.indexOf(" via ");
+        String core = via >= 0 ? full.substring(0, via) : full;
+        // take up to two tokens, title-case, cap length
+        String[] toks = core.trim().split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        int n = Math.min(2, toks.length);
+        for (int i = 0; i < n; i++) {
+            if (i > 0) sb.append(' ');
+            String t = toks[i];
+            if (t.isEmpty()) continue;
+            sb.append(Character.toUpperCase(t.charAt(0))).append(t.substring(1));
+            if (sb.length() >= 22) break;
+        }
+        String out = sb.toString();
+        if (out.isEmpty()) return full;
+        return out.length() > 24 ? out.substring(0, 23) + "…" : out;
+    }
+
     private static String serviceModelName(Providers.P p, String model) {
         org.json.JSONObject m = p.modelInfo(model);
         return m == null || m.optString("name").isEmpty() ? model : m.optString("name");

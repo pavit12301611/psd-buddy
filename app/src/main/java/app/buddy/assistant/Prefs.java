@@ -245,6 +245,15 @@ final class Prefs {
         sp(c).edit().putString("backend", backend).apply();
     }
 
+    /** The user's display name for the friendly greeting (empty → the app greets without a name). */
+    static String userName(Context c) {
+        return sp(c).getString("user_name", "").trim();
+    }
+
+    static void setUserName(Context c, String name) {
+        sp(c).edit().putString("user_name", name == null ? "" : name.trim()).apply();
+    }
+
     /**
      * Agents (any MCP client, e.g. Claude Code testing Buddy) may tap and type in Buddy's own screens, except the
      * bubble, approval cards, App permissions and the developer switches. Off by default.

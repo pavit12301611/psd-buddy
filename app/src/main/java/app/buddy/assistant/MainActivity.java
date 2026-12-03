@@ -1,7 +1,9 @@
 package app.buddy.assistant;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -28,6 +30,9 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     /** Quick filter on the home list: "all", "opencode", "pinned", "working". */
     private String chatFilter = "all";
     private FrameLayout navSlot;
+    /** The home mascot's blink animation while a chat is thinking (cancelled on each render/pause). */
+    private android.animation.ObjectAnimator mascotAnim;
+    private ImageView mascotImg;
 
     @Override
     protected void onNewIntent(Intent intent) {
@@ -74,14 +79,19 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         fab.addView(icon(this, R.drawable.ms_add, ON_ACCENT, 24));
         TextView ft = title(this, getString(R.string.main_new_chat), 15);
         ft.setTextColor(ON_ACCENT);
+        ft.setTypeface(rounded(this, 700));
         ft.setPaddingRelative(dp(this, 8), 0, 0, 0);
         fab.addView(ft);
         fab.setOnClickListener(v -> { // one agent set up: nothing to pick (issue #106); a long press shows the list anyway
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);
+            fab.animate().scaleX(0.92f).scaleY(0.92f).setDuration(90).withEndAction(() ->
+                    fab.animate().scaleX(1f).scaleY(1f).setDuration(180).start()).start();
             String only = SetupState.onlyReady(this);
             if (only != null) open(hub.create(only, true, Prefs.devMode(this)));
             else newChatSheet();
         });
         fab.setOnLongClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
             newChatSheet();
             return true;
         });
@@ -132,6 +142,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     @Override
     protected void onPause() {
         shown = false;
+        if (mascotAnim != null) { mascotAnim.cancel(); mascotAnim = null; }
         bubbleFollows();
         hub.removeListener(this);
         KikiCompanion.removeListener(waitingChanged);
@@ -183,45 +194,9 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         navSlot.removeAllViews();
         navSlot.addView(bottomNav(this, NAV_CHATS, hub.runningCount()));
 
-        // header
+        // ---- header: soft pastel gradient banner, Kiki mascot with mood, greeting, model pill, Online dot
         SetupState setup = new SetupState(this);
         boolean ready = setup.canRun();
-        LinearLayout top = row(this);
-        top.setPaddingRelative(dp(this, 20), dp(this, 12), dp(this, 20), 0);
-        FrameLayout tile = new FrameLayout(this);
-        tile.setBackgroundResource(R.drawable.ic_launcher_background);
-        tile.setClipToOutline(true);
-        tile.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override
-            public void getOutline(View v, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(MainActivity.this, 12));
-            }
-        });
-        ImageView face = new ImageView(this);
-        Face.set(face, R.drawable.bubble_face);
-        int fs = dp(this, Face.size(this, 26, 32));
-        tile.addView(face, new FrameLayout.LayoutParams(fs, fs, Gravity.CENTER));
-        top.addView(tile, new LinearLayout.LayoutParams(dp(this, 36), dp(this, 36)));
-        LinearLayout name = column(this);
-        name.setPaddingRelative(dp(this, 12), 0, 0, 0);
-        LinearLayout brandRow = row(this);
-        brandRow.addView(title(this, "Kiki", 16));
-        TextView badge = monoText(this, Account.nameOf(Prefs.backend(this))
-                + ("opencode".equals(Prefs.backend(this)) && Prefs.warmDaemon(this) ? " · turbo" : ""), 11, ACCENT_TEXT);
-        badge.setPaddingRelative(dp(this, 7), dp(this, 2), dp(this, 7), dp(this, 2));
-        badge.setBackground(rounded(this, ACCENT_SOFT, 999));
-        LinearLayout.LayoutParams bp = wrap();
-        bp.setMarginStart(dp(this, 8));
-        brandRow.addView(badge, bp);
-        name.addView(brandRow);
-        LinearLayout status = row(this);
-        status.addView(dot(this, ready ? OK : ACCENT, 7));
-        TextView st = monoText(this, ready ? getString(R.string.main_status_ready, "127.0.0.1:" + McpServer.PORT)
-                : getString(R.string.main_status_setup, setup.count(), 5), 12, MUTED);
-        st.setPaddingRelative(dp(this, 6), 0, 0, 0);
-        status.addView(st);
-        name.addView(status);
-        top.addView(name, weight1());
         // archived chats: a view of their own, one tap from the top (it was a section at the very end of the list)
         final List<Sessions.Session> archived = new ArrayList<>(); // (a helper's chat is listed by its parent's)
         for (Sessions.Session ses : hub.sessions.all)
@@ -229,26 +204,108 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         java.util.Collections.sort(archived, (a, b) -> Long.compare(b.updated, a.updated));
         int archivedCount = archived.size();
         if (archivedCount == 0 && showArchived) archivedMode(false); // the last one was taken out of the archive
+
+        // mood: a chat is running → Kiki is thinking (blinks); otherwise happy/idle
+        boolean anyRunning = false;
+        for (Sessions.Session ses : hub.sessions.all) if (ses.running) { anyRunning = true; break; }
+        String moodState = anyRunning ? "working" : "idle";
+        Emotes.Emote mood = Emotes.forState(moodState);
+
+        LinearLayout banner = column(this);
+        banner.setPaddingRelative(dp(this, 20), dp(this, 16), dp(this, 16), dp(this, 16));
+        banner.setBackground(headerGradient());
+        banner.setClipToOutline(true);
+        banner.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(MainActivity.this, 24));
+            }
+        });
+
+        LinearLayout headRow = row(this);
+        headRow.setGravity(Gravity.CENTER_VERTICAL);
+        // mascot tile: rounded, soft surface, the Kiki cat face with a mood
+        FrameLayout mascot = new FrameLayout(this);
+        mascot.setBackgroundColor(Theme.withAlpha(DARK ? 0x1A1714 : 0xFFFFFF, DARK ? 0x22 : 0xCC));
+        mascot.setClipToOutline(true);
+        mascot.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(MainActivity.this, 16));
+            }
+        });
+        ImageView moodFace = new ImageView(this);
+        moodFace.setImageResource(mood.drawable);
+        moodFace.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        mascot.addView(moodFace, new FrameLayout.LayoutParams(dp(this, 40), dp(this, 40), Gravity.CENTER));
+        headRow.addView(mascot, new LinearLayout.LayoutParams(dp(this, 52), dp(this, 52)));
+
+        LinearLayout headTexts = column(this);
+        headTexts.setPaddingRelative(dp(this, 14), 0, 0, 0);
+        // time-based greeting (friendly rounded face), with the user's name when set
+        String name = Prefs.userName(this);
+        String greet = greeting(this, name);
+        TextView greeting = text(this, greet, 17, TEXT);
+        greeting.setTypeface(rounded(this, 700));
+        greeting.setLineSpacing(0, 1.05f);
+        headTexts.addView(greeting);
+        // model chip on its own small pill row
+        LinearLayout modelRow = row(this);
+        modelRow.setPaddingRelative(0, dp(this, 8), 0, 0);
+        TextView modelPill = monoText(this, Account.nameOf(Prefs.backend(this))
+                + ("opencode".equals(Prefs.backend(this)) && Prefs.warmDaemon(this) ? " · turbo" : ""), 11, ON_ACCENT);
+        modelPill.setPaddingRelative(dp(this, 9), dp(this, 3), dp(this, 9), dp(this, 3));
+        modelPill.setBackground(rounded(this, ACCENT, 999));
+        modelRow.addView(modelPill);
+        headTexts.addView(modelRow);
+        // status: a small green Online dot (details live in Settings)
+        LinearLayout status = row(this);
+        status.setPaddingRelative(0, dp(this, 6), 0, 0);
+        status.addView(dot(this, ready ? OK : ACCENT, 7));
+        TextView st = text(this, ready ? getString(R.string.main_status_online)
+                : getString(R.string.main_status_setup, setup.count(), 5), 12, ready ? OK : MUTED);
+        st.setPaddingRelative(dp(this, 7), 0, 0, 0);
+        st.setTypeface(sans(this, 600));
+        status.addView(st);
+        headTexts.addView(status);
+        headRow.addView(headTexts, weight1());
+
+        // compact icon buttons (archive / My Day / Lab / Search)
         if (archivedCount > 0 || showArchived) {
             android.widget.ImageButton arch = iconButton(this, showArchived ? R.drawable.ms_arrow_back : R.drawable.ms_archive,
-                    getString(showArchived ? R.string.main_archived_back : R.string.main_archived_open));
+                    getString(showArchived ? R.string.main_archived_back : R.string.main_archived_open), TEXT);
             arch.setOnClickListener(v -> setArchivedView(!showArchived));
-            top.addView(arch, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
+            headRow.addView(arch, new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
         }
         android.widget.ImageButton myDayBtn = iconButton(this, R.drawable.ms_auto_awesome, "Kiki · My Day & Routines", ACCENT);
         myDayBtn.setOnClickListener(v -> go(KikiHubActivity.class));
-        top.addView(myDayBtn, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
-        // Kiki Feature Lab: self-evolving toggle switches Kiki builds and self-tests in the background
+        headRow.addView(myDayBtn, new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
         android.widget.ImageButton labBtn = iconButton(this, R.drawable.ms_build_circle, "Kiki Feature Lab", ACCENT);
         labBtn.setOnClickListener(v -> go(KikiLabActivity.class));
-        top.addView(labBtn, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
-        android.widget.ImageButton search = iconButton(this, R.drawable.ms_search, getString(R.string.search_title));
+        headRow.addView(labBtn, new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
+        android.widget.ImageButton search = iconButton(this, R.drawable.ms_search, getString(R.string.search_title), TEXT);
         search.setOnClickListener(v -> go(SearchActivity.class));
-        top.addView(search, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
-        list.addView(top, full());
-        list.addView(largeTitle(this, getString(showArchived ? R.string.main_archived_title : R.string.ui_nav_chats)), full());
+        headRow.addView(search, new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
+        banner.addView(headRow, full());
+        list.addView(banner, full());
+
+        // blinking while thinking: a gentle alpha pulse on the mascot
+        if (mascotAnim != null) { mascotAnim.cancel(); mascotAnim = null; }
+        mascotImg = moodFace;
+        if (anyRunning) {
+            mascotAnim = android.animation.ObjectAnimator.ofFloat(moodFace, "alpha", 0.6f, 1f);
+            mascotAnim.setDuration(900);
+            mascotAnim.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            mascotAnim.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            mascotAnim.start();
+        } else {
+            moodFace.setAlpha(1f);
+        }
+        TextView chatsTitle = largeTitle(this, getString(showArchived ? R.string.main_archived_title : R.string.ui_nav_chats));
+        chatsTitle.setTypeface(rounded(this, 700));
+        list.addView(chatsTitle, full());
         if (showArchived) { // only the archived chats, newest first
-            if (!archived.isEmpty()) list.addView(chatGroup(archived), inset(this));
+            if (!archived.isEmpty()) list.addView(chatGroup(archived, MUTED), inset(this));
             return;
         }
 
@@ -261,7 +318,9 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         kcTop.addView(icon(this, R.drawable.ms_auto_awesome, ACCENT, 20));
         LinearLayout kcTexts = column(this);
         kcTexts.setPaddingRelative(dp(this, 10), 0, dp(this, 8), 0);
-        kcTexts.addView(title(this, "My Day with Kiki", 15));
+        TextView kcTitle = title(this, "My Day with Kiki", 15);
+        kcTitle.setTypeface(rounded(this, 700));
+        kcTexts.addView(kcTitle);
         int openTasks = KikiCompanion.openTaskCount(this);
         int[] hp = KikiCompanion.habitProgressToday(this);
         int streak = KikiCompanion.maxStreak(this);
@@ -279,25 +338,27 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         kikiCard.addView(kcTop, full());
 
         LinearLayout kcActions = row(this);
-        kcActions.setPaddingRelative(0, dp(this, 10), 0, 0);
+        kcActions.setPaddingRelative(0, dp(this, 12), 0, 0);
         String[][] kikiChips = {
-                {"☀️ Brief Me", "brief"},
-                {"🎙️ Talk Live", "talk"},
-                {"📅 Planner & Habits", "hub"},
-                {"🧪 Feature Lab", "lab"},
+                {"☀️ Brief", "brief"},
+                {"🎙️ Talk", "talk"},
+                {"📅 Plan", "hub"},
+                {"🧪 Lab", "lab"},
         };
         for (int ki = 0; ki < kikiChips.length; ki++) {
             final String mode = kikiChips[ki][1];
             TextView pill = new TextView(this);
             pill.setText(kikiChips[ki][0]);
             pill.setTextColor(ki == 0 ? ON_ACCENT : ACCENT_TEXT);
-            pill.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
-            pill.setTypeface(sans(this, 600));
+            pill.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
+            pill.setTypeface(sans(this, 700));
             pill.setGravity(Gravity.CENTER);
             pill.setSingleLine(true);
-            pill.setPaddingRelative(dp(this, 10), dp(this, 7), dp(this, 10), dp(this, 7));
+            pill.setEllipsize(TextUtils.TruncateAt.END);
+            pill.setPaddingRelative(dp(this, 6), dp(this, 9), dp(this, 6), dp(this, 9));
             pill.setBackground(rounded(this, ki == 0 ? ACCENT : ACCENT_SOFT, 999));
             pill.setOnClickListener(v -> {
+                v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);
                 if ("hub".equals(mode)) {
                     go(KikiHubActivity.class);
                 } else if ("lab".equals(mode)) {
@@ -426,15 +487,15 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         if (bubble != null) java.util.Collections.sort(working, (a, b) -> Boolean.compare(bubble.waitingIn(b), bubble.waitingIn(a)));
         if (!working.isEmpty()) {
             list.addView(sectionHeader(getString(R.string.main_section_working), working.size()));
-            list.addView(chatGroup(working), inset(this));
+            list.addView(chatGroup(working, ACCENT), inset(this)); // icy blue — active
         }
         if (!pinned.isEmpty()) {
             list.addView(sectionLabel(this, getString(R.string.main_section_pinned)));
-            list.addView(chatGroup(pinned), inset(this));
+            list.addView(chatGroup(pinned, 0xFF8B7CFF), inset(this)); // lavender — kept close
         }
         if (!recent.isEmpty()) {
             list.addView(sectionLabel(this, getString(R.string.main_section_recent)));
-            list.addView(chatGroup(recent), inset(this));
+            list.addView(chatGroup(recent, 0xFFD97757), inset(this)); // peach/coral — everyday
         }
         if (!archived.isEmpty()) { // one row at the end that opens them (as the archive button at the top does)
             LinearLayout head = listRow(this);
@@ -450,7 +511,11 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             empty.setGravity(Gravity.CENTER_HORIZONTAL);
             empty.setPaddingRelative(dp(this, 28), dp(this, 44), dp(this, 28), 0);
             FrameLayout heroTile = new FrameLayout(this);
-            heroTile.setBackgroundResource(R.drawable.ic_launcher_background);
+            GradientDrawable hg = new GradientDrawable();
+            hg.setOrientation(GradientDrawable.Orientation.TL_BR);
+            hg.setColors(DARK ? new int[]{0xFF2A3A6B, 0xFF3B2E5E} : new int[]{0xFFCFE8FF, 0xFFE2D9FF});
+            hg.setCornerRadius(dp(this, 22));
+            heroTile.setBackground(hg);
             heroTile.setClipToOutline(true);
             heroTile.setOutlineProvider(new android.view.ViewOutlineProvider() {
                 @Override
@@ -459,18 +524,52 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
                 }
             });
             ImageView heroFace = new ImageView(this);
-            Face.set(heroFace, R.drawable.bubble_face);
-            heroTile.addView(heroFace, new FrameLayout.LayoutParams(dp(this, 52), dp(this, 52), Gravity.CENTER));
-            empty.addView(heroTile, new LinearLayout.LayoutParams(dp(this, 72), dp(this, 72)));
-            TextView et = title(this, !"all".equals(chatFilter) ? "No matching chats" : getString(R.string.main_empty_title), 18);
+            Emotes.Emote wave = Emotes.byId("wave");
+            heroFace.setImageResource(wave != null ? wave.drawable : R.drawable.emote_happy);
+            heroFace.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            heroTile.addView(heroFace, new FrameLayout.LayoutParams(dp(this, 56), dp(this, 56), Gravity.CENTER));
+            empty.addView(heroTile, new LinearLayout.LayoutParams(dp(this, 78), dp(this, 78)));
+            TextView et = text(this, !"all".equals(chatFilter) ? "No matching chats" : getString(R.string.main_empty_title), 18, TEXT);
+            et.setTypeface(rounded(this, 700));
             et.setPaddingRelative(0, dp(this, 14), 0, dp(this, 4));
+            et.setGravity(Gravity.CENTER);
             empty.addView(et);
             TextView es = text(this, !"all".equals(chatFilter) ? "Switch back to All to see your other conversations."
                     : getString(R.string.main_empty_text), 14, MUTED);
             es.setGravity(Gravity.CENTER);
+            es.setLineSpacing(0, 1.15f);
             empty.addView(es);
             list.addView(empty, full());
         }
+    }
+
+    /** The soft pastel header gradient: icy blue → lavender → peach (tinted, never flat gray). */
+    private GradientDrawable headerGradient() {
+        GradientDrawable g = new GradientDrawable();
+        g.setOrientation(GradientDrawable.Orientation.TL_BR);
+        if (DARK) {
+            g.setColors(new int[]{0xFF2A3A6B, 0xFF3B2E5E, 0xFF5A3A4E}); // deep icy / lavender / plum
+        } else {
+            g.setColors(new int[]{0xFFCFE8FF, 0xFFE2D9FF, 0xFFFBDDE6}); // icy blue / lavender / peach
+        }
+        g.setCornerRadius(dp(this, 24));
+        return g;
+    }
+
+    /** A friendly time-of-day greeting, with the user's name and a sunny emoji. */
+    private String greeting(Context c, String name) {
+        int h = java.time.LocalTime.now().getHour();
+        int wordRes;
+        boolean day;
+        if (h < 5) { wordRes = R.string.greet_night; day = false; }
+        else if (h < 12) { wordRes = R.string.greet_morning; day = true; }
+        else if (h < 17) { wordRes = R.string.greet_afternoon; day = true; }
+        else if (h < 21) { wordRes = R.string.greet_evening; day = false; }
+        else { wordRes = R.string.greet_night; day = false; }
+        String phrase = c.getString(wordRes);
+        String emoji = c.getString(day ? R.string.greet_sun : R.string.greet_moon);
+        if (name == null || name.isEmpty()) return phrase + " " + emoji;
+        return c.getString(R.string.greet_with_name, phrase, name, emoji);
     }
 
     private View sectionHeader(String label, int count) {
@@ -516,15 +615,23 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     }
 
     /** Chats in one rounded card, a hairline between them. */
-    private LinearLayout chatGroup(List<Sessions.Session> chats) {
+    private LinearLayout chatGroup(List<Sessions.Session> chats, int accentColor) {
         LinearLayout g = group(this);
-        for (Sessions.Session s : chats) addToGroup(this, g, chatRow(s));
+        for (Sessions.Session s : chats) addToGroup(this, g, chatRow(s, accentColor));
         return g;
     }
 
-    private View chatRow(final Sessions.Session ses) {
+    private View chatRow(final Sessions.Session ses, int sectionAccent) {
         LinearLayout r = listRow(this);
         r.setPaddingRelative(dp(this, 14), dp(this, 14), dp(this, 14), dp(this, 14));
+        // color-coded left accent strip for the section (working / pinned / recent)
+        View accent = new View(this);
+        accent.setBackgroundColor(Theme.withAlpha(sectionAccent, DARK ? 0xCC : 0x99));
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(dp(this, 4), LinearLayout.LayoutParams.MATCH_PARENT);
+        ap.gravity = Gravity.CENTER_VERTICAL;
+        ap.setMarginStart(0);
+        accent.setLayoutParams(ap);
+        r.addView(accent, 0);
         r.addView(agentTile(this, ses.backend));
         LinearLayout col = column(this);
         col.setPaddingRelative(dp(this, 14), 0, 0, 0);
@@ -558,7 +665,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         TextView meta = single(text(this, "", 12, MUTED));
         android.text.SpannableStringBuilder mb = new android.text.SpannableStringBuilder(Account.nameOf(ses.backend) + " · ");
         int ms = mb.length();
-        mb.append(Models.shownModel(ses).toLowerCase(Ui.locale(this)));
+        mb.append(Models.shortModel(ses));
         mb.setSpan(new android.text.style.TypefaceSpan(mono(this, 400)), ms, mb.length(), 0);
         meta.setText(mb);
         meta.setPaddingRelative(0, dp(this, 2), 0, 0);
@@ -590,8 +697,12 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             }
         }
         r.addView(col, weight1());
-        r.setOnClickListener(v -> open(ses));
+        r.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);
+            open(ses);
+        });
         r.setOnLongClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
             chatMenu(ses);
             return true;
         });

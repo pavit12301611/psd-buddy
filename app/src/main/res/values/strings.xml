@@ -182,6 +182,17 @@
     <string name="main_status_ready">ready · %1$s</string>
     <!-- Small lowercase mono status while setup isn't finished: %1$d steps done out of %2$d. -->
     <string name="main_status_setup">setup %1$d/%2$d</string>
+    <!-- Home header status: just an Online dot — the server address lives in Settings. -->
+    <string name="main_status_online">Online</string>
+    <!-- Time-of-day greetings on the home screen. The emoji is picked by the hour. -->
+    <string name="greet_morning">Good morning</string>
+    <string name="greet_afternoon">Good afternoon</string>
+    <string name="greet_evening">Good evening</string>
+    <string name="greet_night">Good night</string>
+    <string name="greet_sun">☀️</string>
+    <string name="greet_moon">🌙</string>
+    <!-- Greeting with the user's name: %1$s = time phrase, %2$s = name, %3$s = emoji. -->
+    <string name="greet_with_name">%1$s, %2$s %3$s</string>
     <string name="main_setup_title">Finish setup to run chats</string>
     <!-- %1$s = the name of the next setup step, e.g. Turn on the accessibility service. -->
     <string name="main_setup_next">Next: %1$s</string>
@@ -190,7 +201,7 @@
     <string name="main_section_working">Working</string>
     <!-- Section header, shown in capitals. -->
     <string name="main_section_recent">Recent</string>
-    <string name="main_empty_title">No chats yet</string>
+    <string name="main_empty_title">No chats yet — say hi? 🐱</string>
     <!-- "New chat" = the button (main_new_chat). -->
     <string name="main_empty_text">Tap New chat to start one with Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi. Long-press a chat to delete it.</string>
     <!-- Status of a chat with a running task, until the agent reports what it's doing. Small lowercase mono text. -->
