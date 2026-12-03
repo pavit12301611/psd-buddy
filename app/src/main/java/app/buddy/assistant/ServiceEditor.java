@@ -183,11 +183,34 @@ final class ServiceEditor {
             // a local server without a key keeps an empty one, so the relay still finds the service
             String old = adding ? "" : Secrets.get(a, Providers.secretName(p.id));
             final String fn = n, useKey = !k.isEmpty() ? k : old != null ? old : localOnly(an, oa) ? "" : null;
+            // the key the save actually persists: a typed one wins, else the saved one when adding/creating,
+            // else null to keep whatever is already stored (editing without retyping)
+            final String saveKey = !k.isEmpty() ? k : adding || old == null ? useKey : null;
+            final boolean newKey = !k.isEmpty();
             save.setEnabled(false);
             status.setVisibility(View.VISIBLE);
             status.setText(R.string.api_keys_saving);
-            // the key is checked by listing the service's models with it: they're what the pickers offer
             new Thread(() -> {
+                // 1) PERSIST THE KEY + CONNECTION FIRST. The key must never be lost because a model-list
+                //    request failed (flaky network, endpoint quirk, transient error): save it, then fetch
+                //    the models best-effort. The models are only what the pickers show and can be re-fetched.
+                Providers.P q = adding ? new Providers.P(Providers.newId(fn)) : p;
+                q.name = fn;
+                q.anthropic = an;
+                q.openai = oa;
+                try {
+                    Providers.save(a, q, saveKey);
+                } catch (Exception e) {
+                    a.runOnUiThread(() -> {
+                        if (a.isFinishing() || a.isDestroyed()) return;
+                        save.setEnabled(true);
+                        status.setText(e.getMessage());
+                    });
+                    return;
+                }
+                // a key pasted in place of one OpenRouter made for Buddy isn't that one: no "sign out", no note
+                if (newKey) Connections.setSignedIn(a, q.id, false);
+                // 2) Best-effort: list the service's models with the key (what the pickers offer)
                 org.json.JSONArray models = null;
                 String err = null;
                 try { // a new name isn't a reason to ask a service again; a server of your own is, since it costs
@@ -200,32 +223,21 @@ final class ServiceEditor {
                 }
                 final org.json.JSONArray m = models;
                 final String error = err;
+                final String oldAn = adding ? "" : p.anthropic, oldOa = adding ? "" : p.openai;
                 a.runOnUiThread(() -> {
                     if (a.isFinishing() || a.isDestroyed()) return;
-                    if (m == null) { // the service's own words
-                        save.setEnabled(true);
-                        status.setText(a.getString(R.string.api_keys_failed, error));
-                        return;
+                    if (m != null) {
+                        q.models = m;
+                        try { Providers.save(a, q, null); } catch (Exception ignored) { } // keep the models
                     }
-                    Providers.P q = adding ? new Providers.P(Providers.newId(fn)) : p;
-                    final String oldAn = adding ? "" : p.anthropic, oldOa = adding ? "" : p.openai;
-                    q.name = fn;
-                    q.anthropic = an;
-                    q.openai = oa;
-                    q.models = m;
-                    try {
-                        Providers.save(a, q, !k.isEmpty() ? k : adding || old == null ? useKey : null);
-                    } catch (Exception e) {
-                        save.setEnabled(true);
-                        status.setText(e.getMessage());
-                        return;
-                    }
-                    // a key pasted in place of one OpenRouter made for Buddy isn't that one: no "sign out", no note
-                    if (!k.isEmpty()) Connections.setSignedIn(a, q.id, false);
                     // a new key, or new addresses, is checked (see Connections.check)
-                    Connections.saved(a, q, adding || !k.isEmpty() || !an.equals(oldAn) || !oa.equals(oldOa));
+                    Connections.saved(a, q, adding || newKey || !an.equals(oldAn) || !oa.equals(oldOa));
                     d.dismiss();
                     if (after != null) after.onSaved(q);
+                    if (m == null) { // key is saved; only the model list couldn't be fetched
+                        Toast.makeText(a, a.getString(R.string.api_keys_saved_models_failed, error),
+                                Toast.LENGTH_LONG).show();
+                    }
                 });
             }, "service-save").start();
         });

@@ -2340,6 +2340,7 @@
     <string name="api_keys_need_key">Enter the API key.</string>
     <string name="api_keys_need_address">Add at least one address.</string>
     <string name="api_keys_failed">Couldn\'t list this service\'s models with this key: %1$s</string>
+    <string name="api_keys_saved_models_failed">API key saved. Couldn\'t load this service\'s models: %1$s</string>
     <string name="api_keys_remove">Remove</string>
     <string name="api_keys_remove_title">Remove %1$s?</string>
     <string name="api_keys_remove_text">Its key is deleted from this phone. Chats that use its models go back to Default.</string>

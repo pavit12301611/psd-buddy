@@ -106,11 +106,11 @@ final class PocketDesk {
         LinearLayout bar = row(c);
         bar.setPadding(dp(c, 20), dp(c, 14), dp(c, 20), dp(c, 14));
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(0xFFFFFEF8);
+        bar.setBackgroundColor(Ui.CARD);
 
         // avatar
         FrameLayout av = new FrameLayout(c);
-        av.setBackground(rounded(c, 0xFFE3D8FA, dp(c, 12)));
+        av.setBackground(rounded(c, Ui.DARK ? 0xFF3B2E5E : 0xFFE3D8FA, dp(c, 12)));
         av.setOutlineProvider(new ViewOutlineProvider() {
             @Override public void getOutline(View v, Outline o) {
                 o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(c, 12));
@@ -140,7 +140,7 @@ final class PocketDesk {
         profile.setGravity(Gravity.CENTER);
         profile.setTextSize(14);
         profile.setPadding(dp(c, 10), dp(c, 8), dp(c, 10), dp(c, 8));
-        profile.setBackground(rounded(c, 0xFFF7EED8, 999));
+        profile.setBackground(rounded(c, Ui.DARK ? 0xFF5A3A4E : 0xFFF7EED8, 999));
         profile.setOnClickListener(v -> c.startActivity(new Intent(c, ConnectionActivity.class)));
         bar.addView(profile, wrap());
         return bar;
@@ -150,14 +150,14 @@ final class PocketDesk {
     private static LinearLayout hero(final Context c, final Runnable onRerender) {
         LinearLayout hero = column(c);
         hero.setPadding(dp(c, 18), dp(c, 18), dp(c, 18), dp(c, 18));
-        hero.setBackground(outlined(c, 0xFFECE3FB, dp(c, 22), 0xFFC9B8EC, 1));
+        hero.setBackground(outlined(c, Ui.DARK ? 0xFF3B2E5E : 0xFFECE3FB, dp(c, 22), Ui.DARK ? 0xFF5A4A7E : 0xFFC9B8EC, 1));
 
         LinearLayout top = row(c);
         top.setGravity(Gravity.CENTER_VERTICAL);
 
         // left: pet
         final FrameLayout world = new FrameLayout(c);
-        world.setBackground(rounded(c, 0xFFF9F3FF, dp(c, 18)));
+        world.setBackground(rounded(c, Ui.DARK ? 0xFF2A2350 : 0xFFF9F3FF, dp(c, 18)));
         final ImageView pet = new ImageView(c);
         final String[] petLine = {"♡ Pet Kiki"};
         applyPet(pet, petLine, c);
@@ -177,7 +177,7 @@ final class PocketDesk {
         // right: mood copy
         LinearLayout copy = column(c);
         copy.setPaddingRelative(dp(c, 16), 0, 0, 0);
-        TextView label = text(c, "✦ KIKI'S WORLD", 10, 0xFF6B58B0);
+        TextView label = text(c, "✦ KIKI'S WORLD", 10, Ui.DARK ? 0xFFA99AD8 : 0xFF6B58B0);
         label.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         copy.addView(label);
         copy.addView(gap(c, 6), wrap());
@@ -185,15 +185,15 @@ final class PocketDesk {
         headline.setTypeface(sans(c, 800));
         copy.addView(headline);
         copy.addView(gap(c, 6), wrap());
-        copy.addView(text(c, moodLine(c), 13, 0xFF625570));
+        copy.addView(text(c, moodLine(c), 13, Ui.DARK ? 0xFFC9B8EC : 0xFF625570));
         copy.addView(gap(c, 12), wrap());
 
         // status pill
-        TextView pill = text(c, connectionPill(c), 12, 0xFF645474);
+        TextView pill = text(c, connectionPill(c), 12, Ui.DARK ? 0xFFC9B8EC : 0xFF645474);
         pill.setTypeface(sans(c, 700));
         pill.setPadding(dp(c, 11), dp(c, 6), dp(c, 11), dp(c, 6));
-        pill.setBackground(rounded(c, 0xFFFffafc, 999));
-        pill.setBackgroundDrawable(outlined(c, 0xFFFffafc, 999, 0xFFCDBDDA, 1));
+        pill.setBackground(rounded(c, Ui.DARK ? 0xFF2A2724 : 0xFFFffafc, 999));
+        pill.setBackgroundDrawable(outlined(c, Ui.DARK ? 0xFF2A2724 : 0xFFFffafc, 999, Ui.DARK ? 0xFF4A3A5E : 0xFFCDBDDA, 1));
         copy.addView(pill);
         top.addView(copy, weight1());
 
@@ -203,7 +203,7 @@ final class PocketDesk {
 
     // ---- numbered section kicker ----
     private static TextView sectionKicker(Context c, String num, String label) {
-        TextView t = text(c, num + "  /  " + label, 10, 0xFF867098);
+        TextView t = text(c, num + "  /  " + label, 10, Ui.DARK ? 0xFF9A8AB8 : 0xFF867098);
         t.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         return t;
     }
@@ -238,7 +238,7 @@ final class PocketDesk {
     private static LinearLayout miniTile(Context c, String ico, String name, String desc, Runnable onRerender) {
         LinearLayout t = column(c);
         t.setPadding(dp(c, 14), dp(c, 14), dp(c, 14), dp(c, 14));
-        t.setBackground(outlined(c, 0xFFFFFDF7, dp(c, 16), 0xFFE4DFDC, 1));
+        t.setBackground(outlined(c, Ui.CARD, dp(c, 16), Ui.OUTLINE, 1));
         TextView i = text(c, ico, 22, TEXT);
         i.setPaddingRelative(0, 0, 0, dp(c, 8));
         t.addView(i);
@@ -258,7 +258,7 @@ final class PocketDesk {
     private static LinearLayout voiceRow(Context c, Runnable onRerender) {
         LinearLayout card = column(c);
         card.setPadding(dp(c, 16), dp(c, 14), dp(c, 16), dp(c, 14));
-        card.setBackground(outlined(c, 0xFFFFFDF7, dp(c, 18), 0xFFE4DFDC, 1));
+        card.setBackground(outlined(c, Ui.CARD, dp(c, 18), Ui.OUTLINE, 1));
         TextView hint = text(c, "Tap a voice to preview & switch Kiki's spoken personality:", 12, MUTED);
         hint.setPaddingRelative(0, 0, 0, dp(c, 10));
         card.addView(hint);
@@ -292,7 +292,7 @@ final class PocketDesk {
             LinearLayout rowL = row(c);
             rowL.setGravity(Gravity.CENTER_VERTICAL);
             rowL.setPadding(dp(c, 16), dp(c, 14), dp(c, 16), dp(c, 14));
-            rowL.setBackground(outlined(c, 0xFFFFFDF7, dp(c, 16), 0xFFE4DFDC, 1));
+            rowL.setBackground(outlined(c, Ui.CARD, dp(c, 16), Ui.OUTLINE, 1));
             rowL.setOnClickListener(v -> {
                 Class<?> cls = parseClass(t[3]);
                 if (cls != null) {
@@ -374,7 +374,7 @@ final class PocketDesk {
     }
 
     private static TextView footer(Context c) {
-        TextView f = text(c, "Kiki · Pocket Desk — cute by design, built to help.", 11, 0xFF9A92A8);
+        TextView f = text(c, "Kiki · Pocket Desk — cute by design, built to help.", 11, Ui.MUTED);
         f.setGravity(Gravity.CENTER);
         f.setPadding(dp(c, 20), dp(c, 24), dp(c, 20), dp(c, 12));
         return f;
