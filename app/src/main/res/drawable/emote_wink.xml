@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiki emote: Wink. One eye open, one winked, cheeky smile. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M20,30 L16,13 L28,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M44,30 L48,13 L36,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M20,28 L18.5,17 L26,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M44,28 L45.5,17 L38,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M32,16 A18,18 0 1 0 32,52 A18,18 0 1 0 32,16 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M20,40 A4,4 0 1 0 20,48 A4,4 0 1 0 20,40 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M44,40 A4,4 0 1 0 44,48 A4,4 0 1 0 44,40 Z"/>
+    <!-- left eye open -->
+    <path android:fillColor="#4A2E66" android:pathData="M24,33 A2.2,2.2 0 1 0 24,37.4 A2.2,2.2 0 1 0 24,33 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M24.6,33.6 A0.8,0.8 0 1 0 24.6,35.2 A0.8,0.8 0 1 0 24.6,33.6 Z"/>
+    <!-- right eye winked -->
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M34,35 q3,3 6,0"/>
+    <!-- cheeky smile -->
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M27,43 q5,3 10,-1"/>
+</vector>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiki emote: Thinking. One eye squinted, a little thinking dot, slight frown. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M20,30 L16,13 L28,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M44,30 L48,13 L36,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M20,28 L18.5,17 L26,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M44,28 L45.5,17 L38,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M32,16 A18,18 0 1 0 32,52 A18,18 0 1 0 32,16 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M20,40 A4,4 0 1 0 20,48 A4,4 0 1 0 20,40 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M44,40 A4,4 0 1 0 44,48 A4,4 0 1 0 44,40 Z"/>
+    <!-- left eye open dot, right eye squinted -->
+    <path android:fillColor="#4A2E66" android:pathData="M25,34 A1.6,1.6 0 1 0 25,37.2 A1.6,1.6 0 1 0 25,34 Z"/>
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M34,34 q3,-2 6,0"/>
+    <!-- thinking dot -->
+    <path android:fillColor="#7C6CF0" android:pathData="M47,26 A1.4,1.4 0 1 0 47,28.8 A1.4,1.4 0 1 0 47,26 Z"/>
+    <path android:fillColor="#5B4CD6" android:pathData="M50,22 A1,1 0 1 0 50,24 A1,1 0 1 0 50,22 Z"/>
+    <!-- slight small mouth -->
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M29,43 q3,2 6,0"/>
+</vector>

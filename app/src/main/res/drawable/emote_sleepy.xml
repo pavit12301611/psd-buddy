@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiki emote: Sleepy. Closed eyes, small sleep mouth, floating z. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M20,30 L16,13 L28,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M44,30 L48,13 L36,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M20,28 L18.5,17 L26,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M44,28 L45.5,17 L38,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M32,16 A18,18 0 1 0 32,52 A18,18 0 1 0 32,16 Z"/>
+    <!-- sleepy blush -->
+    <path android:fillColor="#FFEF5DA8" android:pathData="M20,40 A4,4 0 1 0 20,48 A4,4 0 1 0 20,40 Z"/>
+    <path android:fillColor="#FFEF5DA8" android:pathData="M44,40 A4,4 0 1 0 44,48 A4,4 0 1 0 44,40 Z"/>
+    <!-- closed curved eyes (sleep) -->
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M23,35 q3,3 6,0"/>
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M35,35 q3,3 6,0"/>
+    <!-- small sleep mouth -->
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M30,43 q2,1 4,0"/>
+    <!-- floating z -->
+    <path android:fillColor="#7C6CF0" android:pathData="M49,18 L55,18 L55,22 L49,22 Z"/>
+    <path android:fillColor="#7C6CF0" android:pathData="M53,14 L59,14 L59,18 L53,18 Z" android:alpha="0.7"/>
+</vector>

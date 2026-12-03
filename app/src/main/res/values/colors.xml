@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kiki Pocket Desk — design system palette.
+  Inspired by the Mimi Pocket Desk reference (warm cream, lilac, pink,
+  reactive pet) blended with Kiki's sky-blue cloud-spirit identity.
+  All UI tokens live here so the whole app stays on one colorful system.
+-->
+<resources>
+
+    <!-- ===== Surfaces & background ===== -->
+    <color name="kiss_bg">#FBF6EF</color>          <!-- warm cream app background -->
+    <color name="kiss_surface">#FFFDF7</color>      <!-- cards / tiles -->
+    <color name="kiss_surface_alt">#F6EEDF</color>   <!-- alt surface, warm sand -->
+    <color name="kiss_header">#FFFEF8</color>        <!-- header bar -->
+    <color name="kiss_hero_bg">#ECE3FB</color>       <!-- hero card lilac wash -->
+    <color name="kiss_hero_dot">#C9B8EC</color>      <!-- hero dot grid -->
+
+    <!-- ===== Text ===== -->
+    <color name="kiss_text">#2A2338</color>          <!-- primary, dark plum -->
+    <color name="kiss_text_muted">#6E6780</color>    <!-- secondary text -->
+    <color name="kiss_text_faint">#9A92A8</color>    <!-- tertiary / hints -->
+    <color name="kiss_text_inverse">#FFFDF7</color>  <!-- on primary -->
+
+    <!-- ===== Kiki brand blue (logo identity — kept blueish) ===== -->
+    <color name="kiss_blue">#3B82F6</color>          <!-- primary brand -->
+    <color name="kiss_blue_bright">#38BDF8</color>   <!-- sky accent -->
+    <color name="kiss_blue_soft">#DBE7FE</color>     <!-- blue wash -->
+    <color name="kiss_blue_deep">#1E5FBF</color>     <!-- pressed/active -->
+
+    <!-- ===== Lilac / purple (pocket-desk accent family) ===== -->
+    <color name="kiss_lilac">#7C6CF0</color>         <!-- primary accent -->
+    <color name="kiss_lilac_deep">#5B4CD6</color>    <!-- pressed -->
+    <color name="kiss_lilac_soft">#E7DFF9</color>    <!-- wash -->
+    <color name="kiss_lilac_border">#C9B8EC</color>  <!-- hero border -->
+    <color name="kiss_lilac_text">#6B58B0</color>    <!-- purple-tinted text -->
+
+    <!-- ===== Pink (hearts, love, playful) ===== -->
+    <color name="kiss_pink">#EF5DA8</color>          <!-- Mimi heart, Kiki love -->
+    <color name="kiss_pink_soft">#FBE0EE</color>     <!-- pink wash -->
+    <color name="kiss_pink_border">#F3C6DA</color>   <!-- pink border -->
+    <color name="kiss_pink_text">#C9478A</color>
+
+    <!-- ===== Status colors (connection / state badges) ===== -->
+    <color name="kiss_green">#48875F</color>         <!-- linked / ready -->
+    <color name="kiss_green_soft">#E2F0E8</color>
+    <color name="kiss_amber">#D99A2B</color>         <!-- connecting / busy -->
+    <color name="kiss_amber_soft">#F8EED2</color>
+    <color name="kiss_red">#E05A6A</color>           <!-- error / alert -->
+    <color name="kiss_red_soft">#FBE0E3</color>
+    <color name="kiss_gray">#918B84</color>          <!-- offline / neutral dot -->
+    <color name="kiss_gray_soft">#F1EDE6</color>
+
+    <!-- ===== Pet / emote art colors ===== -->
+    <color name="kiss_pet_cream">#FFF8FBFF</color>   <!-- cloud-spirit body -->
+    <color name="kiss_pet_outline">#4A2E66</color>   <!-- sapphire-plum outline -->
+    <color name="kiss_pet_cheek">#F39BB2</color>     <!-- pink cheeks -->
+    <color name="kiss_pet_inner">#38BDF8</color>     <!-- sky-blue ears/accents -->
+    <color name="kiss_pet_mint">#78B898</color>      <!-- mint scarf accent -->
+
+    <!-- ===== Section accent washes (numbered sections 01/02/03) ===== -->
+    <color name="kiss_sec1">#E7DFF9</color>          <!-- lilac section -->
+    <color name="kiss_sec2">#DBE7FE</color>          <!-- blue section -->
+    <color name="kiss_sec3">#FBE0EE</color>          <!-- pink section -->
+    <color name="kiss_sec4">#E2F0E8</color>          <!-- green section -->
+
+    <!-- ===== Destructive actions (distinct confirmation palette) ===== -->
+    <color name="kiss_danger">#E05A6A</color>
+    <color name="kiss_danger_soft">#FBE0E3</color>
+
+</resources>

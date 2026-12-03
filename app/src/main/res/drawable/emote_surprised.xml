@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiki emote: Surprised. Wide eyes, small gasp mouth, exclamation. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M20,30 L16,13 L28,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M44,30 L48,13 L36,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M20,28 L18.5,17 L26,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M44,28 L45.5,17 L38,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M32,16 A18,18 0 1 0 32,52 A18,18 0 1 0 32,16 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M20,40 A4,4 0 1 0 20,48 A4,4 0 1 0 20,40 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M44,40 A4,4 0 1 0 44,48 A4,4 0 1 0 44,40 Z"/>
+    <!-- very wide eyes -->
+    <path android:fillColor="#4A2E66" android:pathData="M23.5,33 A2.8,2.8 0 1 0 23.5,38.6 A2.8,2.8 0 1 0 23.5,33 Z"/>
+    <path android:fillColor="#4A2E66" android:pathData="M40.5,33 A2.8,2.8 0 1 0 40.5,38.6 A2.8,2.8 0 1 0 40.5,33 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M24.4,33.8 A1,1 0 1 0 24.4,35.8 A1,1 0 1 0 24.4,33.8 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M41.4,33.8 A1,1 0 1 0 41.4,35.8 A1,1 0 1 0 41.4,33.8 Z"/>
+    <!-- gasp o mouth -->
+    <path android:fillColor="#9B3A6B" android:strokeColor="#4A2E66" android:strokeWidth="1.4"
+        android:pathData="M31,43 A1.8,2.4 0 1 0 33,43 A1.8,2.4 0 1 0 31,43 Z"/>
+    <!-- exclamation -->
+    <path android:fillColor="#E05A6A" android:pathData="M51,18 A1,1 0 1 0 51,20 A1,1 0 1 0 51,18 Z"/>
+    <path android:strokeColor="#E05A6A" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M51,22 L51,27"/>
+</vector>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiki emote: Listening. Wide attentive eyes, small 'o' mouth, perked. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M19,31 L15,12 L29,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M45,31 L49,12 L35,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M19,29 L17.2,16 L27,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M45,29 L46.8,16 L37,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M32,16 A18,18 0 1 0 32,52 A18,18 0 1 0 32,16 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M19,41 A4,4 0 1 0 19,49 A4,4 0 1 0 19,41 Z"/>
+    <path android:fillColor="#FFF39BB2" android:pathData="M45,41 A4,4 0 1 0 45,49 A4,4 0 1 0 45,41 Z"/>
+    <!-- wide attentive eyes -->
+    <path android:fillColor="#4A2E66" android:pathData="M24,33 A2.2,2.2 0 1 0 24,37.4 A2.2,2.2 0 1 0 24,33 Z"/>
+    <path android:fillColor="#4A2E66" android:pathData="M40,33 A2.2,2.2 0 1 0 40,37.4 A2.2,2.2 0 1 0 40,33 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M24.6,33.6 A0.8,0.8 0 1 0 24.6,35.2 A0.8,0.8 0 1 0 24.6,33.6 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M40.6,33.6 A0.8,0.8 0 1 0 40.6,35.2 A0.8,0.8 0 1 0 40.6,33.6 Z"/>
+    <!-- small o mouth -->
+    <path android:fillColor="#4A2E66" android:pathData="M30.6,42 A1.6,1.8 0 1 0 33.4,42 A1.6,1.8 0 1 0 30.6,42 Z"/>
+</vector>

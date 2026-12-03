@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiki emote: Blush. Downcast eyes, shy small smile, deep blush. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M20,30 L16,13 L28,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M44,30 L48,13 L36,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M20,28 L18.5,17 L26,22 Z"/>
+    <path android:fillColor="#FF38BDF8" android:pathData="M44,28 L45.5,17 L38,22 Z"/>
+    <path android:fillColor="#FFF8FBFF" android:strokeColor="#4A2E66" android:strokeWidth="1.5"
+        android:pathData="M32,16 A18,18 0 1 0 32,52 A18,18 0 1 0 32,16 Z"/>
+    <!-- deep blush cheeks -->
+    <path android:fillColor="#FFEF5DA8" android:pathData="M20,39 A5,5 0 1 0 20,49 A5,5 0 1 0 20,39 Z"/>
+    <path android:fillColor="#FFEF5DA8" android:pathData="M44,39 A5,5 0 1 0 44,49 A5,5 0 1 0 44,39 Z"/>
+    <!-- downcast eyes -->
+    <path android:fillColor="#4A2E66" android:pathData="M24,36 A1.8,1.8 0 1 0 24,39.6 A1.8,1.8 0 1 0 24,36 Z"/>
+    <path android:fillColor="#4A2E66" android:pathData="M40,36 A1.8,1.8 0 1 0 40,39.6 A1.8,1.8 0 1 0 40,36 Z"/>
+    <!-- shy small smile -->
+    <path android:strokeColor="#4A2E66" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M29,44 q3,2 6,0"/>
+</vector>
