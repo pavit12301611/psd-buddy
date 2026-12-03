@@ -142,14 +142,14 @@ final class RadialMenu {
         ic.setImageTintList(ColorStateList.valueOf(tint));
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        bg.setColor(0xF0181614);
+        bg.setColor(Theme.withAlpha(Ui.CARD, 0xF2)); // theme-aware surface (dark in dark, light in light)
         bg.setStroke(dp(1.5f), Theme.withAlpha(tint, 0xCC));
         ic.setBackground(bg);
         ic.setElevation(dp(10));
         box.addView(ic, new LinearLayout.LayoutParams(dp(52), dp(52)));
         TextView t = new TextView(c);
         t.setText(a.label);
-        t.setTextColor(0xFFF4EFE6);
+        t.setTextColor(Ui.TEXT); // theme-aware (light on dark, dark on light)
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         t.setTypeface(Ui.sans(c, 600));
         // two short lines at most: longer labels (and most translations) don't fit one line in 72dp
@@ -157,7 +157,7 @@ final class RadialMenu {
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         t.setGravity(Gravity.CENTER_HORIZONTAL);
         t.setLineSpacing(0, 0.9f);
-        t.setShadowLayer(dp(4), 0, 0, 0xFF000000);
+        t.setShadowLayer(dp(4), 0, 0, Ui.DARK ? 0xFF000000 : 0x66000000); // subtle on light, full on dark
         t.setPaddingRelative(0, dp(4), 0, 0);
         box.addView(t, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         return box;
@@ -192,7 +192,7 @@ final class RadialMenu {
         }
         TextView hint = new TextView(c);
         hint.setText(R.string.menu_peek_hint);
-        hint.setTextColor(0xFFF4EFE6);
+        hint.setTextColor(Ui.ON_ACCENT);
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         hint.setTypeface(Ui.sans(c, 700));
         hint.setPaddingRelative(dp(10), dp(4), dp(10), dp(4));
@@ -329,7 +329,7 @@ final class RadialMenu {
                 cv.drawLine(sx, sy, ex, ey, line);
                 // a spark travelling along the line
                 float s = (t * 1.6f + i * 0.17f) % 1f;
-                line.setColor(Theme.withAlpha(0xFFFFFFFF, (int) (0xCC * it.getAlpha())));
+                line.setColor(Theme.withAlpha(Ui.TEXT, (int) (0xCC * it.getAlpha()))); // visible on both themes
                 cv.drawCircle(sx + (ex - sx) * s, sy + (ey - sy) * s, dp(hot ? 2.5f : 1.6f), line);
             }
         }
