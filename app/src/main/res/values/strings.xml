@@ -3310,4 +3310,16 @@
     <string name="team_change_options">Change the team</string>
     <string name="team_note_changed">Team changed: %1$s with %2$s</string>
     <string name="team_open_panel">Show the team</string>
+    <string name="assistant_title">Assistant</string>
+    <string name="assistant_row">On-phone assistant, no API</string>
+    <string name="assistant_intro">Your on-phone assistant: it keeps track of what you do and when, and works out the rest of your day on its own. Nothing leaves this phone.</string>
+    <string name="assistant_track">Track my activity</string>
+    <string name="assistant_track_info">Note which apps you use and when, kept on this phone only.</string>
+    <string name="assistant_off">Activity tracking is off. Turn it on to let the assistant see your day.</string>
+    <string name="assistant_day">Today so far</string>
+    <string name="assistant_next">What to do next</string>
+    <string name="assistant_plan">Plan for the hours ahead</string>
+    <string name="assistant_plan_none">Nothing to plan right now.</string>
+    <string name="assistant_time">Where your time went</string>
+    <string name="assistant_time_none">No activity logged yet today.</string>
 </resources>

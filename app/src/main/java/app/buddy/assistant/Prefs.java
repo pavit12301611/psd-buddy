@@ -48,6 +48,15 @@ final class Prefs {
         if (!backgroundSharedPower(c)) sp(c).edit().putBoolean("bg_shared_power", true).apply();
     }
 
+    /** The personal assistant's activity tracking (what you do and when, kept on this phone): on by default. */
+    static boolean trackActivity(Context c) {
+        return sp(c).getBoolean("track_activity", true);
+    }
+
+    static void setTrackActivity(Context c, boolean on) {
+        sp(c).edit().putBoolean("track_activity", on).apply();
+    }
+
     /** Why background mode's last set-up, Pair again or Start now didn't work (null: the last one worked). */
     static String backgroundWhy(Context c) {
         return sp(c).getString("bg_why", null);

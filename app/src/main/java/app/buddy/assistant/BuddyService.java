@@ -280,6 +280,8 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
             marks.clear("LEFT: the user switched to another app before doing it.");
         }
         frontApp = front;
+        // the personal assistant: note the app now in front (what the user is doing and when), on this phone only
+        if (Prefs.trackActivity(this)) ActivityLog.record(this, front);
     }
 
     private String toast;

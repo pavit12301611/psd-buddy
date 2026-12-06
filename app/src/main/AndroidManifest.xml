@@ -172,6 +172,10 @@
             android:name="app.buddy.assistant.RoutinesActivity"
             android:exported="false" />
 
+        <activity
+            android:name="app.buddy.assistant.AssistantActivity"
+            android:exported="false" />
+
         <!-- Files: what is in Buddy's Linux (the agents' workspace, a chat's own folders), uploads, open and share -->
         <activity
             android:name="app.buddy.assistant.FilesActivity"

@@ -1524,9 +1524,14 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         addCard(ex);
     }
 
-    /** Background and automation: background mode and scheduled tasks (the background browser follows). */
+    /** Background and automation: the on-phone assistant, background mode and scheduled tasks (the background browser follows). */
     private void automationSection() {
         LinearLayout ex = card();
+        View ast = navRow(R.drawable.ms_auto_awesome, getString(R.string.assistant_title), getString(R.string.assistant_row), false,
+                AssistantActivity.class);
+        ast.setPaddingRelative(dp(this, 16), dp(this, 10), dp(this, 16), dp(this, 10));
+        ex.addView(ast, full());
+        ex.addView(divider(), lineParams());
         View bgm = navRow(R.drawable.ms_layers, getString(R.string.background_title), getString(R.string.background_row), false,
                 BackgroundActivity.class);
         bgm.setPaddingRelative(dp(this, 16), dp(this, 10), dp(this, 16), dp(this, 10));
