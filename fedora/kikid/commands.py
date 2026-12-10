@@ -154,15 +154,10 @@ def command_labels() -> list:
     return [label for _p, _h, label in COMMANDS]
 
 
-def try_command(text: str):
-    """Run a built-in command if one matches — returns the reply, else None.
-
-    Compound sentences and long asks return None: those need real thinking,
-    so the AI model takes over (and only then)."""
-    t = (text or "").strip()
-    if not t or len(t) > _MAX_LEN or _COMPOUND.search(t):
+def _run_one(t: str):
+    t = (t or "").strip().rstrip("!.?").strip()
+    if not t or len(t) > _MAX_LEN:
         return None
-    t = t.rstrip("!.?").strip()
     for pattern, handler, _label in COMMANDS:
         m = pattern.match(t)
         if not m:
@@ -171,3 +166,26 @@ def try_command(text: str):
         if reply is not None:
             return reply
     return None
+
+
+def try_command(text: str):
+    """Run a built-in command if one matches — returns the reply, else None.
+
+    Compound asks ("open X and screenshot") chain instantly when EVERY part
+    is a built-in command. Anything else needs real thinking, so the AI model
+    takes over (and only then)."""
+    t = (text or "").strip()
+    if not t or len(t) > _MAX_LEN:
+        return None
+    if _COMPOUND.search(t):
+        parts = [p for p in (p.strip() for p in _COMPOUND.split(t)) if p]
+        if len(parts) < 2:
+            return None
+        replies = []
+        for part in parts:
+            reply = _run_one(part)
+            if reply is None:
+                return None          # one part needs the AI → whole thing goes to AI
+            replies.append(reply)
+        return "\n".join(replies)
+    return _run_one(t)

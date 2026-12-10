@@ -195,9 +195,10 @@ def _chat_via_opencode_cli(engine: dict, messages: list, tools: list | None) -> 
 
     try:
         result = subprocess.run(["bash", str(script), "run", prompt_text],
-                                capture_output=True, text=True, timeout=300)
+                                capture_output=True, text=True, timeout=180)
     except subprocess.TimeoutExpired:
-        raise EngineError(f"{engine['id']}: opencode timed out after 300s")
+        raise EngineError(f"{engine['id']}: opencode took too long (180s) — "
+                          "its free model is probably busy; try again in a minute")
     if result.returncode == 3:
         raise EngineError(f"{engine['id']}: OpenCode is not installed — "
                           "re-run fedora/install.sh (it auto-installs it)")

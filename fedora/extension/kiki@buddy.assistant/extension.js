@@ -548,11 +548,11 @@ export default class KikiExtension extends Extension {
     }
 
     // ---- daemon client
-    daemonCall(method, variant, callback) {
+    daemonCall(method, variant, callback, timeoutMs = 600000) {
         Gio.DBus.session.call(
             'org.kiki.Assistant', '/org/kiki/Assistant',
             'org.kiki.Assistant', method, variant, null,
-            Gio.DBusCallFlags.NONE, 300000, null, (conn, res) => {
+            Gio.DBusCallFlags.NONE, timeoutMs, null, (conn, res) => {
                 let reply = null;
                 try {
                     const result = conn.call_finish(res);
