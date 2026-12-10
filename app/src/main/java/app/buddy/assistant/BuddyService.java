@@ -514,6 +514,13 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
         });
     }
 
+    /** The floating bubble's size changed in Settings: re-lay the face out at the new scale. */
+    void applyBubbleScale() {
+        main.post(() -> {
+            if (bubble != null) bubble.applyScale();
+        });
+    }
+
     /** Buddy's look changed in Settings: the bubble shows the new face. */
     void applyFace() {
         main.post(() -> {

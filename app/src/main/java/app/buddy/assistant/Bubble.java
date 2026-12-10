@@ -76,6 +76,9 @@ final class Bubble implements ChatHub.Listener {
     private TextView badge, pill;
     private ValueAnimator breathing;
     private RingView ring;
+    /** The face's box and its surrounding frame, and the column that holds them: their size follows the scale. */
+    private FrameLayout faceBox, bubbleFrame;
+    private LinearLayout column;
     private boolean noteListening;
     // expanded
     private LinearLayout panel, messages, confirmCard;
@@ -220,7 +223,7 @@ final class Bubble implements ChatHub.Listener {
         collapsed.setOrientation(LinearLayout.HORIZONTAL);
         collapsed.setGravity(Gravity.CENTER_VERTICAL);
 
-        FrameLayout bubbleFrame = new FrameLayout(svc);
+        FrameLayout bubbleFrame = this.bubbleFrame = new FrameLayout(svc);
         face = new ImageView(svc);
         face.setScaleType(ImageView.ScaleType.FIT_CENTER);
         face.setBackground(null);
@@ -231,14 +234,14 @@ final class Bubble implements ChatHub.Listener {
         bubbleFrame.setPaddingRelative(dp(4), dp(4), dp(4), dp(4));
         bubbleFrame.setClipToPadding(false);
         bubbleFrame.setClipChildren(false);
-        FrameLayout faceBox = new FrameLayout(svc);
+        FrameLayout faceBox = this.faceBox = new FrameLayout(svc);
         faceBox.setClipChildren(false);
         ring = new RingView(svc);
         ring.setVisibility(View.GONE);
-        faceBox.addView(ring, new FrameLayout.LayoutParams(dp(74), dp(74), Gravity.CENTER));
-        faceBox.addView(face, new FrameLayout.LayoutParams(dp(60), dp(60), Gravity.CENTER));
+        faceBox.addView(ring, new FrameLayout.LayoutParams(sz(74), sz(74), Gravity.CENTER));
+        faceBox.addView(face, new FrameLayout.LayoutParams(sz(60), sz(60), Gravity.CENTER));
         holdRing = new HoldRing(svc);
-        faceBox.addView(holdRing, new FrameLayout.LayoutParams(dp(74), dp(74), Gravity.CENTER));
+        faceBox.addView(holdRing, new FrameLayout.LayoutParams(sz(74), sz(74), Gravity.CENTER));
         // 4. screen readers: "double-tap and hold for actions"
         face.setContentDescription(svc.getString(R.string.bubble_face_description));
         face.setLongClickable(true);
@@ -254,11 +257,11 @@ final class Bubble implements ChatHub.Listener {
                         android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK, svc.getString(R.string.bubble_show_actions)));
             }
         });
-        LinearLayout column = new LinearLayout(svc);
+        LinearLayout column = this.column = new LinearLayout(svc);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setGravity(Gravity.CENTER_HORIZONTAL);
         column.setClipChildren(false);
-        column.addView(faceBox, new LinearLayout.LayoutParams(dp(74), dp(74)));
+        column.addView(faceBox, new LinearLayout.LayoutParams(sz(74), sz(74)));
         // Stop, Add instruction, Stop voice… are in the hold menu (RadialMenu), not chips under the bubble
         bubbleFrame.addView(column);
 
@@ -4245,6 +4248,30 @@ final class Bubble implements ChatHub.Listener {
 
     private int dp(int v) {
         return Math.round(v * svc.getResources().getDisplayMetrics().density);
+    }
+
+    /** A base dp size, scaled by the user's bubble-size choice (see Prefs.bubbleScale). */
+    private int sz(int baseDp) {
+        return dp(Math.round(baseDp * Prefs.bubbleScale(svc)));
+    }
+
+    /** Re-applies the scaled sizes to the face, ring, hold ring and their box, without rebuilding the bubble. */
+    private void applySize() {
+        if (faceBox == null || face == null) return;
+        faceBox.setLayoutParams(new FrameLayout.LayoutParams(sz(74), sz(74)));
+        if (ring != null) ring.setLayoutParams(new FrameLayout.LayoutParams(sz(74), sz(74), Gravity.CENTER));
+        face.setLayoutParams(new FrameLayout.LayoutParams(sz(60), sz(60), Gravity.CENTER));
+        if (holdRing != null) holdRing.setLayoutParams(new FrameLayout.LayoutParams(sz(74), sz(74), Gravity.CENTER));
+        if (column != null) column.setLayoutParams(new LinearLayout.LayoutParams(sz(74), sz(74)));
+    }
+
+    /** The user changed the bubble's size: re-lay the collapsed face out at the new scale. */
+    void applyScale() {
+        applySize();
+        if (root != null && collapsed != null) {
+            applyCollapsedParams();
+            wm.updateViewLayout(root, lp);
+        }
     }
 
     private static String clip(String s, int n) {

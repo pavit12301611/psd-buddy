@@ -3322,4 +3322,10 @@
     <string name="assistant_plan_none">Nothing to plan right now.</string>
     <string name="assistant_time">Where your time went</string>
     <string name="assistant_time_none">No activity logged yet today.</string>
+    <string name="assistant_bubble_size">Bubble size</string>
+    <string name="assistant_bubble_size_info">Make the floating Kiki icon smaller or bigger.</string>
+    <string name="assistant_size_small">Small</string>
+    <string name="assistant_size_medium">Medium</string>
+    <string name="assistant_size_large">Large</string>
+    <string name="assistant_size_bigger">Bigger</string>
 </resources>

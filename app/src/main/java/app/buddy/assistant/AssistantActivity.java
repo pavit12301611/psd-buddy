@@ -79,6 +79,23 @@ public class AssistantActivity extends Screen {
         }));
         body.addView(sw, gap(14));
 
+        // the floating bubble's size: smaller or bigger, for more room or more reach
+        body.addView(sectionLabel(this, getString(R.string.assistant_bubble_size)));
+        LinearLayout bs = group(this);
+        addToGroup(this, bs, text(this, getString(R.string.assistant_bubble_size_info), 13, MUTED));
+        bs.addView(segmented(this,
+                new String[][]{{getString(R.string.assistant_size_small), "0.8"},
+                        {getString(R.string.assistant_size_medium), "1.0"},
+                        {getString(R.string.assistant_size_large), "1.25"},
+                        {getString(R.string.assistant_size_bigger), "1.5"}},
+                scaleKey(Prefs.bubbleScale(this)), false, v -> {
+            Prefs.setBubbleScale(this, Float.parseFloat(v));
+            BuddyService svc = BuddyService.get();
+            if (svc != null) svc.applyBubbleScale();
+            render();
+        }), gap(8));
+        body.addView(bs, gap(14));
+
         if (!tracking) {
             LinearLayout off = group(this);
             addToGroup(this, off, text(this, getString(R.string.assistant_off), 14, MUTED));
@@ -161,6 +178,14 @@ public class AssistantActivity extends Screen {
         LinearLayout.LayoutParams p = full();
         p.topMargin = dp(this, top);
         return p;
+    }
+
+    /** The segmented control's key for a scale, so the right option is highlighted. */
+    private static String scaleKey(float scale) {
+        if (scale <= 0.85f) return "0.8";
+        if (scale <= 1.1f) return "1.0";
+        if (scale <= 1.35f) return "1.25";
+        return "1.5";
     }
 
     private static String humanize(long seconds) {

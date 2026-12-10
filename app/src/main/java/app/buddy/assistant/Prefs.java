@@ -57,6 +57,15 @@ final class Prefs {
         sp(c).edit().putBoolean("track_activity", on).apply();
     }
 
+    /** The floating bubble's size, as a scale on its base (1.0 = default). Lets the user make it bigger or smaller. */
+    static float bubbleScale(Context c) {
+        return sp(c).getFloat("bubble_scale", 1.0f);
+    }
+
+    static void setBubbleScale(Context c, float scale) {
+        sp(c).edit().putFloat("bubble_scale", scale).apply();
+    }
+
     /** Why background mode's last set-up, Pair again or Start now didn't work (null: the last one worked). */
     static String backgroundWhy(Context c) {
         return sp(c).getString("bg_why", null);
