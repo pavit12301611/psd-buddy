@@ -17,6 +17,38 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {KikiFace} from './face.js';
 
+// ---- compat: GNOME 51 removed St.BoxLayout's 'vertical' construct property
+// in favor of 'orientation'; older shells (45-50) only have 'vertical'.
+// Probe once at runtime so both worlds work.
+let _boxMode = null;
+
+function vbox(params = {}) {
+    return _box(true, params);
+}
+
+function hbox(params = {}) {
+    return _box(false, params);
+}
+
+function _box(vertical, params) {
+    if (_boxMode === null) {
+        try {
+            const probe = new St.BoxLayout({vertical: true});
+            probe.destroy();
+            _boxMode = 'vertical';
+        } catch (e) {
+            _boxMode = 'orientation';
+        }
+    }
+    if (_boxMode === 'vertical')
+        return new St.BoxLayout({...params, vertical});
+    const orient = St.Orientation ?? Clutter.Orientation ?? {HORIZONTAL: 0, VERTICAL: 1};
+    return new St.BoxLayout({
+        ...params,
+        orientation: vertical ? orient.VERTICAL : orient.HORIZONTAL,
+    });
+}
+
 const STATE_TEXT = {
     idle: 'here with you',
     listening: 'listening…',
@@ -123,8 +155,8 @@ class KikiIndicator extends PanelMenu.Button {
     }
 
     _buildMenu() {
-        const root = new St.BoxLayout({
-            vertical: true, style_class: 'kiki-menu',
+        const root = vbox({
+            style_class: 'kiki-menu',
             x_expand: true, y_expand: true,
         });
 
@@ -132,8 +164,8 @@ class KikiIndicator extends PanelMenu.Button {
         const header = new St.BoxLayout({style_class: 'kiki-header', x_expand: true});
         this._headerFace = new KikiFace({width: 58, height: 58});
         header.add_child(this._headerFace);
-        const titleBox = new St.BoxLayout({
-            vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER,
+        const titleBox = vbox({
+            x_expand: true, y_align: Clutter.ActorAlign.CENTER,
             style_class: 'kiki-title-box',
         });
         const titleRow = new St.BoxLayout({x_expand: true});
@@ -154,7 +186,7 @@ class KikiIndicator extends PanelMenu.Button {
         root.add_child(header);
 
         // chat log
-        this._chatBox = new St.BoxLayout({vertical: true, style_class: 'kiki-chat'});
+        this._chatBox = vbox({style_class: 'kiki-chat'});
         const scroll = new St.ScrollView({
             style_class: 'kiki-chat-scroll', x_expand: true, y_expand: true,
             overlay_scrollbars: true,
@@ -284,7 +316,7 @@ class KikiDialog {
     static confirm(message) {
         return new Promise(resolve => {
             const dialog = new ModalDialog.ModalDialog({styleClass: 'kiki-dialog'});
-            const box = new St.BoxLayout({vertical: true, style_class: 'kiki-dialog-box'});
+            const box = vbox({style_class: 'kiki-dialog-box'});
             box.add_child(new St.Label({
                 text: 'Kiki wants to do this:', style_class: 'kiki-dialog-title',
             }));
@@ -310,7 +342,7 @@ class KikiDialog {
     static ask(question, options) {
         return new Promise(resolve => {
             const dialog = new ModalDialog.ModalDialog({styleClass: 'kiki-dialog'});
-            const box = new St.BoxLayout({vertical: true, style_class: 'kiki-dialog-box'});
+            const box = vbox({style_class: 'kiki-dialog-box'});
             const q = new St.Label({text: question, style_class: 'kiki-dialog-title'});
             q.clutter_text.line_wrap = true;
             box.add_child(q);
