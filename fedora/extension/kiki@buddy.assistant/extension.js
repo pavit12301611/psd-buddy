@@ -97,7 +97,6 @@ const SHELL_XML = `
       <arg type="s" name="optionsJson" direction="in"/><arg type="s" name="choice" direction="out"/>
     </method>
     <method name="OpenChat"/>
-    <method name="ShowBubble"><arg type="b" name="visible" direction="in"/></method>
   </interface>
 </node>`;
 
@@ -185,6 +184,16 @@ class KikiIndicator extends PanelMenu.Button {
             style_class: 'kiki-subtitle',
         }));
         header.add_child(titleBox);
+        const toolsRow = new St.BoxLayout({style_class: 'kiki-tools', y_align: Clutter.ActorAlign.START});
+        const tool = (label, cb) => {
+            const btn = new St.Button({label, style_class: 'kiki-tool', can_focus: true});
+            btn.connect('clicked', cb);
+            return btn;
+        };
+        toolsRow.add_child(tool('＋', () => this._newChat()));
+        toolsRow.add_child(tool('🧠', () => { this.menu.close(); this._ext.openConnect(); }));
+        toolsRow.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
+        header.add_child(toolsRow);
         root.add_child(header);
 
         // chat log
@@ -223,9 +232,8 @@ class KikiIndicator extends PanelMenu.Button {
             this.menu.close();
             this._ext.openHub();
         }));
-        actions.add_child(mk('⚙️', 'kiki-chip-plain', () => {
-            this.menu.close();
-            this._ext.openPreferences();
+        actions.add_child(mk('👁️ Screen', 'kiki-chip-green', () => {
+            this._sendText('Look at my screen right now (read_screen + screenshot) and tell me what I\'m working on.');
         }));
         root.add_child(actions);
 
@@ -286,6 +294,22 @@ class KikiIndicator extends PanelMenu.Button {
 
     _call(method) {
         this._ext.daemonCall(method, null, () => {});
+    }
+
+    _newChat() {
+        KikiDialog.options(
+            'Start a new chat?',
+            'A fresh conversation with new memory. Kiki keeps everything she knows about you — unless you ask her to forget it.',
+            ['🧹  New chat', '🪥  New chat & forget me']).then(choice => {
+            if (!choice)
+                return;
+            const forget = choice.includes('forget');
+            this._ext.daemonCall('NewChat', new GLib.Variant('(b)', [forget]), reply => {
+                while (this._chatBox.get_first_child())
+                    this._chatBox.remove_child(this._chatBox.get_first_child());
+                this._addBubble('kiki', reply ?? '🧹 Fresh chat — what are we doing today?');
+            });
+        });
     }
 
     _addBubble(role, text) {
@@ -372,6 +396,31 @@ class KikiDialog {
             dialog.open();
         });
     }
+
+    static options(title, subtitle, choices) {
+        return new Promise(resolve => {
+            const dialog = new ModalDialog.ModalDialog({styleClass: 'kiki-dialog'});
+            const box = vbox({style_class: 'kiki-dialog-box'});
+            const q = new St.Label({text: title, style_class: 'kiki-dialog-title'});
+            q.clutter_text.line_wrap = true;
+            box.add_child(q);
+            const s = new St.Label({text: subtitle, style_class: 'kiki-dialog-body'});
+            s.clutter_text.line_wrap = true;
+            box.add_child(s);
+            dialog.contentLayout.add_child(box);
+            const buttons = choices.map((choice, i) => ({
+                label: choice,
+                key: Clutter.KEY_1 + i,
+                action: () => { dialog.close(); resolve(choice); },
+            }));
+            buttons.push({
+                label: '✕ Cancel', key: Clutter.KEY_Escape,
+                action: () => { dialog.close(); resolve(null); },
+            });
+            dialog.setButtons(buttons);
+            dialog.open();
+        });
+    }
 }
 
 // ------------------------------------------------------------------ extension
@@ -384,9 +433,6 @@ export default class KikiExtension extends Extension {
         // panel indicator
         this._indicator = new KikiIndicator(this);
         Main.panel.addToStatusArea(this.uuid, this._indicator);
-
-        // floating bubble
-        this._buildBubble();
 
         // D-Bus: export org.kiki.Shell for the brain daemon
         this._impl = this._makeShellImpl();
@@ -431,108 +477,10 @@ export default class KikiExtension extends Extension {
             Gio.bus_unown_name(this._owner);
             this._owner = 0;
         }
-        if (this._bubble) {
-            Main.layoutManager.removeChrome(this._bubble);
-            this._bubble.destroy();
-            this._bubble = null;
-        }
-        if (this._note) {
-            Main.layoutManager.removeChrome(this._note);
-            this._note.destroy();
-            this._note = null;
-        }
-        if (this._noteTimer) {
-            GLib.source_remove(this._noteTimer);
-            this._noteTimer = 0;
-        }
         if (this._indicator) {
             this._indicator.destroy();
             this._indicator = null;
         }
-    }
-
-    // ---- bubble
-    _buildBubble() {
-        this._bubble = new St.Widget({
-            style_class: 'kiki-bubble-float',
-            reactive: true, track_hover: true, can_focus: true,
-        });
-        const face = new KikiFace({width: 82, height: 82});
-        face.setFacesDir(this._facesDir);
-        this._bubble.add_child(face);
-        this._bubbleFace = face;
-
-        const x = this._settings.get_int('bubble-x');
-        const y = this._settings.get_int('bubble-y');
-        const [sw, sh] = global.display.get_size();
-        this._bubble.set_position(
-            x >= 0 ? x : sw - 130,
-            y >= 0 ? y : Math.floor(sh * 0.42));
-        // GNOME 51 strictly validates addChrome params and dropped the legacy
-        // 'affectsInputRegion' key — a reactive actor shapes the input region
-        // anyway. trackFullscreen keeps her visible over full-screen apps.
-        Main.layoutManager.addTopChrome(this._bubble, {affectsStruts: false, trackFullscreen: true});
-
-        let dragging = null;
-        this._bubble.connect('button-press-event', (_a, event) => {
-            if (event.get_button() === 1) {
-                const [ex, ey] = event.get_coords();
-                const [bx, by] = this._bubble.get_position();
-                dragging = {dx: ex - bx, dy: ey - by, moved: false};
-                return Clutter.EVENT_STOP;
-            }
-            return Clutter.EVENT_PROPAGATE;
-        });
-        this._bubble.connect('motion-event', (_a, event) => {
-            if (!dragging)
-                return Clutter.EVENT_PROPAGATE;
-            const [ex, ey] = event.get_coords();
-            const nx = Math.round(ex - dragging.dx);
-            const ny = Math.round(ey - dragging.dy);
-            if (Math.abs(nx - this._bubble.x) + Math.abs(ny - this._bubble.y) > 3)
-                dragging.moved = true;
-            this._bubble.set_position(nx, ny);
-            return Clutter.EVENT_STOP;
-        });
-        this._bubble.connect('button-release-event', () => {
-            if (dragging && !dragging.moved) {
-                if (this._indicator.menu.isOpen)
-                    this._indicator.menu.close();
-                else
-                    this._indicator.menu.open();
-            }
-            if (dragging) {
-                this._settings.set_int('bubble-x', this._bubble.x);
-                this._settings.set_int('bubble-y', this._bubble.y);
-            }
-            dragging = null;
-            return Clutter.EVENT_STOP;
-        });
-
-        this._bubbleVisible = this._settings.get_boolean('bubble-visible');
-        this._bubble.visible = this._bubbleVisible;
-    }
-
-    _showNote(text) {
-        if (!this._bubble || !this._bubble.visible)
-            return;
-        if (!this._note) {
-            this._note = new St.Label({style_class: 'kiki-note'});
-            this._note.clutter_text.line_wrap = true;
-            Main.layoutManager.addTopChrome(this._note, {affectsStruts: false, trackFullscreen: true});
-        }
-        this._note.text = text.length > 140 ? `${text.slice(0, 140)}…` : text;
-        const [bx, by] = this._bubble.get_position();
-        this._note.set_position(Math.max(8, bx - 232), by + 8);
-        this._note.visible = true;
-        if (this._noteTimer)
-            GLib.source_remove(this._noteTimer);
-        this._noteTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 9, () => {
-            if (this._note)
-                this._note.visible = false;
-            this._noteTimer = 0;
-            return GLib.SOURCE_REMOVE;
-        });
     }
 
     // ---- daemon client
@@ -559,6 +507,12 @@ export default class KikiExtension extends Extension {
             `python3 ${GLib.get_home_dir()}/.local/share/kiki/kikid.py --hub`);
     }
 
+    openConnect() {
+        // AI Connections — the phone's 1-tap API key setup
+        GLib.spawn_command_line_async(
+            `python3 ${GLib.get_home_dir()}/.local/share/kiki/kikid.py --connect`);
+    }
+
     _startDaemon() {
         // Prefer the systemd user unit; fall back to a direct spawn.
         try {
@@ -582,10 +536,8 @@ export default class KikiExtension extends Extension {
 
     _onPush(role, text) {
         this._indicator._addBubble(role, text);
-        if (role === 'kiki' && !this._indicator.menu.isOpen) {
-            this._showNote(text);
+        if (role === 'kiki' && !this._indicator.menu.isOpen)
             Main.notify('Kiki', text.length > 180 ? `${text.slice(0, 180)}…` : text);
-        }
     }
 
     // ---- org.kiki.Shell implementation
@@ -702,14 +654,6 @@ export default class KikiExtension extends Extension {
 
             OpenChat() {
                 ext._indicator.menu.open();
-                return null;
-            },
-
-            ShowBubble(visible) {
-                ext._bubbleVisible = visible;
-                ext._settings.set_boolean('bubble-visible', visible);
-                if (ext._bubble)
-                    ext._bubble.visible = visible;
                 return null;
             },
         };

@@ -65,6 +65,7 @@ class HubWindow(Adw.ApplicationWindow):
         sub.add_css_class("dim-label")
         hero.append(sub)
         outer.append(hero)
+        outer.append(self._engine_section())
 
         outer.append(self._calendar_section())
         outer.append(self._habits_section())
@@ -86,6 +87,23 @@ class HubWindow(Adw.ApplicationWindow):
             row.append(btn)
         box.append(row)
         return box
+
+    def _engine_section(self):
+        from . import config as cfg_mod
+        engines = cfg_mod.load().get("engines") or []
+        current = engines[0] if engines else None
+        label = (f"{current.get('label', current.get('id'))} — {current.get('model', '?')}"
+                 if current else "No engine yet — add your API keys & models in one tap")
+        box = self._section("🧠  AI Engine & API Keys", "Connect", self._open_connect)
+        box.append(self._extra(label))
+        return box
+
+    def _open_connect(self):
+        import subprocess
+        import sys
+        from pathlib import Path
+        launcher = Path(__file__).resolve().parent.parent / "kikid.py"
+        subprocess.Popen([sys.executable, str(launcher), "--connect"])
 
     def _calendar_section(self):
         box = self._section("📅  Live Calendar Agenda", "+ Event", self._add_event)

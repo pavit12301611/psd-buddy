@@ -31,7 +31,6 @@ export default class KikiPrefs extends ExtensionPreferences {
         window.add(this._buildKikiPage());
         window.add(this._buildEnginePage());
         window.add(this._buildRoutinePage());
-        window.add(this._buildBubblePage());
     }
 
     _entry(title, subtitle, get, set) {
@@ -126,23 +125,4 @@ export default class KikiPrefs extends ExtensionPreferences {
         return page;
     }
 
-    _buildBubblePage() {
-        const page = new Adw.PreferencesPage({title: 'Bubble', icon_name: 'cloud-symbolic'});
-        const group = new Adw.PreferencesGroup({
-            title: 'Floating cloud-spirit',
-            description: 'Drag her anywhere on your desktop — click for chat',
-        });
-        const settings = this.getSettings();
-        const visible = new Adw.SwitchRow({title: 'Show floating bubble'});
-        settings.bind('bubble-visible', visible, 'active', 0);
-        group.add(visible);
-        const reset = new Gtk.Button({label: 'Reset bubble position', margin_top: 10});
-        reset.connect('clicked', () => {
-            settings.set_int('bubble-x', -1);
-            settings.set_int('bubble-y', -1);
-        });
-        group.add(reset);
-        page.add(group);
-        return page;
-    }
 }

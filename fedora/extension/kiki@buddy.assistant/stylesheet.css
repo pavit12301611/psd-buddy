@@ -1,13 +1,14 @@
 /* Kiki — "Pocket Desk" theme, ported 1:1 from the phone app's design system
  * (res/values/colors.xml + Design.java): warm cream surfaces, dark plum text,
- * blue/lilac/pink accents, 12/16/22 radii, pill badges, Quicksand+Nunito type. */
+ * blue/lilac/pink accents, 12/16/22 radii, pill badges, Quicksand+Nunito type.
+ * Chat panel is a FIXED size — like the phone's sheet. */
 
 /* ---------------- panel menu ---------------- */
 .kiki-menu {
     padding: 16px;
     spacing: 12px;
-    min-width: 384px;
-    max-width: 424px;
+    min-width: 400px;
+    max-width: 400px;                   /* fixed chat width */
     background-color: #FBF6EF;          /* kiss_bg — warm cream */
     border-radius: 22px;                /* R_BIG */
     border: 1px solid #F1EDE6;
@@ -48,7 +49,11 @@
     margin-left: 8px;
 }
 
-/* header tool icons (the phone panel's tool row) */
+/* header tool buttons (the phone panel's tool row: new chat, connect, settings) */
+.kiki-tools {
+    spacing: 2px;
+}
+
 .kiki-tool {
     color: #6E6780;                     /* kiss_text_muted */
     font-size: 14px;
@@ -61,10 +66,11 @@
     color: #2A2338;
 }
 
-/* ---------------- chat ---------------- */
+/* ---------------- chat (fixed size) ---------------- */
 .kiki-chat-scroll {
-    max-height: 322px;
-    min-height: 172px;
+    min-height: 360px;
+    max-height: 360px;                  /* fixed chat height */
+    width: 368px;
     border-radius: 16px;                /* R_MED */
     background-color: #FFFDF7;          /* kiss_surface */
     border: 1px solid #F1EDE6;
@@ -81,7 +87,7 @@
     padding: 9px 13px 10px 13px;
     font-size: 13.5px;
     font-weight: 600;
-    max-width: 302px;
+    max-width: 280px;
     font-family: 'Nunito', 'Quicksand', sans-serif;
 }
 
@@ -136,7 +142,7 @@
     color: #6E6780;
 }
 
-/* ---------------- entry row (attach · paste · live · mic · send) ---------------- */
+/* ---------------- entry row (paste · mic · send) ---------------- */
 .kiki-entry-row {
     spacing: 6px;
     padding-top: 2px;
@@ -181,32 +187,6 @@
 
 .kiki-send:hover {
     background-color: #1E5FBF;          /* kiss_blue_deep */
-}
-
-/* ---------------- floating bubble ---------------- */
-.kiki-bubble-float {
-    border-radius: 999px;
-    padding: 2px;
-    background-color: rgba(255, 253, 247, 0.4);
-    box-shadow: 0 6px 22px rgba(59, 130, 246, 0.35);
-    border: 2px solid rgba(255, 255, 255, 0.9);
-}
-
-.kiki-bubble-float:hover {
-    box-shadow: 0 8px 28px rgba(59, 130, 246, 0.55);
-}
-
-.kiki-note {
-    border-radius: 16px;
-    background-color: #FFFDF7;
-    color: #2A2338;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 10px 13px 11px 13px;
-    width: 225px;
-    box-shadow: 0 6px 20px rgba(42, 35, 56, 0.18);
-    border: 1px solid #F1EDE6;
-    font-family: 'Nunito', 'Quicksand', sans-serif;
 }
 
 /* ---------------- approval cards (the phone's confirm cards) ---------------- */

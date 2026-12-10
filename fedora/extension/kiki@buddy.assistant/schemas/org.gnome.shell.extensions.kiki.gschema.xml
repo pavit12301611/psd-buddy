@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
   <schema id="org.gnome.shell.extensions.kiki" path="/org/gnome/shell/extensions/kiki/">
-    <key name="bubble-visible" type="b">
-      <default>true</default>
-      <summary>Show the floating Kiki bubble</summary>
-    </key>
-    <key name="bubble-x" type="i">
-      <default>-1</default>
-      <summary>Bubble x position (-1 = default)</summary>
-    </key>
-    <key name="bubble-y" type="i">
-      <default>-1</default>
-      <summary>Bubble y position (-1 = default)</summary>
-    </key>
     <key name="panel-face" type="b">
       <default>true</default>
       <summary>Show Kiki in the top panel</summary>

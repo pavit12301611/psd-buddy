@@ -53,6 +53,11 @@ def memory_forget(category: str, key: str) -> str:
     return f"Nothing remembered under [{category}] {key}"
 
 
+def memory_clear() -> str:
+    _write("memory.json", {})
+    return "long-term memory cleared"
+
+
 def memory_text() -> str:
     mem = memory_all()
     if not mem:

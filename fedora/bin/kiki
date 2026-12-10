@@ -25,6 +25,8 @@ case "${1:-}" in
     echo "  kiki \"...\"    ask Kiki anything (she can run your laptop)"
     echo "  kiki brief   daily briefing"
     echo "  kiki hub     'My Day with Kiki' dashboard (calendar, habits, tasks)"
+    echo "  kiki new     start a new chat with fresh memory (--forget wipes memory too)"
+    echo "  kiki connect one-tap API keys & models (like your phone)"
     echo "  kiki talk    hands-free voice chat"
     echo "  kiki say X   speak X aloud"
     echo "  kiki status  daemon status"
@@ -35,6 +37,17 @@ case "${1:-}" in
     ;;
   hub|day|planner)
     exec python3 "$KIKID" --hub
+    ;;
+  connect|keys)
+    exec python3 "$KIKID" --connect
+    ;;
+  new)
+    shift
+    if [ "${1:-}" = "--forget" ]; then
+      "${DBUS[@]}" NewChat true
+    else
+      "${DBUS[@]}" NewChat false
+    fi
     ;;
   talk)
     "${DBUS[@]}" Talk

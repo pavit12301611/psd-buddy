@@ -25,6 +25,9 @@ XML = """
     <method name="GetState"><arg type="s" name="state" direction="out"/></method>
     <method name="Brief"><arg type="s" name="reply" direction="out"/></method>
     <method name="Talk"/>
+    <method name="NewChat">
+      <arg type="b" name="forget" direction="in"/><arg type="s" name="reply" direction="out"/>
+    </method>
     <method name="Stop"/>
     <method name="GetConfig"><arg type="s" name="json" direction="out"/></method>
     <method name="SetConfig"><arg type="s" name="json" direction="in"/></method>
@@ -97,6 +100,17 @@ def _on_method_call(connection, sender, object_path, interface_name,
     elif method_name == "Talk":
         threading.Thread(target=brain.live_talk, daemon=True).start()
         invocation.return_value(None)
+    elif method_name == "NewChat":
+        forget = bool(args[0]) if args else False
+
+        def _new_chat():
+            brain.reset()
+            if forget:
+                store.memory_clear()
+                return "Fresh chat started — and I cleared my long-term memory too. Nice to meet you again! ☁️"
+            return "Fresh chat started — this conversation's memory is wiped, but I still know you 💙"
+
+        finish(_new_chat)
     elif method_name == "Stop":
         set_state("idle")
         invocation.return_value(None)

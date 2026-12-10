@@ -100,6 +100,11 @@ SPECS = [
      {"type": "object", "properties": {
          "query": {"type": "string"}, "path": {"type": "string"}},
       "required": ["query"]}),
+    ("opencode_run", "Delegate a bigger coding/agent task to OpenCode (the same engine the phone Kiki uses) running inside ~/Kiki: it plans, writes code and runs commands there. Use for real coding projects or multi-step technical work.",
+     {"type": "object", "properties": {
+         "prompt": {"type": "string", "description": "The full task for OpenCode"},
+         "timeout": {"type": "integer", "description": "Seconds, default 600"}},
+      "required": ["prompt"]}),
     ("daily_briefing", "Instant 'my day' briefing: upcoming calendar events, conflicts, open tasks, habit streaks, scheduled routines and what's open on screen.",
      {"type": "object", "properties": {}, "required": []}),
     ("calendar_events", "List calendar events in a time window (default today & tomorrow).",
@@ -277,6 +282,23 @@ def tool_run_command(command: str, timeout: int = 60) -> str:
         return f"exit code {result.returncode}\n{out}" + (f"\nstderr:\n{err}" if err else "")
     except subprocess.TimeoutExpired:
         return f"FAILED: command timed out after {timeout}s"
+
+
+def tool_opencode_run(prompt: str, timeout: int = 600) -> str:
+    import shutil
+    if not shutil.which("opencode") and not (Path.home() / ".local/bin/opencode").exists():
+        return ("FAILED: OpenCode is not installed — re-run fedora/install.sh "
+                "(it auto-installs OpenCode) or get it from https://opencode.ai")
+    UI.set_state("working")
+    binary = shutil.which("opencode") or str(Path.home() / ".local/bin/opencode")
+    try:
+        result = subprocess.run([binary, "run", prompt],
+                                capture_output=True, text=True,
+                                timeout=timeout, cwd=str(WORKSPACE))
+        out = (result.stdout or "").strip()
+        return out[-8000:] if out else ((result.stderr or "").strip()[-2000:] or "(no output)")
+    except subprocess.TimeoutExpired:
+        return f"FAILED: opencode timed out after {timeout}s"
 
 
 # ------------------------------------------------------------------ files
