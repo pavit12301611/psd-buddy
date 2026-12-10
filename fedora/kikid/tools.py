@@ -285,16 +285,16 @@ def tool_run_command(command: str, timeout: int = 60) -> str:
 
 
 def tool_opencode_run(prompt: str, timeout: int = 600) -> str:
-    import shutil
-    if not shutil.which("opencode") and not (Path.home() / ".local/bin/opencode").exists():
-        return ("FAILED: OpenCode is not installed — re-run fedora/install.sh "
-                "(it auto-installs OpenCode) or get it from https://opencode.ai")
+    """Run one OpenCode agent job in ~/Kiki — the phone's buddy-run, mirrored."""
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "opencode-run.sh")
     UI.set_state("working")
-    binary = shutil.which("opencode") or str(Path.home() / ".local/bin/opencode")
     try:
-        result = subprocess.run([binary, "run", prompt],
+        result = subprocess.run(["bash", script, "run", prompt],
                                 capture_output=True, text=True,
                                 timeout=timeout, cwd=str(WORKSPACE))
+        if result.returncode == 3:
+            return ("FAILED: OpenCode is not installed — re-run fedora/install.sh "
+                    "(it auto-installs OpenCode) or get it from https://opencode.ai")
         out = (result.stdout or "").strip()
         return out[-8000:] if out else ((result.stderr or "").strip()[-2000:] or "(no output)")
     except subprocess.TimeoutExpired:

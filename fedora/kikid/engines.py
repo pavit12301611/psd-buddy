@@ -44,8 +44,6 @@ def _ensure_opencode(base: str) -> None:
     """Auto-warm the OpenCode agent server (like the phone's opencode-warm)."""
     if ":4097" not in base:
         return
-    import os
-    import shutil
     import socket
     import subprocess
     from pathlib import Path
@@ -59,12 +57,10 @@ def _ensure_opencode(base: str) -> None:
 
     if _up():
         return
-    binary = shutil.which("opencode") or str(Path.home() / ".local/bin/opencode")
-    if not os.path.exists(binary) and not shutil.which(binary):
-        return
+    script = Path(__file__).resolve().parent / "opencode-run.sh"
     log = open(Path.home() / ".kiki" / "opencode-serve.log", "ab")
     try:
-        subprocess.Popen([binary, "serve", "--port", "4097", "--hostname", "127.0.0.1"],
+        subprocess.Popen(["bash", str(script), "serve"],
                          stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     except OSError:
         return

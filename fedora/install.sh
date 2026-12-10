@@ -102,15 +102,15 @@ except Exception as err:
     print(f"  ⚠️  could not enable automatically ({err}) — run: gnome-extensions enable {uuid}")
 PYEOF
 
-# ---- OpenCode (the phone's default agent engine) — auto-installed
+# ---- OpenCode (the phone's default agent engine) — auto-installed, zero setup
 if ! command -v opencode >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/opencode" ]; then
   echo "→ Installing OpenCode (Kiki's coding agent, like your phone)…"
-  if command -v npm >/dev/null 2>&1; then
-    npm install -g @opencode/cli --prefix "$HOME/.local" 2>/dev/null \
-      || npm install -g opencode-ai --prefix "$HOME/.local" 2>/dev/null || true
-  fi
+  curl -fsSL https://opencode.ai/install 2>/dev/null | bash >/dev/null 2>&1 || true
   if [ ! -x "$HOME/.local/bin/opencode" ] && ! command -v opencode >/dev/null 2>&1; then
-    curl -fsSL https://opencode.ai/install 2>/dev/null | bash >/dev/null 2>&1 || true
+    if command -v npm >/dev/null 2>&1; then
+      npm install -g @opencode/cli --prefix "$HOME/.local" 2>/dev/null \
+        || npm install -g opencode-ai --prefix "$HOME/.local" 2>/dev/null || true
+    fi
   fi
   if command -v opencode >/dev/null 2>&1 || [ -x "$HOME/.local/bin/opencode" ]; then
     echo "  OpenCode installed ✓  (Kiki can delegate coding work to it)"
@@ -118,6 +118,11 @@ if ! command -v opencode >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/opencode" ]
     echo "  ⚠️  OpenCode couldn't be auto-installed — grab it from https://opencode.ai"
   fi
 fi
+
+# Kiki workspace + keys file (the phone's opencode-keys.env equivalent)
+mkdir -p "$HOME/Kiki" "$HOME/.kiki"
+[ -f "$HOME/.kiki/opencode-keys.env" ] || \
+  echo "# API keys Kiki mirrors into OpenCode (like the phone's opencode-keys.env)" > "$HOME/.kiki/opencode-keys.env"
 
 # ---- config seed
 mkdir -p "$HOME/.kiki"
@@ -154,4 +159,6 @@ echo
 echo "  CLI:  kiki \"what's on my screen?\"   ·   kiki brief   ·   kiki talk"
 echo "  Keys: kiki connect — one-tap API keys & models (like your phone)"
 echo "  Chat: click Kiki in the top panel · ＋ starts a new chat with fresh memory"
+echo "  Free AI with zero setup: run 'kiki login' once — OpenCode's free models"
+echo "  work after that with no API key and no cost (daily limits apply)"
 echo "  Voice:  sudo dnf install espeak-ng (basic) or piper (cute neural voice)"

@@ -27,6 +27,7 @@ case "${1:-}" in
     echo "  kiki hub     'My Day with Kiki' dashboard (calendar, habits, tasks)"
     echo "  kiki new     start a new chat with fresh memory (--forget wipes memory too)"
     echo "  kiki connect one-tap API keys & models (like your phone)"
+    echo "  kiki login   one-time sign-in for OpenCode's free models (no API key, no cost)"
     echo "  kiki talk    hands-free voice chat"
     echo "  kiki say X   speak X aloud"
     echo "  kiki status  daemon status"
@@ -40,6 +41,12 @@ case "${1:-}" in
     ;;
   connect|keys)
     exec python3 "$KIKID" --connect
+    ;;
+  login)
+    # one-time sign-in for OpenCode's free models (no API key needed after this)
+    OC="$(command -v opencode || echo "$HOME/.local/bin/opencode")"
+    [ -x "$OC" ] || { echo "OpenCode isn't installed yet — re-run fedora/install.sh"; exit 1; }
+    "$OC" auth login --provider opencode 2>/dev/null || "$OC" auth login
     ;;
   new)
     shift
