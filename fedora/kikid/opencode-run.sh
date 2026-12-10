@@ -121,6 +121,11 @@ case "${1:-run}" in
     if [ -z "$MODEL" ] && [ -f "$D/config.json" ]; then
       MODEL=$(python3 -c "import json,sys;c=json.load(open(sys.argv[1]));e=[x for x in c.get('engines',[]) if '4097' in str(x.get('base_url',''))];print((e[0].get('model') or '') if e else '')" "$D/config.json" 2>/dev/null)
     fi
+    if [ -z "$MODEL" ] && [ -f "$HOME/.config/opencode/opencode.json" ]; then
+      # the model the user picked in OpenCode itself (kiki login / /models)
+      MODEL=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('model') or '')" \
+        "$HOME/.config/opencode/opencode.json" 2>/dev/null)
+    fi
     if [ -z "$MODEL" ]; then
       MODEL=$(timeout 20 "$OC" models "${standalone[@]}" 2>/dev/null \
         | grep -E '^[A-Za-z0-9._-]+/\S+$' | grep -i 'free' | head -1)
@@ -151,8 +156,13 @@ case "${1:-run}" in
     fi
     exit $rc
     ;;
+  models)
+    # list available models (provider/model per line) — used by Connect's test
+    timeout 20 "$OC" models "${standalone[@]}" 2>/dev/null \
+      || timeout 20 "$OC" models 2>/dev/null
+    ;;
   *)
-    echo "usage: opencode-run.sh run <message> | serve" >&2
+    echo "usage: opencode-run.sh run <message> | serve | models" >&2
     exit 2
     ;;
 esac

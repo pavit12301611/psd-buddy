@@ -136,10 +136,108 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
     raise EngineError(str(last_err) or "no engines configured")
 
 
+def _chat_via_opencode_cli(engine: dict, messages: list, tools: list | None) -> dict:
+    """Chat through the OpenCode CLI — the phone's proven engine path.
+
+    Kiki's tools travel as a simple fenced-block protocol: the model answers
+    with ```kiki-tool {"name": ..., "arguments": {...}}``` blocks, we turn them
+    into OpenAI-style tool_calls and let the brain's loop run them."""
+    import re
+    import subprocess
+    import uuid
+    from pathlib import Path
+
+    _ensure_opencode("http://127.0.0.1:4097")   # warm server (fast attach future)
+    script = Path(__file__).resolve().parent / "opencode-run.sh"
+
+    # ---- flatten the messages into one transcript prompt
+    system = ""
+    convo: list = []
+    pending_names: dict = {}
+    for m in messages:
+        role = m.get("role")
+        if role == "system":
+            system = m.get("content") or ""
+        elif role == "user":
+            convo.append(f"[user]\n{(m.get('content') or '')[:4000]}")
+        elif role == "assistant":
+            content = (m.get("content") or "")[:4000]
+            names = [c.get("function", {}).get("name", "")
+                     for c in m.get("tool_calls") or []]
+            names = [n for n in names if n]
+            if names:
+                content += "\n[[called tools: " + ", ".join(names) + "]]"
+            if content.strip():
+                convo.append(f"[assistant]\n{content}")
+            for c in m.get("tool_calls") or []:
+                pending_names[c.get("id", "")] = c.get("function", {}).get("name", "")
+        elif role == "tool":
+            nm = pending_names.get(m.get("tool_call_id", ""), "tool")
+            convo.append(f"[tool {nm}]\n{(m.get('content') or '')[:2000]}")
+    convo = convo[-30:]
+
+    tools_blob = ""
+    if tools:
+        brief = [{"name": t["function"]["name"],
+                  "description": (t["function"].get("description") or "")[:220],
+                  "parameters": t["function"].get("parameters") or {}}
+                 for t in tools]
+        tools_blob = (
+            "\n\nTOOLS YOU CAN CALL:\n" + json.dumps(brief)[:14000] +
+            '\n\nTo call a tool, output a fenced block exactly like:\n'
+            '```kiki-tool\n{"name": "tool_name", "arguments": {"arg": "value"}}\n```\n'
+            "You can emit several blocks in one reply. Put user-facing text outside "
+            "the blocks. Only call tools from this list; for everything else just answer."
+        )
+
+    prompt_text = (system[:6000] + tools_blob + "\n\n---\nCONVERSATION:\n"
+                   + "\n\n".join(convo) + "\n\n[assistant]\n")
+
+    try:
+        result = subprocess.run(["bash", str(script), "run", prompt_text],
+                                capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        raise EngineError(f"{engine['id']}: opencode timed out after 300s")
+    if result.returncode == 3:
+        raise EngineError(f"{engine['id']}: OpenCode is not installed — "
+                          "re-run fedora/install.sh (it auto-installs it)")
+    out = (result.stdout or "").strip()
+    if not out:
+        tail = (result.stderr or "").strip()[-300:]
+        raise EngineError(f"{engine['id']}: opencode produced no output"
+                          + (f" — {tail}" if tail else ""))
+
+    # ---- parse the tool-block protocol
+    tool_calls = []
+    for block in re.findall(r"```kiki-tool\s*(\{.*?\})\s*```", out, re.DOTALL):
+        try:
+            obj = json.loads(block)
+        except Exception:
+            continue
+        name = obj.get("name") or ""
+        if not name:
+            continue
+        tool_calls.append({
+            "id": f"call_{uuid.uuid4().hex[:10]}",
+            "type": "function",
+            "function": {"name": name,
+                         "arguments": json.dumps(obj.get("arguments") or {})},
+        })
+    text = re.sub(r"```kiki-tool\s*\{.*?\}\s*```", "", out, flags=re.DOTALL).strip()
+    message = {"content": text}
+    if tool_calls:
+        message["tool_calls"] = tool_calls
+    return message
+
+
 def _chat_once(engine: dict, messages: list, tools: list | None,
                temperature: float, max_tokens: int) -> dict:
-    warm = _ensure_opencode(engine.get("base_url", ""))
     base = engine["base_url"].rstrip("/")
+    if ":4097" in base:
+        # The local OpenCode engine goes through its CLI (opencode run) — the
+        # phone's proven path. Its HTTP server speaks /api/..., not OpenAI's
+        # /v1/chat/completions (that's where the HTTP 405 came from).
+        return _chat_via_opencode_cli(engine, messages, tools)
     body = {
         "model": engine.get("model") or "",
         "messages": messages,
@@ -170,13 +268,7 @@ def _chat_once(engine: dict, messages: list, tools: list | None,
             raise EngineLimit(f"{engine['id']}: rate limited — {detail}")
         raise EngineError(f"{engine['id']}: HTTP {err.code} — {detail}")
     except Exception as err:
-        detail = f"{engine['id']}: {err}"
-        if warm:
-            detail += f" — {warm}"
-        elif ":4097" in base:
-            detail += (" — the OpenCode server refused the connection; "
-                       "check ~/.kiki/opencode-serve.log or run 'kiki login'")
-        raise EngineError(detail)
+        raise EngineError(f"{engine['id']}: {err}")
     try:
         message = data["choices"][0]["message"]
     except (KeyError, IndexError):

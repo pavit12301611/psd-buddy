@@ -50,6 +50,20 @@ def write_opencode_keys(engines: list) -> None:
 
 def test_engine(base_url: str, api_key: str) -> str:
     """GET /models on an OpenAI-compatible endpoint — 'ok' or the error."""
+    if ":4097" in base_url:
+        # the local OpenCode server speaks /api/..., so list models through the CLI
+        import subprocess
+        from pathlib import Path
+        script = Path(__file__).resolve().parent / "opencode-run.sh"
+        try:
+            result = subprocess.run(["bash", str(script), "models"],
+                                    capture_output=True, text=True, timeout=30)
+            lines = [line for line in (result.stdout or "").splitlines()
+                     if "/" in line][:60]
+            return ("ok|" + ",".join(lines)) if lines else \
+                "error|OpenCode has no models yet — run 'kiki login' once first"
+        except Exception as err:
+            return f"error|{err}"
     headers = {}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
