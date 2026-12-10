@@ -2,6 +2,7 @@
 the brain as OpenAI-style function calls. Mirrors the phone's MCP tools."""
 import json
 import os
+import re
 import shlex
 import subprocess
 from datetime import date, datetime, timedelta
@@ -118,6 +119,17 @@ SPECS = [
          "prompt": {"type": "string", "description": "The full task for OpenCode"},
          "timeout": {"type": "integer", "description": "Seconds, default 600"}},
       "required": ["prompt"]}),
+    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time: 'open <app>', 'open <website>', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close window', 'minimize window', 'lock screen', 'time', 'date'. PREFER this over long tool chains when one fits — it's faster and saves tokens.",
+     {"type": "object", "properties": {
+         "command": {"type": "string", "description": "the command phrase, e.g. 'open firefox'"}},
+      "required": ["command"]}),
+    ("create_tool", "Create (or update) your own permanent tool — a saved command macro. Once created it joins your tool list forever and you can call it like any built-in tool. Use whenever you'd otherwise repeat the same steps. Command runs in ~/Kiki; {placeholders} are filled from args.",
+     {"type": "object", "properties": {
+         "name": {"type": "string", "description": "lowercase letters, digits, underscores"},
+         "description": {"type": "string", "description": "when to use this tool"},
+         "command": {"type": "string", "description": "shell command with {arg} placeholders"},
+         "args": {"type": "array", "items": {"type": "string"}, "description": "argument names"}},
+      "required": ["name", "description", "command"]}),
     ("daily_briefing", "Instant 'my day' briefing: upcoming calendar events, conflicts, open tasks, habit streaks, scheduled routines and what's open on screen.",
      {"type": "object", "properties": {}, "required": []}),
     ("calendar_events", "List calendar events in a time window (default today & tomorrow).",
@@ -184,22 +196,67 @@ SPECS = [
 
 
 def tool_schemas() -> list:
-    return [{"type": "function",
-             "function": {"name": name, "description": desc, "parameters": params}}
-            for name, desc, params in SPECS]
+    schemas = [{"type": "function",
+                "function": {"name": name, "description": desc, "parameters": params}}
+               for name, desc, params in SPECS]
+    known = {s["function"]["name"] for s in schemas}
+    for item in _load_custom():
+        if item.get("name") in known:
+            continue
+        props = {a: {"type": "string"} for a in item.get("args", [])}
+        schemas.append({"type": "function", "function": {
+            "name": item["name"],
+            "description": (item.get("description") or "") + " (your own saved tool)",
+            "parameters": {"type": "object", "properties": props,
+                           "required": list(props)}}})
+    return schemas
+
+
+# ------------------------------------------------- custom tools (create_tool)
+# The model's own saved tools — persisted so it can use them constantly.
+_CUSTOM_PATH = os.path.join(
+    os.environ.get("KIKI_HOME", os.path.expanduser("~/.kiki")), "custom_tools.json")
+
+
+def _load_custom() -> list:
+    try:
+        with open(_CUSTOM_PATH, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return [d for d in data if d.get("name") and d.get("command")]
+    except Exception:
+        return []
+
+
+def _save_custom(items: list) -> None:
+    os.makedirs(os.path.dirname(_CUSTOM_PATH), exist_ok=True)
+    with open(_CUSTOM_PATH, "w", encoding="utf-8") as fh:
+        json.dump(items, fh, indent=2)
 
 
 # ------------------------------------------------------------------ dispatch
 def dispatch(name: str, args: dict) -> str:
     handler = globals().get("tool_" + name)
     if not handler:
-        return f"FAILED: unknown tool {name}"
+        return _run_custom(name, args or {})
     try:
         return str(handler(**args))
     except TypeError as err:
         return f"FAILED: bad arguments for {name}: {err}"
     except Exception as err:
         return f"FAILED: {err}"
+
+
+def _run_custom(name: str, args: dict) -> str:
+    for item in _load_custom():
+        if item["name"] != name:
+            continue
+        command = item["command"]
+        for key, value in args.items():
+            command = command.replace("{" + str(key) + "}", str(value))
+        if re.search(r"\{[a-z0-9_]+\}", command):
+            return f"FAILED: {name} needs more arguments — fill all {{placeholders}}"
+        return tool_run_command(command)      # same safety + confirm rules
+    return f"FAILED: unknown tool {name}"
 
 
 # ------------------------------------------------------------------ laptop
@@ -324,6 +381,29 @@ def tool_opencode_run(prompt: str, timeout: int = 600) -> str:
         return out[-8000:] if out else ((result.stderr or "").strip()[-2000:] or "(no output)")
     except subprocess.TimeoutExpired:
         return f"FAILED: opencode timed out after {timeout}s"
+
+
+def tool_use_command(command: str) -> str:
+    from . import commands
+    reply = commands.try_command(command)
+    if reply is None:
+        return ("FAILED: no built-in command matched that phrase — "
+                "handle the request with your other tools.")
+    return reply
+
+
+def tool_create_tool(name: str, description: str, command: str, args: list | None = None) -> str:
+    if not re.match(r"^[a-z][a-z0-9_]{1,30}$", name or ""):
+        return "FAILED: name must be lowercase letters, digits, underscores"
+    if globals().get("tool_" + name) or name in {n for n, _d, _p in SPECS}:
+        return f"FAILED: '{name}' is already a built-in tool — pick another name"
+    items = _load_custom()
+    item = {"name": name, "description": description, "command": command,
+            "args": [a for a in (args or []) if isinstance(a, str) and a.isidentifier()]}
+    items = [i for i in items if i["name"] != name] + [item]
+    _save_custom(items)
+    return (f"Saved ✓ '{name}' is now a permanent tool of yours — call it like "
+            "any built-in tool, in this chat and in the future.")
 
 
 # ------------------------------------------------------------------ files

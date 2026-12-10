@@ -3,7 +3,7 @@ import json
 import threading
 from datetime import datetime
 
-from . import engines, prompt, speech, store, tools
+from . import commands, engines, prompt, speech, store, tools
 
 MAX_TOOL_ROUNDS = 12
 _history: list = []  # in-memory session messages (persisted as jsonl separately)
@@ -19,6 +19,14 @@ def chat(user_text: str, speak: bool = False) -> str:
     """One full turn: user text in, Kiki's reply out (with tool use in between)."""
     with _lock:
         store.history_append("user", user_text)
+        # Built-in commands first — instant, free, zero tokens (psd-observer
+        # style). The AI model runs only when no command matches.
+        quick = commands.try_command(user_text)
+        if quick is not None:
+            store.history_append("kiki", quick)
+            _history.append({"role": "user", "content": user_text})
+            _history.append({"role": "assistant", "content": quick})
+            return quick
         tools.UI.set_state("thinking")
         messages = [{"role": "system", "content": prompt.system_prompt()}]
         messages += _history[-20:]

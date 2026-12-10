@@ -1,0 +1,142 @@
+"""Built-in commands — deterministic first, AI only when nothing matches.
+
+Like psd-observer: common requests (open apps, websites, screenshots, briefs,
+reminders) run instantly — free, zero tokens, no model round-trip. The AI
+model is triggered only when no command matches. Models can also jump through
+these fast paths with the `use_command` tool, and can save their own reusable
+tools with `create_tool` (see tools.py)."""
+import re
+from datetime import datetime, timedelta
+
+from . import shell, tools
+
+# compound sentences ("open X and search Y") belong to the AI — a single
+# command must never swallow half a task
+_COMPOUND = re.compile(r"\band\b|\bthen\b|\balso\b|;|\n", re.IGNORECASE)
+
+_MAX_LEN = 120
+
+
+def _open_app(m):
+    target = m.group(1).strip()
+    if "." in target and " " not in target:          # a domain, not an app
+        return None
+    result = tools.dispatch("open_app", {"app": target})
+    if result.startswith("FAILED"):
+        return f"Hmm, '{target}' nahi mila 🤔 koi aur naam se try karun?"
+    return f"Khol diya! 🚀 {result}"
+
+
+def _open_url(m):
+    url = m.group(1).strip()
+    result = tools.dispatch("open_url", {"url": url})
+    return f"Browser me khol diya 🌐 {url}" if not result.startswith("FAILED") else result
+
+
+def _screenshot(_m):
+    return tools.dispatch("screenshot", {})
+
+
+def _read_screen(_m):
+    return tools.dispatch("read_screen", {})
+
+
+def _brief(_m):
+    return tools.dispatch("daily_briefing", {})
+
+
+def _remind(m):
+    amount = int(m.group(1))
+    unit = m.group(2).lower()
+    what = m.group(3).strip()
+    delta = timedelta(hours=amount) if unit.startswith(("hour", "hr")) \
+        else timedelta(minutes=amount)
+    when = (datetime.now() + delta).strftime("%Y-%m-%d %H:%M")
+    result = tools.dispatch("schedule_message", {"when": when, "text": what})
+    return f"Done ⏰ {amount} {unit} me yaad dila dunga: {what}"
+
+
+def _speak(m):
+    return tools.dispatch("speak_aloud", {"text": m.group(1).strip()})
+
+
+def _close_window(_m):
+    win = shell.foreground()
+    if not win:
+        return "Koi focused window nahi mili 🤷"
+    tools.dispatch("close_window", {"window_id": win["id"]})
+    return f"Band kar diya ✓ ({win.get('title') or 'window'})"
+
+
+def _minimize_window(_m):
+    win = shell.foreground()
+    if not win:
+        return "Koi focused window nahi mili 🤷"
+    tools.dispatch("minimize_window", {"window_id": win["id"]})
+    return f"Minimize kar diya ✓ ({win.get('title') or 'window'})"
+
+
+def _lock(_m):
+    result = tools.dispatch("run_command", {
+        "command": "loginctl lock-session 2>/dev/null || gnome-screensaver-command -l 2>/dev/null || true"})
+    return "Screen lock kar diya 🔒" if not result.startswith("FAILED") else result
+
+
+def _time(_m):
+    return f"Abhi {datetime.now().strftime('%I:%M %p')} ho rahe hain ⏰"
+
+
+def _date(_m):
+    return f"Aaj {datetime.now().strftime('%A, %d %B %Y')} hai 📅"
+
+
+# (regex, handler, human label — the label doubles as documentation)
+COMMANDS = [
+    (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
+     _open_app, "open <app>"),
+    (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
+     _open_url, "open <website>"),
+    (re.compile(r"^(?:please\s+)?(?:take a )?(?:screenshot|screen shot|screen capture|screen shot lo)\s*[!.?]*$", re.I),
+     _screenshot, "screenshot"),
+    (re.compile(r"^(?:please\s+)?(?:what'?s on (?:my|the) screen|screen pe kya (?:hai|ho raha)|read (?:the )?screen|dekho screen)\b", re.I),
+     _read_screen, "read screen"),
+    (re.compile(r"^(?:please\s+)?(?:brief me|my day|daily brief(?:ing)?|aaj ka din|din kaisa hai?)\s*[!.?]*$", re.I),
+     _brief, "brief"),
+    (re.compile(r"^\s*remind me (?:in\s+)?(\d+)\s*(minutes?|mins?|hours?|hrs?)\s*(?:to|for|:)?\s*(.+)$", re.I),
+     _remind, "remind me in 10 minutes to X"),
+    (re.compile(r"^(?:speak|say|bolo|bol ke sunao)\s+(.+)$", re.I),
+     _speak, "speak <text>"),
+    (re.compile(r"^(?:close|band karo)\s+(?:this\s+|the\s+|current\s+)?window\s*[!.?]*$", re.I),
+     _close_window, "close window"),
+    (re.compile(r"^(?:minimize|minimise)\s+(?:this\s+|the\s+|current\s+)?window\s*[!.?]*$", re.I),
+     _minimize_window, "minimize window"),
+    (re.compile(r"^(?:please\s+)?(?:lock (?:the )?(?:screen|pc|laptop)|screen lock(?: karo)?)\s*[!.?]*$", re.I),
+     _lock, "lock screen"),
+    (re.compile(r"^(?:what(?:'?s| is)? the time|time kya (?:hai|ho raha hai)|samay kya hai)\s*[!.?]*$", re.I),
+     _time, "time"),
+    (re.compile(r"^(?:what(?:'?s| is)? (?:the |today'?s )?date|date kya hai|aaj (?:ki )?date)\s*[!.?]*$", re.I),
+     _date, "date"),
+]
+
+
+def command_labels() -> list:
+    return [label for _p, _h, label in COMMANDS]
+
+
+def try_command(text: str):
+    """Run a built-in command if one matches — returns the reply, else None.
+
+    Compound sentences and long asks return None: those need real thinking,
+    so the AI model takes over (and only then)."""
+    t = (text or "").strip()
+    if not t or len(t) > _MAX_LEN or _COMPOUND.search(t):
+        return None
+    t = t.rstrip("!.?").strip()
+    for pattern, handler, _label in COMMANDS:
+        m = pattern.match(t)
+        if not m:
+            continue
+        reply = handler(m)
+        if reply is not None:
+            return reply
+    return None
