@@ -16,8 +16,13 @@ def main() -> int:
     parser.add_argument("--ask", metavar="TEXT", help="one-shot question")
     parser.add_argument("--brief", action="store_true", help="print a daily briefing")
     parser.add_argument("--talk", action="store_true", help="hands-free voice loop")
+    parser.add_argument("--hub", action="store_true", help="open the 'My Day with Kiki' dashboard")
     parser.add_argument("--reset", action="store_true", help="clear the session")
     args = parser.parse_args()
+
+    if args.hub:
+        from .hub import run as hub_run
+        return hub_run()
 
     if args.reset:
         brain.reset()

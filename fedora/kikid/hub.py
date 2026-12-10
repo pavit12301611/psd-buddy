@@ -1,0 +1,272 @@
+"""My Day with Kiki — the phone's KikiHubActivity, as a GTK4/Adw window.
+
+Sections (same order as the phone): greeting hero · 📅 Live Calendar agenda
+(Today + Tomorrow) · 🔥 Daily Habits & streaks · ✅ Personal Tasks ·
+⏰ Proactive check-ins · 💙 Best-Friend Memory Vault."""
+from datetime import datetime, timedelta
+
+import gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, GLib, Gtk  # noqa: E402
+
+from . import cal, config, store  # noqa: E402
+
+CREAM = "#FBF6EF"
+PLUM = "#2A2338"
+
+
+def greeting() -> str:
+    hour = datetime.now().hour
+    if hour < 12:
+        return "Good morning! Let's own today ✨"
+    if hour < 17:
+        return "Hey bestie! Here's your afternoon flow 💙"
+    if hour < 22:
+        return "Good evening! Let's wrap up strong 🌙"
+    return "Late night mode — I've got your back 💙"
+
+
+class HubWindow(Adw.ApplicationWindow):
+    def __init__(self):
+        app = Gtk.Application(application_id="app.buddy.kiki.hub")
+        super().__init__(application=app, title="My Day with Kiki",
+                         default_width=560, default_height=760)
+        self._build()
+        app.connect("activate", lambda *_: self.present())
+        app.run(None)
+
+    # ------------------------------------------------------------------ ui
+    def _build(self):
+        toolbar = Adw.ToolbarView()
+        header = Adw.HeaderBar()
+        header.set_title_widget(Adw.WindowTitle.new("My Day with Kiki", greeting()))
+        toolbar.add_top_bar(header)
+        self.set_content(toolbar)
+
+        clamp = Adw.Clamp(maximum_size=620, tightening_threshold=520)
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        outer.set_margin_top(18)
+        outer.set_margin_bottom(24)
+        outer.set_margin_start(18)
+        outer.set_margin_end(18)
+        clamp.set_child(outer)
+        toolbar.set_content(clamp)
+
+        # hero greeting card (the phone's hero)
+        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        hero.add_css_class("card")
+        hero.set_margin_bottom(2)
+        g = Gtk.Label(label=greeting(), xalign=0)
+        g.add_css_class("title-2")
+        hero.append(g)
+        sub = Gtk.Label(label="Your day, your habits, your wins — Kiki has the whole picture.",
+                        xalign=0)
+        sub.add_css_class("dim-label")
+        hero.append(sub)
+        outer.append(hero)
+
+        outer.append(self._calendar_section())
+        outer.append(self._habits_section())
+        outer.append(self._tasks_section())
+        outer.append(self._routines_section())
+        outer.append(self._memory_section())
+
+    def _section(self, heading, action_label, on_action):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        title = Gtk.Label(label=heading, xalign=0, hexpand=True)
+        title.add_css_class("heading")
+        row.append(title)
+        if action_label:
+            btn = Gtk.Button(label=action_label)
+            btn.add_css_class("pill")
+            btn.add_css_class("suggested-action")
+            btn.connect("clicked", lambda *_: on_action())
+            row.append(btn)
+        box.append(row)
+        return box
+
+    def _calendar_section(self):
+        box = self._section("📅  Live Calendar Agenda", "+ Event", self._add_event)
+        now = datetime.now()
+        events = cal.events(now, now + timedelta(days=2))
+        if not events:
+            box.append(self._empty("Clear today & tomorrow — enjoy the breathing room 🎉"))
+        else:
+            for event in events[:8]:
+                when = event["start"][:16].replace("T", " ")
+                tile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+                tile.add_css_class("card")
+                lbl = Gtk.Label(label=f"{when}   {event['title']}", xalign=0, hexpand=True)
+                tile.append(lbl)
+                if event.get("location"):
+                    loc = Gtk.Label(label=event["location"])
+                    loc.add_css_class("dim-label")
+                    tile.append(loc)
+                box.append(tile)
+        return box
+
+    def _habits_section(self):
+        box = self._section("🔥  Daily Habits & Streaks", "+ Habit", self._add_habit)
+        habits = store.habits_all()
+        if not habits:
+            box.append(self._empty("No habits yet — Kiki will cheer every check-in 💪"))
+        for name in habits:
+            tile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+            tile.add_css_class("card")
+            streak = store.habit_streak(name)
+            lbl = Gtk.Label(label=f"{name}   🔥 {streak}d", xalign=0, hexpand=True)
+            tile.append(lbl)
+            done_today = datetime.now().date().isoformat() in habits[name].get("checkins", [])
+            btn = Gtk.Button(label="✓ Done today" if done_today else "Check in")
+            btn.set_sensitive(not done_today)
+            btn.connect("clicked", self._checkin(name))
+            tile.append(btn)
+            box.append(tile)
+        return box
+
+    def _tasks_section(self):
+        box = self._section("✅  Personal Tasks & Commitments", "+ Task", self._add_task)
+        tasks = store.tasks_all()
+        if not tasks:
+            box.append(self._empty("All clear — nothing pending, bestie ✅"))
+        for task in tasks:
+            tile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+            tile.add_css_class("card")
+            check = Gtk.CheckButton(active=task["done"])
+            check.connect("toggled", self._toggle_task(task))
+            tile.append(check)
+            due = f"  (due {task['due']})" if task.get("due") else ""
+            lbl = Gtk.Label(label=f"{task['text']}{due}  [{task.get('priority', 'normal')}]",
+                            xalign=0, hexpand=True, wrap=True)
+            if task["done"]:
+                lbl.add_css_class("dim-label")
+            tile.append(lbl)
+            box.append(tile)
+        return box
+
+    def _routines_section(self):
+        cfg = config.load()
+        brief = cfg.get("briefings", {})
+        box = self._section("⏰  Proactive Check-ins", None, None)
+        for key, label in (("morning", "☀️  Morning Briefing — start the day with Kiki"),
+                           ("night", "🌙  Nightly Best-Friend Check-in — wrap up together")):
+            tile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+            tile.add_css_class("card")
+            lbl = Gtk.Label(label=f"{label}  @ {brief.get(key, '08:30' if key == 'morning' else '21:30')}",
+                            xalign=0, hexpand=True, wrap=True)
+            tile.append(lbl)
+            switch = Gtk.Switch(active=bool(brief.get(f"{key}_enabled", True)),
+                                valign=Gtk.Align.CENTER)
+            switch.connect("notify::active", self._toggle_brief(key))
+            tile.append(switch)
+            box.append(tile)
+        routines = [r for r in store.routines_all() if r.get("enabled")]
+        for routine in routines:
+            box.append(self._extra(f"🔁  {routine['label']} @ {routine['time']} ({routine['days']})"))
+        return box
+
+    def _memory_section(self):
+        box = self._section("💙  Best-Friend Memory Vault", "+ Memory", self._add_memory)
+        memory = store.memory_all()
+        entries = [(cat, key, value) for cat, items in memory.items() for key, value in items.items()]
+        if not entries:
+            box.append(self._empty("Tell Kiki things about you — she remembers across every chat."))
+        for cat, key, value in entries[:12]:
+            box.append(self._extra(f"[{cat}]  {key} — {value}"))
+        return box
+
+    # ------------------------------------------------------------------ helpers
+    def _empty(self, text):
+        lbl = Gtk.Label(label=text, xalign=0, wrap=True)
+        lbl.add_css_class("dim-label")
+        return lbl
+
+    def _extra(self, text):
+        tile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        tile.add_css_class("card")
+        lbl = Gtk.Label(label=text, xalign=0, wrap=True)
+        tile.append(lbl)
+        return tile
+
+    def _dialog(self, title, fields, on_save):
+        dialog = Adw.MessageDialog.new(self, title, None)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        entries = {}
+        for key, hint in fields:
+            entry = Gtk.Entry(hint_text=hint)
+            entries[key] = entry
+            box.append(entry)
+        dialog.set_extra_child(box)
+        dialog.add_response("cancel", "Cancel")
+        dialog.add_response("save", "Save")
+        dialog.set_response_appearance("save", Adw.ResponseAppearance.SUGGESTED)
+        dialog.connect("response", lambda d, r: (on_save({k: e.get_text() for k, e in entries.items()})
+                                                 if r == "save" else None, d.close()))
+        dialog.present()
+
+    def _add_event(self):
+        def save(values):
+            try:
+                start = datetime.fromisoformat(values["start"])
+                end = start + timedelta(hours=1)
+                store_note = cal.create(values["title"] or "(untitled)", start, end)
+                print(store_note)
+            except Exception as err:
+                print("event error:", err)
+            self._reload()
+        self._dialog("Add a Calendar Event",
+                     [("title", "Title"), ("start", "Start — YYYY-MM-DD HH:MM")], save)
+
+    def _add_task(self):
+        def save(values):
+            store.tasks_add(values["text"], values.get("priority") or "normal", values.get("due"))
+            self._reload()
+        self._dialog("Add a Task for Kiki to Track",
+                     [("text", "What should Kiki track?"), ("due", "Due (optional)"),
+                      ("priority", "low / normal / high")], save)
+
+    def _add_habit(self):
+        def save(values):
+            store.habit_add(values["name"])
+            self._reload()
+        self._dialog("Track a New Daily Habit",
+                     [("name", "Habit name (e.g. Morning Run, Read 20 pages)")], save)
+
+    def _add_memory(self):
+        def save(values):
+            store.memory_remember(values.get("category") or "profile",
+                                  values["key"], values["value"])
+            self._reload()
+        self._dialog("Save a Memory",
+                     [("category", "Category: profile / people / work / preferences / goals"),
+                      ("key", "What is it?"), ("value", "Tell Kiki the detail")], save)
+
+    def _checkin(self, name):
+        def on_click(_btn):
+            store.habit_checkin(name)
+            self._reload()
+        return on_click
+
+    def _toggle_task(self, task):
+        def on_toggle(check):
+            store.tasks_set(task["id"], check.get_active())
+        return on_toggle
+
+    def _toggle_brief(self, key):
+        def on_toggle(switch, _pspec):
+            cfg = config.load()
+            cfg.setdefault("briefings", {})[f"{key}_enabled"] = switch.get_active()
+            config.save(cfg)
+        return on_toggle
+
+    def _reload(self):
+        self.set_content(None)
+        self._build()
+        self.present()
+
+
+def run() -> int:
+    HubWindow()
+    return 0

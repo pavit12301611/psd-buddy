@@ -1,11 +1,18 @@
-/* Kiki — kawaii cloud-spirit theme 🩵 */
+/* Kiki — "Pocket Desk" theme, ported 1:1 from the phone app's design system
+ * (res/values/colors.xml + Design.java): warm cream surfaces, dark plum text,
+ * blue/lilac/pink accents, 12/16/22 radii, pill badges, Quicksand+Nunito type. */
 
 /* ---------------- panel menu ---------------- */
 .kiki-menu {
-    padding: 14px;
+    padding: 16px;
     spacing: 12px;
-    min-width: 380px;
-    max-width: 420px;
+    min-width: 384px;
+    max-width: 424px;
+    background-color: #FBF6EF;          /* kiss_bg — warm cream */
+    border-radius: 22px;                /* R_BIG */
+    border: 1px solid #F1EDE6;
+    color: #2A2338;                     /* kiss_text — dark plum */
+    font-family: 'Quicksand', 'Nunito', sans-serif;
 }
 
 .kiki-header {
@@ -14,171 +21,211 @@
 }
 
 .kiki-title-box {
-    spacing: 2px;
+    spacing: 3px;
     padding-left: 4px;
 }
 
 .kiki-title {
-    font-size: 20px;
-    font-weight: 800;
-    color: #3a3570;
+    font-size: 21px;
+    font-weight: 700;
+    color: #2A2338;
+    font-family: 'Quicksand', 'Nunito', sans-serif;
 }
 
 .kiki-subtitle {
-    font-size: 11.5px;
-    color: #8a86b8;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9A92A8;                     /* kiss_text_faint */
 }
 
 .kiki-pill {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    color: #2b7dc2;
-    background-color: rgba(126, 216, 255, 0.35);
-    border-radius: 999px;
+    color: #1E5FBF;                     /* kiss_blue_deep */
+    background-color: #DBE7FE;          /* kiss_blue_soft */
+    border-radius: 999px;               /* R_PILL */
     padding: 3px 10px 4px 10px;
-    margin-left: 10px;
+    margin-left: 8px;
+}
+
+/* header tool icons (the phone panel's tool row) */
+.kiki-tool {
+    color: #6E6780;                     /* kiss_text_muted */
+    font-size: 14px;
+    padding: 5px 7px 6px 7px;
+    border-radius: 12px;                /* R_SMALL */
+}
+
+.kiki-tool:hover {
+    background-color: #F6EEDF;          /* kiss_surface_alt */
+    color: #2A2338;
 }
 
 /* ---------------- chat ---------------- */
 .kiki-chat-scroll {
-    max-height: 320px;
-    min-height: 180px;
-    border-radius: 16px;
-    background-color: rgba(244, 246, 255, 0.9);
-    padding: 6px;
+    max-height: 322px;
+    min-height: 172px;
+    border-radius: 16px;                /* R_MED */
+    background-color: #FFFDF7;          /* kiss_surface */
+    border: 1px solid #F1EDE6;
+    padding: 4px;
 }
 
 .kiki-chat {
     spacing: 8px;
-    padding: 6px;
+    padding: 8px;
 }
 
 .kiki-bubble {
     border-radius: 16px;
     padding: 9px 13px 10px 13px;
-    font-size: 13px;
-    max-width: 300px;
+    font-size: 13.5px;
+    font-weight: 600;
+    max-width: 302px;
+    font-family: 'Nunito', 'Quicksand', sans-serif;
 }
 
 .kiki-bubble-user {
-    background-color: #d9cbff;
-    color: #3b2d6b;
+    background-color: #DBE7FE;          /* kiss_blue_soft */
+    color: #1E5FBF;                     /* kiss_blue_deep */
     border-radius: 16px 16px 5px 16px;
 }
 
 .kiki-bubble-kiki {
-    background-color: #cfeeff;
-    color: #1d3c5e;
+    background-color: #FFFDF7;
+    color: #2A2338;
+    border: 1px solid #F1EDE6;
     border-radius: 16px 16px 16px 5px;
 }
 
-/* ---------------- quick actions ---------------- */
+/* ---------------- hero chips (the phone home banner) ---------------- */
 .kiki-actions {
     spacing: 8px;
 }
 
 .kiki-chip {
     border-radius: 999px;
-    padding: 7px 8px 8px 8px;
-    font-size: 12px;
+    padding: 8px 8px 9px 8px;
+    font-size: 11.5px;
     font-weight: 700;
     text-align: center;
 }
 
 .kiki-chip-blue {
-    background-color: #b7e4ff;
-    color: #14507e;
+    background-color: #DBE7FE;          /* kiss_blue_soft */
+    color: #1E5FBF;
 }
 
 .kiki-chip-pink {
-    background-color: #ffd2e4;
-    color: #8a2d5c;
+    background-color: #FBE0EE;          /* kiss_pink_soft */
+    color: #C9478A;                     /* kiss_pink_text */
 }
 
 .kiki-chip-lilac {
-    background-color: #ddd2ff;
-    color: #4d2d8a;
+    background-color: #E7DFF9;          /* kiss_lilac_soft */
+    color: #6B58B0;                     /* kiss_lilac_text */
+}
+
+.kiki-chip-green {
+    background-color: #E2F0E8;          /* kiss_green_soft */
+    color: #48875F;                     /* kiss_green */
 }
 
 .kiki-chip-plain {
-    background-color: #e8e9f5;
-    color: #55547e;
+    background-color: #F1EDE6;          /* kiss_gray_soft */
+    color: #6E6780;
 }
 
-/* ---------------- entry ---------------- */
+/* ---------------- entry row (attach · paste · live · mic · send) ---------------- */
 .kiki-entry-row {
-    spacing: 8px;
+    spacing: 6px;
     padding-top: 2px;
 }
 
 .kiki-entry {
-    border-radius: 999px;
-    background-color: #ffffff;
-    border: 1.5px solid #cfd6f2;
-    padding: 8px 14px 9px 14px;
+    border-radius: 16px;
+    background-color: #FFFDF7;
+    border: 1.5px solid #F1EDE6;
+    padding: 9px 14px 10px 14px;
     font-size: 13px;
-    color: #322f5e;
-    selected-color: #322f5e;
+    font-weight: 600;
+    color: #2A2338;
+    selected-color: #2A2338;
+    font-family: 'Nunito', 'Quicksand', sans-serif;
 }
 
 .kiki-entry:focus {
-    border-color: #7ed8ff;
+    border-color: #7C6CF0;              /* kiss_lilac */
+}
+
+.kiki-iconbtn {
+    border-radius: 12px;
+    color: #6E6780;
+    font-size: 14px;
+    padding: 7px 8px 8px 8px;
+}
+
+.kiki-iconbtn:hover {
+    background-color: #F6EEDF;
+    color: #2A2338;
 }
 
 .kiki-send {
     border-radius: 999px;
-    background-color: #6fc9f7;
-    color: #ffffff;
+    background-color: #3B82F6;          /* kiss_blue — brand */
+    color: #FFFDF7;
     font-size: 15px;
-    font-weight: 800;
-    padding: 6px 14px 7px 14px;
-    width: 42px;
+    font-weight: 700;
+    padding: 7px 13px 8px 13px;
 }
 
 .kiki-send:hover {
-    background-color: #4db4ee;
+    background-color: #1E5FBF;          /* kiss_blue_deep */
 }
 
 /* ---------------- floating bubble ---------------- */
 .kiki-bubble-float {
     border-radius: 999px;
-    padding: 3px;
-    background-gradient-start: rgba(126, 216, 255, 0.55);
-    background-gradient-end: rgba(176, 155, 255, 0.45);
-    background-gradient-direction: vertical;
-    box-shadow: 0 6px 22px rgba(60, 130, 220, 0.45);
-    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    padding: 2px;
+    background-color: rgba(255, 253, 247, 0.4);
+    box-shadow: 0 6px 22px rgba(59, 130, 246, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.9);
 }
 
 .kiki-bubble-float:hover {
-    box-shadow: 0 8px 28px rgba(80, 160, 255, 0.65);
+    box-shadow: 0 8px 28px rgba(59, 130, 246, 0.55);
 }
 
 .kiki-note {
-    border-radius: 15px;
-    background-color: rgba(255, 255, 255, 0.96);
-    color: #2e2b5a;
+    border-radius: 16px;
+    background-color: #FFFDF7;
+    color: #2A2338;
     font-size: 12px;
+    font-weight: 600;
     padding: 10px 13px 11px 13px;
     width: 225px;
-    box-shadow: 0 6px 20px rgba(50, 80, 160, 0.35);
-    border: 1px solid rgba(190, 215, 255, 0.9);
+    box-shadow: 0 6px 20px rgba(42, 35, 56, 0.18);
+    border: 1px solid #F1EDE6;
+    font-family: 'Nunito', 'Quicksand', sans-serif;
 }
 
-/* ---------------- dialogs ---------------- */
+/* ---------------- approval cards (the phone's confirm cards) ---------------- */
 .kiki-dialog-box {
     spacing: 10px;
-    padding: 10px 14px;
-    max-width: 420px;
+    padding: 12px 16px;
+    max-width: 430px;
 }
 
 .kiki-dialog-title {
     font-size: 15px;
-    font-weight: 800;
-    color: #3a3570;
+    font-weight: 700;
+    color: #2A2338;
+    font-family: 'Quicksand', 'Nunito', sans-serif;
 }
 
 .kiki-dialog-body {
     font-size: 13px;
-    color: #44406e;
+    font-weight: 600;
+    color: #6E6780;
+    font-family: 'Nunito', 'Quicksand', sans-serif;
 }

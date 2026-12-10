@@ -150,6 +150,7 @@ class KikiIndicator extends PanelMenu.Button {
         super._init(0.5, 'Kiki', false);
         this._ext = extension;
         this._face = new KikiFace({width: 25, height: 25});
+        this._face.setFacesDir(extension._facesDir);
         this.add_child(this._face);
         this._buildMenu();
     }
@@ -163,6 +164,7 @@ class KikiIndicator extends PanelMenu.Button {
         // header: big face + name + status pill
         const header = new St.BoxLayout({style_class: 'kiki-header', x_expand: true});
         this._headerFace = new KikiFace({width: 58, height: 58});
+        this._headerFace.setFacesDir(this._ext._facesDir);
         header.add_child(this._headerFace);
         const titleBox = vbox({
             x_expand: true, y_align: Clutter.ActorAlign.CENTER,
@@ -198,7 +200,7 @@ class KikiIndicator extends PanelMenu.Button {
         this._scroll = scroll;
         root.add_child(scroll);
 
-        // quick actions
+        // hero chips — the phone home banner: ☀️ Brief Me · 🎙️ Talk Live · 📅 Planner & Habits
         const actions = new St.BoxLayout({style_class: 'kiki-actions', x_expand: true});
         const mk = (label, style, cb) => {
             const btn = new St.Button({
@@ -208,17 +210,18 @@ class KikiIndicator extends PanelMenu.Button {
             btn.connect('clicked', cb);
             return btn;
         };
-        actions.add_child(mk('☀️ Brief me', 'kiki-chip-blue', () => {
+        actions.add_child(mk('☀️ Brief Me', 'kiki-chip-blue', () => {
             this._call('Brief');
             this.menu.close();
         }));
-        actions.add_child(mk('🎙️ Talk live', 'kiki-chip-pink', () => {
+        actions.add_child(mk('🎙️ Talk Live', 'kiki-chip-pink', () => {
             this._addBubble('kiki', '🎙️ Live Talk is on — say something! (say "bye Kiki" to stop)');
             this._call('Talk');
             this.menu.close();
         }));
-        actions.add_child(mk('👁️ My screen', 'kiki-chip-lilac', () => {
-            this._sendText('Look at my screen right now (read_screen + screenshot) and tell me what I\'m working on.');
+        actions.add_child(mk('📅 Planner', 'kiki-chip-lilac', () => {
+            this.menu.close();
+            this._ext.openHub();
         }));
         actions.add_child(mk('⚙️', 'kiki-chip-plain', () => {
             this.menu.close();
@@ -226,7 +229,7 @@ class KikiIndicator extends PanelMenu.Button {
         }));
         root.add_child(actions);
 
-        // entry row
+        // entry row — the phone panel: paste · mic · send(↑)
         const entryRow = new St.BoxLayout({style_class: 'kiki-entry-row', x_expand: true});
         this._entry = new St.Entry({
             hint_text: 'Ask Kiki anything…  (she can run your laptop)',
@@ -234,7 +237,22 @@ class KikiIndicator extends PanelMenu.Button {
         });
         this._entry.clutter_text.connect('activate', () => this._send());
         entryRow.add_child(this._entry);
-        const send = new St.Button({label: '➤', style_class: 'kiki-send', can_focus: true});
+        const paste = new St.Button({label: '📋', style_class: 'kiki-iconbtn', can_focus: true});
+        paste.connect('clicked', () => {
+            St.Clipboard.get_default().get_text(St.ClipboardType.CLIPBOARD, (_c, text) => {
+                if (text)
+                    this._entry.set_text(text);
+            });
+        });
+        entryRow.add_child(paste);
+        const mic = new St.Button({label: '🎙️', style_class: 'kiki-iconbtn', can_focus: true});
+        mic.connect('clicked', () => {
+            this._addBubble('kiki', '🎙️ Live Talk is on — say something! (say "bye Kiki" to stop)');
+            this._call('Talk');
+            this.menu.close();
+        });
+        entryRow.add_child(mic);
+        const send = new St.Button({label: '↑', style_class: 'kiki-send', can_focus: true});
         send.connect('clicked', () => this._send());
         entryRow.add_child(send);
         root.add_child(entryRow);
@@ -361,6 +379,7 @@ export default class KikiExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._state = 'idle';
+        this._facesDir = GLib.build_filenamev([this.dir.get_path(), 'faces']);
 
         // panel indicator
         this._indicator = new KikiIndicator(this);
@@ -439,6 +458,7 @@ export default class KikiExtension extends Extension {
             reactive: true, track_hover: true, can_focus: true,
         });
         const face = new KikiFace({width: 82, height: 82});
+        face.setFacesDir(this._facesDir);
         this._bubble.add_child(face);
         this._bubbleFace = face;
 
@@ -531,6 +551,12 @@ export default class KikiExtension extends Extension {
                 }
                 callback(reply);
             });
+    }
+
+    openHub() {
+        // "My Day with Kiki" — the phone's hub dashboard, as a GTK window
+        GLib.spawn_command_line_async(
+            `python3 ${GLib.get_home_dir()}/.local/share/kiki/kikid.py --hub`);
     }
 
     _startDaemon() {

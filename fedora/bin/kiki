@@ -24,6 +24,7 @@ case "${1:-}" in
     echo "☁️  kiki — your laptop bestie"
     echo "  kiki \"...\"    ask Kiki anything (she can run your laptop)"
     echo "  kiki brief   daily briefing"
+    echo "  kiki hub     'My Day with Kiki' dashboard (calendar, habits, tasks)"
     echo "  kiki talk    hands-free voice chat"
     echo "  kiki say X   speak X aloud"
     echo "  kiki status  daemon status"
@@ -31,6 +32,9 @@ case "${1:-}" in
     ;;
   brief)
     "${DBUS[@]}" Brief
+    ;;
+  hub|day|planner)
+    exec python3 "$KIKID" --hub
     ;;
   talk)
     "${DBUS[@]}" Talk
