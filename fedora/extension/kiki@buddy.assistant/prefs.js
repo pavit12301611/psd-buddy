@@ -84,20 +84,51 @@ export default class KikiPrefs extends ExtensionPreferences {
             this._cfg.engines ??= [{id: 'ollama', base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:7b', api_key: '', kind: 'local', daily_limit: 0}];
             return this._cfg.engines[0];
         };
-        group.add(this._entry('Base URL', 'OpenAI-compatible endpoint (Ollama: http://127.0.0.1:11434/v1)',
-            () => engine().base_url,
-            v => { engine().base_url = v; saveConfig(this._cfg); }));
-        group.add(this._entry('Model', 'e.g. qwen2.5:7b, llama3.2, gpt-4o-mini',
-            () => engine().model,
-            v => { engine().model = v; saveConfig(this._cfg); }));
+        // quick-setup presets — the phone's one-tap provider cards
+        const presets = [
+            null,
+            {id: 'opencode', label: '☁️ OpenCode', base_url: 'http://127.0.0.1:4097/v1', model: '', kind: 'local', daily_limit: 0},
+            {id: 'ollama', label: 'Ollama (local)', base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:7b', kind: 'local', daily_limit: 0},
+            {id: 'lmstudio', label: 'LM Studio (local)', base_url: 'http://127.0.0.1:1234/v1', model: '', kind: 'local', daily_limit: 0},
+            {id: 'openai', label: 'OpenAI', base_url: 'https://api.openai.com/v1', model: 'gpt-4o-mini', kind: 'api', daily_limit: 50},
+            {id: 'grok', label: 'xAI Grok', base_url: 'https://api.x.ai/v1', model: 'grok-2-latest', kind: 'api', daily_limit: 50},
+            {id: 'gemini', label: 'Google Gemini', base_url: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', kind: 'api', daily_limit: 50},
+            {id: 'openrouter', label: 'OpenRouter', base_url: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', kind: 'api', daily_limit: 50},
+        ];
+        const presetRow = new Adw.ComboRow({
+            title: 'Quick setup — pick a provider',
+            model: Gtk.StringList.new(presets.map(p => p ? p.label : 'Choose…')),
+        });
+        const baseRow = new Adw.EntryRow({title: 'Base URL'});
+        const modelRow = new Adw.EntryRow({title: 'Model'});
         const keyRow = new Adw.PasswordEntryRow({title: 'API key'});
-        keyRow.set_tooltip_text('Stored in ~/.kiki/config.json (chmod 600)');
-        keyRow.text = engine().api_key ?? '';
+        const limitRow = new Adw.EntryRow({title: 'Daily call limit (0 = unlimited)'});
+        const refresh = () => {
+            baseRow.text = engine().base_url ?? '';
+            modelRow.text = engine().model ?? '';
+            keyRow.text = engine().api_key ?? '';
+            limitRow.text = String(engine().daily_limit ?? 0);
+        };
+        refresh();
+        baseRow.connect('changed', () => { engine().base_url = baseRow.text; saveConfig(this._cfg); });
+        modelRow.connect('changed', () => { engine().model = modelRow.text; saveConfig(this._cfg); });
+        keyRow.set_tooltip_text('Stored in ~/.kiki/config.json (chmod 600) and OpenCode\'s keys file');
         keyRow.connect('changed', () => { engine().api_key = keyRow.text; saveConfig(this._cfg); });
+        limitRow.connect('changed', () => { engine().daily_limit = parseInt(limitRow.text) || 0; saveConfig(this._cfg); });
+        presetRow.connect('notify::selected', () => {
+            const pick = presets[presetRow.get_selected()];
+            if (!pick)
+                return;
+            Object.assign(engine(), pick, {api_key: engine().api_key ?? ''});
+            this._cfg.default_engine = pick.id;
+            saveConfig(this._cfg);
+            refresh();
+        });
+        group.add(presetRow);
+        group.add(baseRow);
+        group.add(modelRow);
         group.add(keyRow);
-        group.add(this._entry('Daily call limit', '0 = unlimited (local models)',
-            () => String(engine().daily_limit ?? 0),
-            v => { engine().daily_limit = parseInt(v) || 0; saveConfig(this._cfg); }));
+        group.add(limitRow);
         page.add(group);
         return page;
     }

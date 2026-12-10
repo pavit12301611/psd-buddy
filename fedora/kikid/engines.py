@@ -40,10 +40,45 @@ def _mark_used(engine: dict) -> None:
     usage["calls"] += 1
 
 
+def _ensure_opencode(base: str) -> None:
+    """Auto-warm the OpenCode agent server (like the phone's opencode-warm)."""
+    if ":4097" not in base:
+        return
+    import os
+    import shutil
+    import socket
+    import subprocess
+    from pathlib import Path
+
+    def _up() -> bool:
+        try:
+            with socket.create_connection(("127.0.0.1", 4097), 0.3):
+                return True
+        except OSError:
+            return False
+
+    if _up():
+        return
+    binary = shutil.which("opencode") or str(Path.home() / ".local/bin/opencode")
+    if not os.path.exists(binary) and not shutil.which(binary):
+        return
+    log = open(Path.home() / ".kiki" / "opencode-serve.log", "ab")
+    try:
+        subprocess.Popen([binary, "serve", "--port", "4097", "--hostname", "127.0.0.1"],
+                         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    except OSError:
+        return
+    for _ in range(30):
+        if _up():
+            return
+        time.sleep(0.5)
+
+
 def pick_engine(preferred: str = "") -> dict:
     """Smart Router: the user's default while it has budget, then any API
     engine with budget left, then unlimited local engines (always ready)."""
     engines = config.engines()
+    preferred = preferred or config.load().get("default_engine", "")
     if preferred:
         for engine in engines:
             if engine["id"] == preferred and _budget_left(engine) > 0:
@@ -86,6 +121,7 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
 
 def _chat_once(engine: dict, messages: list, tools: list | None,
                temperature: float, max_tokens: int) -> dict:
+    _ensure_opencode(engine.get("base_url", ""))
     base = engine["base_url"].rstrip("/")
     body = {
         "model": engine.get("model") or "",

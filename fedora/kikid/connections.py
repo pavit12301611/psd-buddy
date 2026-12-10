@@ -64,20 +64,13 @@ def test_engine(base_url: str, api_key: str) -> str:
 
 
 class ConnectionsWindow(Adw.ApplicationWindow):
-    def __init__(self, app=None):
-        owns_app = app is None
-        if owns_app:
-            app = Gtk.Application(application_id="app.buddy.kiki.connect")
+    def __init__(self, app):
         super().__init__(application=app, title="Kiki — AI Connections",
                          default_width=540, default_height=680)
         self._engine = {"id": "custom", "label": "Custom", "base_url": "", "model": "",
                         "api_key": "", "kind": "api", "daily_limit": 0}
         self._build()
-        if owns_app:
-            app.connect("activate", lambda *_: self.present())
-            app.run(None)
-        else:
-            self.present()
+        self.present()
 
     # ------------------------------------------------------------------ ui
     def _build(self):
@@ -219,8 +212,9 @@ class ConnectionsWindow(Adw.ApplicationWindow):
         }
         cfg = config.load()
         engines = [e for e in cfg.get("engines", []) if e.get("id") != engine["id"]]
-        engines.append(engine)
+        engines.insert(0, engine)          # saved engine becomes the active one
         cfg["engines"] = engines
+        cfg["default_engine"] = engine["id"]
         config.save(cfg)
         write_opencode_keys(engines)
         self._render_saved()
@@ -241,5 +235,10 @@ class ConnectionsWindow(Adw.ApplicationWindow):
 
 
 def run() -> int:
-    ConnectionsWindow()
-    return 0
+    app = Adw.Application(application_id="org.kiki.Connect")
+
+    def on_activate(application):
+        ConnectionsWindow(application)
+
+    app.connect("activate", on_activate)
+    return app.run([])
