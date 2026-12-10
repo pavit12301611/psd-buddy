@@ -1,0 +1,259 @@
+"""Persistent Kiki stores — same model as the phone: memory, tasks, habits,
+routines, scheduled messages, tips and chat history, all under ~/.kiki/."""
+import json
+import threading
+import uuid
+from datetime import date, datetime
+from pathlib import Path
+
+from .config import KIKI_DIR
+
+_LOCK = threading.RLock()
+
+
+def _path(name: str) -> Path:
+    KIKI_DIR.mkdir(parents=True, exist_ok=True)
+    return KIKI_DIR / name
+
+
+def _read(name: str, default):
+    with _LOCK:
+        p = _path(name)
+        if p.exists():
+            try:
+                return json.loads(p.read_text())
+            except Exception:
+                return default
+        return default
+
+
+def _write(name: str, data) -> None:
+    with _LOCK:
+        _path(name).write_text(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+# ---------------------------------------------------------------- memory
+def memory_all() -> dict:
+    return _read("memory.json", {})
+
+
+def memory_remember(category: str, key: str, value: str) -> str:
+    mem = memory_all()
+    mem.setdefault(category, {})[key] = value
+    _write("memory.json", mem)
+    return f"Remembered: [{category}] {key} = {value}"
+
+
+def memory_forget(category: str, key: str) -> str:
+    mem = memory_all()
+    if key in mem.get(category, {}):
+        del mem[category][key]
+        _write("memory.json", mem)
+        return f"Forgot: [{category}] {key}"
+    return f"Nothing remembered under [{category}] {key}"
+
+
+def memory_text() -> str:
+    mem = memory_all()
+    if not mem:
+        return "(no memories yet)"
+    out = []
+    for cat, items in mem.items():
+        for key, value in items.items():
+            out.append(f"- [{cat}] {key}: {value}")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- tasks
+def tasks_all() -> list:
+    return _read("tasks.json", [])
+
+
+def tasks_add(text: str, priority: str = "normal", due: str = "") -> str:
+    tasks = tasks_all()
+    task = {
+        "id": uuid.uuid4().hex[:8],
+        "text": text,
+        "priority": priority if priority in ("low", "normal", "high") else "normal",
+        "due": due,
+        "done": False,
+        "created": datetime.now().isoformat(timespec="seconds"),
+    }
+    tasks.append(task)
+    _write("tasks.json", tasks)
+    return f"Task added ({task['id']}): {text}" + (f" — due {due}" if due else "")
+
+
+def tasks_set(task_id: str, done: bool) -> str:
+    tasks = tasks_all()
+    for task in tasks:
+        if task["id"].startswith(task_id):
+            task["done"] = done
+            _write("tasks.json", tasks)
+            return f"Task {task['id']} marked {'done' if done else 'open'}."
+    return f"No task with id {task_id}."
+
+
+def tasks_delete(task_id: str) -> str:
+    tasks = tasks_all()
+    keep = [t for t in tasks if not t["id"].startswith(task_id)]
+    if len(keep) == len(tasks):
+        return f"No task with id {task_id}."
+    _write("tasks.json", keep)
+    return f"Task {task_id} deleted."
+
+
+def tasks_open() -> list:
+    return [t for t in tasks_all() if not t["done"]]
+
+
+# ---------------------------------------------------------------- habits
+def habits_all() -> dict:
+    return _read("habits.json", {})
+
+
+def habit_add(name: str) -> str:
+    habits = habits_all()
+    habits.setdefault(name, {"checkins": [], "created": date.today().isoformat()})
+    _write("habits.json", habits)
+    return f"Habit tracked: {name}"
+
+
+def habit_checkin(name: str, day: str = "") -> str:
+    day = day or date.today().isoformat()
+    habits = habits_all()
+    if name not in habits:
+        habits[name] = {"checkins": [], "created": day}
+    if day not in habits[name]["checkins"]:
+        habits[name]["checkins"].append(day)
+        habits[name]["checkins"].sort()
+    _write("habits.json", habits)
+    return f"Checked in '{name}' for {day}. Streak: {habit_streak(name)} day(s) 🔥"
+
+
+def habit_streak(name: str) -> int:
+    info = habits_all().get(name)
+    if not info or not info.get("checkins"):
+        return 0
+    days = [date.fromisoformat(d) for d in info["checkins"]]
+    streak, cursor = 0, date.today()
+    if cursor not in days:
+        from datetime import timedelta
+        cursor -= timedelta(days=1)
+    dayset = set(days)
+    while cursor in dayset:
+        streak += 1
+        cursor = cursor.fromordinal(cursor.toordinal() - 1)
+    return streak
+
+
+def habits_summary() -> str:
+    habits = habits_all()
+    if not habits:
+        return "(no habits yet)"
+    return "\n".join(
+        f"- {name}: streak {habit_streak(name)}d, {len(info.get('checkins', []))} check-ins"
+        for name, info in habits.items()
+    )
+
+
+# ---------------------------------------------------------------- routines & scheduled
+def routines_all() -> list:
+    return _read("routines.json", [])
+
+
+def routine_set(label: str, time_of_day: str, days: str, prompt: str, enabled: bool = True) -> str:
+    """days: 'daily' | 'weekdays' | comma list like 'mon,wed,fri'."""
+    routines = routines_all()
+    for r in routines:
+        if r["label"].lower() == label.lower():
+            r.update({"time": time_of_day, "days": days, "prompt": prompt, "enabled": enabled})
+            _write("routines.json", routines)
+            return f"Routine '{label}' updated to {time_of_day} ({days})."
+    routines.append({
+        "id": uuid.uuid4().hex[:8],
+        "label": label, "time": time_of_day, "days": days,
+        "prompt": prompt, "enabled": enabled, "last_run": "",
+    })
+    _write("routines.json", routines)
+    return f"Routine '{label}' set for {time_of_day} ({days})."
+
+
+def routine_delete(label: str) -> str:
+    routines = [r for r in routines_all() if r["label"].lower() != label.lower()]
+    _write("routines.json", routines)
+    return f"Routine '{label}' removed."
+
+
+def routine_mark(routine_id: str) -> None:
+    routines = routines_all()
+    for r in routines:
+        if r["id"] == routine_id:
+            r["last_run"] = datetime.now().isoformat(timespec="seconds")
+    _write("routines.json", routines)
+
+
+def scheduled_all() -> list:
+    return _read("scheduled.json", [])
+
+
+def scheduled_add(when_iso: str, text: str) -> str:
+    items = scheduled_all()
+    item = {"id": uuid.uuid4().hex[:8], "at": when_iso, "text": text, "done": False}
+    items.append(item)
+    _write("scheduled.json", items)
+    return f"Scheduled for {when_iso}: {text}"
+
+
+def scheduled_due(now: datetime) -> list:
+    due = []
+    items = scheduled_all()
+    changed = False
+    for item in items:
+        if item.get("done"):
+            continue
+        try:
+            when = datetime.fromisoformat(item["at"])
+        except ValueError:
+            continue
+        if when <= now:
+            item["done"] = True
+            changed = True
+            due.append(item)
+    if changed:
+        _write("scheduled.json", items)
+    return due
+
+
+# ---------------------------------------------------------------- tips & history
+def tip_save(topic: str, line: str) -> str:
+    tips = _path("tips")
+    tips.mkdir(exist_ok=True)
+    safe = "".join(c for c in topic if c.isalnum() or c in "-_.") or "general"
+    p = tips / f"{safe}.md"
+    with _LOCK:
+        existing = p.read_text() if p.exists() else f"# Tips: {safe}\n"
+        p.write_text(existing.rstrip() + f"\n- {line}\n")
+    return f"Saved tip for {safe}."
+
+
+def history_append(role: str, text: str) -> None:
+    with _LOCK:
+        p = _path("history.jsonl")
+        with p.open("a") as f:
+            f.write(json.dumps({"t": datetime.now().isoformat(timespec="seconds"),
+                                "role": role, "text": text}, ensure_ascii=False) + "\n")
+
+
+def history_tail(n: int = 30) -> list:
+    p = _path("history.jsonl")
+    if not p.exists():
+        return []
+    lines = p.read_text().splitlines()[-n:]
+    out = []
+    for line in lines:
+        try:
+            out.append(json.loads(line))
+        except Exception:
+            pass
+    return out

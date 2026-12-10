@@ -1,0 +1,15 @@
+[Unit]
+Description=Kiki — laptop assistant brain (kikid)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/kiki/kikid
+Restart=on-failure
+RestartSec=3
+# give Kiki access to the user's session bus for talking to the shell extension
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

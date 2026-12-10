@@ -1,0 +1,184 @@
+/* Kiki — kawaii cloud-spirit theme 🩵 */
+
+/* ---------------- panel menu ---------------- */
+.kiki-menu {
+    padding: 14px;
+    spacing: 12px;
+    min-width: 380px;
+    max-width: 420px;
+}
+
+.kiki-header {
+    spacing: 12px;
+    padding: 4px 6px 8px 6px;
+}
+
+.kiki-title-box {
+    spacing: 2px;
+    padding-left: 4px;
+}
+
+.kiki-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #3a3570;
+}
+
+.kiki-subtitle {
+    font-size: 11.5px;
+    color: #8a86b8;
+}
+
+.kiki-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2b7dc2;
+    background-color: rgba(126, 216, 255, 0.35);
+    border-radius: 999px;
+    padding: 3px 10px 4px 10px;
+    margin-left: 10px;
+}
+
+/* ---------------- chat ---------------- */
+.kiki-chat-scroll {
+    max-height: 320px;
+    min-height: 180px;
+    border-radius: 16px;
+    background-color: rgba(244, 246, 255, 0.9);
+    padding: 6px;
+}
+
+.kiki-chat {
+    spacing: 8px;
+    padding: 6px;
+}
+
+.kiki-bubble {
+    border-radius: 16px;
+    padding: 9px 13px 10px 13px;
+    font-size: 13px;
+    max-width: 300px;
+}
+
+.kiki-bubble-user {
+    background-color: #d9cbff;
+    color: #3b2d6b;
+    border-radius: 16px 16px 5px 16px;
+}
+
+.kiki-bubble-kiki {
+    background-color: #cfeeff;
+    color: #1d3c5e;
+    border-radius: 16px 16px 16px 5px;
+}
+
+/* ---------------- quick actions ---------------- */
+.kiki-actions {
+    spacing: 8px;
+}
+
+.kiki-chip {
+    border-radius: 999px;
+    padding: 7px 8px 8px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.kiki-chip-blue {
+    background-color: #b7e4ff;
+    color: #14507e;
+}
+
+.kiki-chip-pink {
+    background-color: #ffd2e4;
+    color: #8a2d5c;
+}
+
+.kiki-chip-lilac {
+    background-color: #ddd2ff;
+    color: #4d2d8a;
+}
+
+.kiki-chip-plain {
+    background-color: #e8e9f5;
+    color: #55547e;
+}
+
+/* ---------------- entry ---------------- */
+.kiki-entry-row {
+    spacing: 8px;
+    padding-top: 2px;
+}
+
+.kiki-entry {
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 1.5px solid #cfd6f2;
+    padding: 8px 14px 9px 14px;
+    font-size: 13px;
+    color: #322f5e;
+    selected-color: #322f5e;
+}
+
+.kiki-entry:focus {
+    border-color: #7ed8ff;
+}
+
+.kiki-send {
+    border-radius: 999px;
+    background-color: #6fc9f7;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 6px 14px 7px 14px;
+    width: 42px;
+}
+
+.kiki-send:hover {
+    background-color: #4db4ee;
+}
+
+/* ---------------- floating bubble ---------------- */
+.kiki-bubble-float {
+    border-radius: 999px;
+    padding: 3px;
+    background-gradient-start: rgba(126, 216, 255, 0.55);
+    background-gradient-end: rgba(176, 155, 255, 0.45);
+    background-gradient-direction: vertical;
+    box-shadow: 0 6px 22px rgba(60, 130, 220, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+}
+
+.kiki-bubble-float:hover {
+    box-shadow: 0 8px 28px rgba(80, 160, 255, 0.65);
+}
+
+.kiki-note {
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #2e2b5a;
+    font-size: 12px;
+    padding: 10px 13px 11px 13px;
+    width: 225px;
+    box-shadow: 0 6px 20px rgba(50, 80, 160, 0.35);
+    border: 1px solid rgba(190, 215, 255, 0.9);
+}
+
+/* ---------------- dialogs ---------------- */
+.kiki-dialog-box {
+    spacing: 10px;
+    padding: 10px 14px;
+    max-width: 420px;
+}
+
+.kiki-dialog-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #3a3570;
+}
+
+.kiki-dialog-body {
+    font-size: 13px;
+    color: #44406e;
+}

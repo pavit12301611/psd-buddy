@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# kiki — talk to Kiki from the terminal.
+#   kiki "open firefox and summarize my screen"   ask anything
+#   kiki brief                                    daily briefing
+#   kiki talk                                     hands-free Live Talk
+#   kiki say "meeting in 5 minutes"               Kiki speaks it aloud
+#   kiki status                                   daemon + engine status
+#   kiki logs                                     recent chat history
+set -euo pipefail
+
+KIKID="${KIKID:-$HOME/.local/share/kiki/kikid}"
+DBUS=(gdbus call --session --dest org.kiki.Assistant
+      --object-path /org/kiki/Assistant --method org.kiki.Assistant)
+
+daemon_running() {
+  gdbus call --session --dest org.freedesktop.DBus \
+    --object-path /org/freedesktop/DBus \
+    --method org.freedesktop.DBus.NameHasOwner \
+    org.kiki.Assistant 2>/dev/null | grep -q true
+}
+
+case "${1:-}" in
+  "")
+    echo "☁️  kiki — your laptop bestie"
+    echo "  kiki \"...\"    ask Kiki anything (she can run your laptop)"
+    echo "  kiki brief   daily briefing"
+    echo "  kiki talk    hands-free voice chat"
+    echo "  kiki say X   speak X aloud"
+    echo "  kiki status  daemon status"
+    echo "  kiki logs    recent chat history"
+    ;;
+  brief)
+    "${DBUS[@]}" Brief
+    ;;
+  talk)
+    "${DBUS[@]}" Talk
+    echo "🎙️  Live Talk started — watch the bubble!"
+    ;;
+  say)
+    shift
+    python3 "$KIKID" --ask "Use speak_aloud to say exactly this, then reply with just 'ok': $*" >/dev/null
+    ;;
+  status)
+    if daemon_running; then
+      echo "✅ kikid is running"
+      "${DBUS[@]}" GetState
+    else
+      echo "❌ kikid is not running — try: systemctl --user start kiki"
+    fi
+    ;;
+  logs)
+    tail -n 40 "$HOME/.kiki/history.jsonl" 2>/dev/null || echo "(no history yet)"
+    ;;
+  *)
+    TEXT="$*"
+    if daemon_running; then
+      "${DBUS[@]}" SendMessage "$TEXT"
+    else
+      exec python3 "$KIKID" --ask "$TEXT"
+    fi
+    ;;
+esac

@@ -49,3 +49,20 @@
 bash linux/test/run.sh
 ./build.sh
 ```
+
+---
+
+## Kiki for Fedora Workstation — Laptop Edition
+
+The whole assistant, ported to your **Fedora laptop as a GNOME Shell extension**:
+a cuter Cairo-animated cloud-spirit (6 moods, floating draggable bubble, pastel
+chat) that can **actually control your computer** — apps, windows, keyboard,
+mouse, screenshots, files, calendar, tasks, habits, briefings, voice and
+approval cards, on Wayland too.
+
+```bash
+cd fedora && bash install.sh --deps && bash install.sh
+gnome-extensions enable kiki@buddy.assistant
+```
+
+See [`fedora/README.md`](fedora/README.md) for the full guide.

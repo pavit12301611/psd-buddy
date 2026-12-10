@@ -1,0 +1,657 @@
+// Kiki — laptop assistant extension for GNOME Shell (Fedora Workstation 45+).
+// A cute floating cloud-spirit that can actually run your desktop: chat, voice,
+// windows, apps, screenshots, files — through the kikid brain daemon.
+import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
+import St from 'gi://St';
+
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
+import {KikiFace} from './face.js';
+
+const STATE_TEXT = {
+    idle: 'here with you',
+    listening: 'listening…',
+    thinking: 'thinking…',
+    working: 'working on it…',
+    speaking: 'speaking…',
+    waiting: 'waiting for you',
+    done: 'all done!',
+};
+
+const SHELL_XML = `
+<node>
+  <interface name="org.kiki.Shell">
+    <method name="Ping"><arg type="s" name="reply" direction="out"/></method>
+    <method name="Notify">
+      <arg type="s" name="title" direction="in"/><arg type="s" name="body" direction="in"/>
+    </method>
+    <method name="SetState"><arg type="s" name="state" direction="in"/></method>
+    <method name="PushMessage">
+      <arg type="s" name="role" direction="in"/><arg type="s" name="text" direction="in"/>
+    </method>
+    <method name="GetWindows"><arg type="s" name="json" direction="out"/></method>
+    <method name="GetForeground"><arg type="s" name="json" direction="out"/></method>
+    <method name="FocusWindow">
+      <arg type="s" name="id" direction="in"/><arg type="b" name="ok" direction="out"/>
+    </method>
+    <method name="CloseWindow">
+      <arg type="s" name="id" direction="in"/><arg type="b" name="ok" direction="out"/>
+    </method>
+    <method name="MinimizeWindow">
+      <arg type="s" name="id" direction="in"/><arg type="b" name="ok" direction="out"/>
+    </method>
+    <method name="MaximizeWindow">
+      <arg type="s" name="id" direction="in"/><arg type="b" name="ok" direction="out"/>
+    </method>
+    <method name="ListApps"><arg type="s" name="json" direction="out"/></method>
+    <method name="OpenApp">
+      <arg type="s" name="id" direction="in"/><arg type="b" name="ok" direction="out"/>
+    </method>
+    <method name="Confirm">
+      <arg type="s" name="id" direction="in"/><arg type="s" name="message" direction="in"/>
+      <arg type="b" name="ok" direction="out"/>
+    </method>
+    <method name="Ask">
+      <arg type="s" name="id" direction="in"/><arg type="s" name="question" direction="in"/>
+      <arg type="s" name="optionsJson" direction="in"/><arg type="s" name="choice" direction="out"/>
+    </method>
+    <method name="OpenChat"/>
+    <method name="ShowBubble"><arg type="b" name="visible" direction="in"/></method>
+  </interface>
+</node>`;
+
+// ------------------------------------------------------------------ helpers
+function windowsJson() {
+    const list = [];
+    const tabList = global.display.get_tab_list(Meta.TabList.NORMAL, null);
+    for (const win of tabList) {
+        const rect = win.get_frame_rect();
+        list.push({
+            id: String(win.get_id()),
+            app: win.get_wm_class() ?? '?',
+            title: win.get_title() ?? '',
+            x: rect.x, y: rect.y, w: rect.width, h: rect.height,
+            focused: win.has_focus(),
+            minimized: win.minimized,
+        });
+    }
+    return JSON.stringify(list);
+}
+
+function windowById(id) {
+    const tabList = global.display.get_tab_list(Meta.TabList.NORMAL, null);
+    return tabList.find(w => String(w.get_id()) === id) ?? null;
+}
+
+function appsJson() {
+    const appSystem = Shell.AppSystem.get_default();
+    const apps = appSystem.get_installed()
+        .filter(a => a.should_show())
+        .map(a => a.get_id());
+    return JSON.stringify(apps.slice(0, 250));
+}
+
+function findApp(idOrName) {
+    const appSystem = Shell.AppSystem.get_default();
+    const needle = idOrName.toLowerCase();
+    let app = appSystem.lookup_app(idOrName);
+    if (app)
+        return app;
+    return appSystem.get_installed().find(a =>
+        a.get_id().toLowerCase().includes(needle) ||
+        (a.get_name() ?? '').toLowerCase().includes(needle)) ?? null;
+}
+
+// ------------------------------------------------------------------ panel
+const KikiIndicator = GObject.registerClass(
+class KikiIndicator extends PanelMenu.Button {
+    _init(extension) {
+        super._init(0.5, 'Kiki', false);
+        this._ext = extension;
+        this._face = new KikiFace({width: 25, height: 25});
+        this.add_child(this._face);
+        this._buildMenu();
+    }
+
+    _buildMenu() {
+        const root = new St.BoxLayout({
+            vertical: true, style_class: 'kiki-menu',
+            x_expand: true, y_expand: true,
+        });
+
+        // header: big face + name + status pill
+        const header = new St.BoxLayout({style_class: 'kiki-header', x_expand: true});
+        this._headerFace = new KikiFace({width: 58, height: 58});
+        header.add_child(this._headerFace);
+        const titleBox = new St.BoxLayout({
+            vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER,
+            style_class: 'kiki-title-box',
+        });
+        const titleRow = new St.BoxLayout({x_expand: true});
+        titleRow.add_child(new St.Label({
+            text: 'Kiki', style_class: 'kiki-title', y_align: Clutter.ActorAlign.CENTER,
+        }));
+        this._pill = new St.Label({
+            text: '☁️ here with you', style_class: 'kiki-pill',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        titleRow.add_child(this._pill);
+        titleBox.add_child(titleRow);
+        titleBox.add_child(new St.Label({
+            text: 'your laptop bestie & chief-of-staff',
+            style_class: 'kiki-subtitle',
+        }));
+        header.add_child(titleBox);
+        root.add_child(header);
+
+        // chat log
+        this._chatBox = new St.BoxLayout({vertical: true, style_class: 'kiki-chat'});
+        const scroll = new St.ScrollView({
+            style_class: 'kiki-chat-scroll', x_expand: true, y_expand: true,
+            overlay_scrollbars: true,
+        });
+        scroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
+        if (scroll.set_child)
+            scroll.set_child(this._chatBox);
+        else
+            scroll.add_actor(this._chatBox);
+        this._scroll = scroll;
+        root.add_child(scroll);
+
+        // quick actions
+        const actions = new St.BoxLayout({style_class: 'kiki-actions', x_expand: true});
+        const mk = (label, style, cb) => {
+            const btn = new St.Button({
+                label, style_class: `kiki-chip ${style}`,
+                x_expand: true, can_focus: true,
+            });
+            btn.connect('clicked', cb);
+            return btn;
+        };
+        actions.add_child(mk('☀️ Brief me', 'kiki-chip-blue', () => {
+            this._call('Brief');
+            this.menu.close();
+        }));
+        actions.add_child(mk('🎙️ Talk live', 'kiki-chip-pink', () => {
+            this._addBubble('kiki', '🎙️ Live Talk is on — say something! (say "bye Kiki" to stop)');
+            this._call('Talk');
+            this.menu.close();
+        }));
+        actions.add_child(mk('👁️ My screen', 'kiki-chip-lilac', () => {
+            this._sendText('Look at my screen right now (read_screen + screenshot) and tell me what I\'m working on.');
+        }));
+        actions.add_child(mk('⚙️', 'kiki-chip-plain', () => {
+            this.menu.close();
+            this._ext.openPreferences();
+        }));
+        root.add_child(actions);
+
+        // entry row
+        const entryRow = new St.BoxLayout({style_class: 'kiki-entry-row', x_expand: true});
+        this._entry = new St.Entry({
+            hint_text: 'Ask Kiki anything…  (she can run your laptop)',
+            style_class: 'kiki-entry', x_expand: true, can_focus: true,
+        });
+        this._entry.clutter_text.connect('activate', () => this._send());
+        entryRow.add_child(this._entry);
+        const send = new St.Button({label: '➤', style_class: 'kiki-send', can_focus: true});
+        send.connect('clicked', () => this._send());
+        entryRow.add_child(send);
+        root.add_child(entryRow);
+
+        this.menu.box.add_child(root);
+        this._addBubble('kiki', 'Hi! I\'m Kiki ☁️ Your laptop is mine to command now — apps, windows, files, your day… just ask! 💙');
+    }
+
+    _send() {
+        const text = this._entry.get_text().trim();
+        if (!text)
+            return;
+        this._entry.set_text('');
+        this._sendText(text);
+    }
+
+    _sendText(text) {
+        this.menu.close();
+        this._addBubble('user', text);
+        this._ext.setState('thinking');
+        this._ext.daemonCall('SendMessage', new GLib.Variant('(s)', [text]), reply => {
+            if (reply !== null) {
+                this._addBubble('kiki', reply);
+                this._ext.setState('idle');
+            } else {
+                this._addBubble('kiki', '💔 I can\'t reach my brain (kikid). Open a terminal and run: systemctl --user restart kiki');
+                this._ext.setState('idle');
+            }
+        });
+    }
+
+    _call(method) {
+        this._ext.daemonCall(method, null, () => {});
+    }
+
+    _addBubble(role, text) {
+        // dedupe: the daemon also pushes replies it returns
+        const last = this._chatBox.get_last_child();
+        if (last && last._kikiRole === role && last._kikiText === text)
+            return;
+        const row = new St.BoxLayout({
+            x_expand: true,
+            x_align: role === 'user' ? Clutter.ActorAlign.END : Clutter.ActorAlign.START,
+        });
+        const bubble = new St.Label({
+            text,
+            style_class: role === 'user' ? 'kiki-bubble kiki-bubble-user' : 'kiki-bubble kiki-bubble-kiki',
+        });
+        bubble.clutter_text.line_wrap = true;
+        bubble.clutter_text.line_wrap_mode = 2; // word char
+        bubble.clutter_text.ellipsize = 0;
+        row.add_child(bubble);
+        row._kikiRole = role;
+        row._kikiText = text;
+        this._chatBox.add_child(row);
+        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            const adj = this._scroll.vscroll.adjustment;
+            adj.value = adj.upper;
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    setState(state) {
+        this._face.setState(state);
+        this._headerFace.setState(state);
+        this._pill.text = `☁️ ${STATE_TEXT[state] ?? state}`;
+    }
+
+    destroy() {
+        this._face.destroy();
+        this._headerFace.destroy();
+        super.destroy();
+    }
+});
+
+// ------------------------------------------------------------------ dialog
+class KikiDialog {
+    static confirm(message) {
+        return new Promise(resolve => {
+            const dialog = new ModalDialog.ModalDialog({styleClass: 'kiki-dialog'});
+            const box = new St.BoxLayout({vertical: true, style_class: 'kiki-dialog-box'});
+            box.add_child(new St.Label({
+                text: 'Kiki wants to do this:', style_class: 'kiki-dialog-title',
+            }));
+            const body = new St.Label({text: message, style_class: 'kiki-dialog-body'});
+            body.clutter_text.line_wrap = true;
+            box.add_child(body);
+            dialog.contentLayout.add_child(box);
+            dialog.setButtons([
+                {
+                    label: '✕ Deny', key: Clutter.KEY_Escape,
+                    action: () => { dialog.close(); resolve(false); },
+                },
+                {
+                    label: '✓ Approve', key: Clutter.KEY_Return,
+                    action: () => { dialog.close(); resolve(true); },
+                    default: true,
+                },
+            ]);
+            dialog.open();
+        });
+    }
+
+    static ask(question, options) {
+        return new Promise(resolve => {
+            const dialog = new ModalDialog.ModalDialog({styleClass: 'kiki-dialog'});
+            const box = new St.BoxLayout({vertical: true, style_class: 'kiki-dialog-box'});
+            const q = new St.Label({text: question, style_class: 'kiki-dialog-title'});
+            q.clutter_text.line_wrap = true;
+            box.add_child(q);
+            dialog.contentLayout.add_child(box);
+            dialog.setButtons(options.slice(0, 4).map((option, i) => ({
+                label: option,
+                key: Clutter.KEY_1 + i,
+                action: () => { dialog.close(); resolve(option); },
+            })));
+            dialog.open();
+        });
+    }
+}
+
+// ------------------------------------------------------------------ extension
+export default class KikiExtension extends Extension {
+    enable() {
+        this._settings = this.getSettings();
+        this._state = 'idle';
+
+        // panel indicator
+        this._indicator = new KikiIndicator(this);
+        Main.panel.addToStatusArea(this.uuid, this._indicator);
+
+        // floating bubble
+        this._buildBubble();
+
+        // D-Bus: export org.kiki.Shell for the brain daemon
+        this._impl = this._makeShellImpl();
+        this._dbus = Gio.DBusExportedObject.wrapJSObject(SHELL_XML, this._impl);
+        this._dbus.export(Gio.DBus.session, '/org/kiki/Shell');
+        this._owner = Gio.bus_own_name(
+            Gio.BusType.SESSION, 'org.kiki.Shell',
+            Gio.BusNameOwnerFlags.NONE, null, null, null);
+
+        // live signals from the daemon
+        this._sub = Gio.DBus.signal_subscribe(
+            'org.kiki.Assistant', 'org.kiki.Assistant', null,
+            '/org/kiki/Assistant', null, Gio.DBusSignalFlags.NONE,
+            (conn, sender, path, iface, member, params) => {
+                const [a, b] = params.deep_unpack();
+                if (member === 'Message')
+                    this._onPush(a, b);
+                else if (member === 'State')
+                    this.setState(a);
+            });
+
+        // nudge the daemon if it's asleep
+        this.daemonCall('Ping', null, reply => {
+            if (reply === null)
+                GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+                    this._startDaemon();
+                    return GLib.SOURCE_REMOVE;
+                });
+        });
+    }
+
+    disable() {
+        if (this._sub) {
+            Gio.DBus.signal_unsubscribe(this._sub);
+            this._sub = 0;
+        }
+        if (this._dbus) {
+            this._dbus.unexport();
+            this._dbus = null;
+        }
+        if (this._owner) {
+            Gio.bus_unown_name(this._owner);
+            this._owner = 0;
+        }
+        if (this._bubble) {
+            Main.layoutManager.removeChrome(this._bubble);
+            this._bubble.destroy();
+            this._bubble = null;
+        }
+        if (this._note) {
+            Main.layoutManager.removeChrome(this._note);
+            this._note.destroy();
+            this._note = null;
+        }
+        if (this._noteTimer) {
+            GLib.source_remove(this._noteTimer);
+            this._noteTimer = 0;
+        }
+        if (this._indicator) {
+            this._indicator.destroy();
+            this._indicator = null;
+        }
+    }
+
+    // ---- bubble
+    _buildBubble() {
+        this._bubble = new St.Widget({
+            style_class: 'kiki-bubble-float',
+            reactive: true, track_hover: true, can_focus: true,
+        });
+        const face = new KikiFace({width: 82, height: 82});
+        this._bubble.add_child(face);
+        this._bubbleFace = face;
+
+        const x = this._settings.get_int('bubble-x');
+        const y = this._settings.get_int('bubble-y');
+        const [sw, sh] = global.display.get_size();
+        this._bubble.set_position(
+            x >= 0 ? x : sw - 130,
+            y >= 0 ? y : Math.floor(sh * 0.42));
+        Main.layoutManager.addChrome(this._bubble, {affectsInputRegion: true});
+
+        let dragging = null;
+        this._bubble.connect('button-press-event', (_a, event) => {
+            if (event.get_button() === 1) {
+                const [ex, ey] = event.get_coords();
+                const [bx, by] = this._bubble.get_position();
+                dragging = {dx: ex - bx, dy: ey - by, moved: false};
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
+        this._bubble.connect('motion-event', (_a, event) => {
+            if (!dragging)
+                return Clutter.EVENT_PROPAGATE;
+            const [ex, ey] = event.get_coords();
+            const nx = Math.round(ex - dragging.dx);
+            const ny = Math.round(ey - dragging.dy);
+            if (Math.abs(nx - this._bubble.x) + Math.abs(ny - this._bubble.y) > 3)
+                dragging.moved = true;
+            this._bubble.set_position(nx, ny);
+            return Clutter.EVENT_STOP;
+        });
+        this._bubble.connect('button-release-event', () => {
+            if (dragging && !dragging.moved) {
+                if (this._indicator.menu.isOpen)
+                    this._indicator.menu.close();
+                else
+                    this._indicator.menu.open();
+            }
+            if (dragging) {
+                this._settings.set_int('bubble-x', this._bubble.x);
+                this._settings.set_int('bubble-y', this._bubble.y);
+            }
+            dragging = null;
+            return Clutter.EVENT_STOP;
+        });
+
+        this._bubbleVisible = this._settings.get_boolean('bubble-visible');
+        this._bubble.visible = this._bubbleVisible;
+    }
+
+    _showNote(text) {
+        if (!this._bubble || !this._bubble.visible)
+            return;
+        if (!this._note) {
+            this._note = new St.Label({style_class: 'kiki-note'});
+            this._note.clutter_text.line_wrap = true;
+            Main.layoutManager.addChrome(this._note, {affectsInputRegion: false});
+        }
+        this._note.text = text.length > 140 ? `${text.slice(0, 140)}…` : text;
+        const [bx, by] = this._bubble.get_position();
+        this._note.set_position(Math.max(8, bx - 232), by + 8);
+        this._note.visible = true;
+        if (this._noteTimer)
+            GLib.source_remove(this._noteTimer);
+        this._noteTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 9, () => {
+            if (this._note)
+                this._note.visible = false;
+            this._noteTimer = 0;
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    // ---- daemon client
+    daemonCall(method, variant, callback) {
+        Gio.DBus.session.call(
+            'org.kiki.Assistant', '/org/kiki/Assistant',
+            'org.kiki.Assistant', method, variant, null,
+            Gio.DBusCallFlags.NONE, 300000, null, (conn, res) => {
+                let reply = null;
+                try {
+                    const result = conn.call_finish(res);
+                    if (result && result.n_children())
+                        reply = result.get_child_value(0).unpack();
+                } catch (e) {
+                    reply = null;
+                }
+                callback(reply);
+            });
+    }
+
+    _startDaemon() {
+        // Prefer the systemd user unit; fall back to a direct spawn.
+        try {
+            const [, , , status] = GLib.spawn_sync(
+                null, ['systemctl', '--user', 'start', 'kiki.service'],
+                null, GLib.SpawnFlags.SEARCH_PATH, null);
+            if (status === 0)
+                return;
+        } catch (e) {
+        }
+        GLib.spawn_command_line_async(
+            `python3 ${GLib.get_home_dir()}/.local/share/kiki/kikid`);
+    }
+
+    setState(state) {
+        this._state = state;
+        this._indicator?.setState(state);
+        this._bubbleFace?.setState(
+            state === 'working' ? 'thinking' : state);
+    }
+
+    _onPush(role, text) {
+        this._indicator._addBubble(role, text);
+        if (role === 'kiki' && !this._indicator.menu.isOpen) {
+            this._showNote(text);
+            Main.notify('Kiki', text.length > 180 ? `${text.slice(0, 180)}…` : text);
+        }
+    }
+
+    // ---- org.kiki.Shell implementation
+    _makeShellImpl() {
+        const ext = this;
+        return {
+            Ping() {
+                return new GLib.Variant('(s)', ['kiki-shell']);
+            },
+
+            Notify(title, body) {
+                Main.notify(title, body);
+                return null;
+            },
+
+            SetState(state) {
+                ext.setState(state);
+                return null;
+            },
+
+            PushMessage(role, text) {
+                ext._onPush(role, text);
+                return null;
+            },
+
+            GetWindows() {
+                return new GLib.Variant('(s)', [windowsJson()]);
+            },
+
+            GetForeground() {
+                const focused = global.display.focus_window;
+                if (!focused)
+                    return new GLib.Variant('(s)', ['null']);
+                const rect = focused.get_frame_rect();
+                return new GLib.Variant('(s)', [JSON.stringify({
+                    id: String(focused.get_id()),
+                    app: focused.get_wm_class() ?? '?',
+                    title: focused.get_title() ?? '',
+                    x: rect.x, y: rect.y, w: rect.width, h: rect.height,
+                    focused: true, minimized: false,
+                })]);
+            },
+
+            FocusWindow(id) {
+                const win = windowById(id);
+                if (win) {
+                    Main.activateWindow(win);
+                    return new GLib.Variant('(b)', [true]);
+                }
+                return new GLib.Variant('(b)', [false]);
+            },
+
+            CloseWindow(id) {
+                const win = windowById(id);
+                if (win) {
+                    win.delete(global.get_current_time());
+                    return new GLib.Variant('(b)', [true]);
+                }
+                return new GLib.Variant('(b)', [false]);
+            },
+
+            MinimizeWindow(id) {
+                const win = windowById(id);
+                if (win) {
+                    win.minimize();
+                    return new GLib.Variant('(b)', [true]);
+                }
+                return new GLib.Variant('(b)', [false]);
+            },
+
+            MaximizeWindow(id) {
+                const win = windowById(id);
+                if (!win)
+                    return new GLib.Variant('(b)', [false]);
+                try {
+                    win.maximize(Meta.MaximizeFlags.BOTH);
+                } catch (e) {
+                    try {
+                        win.maximize(3);
+                    } catch (e2) {
+                        return new GLib.Variant('(b)', [false]);
+                    }
+                }
+                return new GLib.Variant('(b)', [true]);
+            },
+
+            ListApps() {
+                return new GLib.Variant('(s)', [appsJson()]);
+            },
+
+            OpenApp(id) {
+                const app = findApp(id);
+                if (app) {
+                    app.activate();
+                    return new GLib.Variant('(b)', [true]);
+                }
+                return new GLib.Variant('(b)', [false]);
+            },
+
+            async Confirm(id, message) {
+                const ok = await KikiDialog.confirm(message);
+                return new GLib.Variant('(b)', [ok]);
+            },
+
+            async Ask(id, question, optionsJson) {
+                let options = ['yes', 'no'];
+                try {
+                    options = JSON.parse(optionsJson);
+                } catch (e) {
+                }
+                const choice = await KikiDialog.ask(question, options);
+                return new GLib.Variant('(s)', [choice]);
+            },
+
+            OpenChat() {
+                ext._indicator.menu.open();
+                return null;
+            },
+
+            ShowBubble(visible) {
+                ext._bubbleVisible = visible;
+                ext._settings.set_boolean('bubble-visible', visible);
+                if (ext._bubble)
+                    ext._bubble.visible = visible;
+                return null;
+            },
+        };
+    }
+}

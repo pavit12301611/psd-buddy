@@ -1,0 +1,78 @@
+"""Kiki config: ~/.kiki/config.json (kept 0600 — it can hold API keys)."""
+import json
+import os
+from pathlib import Path
+
+KIKI_DIR = Path(os.environ.get("KIKI_HOME", Path.home() / ".kiki"))
+CONFIG_PATH = KIKI_DIR / "config.json"
+
+DEFAULTS = {
+    "engines": [
+        # Smart Router: first healthy engine wins. Local models are the always-ready
+        # fallback (no daily limit), API engines are preferred when they have budget.
+        {
+            "id": "ollama",
+            "label": "Ollama (local)",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "qwen2.5:7b",
+            "api_key": "",
+            "kind": "local",
+            "daily_limit": 0,
+        }
+    ],
+    "default_engine": "",
+    "voice": {
+        "enabled": True,
+        "speak_replies": False,       # when True, every reply is spoken (Live Talk)
+        "tts": "auto",                # auto | piper | spd | espeak
+        "piper_voice": "",            # e.g. ~/.local/share/piper/voices/en_US-amy-medium.onnx
+        "rate": 175,                  # espeak words-per-minute fallback
+    },
+    "stt": {
+        "enabled": True,
+        "backend": "auto",            # auto | whisper | api
+        "whisper_bin": "whisper",
+        "language": "",
+    },
+    "briefings": {
+        "morning": "08:30",
+        "morning_enabled": True,
+        "night": "21:30",
+        "night_enabled": True,
+    },
+    "bubble": {"visible": True, "x": -1, "y": -1},
+    "confirm_shell_commands": True,
+    "name": "",
+}
+
+
+def load() -> dict:
+    cfg = json.loads(json.dumps(DEFAULTS))  # deep copy
+    if CONFIG_PATH.exists():
+        try:
+            data = json.loads(CONFIG_PATH.read_text())
+            _deep_merge(cfg, data)
+        except Exception:
+            pass
+    return cfg
+
+
+def save(cfg: dict) -> None:
+    KIKI_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG_PATH.write_text(json.dumps(cfg, indent=2))
+    try:
+        os.chmod(CONFIG_PATH, 0o600)
+    except OSError:
+        pass
+
+
+def _deep_merge(base: dict, extra: dict) -> None:
+    for key, value in extra.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _deep_merge(base[key], value)
+        else:
+            base[key] = value
+
+
+def engines() -> list:
+    return load().get("engines") or DEFAULTS["engines"]

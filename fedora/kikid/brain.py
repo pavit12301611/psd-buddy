@@ -1,0 +1,103 @@
+"""The brain — one conversation turn with tool-calling, plus Live Talk."""
+import json
+import threading
+from datetime import datetime
+
+from . import engines, prompt, speech, store, tools
+
+MAX_TOOL_ROUNDS = 12
+_history: list = []  # in-memory session messages (persisted as jsonl separately)
+_lock = threading.RLock()
+
+
+def reset() -> None:
+    with _lock:
+        _history.clear()
+
+
+def chat(user_text: str, speak: bool = False) -> str:
+    """One full turn: user text in, Kiki's reply out (with tool use in between)."""
+    with _lock:
+        store.history_append("user", user_text)
+        tools.UI.set_state("thinking")
+        messages = [{"role": "system", "content": prompt.system_prompt()}]
+        messages += _history[-20:]
+        messages.append({"role": "user", "content": user_text})
+        schemas = tools.tool_schemas()
+        reply_text = ""
+        for _round in range(MAX_TOOL_ROUNDS):
+            try:
+                message = engines.chat(messages, tools=schemas)
+            except engines.EngineError as err:
+                tools.UI.set_state("idle")
+                return f"(Kiki couldn't reach an AI engine: {err})"
+            calls = message.get("tool_calls") or []
+            if not calls:
+                reply_text = (message.get("content") or "").strip()
+                messages.append({"role": "assistant", "content": reply_text})
+                break
+            message.setdefault("content", "")
+            messages.append(message)
+            for call in calls:
+                fn = call.get("function", {})
+                name = fn.get("name", "")
+                try:
+                    args = json.loads(fn.get("arguments") or "{}")
+                except json.JSONDecodeError:
+                    args = {}
+                tools.UI.set_state("working")
+                result = tools.dispatch(name, args)
+                messages.append({
+                    "role": "tool",
+                    "tool_call_id": call.get("id", name),
+                    "content": result[:4000],
+                })
+        else:
+            reply_text = "(Kiki got stuck mid-task — try asking again.)"
+        _history.append({"role": "user", "content": user_text})
+        _history.append({"role": "assistant", "content": reply_text})
+        store.history_append("kiki", reply_text)
+        tools.UI.set_state("speaking" if speak else "idle")
+        if speak and reply_text:
+            spoken = _strip_emoji(reply_text)
+            speech.speak(spoken)
+        tools.UI.set_state("idle")
+        return reply_text
+
+
+def system_run(prompt_text: str, speak: bool = False) -> str:
+    """A background turn (routine, briefing, scheduled message)."""
+    return chat(prompt_text, speak=speak)
+
+
+def live_talk(max_turns: int = 8) -> None:
+    """Hands-free loop: listen → think → speak, until the user says bye."""
+    tools.UI.set_state("listening")
+    speech.speak("Hey! Kiki here. I'm listening.")
+    for _ in range(max_turns):
+        tools.UI.set_state("listening")
+        wav = speech.record_seconds(7)
+        if not wav:
+            speech.speak("I couldn't hear anything. Talk to you later!")
+            break
+        text = speech.transcribe_file(wav).strip()
+        if not text:
+            speech.speak("Hmm, I didn't catch that. Bye for now!")
+            break
+        tools.UI.push("user", text)
+        lowered = text.lower()
+        if any(word in lowered for word in ("bye kiki", "stop listening", "that's all", "goodbye")):
+            speech.speak("Bye! Ping me anytime.")
+            break
+        reply = chat(text, speak=True)
+        tools.UI.push("kiki", reply)
+    tools.UI.set_state("idle")
+
+
+def _strip_emoji(text: str) -> str:
+    out = []
+    for ch in text:
+        if ord(ch) > 0x2100 and not ch.isalpha():  # skip emoji/pictographs
+            continue
+        out.append(ch)
+    return "".join(out)

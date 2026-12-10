@@ -1,0 +1,472 @@
+"""Kiki's tools — the laptop-control + personal-assistant toolset exposed to
+the brain as OpenAI-style function calls. Mirrors the phone's MCP tools."""
+import json
+import os
+import shlex
+import subprocess
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+from . import cal, shell, speech, store
+
+WORKSPACE = Path(os.environ.get("KIKI_WORKSPACE", Path.home() / "Kiki"))
+
+
+class UI:
+    """How Kiki talks to the user outside chat. Wired up by bus.py (extension)
+    or the CLI fallback."""
+    notify = staticmethod(lambda title, body: None)
+    confirm = staticmethod(lambda message: True)      # -> bool
+    ask = staticmethod(lambda question, options: options[0] if options else "")
+    push = staticmethod(lambda role, text: None)
+    set_state = staticmethod(lambda state: None)
+
+
+# ------------------------------------------------------------------ schema
+SPECS = [
+    ("read_screen", "See what's on the laptop right now: the focused app/window and all open windows with titles. Call this first when the user's request refers to what's on screen or their current work.",
+     {"type": "object", "properties": {}, "required": []}),
+    ("screenshot", "Capture a picture of the desktop (or the focused window). Use for anything visual the window titles can't tell you.",
+     {"type": "object", "properties": {
+         "window": {"type": "boolean", "description": "Capture only the focused window"}},
+      "required": []}),
+    ("windows", "List all open windows with ids, apps and titles.",
+     {"type": "object", "properties": {}, "required": []}),
+    ("focus_window", "Raise and focus a window by its id from windows/read_screen.",
+     {"type": "object", "properties": {
+         "window_id": {"type": "string", "description": "Window id, e.g. '42'"}},
+      "required": ["window_id"]}),
+    ("close_window", "Close a window by its id. Confirm with the user first if it may hold unsaved work.",
+     {"type": "object", "properties": {
+         "window_id": {"type": "string"}},
+      "required": ["window_id"]}),
+    ("minimize_window", "Minimize a window by its id.",
+     {"type": "object", "properties": {"window_id": {"type": "string"}}, "required": ["window_id"]}),
+    ("maximize_window", "Maximize a window by its id.",
+     {"type": "object", "properties": {"window_id": {"type": "string"}}, "required": ["window_id"]}),
+    ("open_app", "Open/launch an application by app id or name (e.g. 'firefox', 'org.gnome.Nautilus').",
+     {"type": "object", "properties": {
+         "app": {"type": "string", "description": "App id or name"}},
+      "required": ["app"]}),
+    ("list_apps", "List launchable applications on this laptop.",
+     {"type": "object", "properties": {}, "required": []}),
+    ("type_text", "Type text with the keyboard into the focused window/field. Focus the window first with focus_window.",
+     {"type": "object", "properties": {
+         "text": {"type": "string"}},
+      "required": ["text"]}),
+    ("press_key", "Press one key: enter, tab, esc, backspace, space, up, down, f1..f12 etc.",
+     {"type": "object", "properties": {
+         "key": {"type": "string"}},
+      "required": ["key"]}),
+    ("hotkey", "Press a key combination like ctrl+s or super+a. Give each part separately.",
+     {"type": "object", "properties": {
+         "keys": {"type": "array", "items": {"type": "string"},
+                  "description": "e.g. ['ctrl','s']"}},
+      "required": ["keys"]}),
+    ("click", "Click the mouse: left/right/middle button, optionally at coordinates.",
+     {"type": "object", "properties": {
+         "button": {"type": "string", "enum": ["left", "right", "middle"]},
+         "x": {"type": "integer"}, "y": {"type": "integer"}},
+      "required": []}),
+    ("scroll", "Scroll the page/list up, down, left or right.",
+     {"type": "object", "properties": {
+         "direction": {"type": "string", "enum": ["up", "down", "left", "right"]}},
+      "required": ["direction"]}),
+    ("copy_text", "Put text on the clipboard so the user can paste it anywhere.",
+     {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}),
+    ("paste_text", "Read what is currently on the clipboard.",
+     {"type": "object", "properties": {}, "required": []}),
+    ("open_url", "Open a link in the default browser.",
+     {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}),
+    ("run_command", "Run a shell command on the laptop and return its output. Use for real work the other tools can't do; confirm destructive commands first.",
+     {"type": "object", "properties": {
+         "command": {"type": "string"},
+         "timeout": {"type": "integer", "description": "Seconds, default 60"}},
+      "required": ["command"]}),
+    ("list_dir", "List files in a folder (default: home).",
+     {"type": "object", "properties": {
+         "path": {"type": "string", "description": "Folder path, ~ works"}},
+      "required": []}),
+    ("read_file", "Read a text file from the laptop.",
+     {"type": "object", "properties": {
+         "path": {"type": "string"},
+         "max_lines": {"type": "integer"}},
+      "required": ["path"]}),
+    ("write_file", "Write (create or overwrite) a text file. Confirm with the user before overwriting existing files.",
+     {"type": "object", "properties": {
+         "path": {"type": "string"}, "content": {"type": "string"}},
+      "required": ["path", "content"]}),
+    ("search_files", "Search file names under a folder (case-insensitive substring match).",
+     {"type": "object", "properties": {
+         "query": {"type": "string"}, "path": {"type": "string"}},
+      "required": ["query"]}),
+    ("daily_briefing", "Instant 'my day' briefing: upcoming calendar events, conflicts, open tasks, habit streaks, scheduled routines and what's open on screen.",
+     {"type": "object", "properties": {}, "required": []}),
+    ("calendar_events", "List calendar events in a time window (default today & tomorrow).",
+     {"type": "object", "properties": {
+         "days": {"type": "integer", "description": "How many days ahead, default 2"}},
+      "required": []}),
+    ("manage_calendar_event", "Create or delete a calendar event (checks conflicts first).",
+     {"type": "object", "properties": {
+         "action": {"type": "string", "enum": ["create", "delete"]},
+         "title": {"type": "string"},
+         "start": {"type": "string", "description": "ISO datetime 'YYYY-MM-DD HH:MM'"},
+         "end": {"type": "string", "description": "ISO datetime"},
+         "location": {"type": "string"},
+         "event_id": {"type": "string", "description": "For delete"}},
+      "required": ["action"]}),
+    ("kiki_tasks", "Manage personal tasks: add, list, complete, reopen, delete.",
+     {"type": "object", "properties": {
+         "action": {"type": "string", "enum": ["add", "list", "complete", "reopen", "delete"]},
+         "text": {"type": "string"},
+         "priority": {"type": "string", "enum": ["low", "normal", "high"]},
+         "due": {"type": "string", "description": "e.g. '2026-12-12' or 'friday'"},
+         "id": {"type": "string", "description": "For complete/reopen/delete"}},
+      "required": ["action"]}),
+    ("kiki_habits", "Track daily habits & streaks: list, add, checkin.",
+     {"type": "object", "properties": {
+         "action": {"type": "string", "enum": ["list", "add", "checkin"]},
+         "name": {"type": "string"}},
+      "required": ["action"]}),
+    ("kiki_memory", "Remember or forget facts about the user: category (profile/people/work/preferences/goals), key, value.",
+     {"type": "object", "properties": {
+         "action": {"type": "string", "enum": ["remember", "forget", "list"]},
+         "category": {"type": "string"}, "key": {"type": "string"}, "value": {"type": "string"}},
+      "required": ["action"]}),
+    ("set_recurring_routine", "Set a recurring check-in: label, time HH:MM, days (daily/weekdays/mon,wed,...), and what Kiki should do when it fires.",
+     {"type": "object", "properties": {
+         "label": {"type": "string"}, "time": {"type": "string"},
+         "days": {"type": "string"}, "prompt": {"type": "string"},
+         "enabled": {"type": "boolean"}},
+      "required": ["label", "time", "days", "prompt"]}),
+    ("schedule_message", "Schedule a one-off follow-up message for later (ISO datetime 'YYYY-MM-DD HH:MM').",
+     {"type": "object", "properties": {
+         "when": {"type": "string"}, "text": {"type": "string"}},
+      "required": ["when", "text"]}),
+    ("speak_aloud", "Speak a short line to the user out loud (no emojis).",
+     {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}),
+    ("notify", "Show a desktop notification: short status update during multi-step work.",
+     {"type": "object", "properties": {
+         "title": {"type": "string"}, "body": {"type": "string"}},
+      "required": ["title", "body"]}),
+    ("confirm", "Ask the user to approve a specific action BEFORE doing it (sending, deleting, paying, important settings). Only proceed after APPROVED.",
+     {"type": "object", "properties": {
+         "message": {"type": "string", "description": "Exact wording of what you will do"}},
+      "required": ["message"]}),
+    ("ask", "Ask the user a multiple-choice question (2-4 crisp options).",
+     {"type": "object", "properties": {
+         "question": {"type": "string"},
+         "options": {"type": "array", "items": {"type": "string"}}},
+      "required": ["question", "options"]}),
+    ("save_tip", "Save a short factual tip about an app or website quirk to Kiki's tip jar (never personal data).",
+     {"type": "object", "properties": {
+         "topic": {"type": "string"}, "tip": {"type": "string"}},
+      "required": ["topic", "tip"]}),
+]
+
+
+def tool_schemas() -> list:
+    return [{"type": "function",
+             "function": {"name": name, "description": desc, "parameters": params}}
+            for name, desc, params in SPECS]
+
+
+# ------------------------------------------------------------------ dispatch
+def dispatch(name: str, args: dict) -> str:
+    handler = globals().get("tool_" + name)
+    if not handler:
+        return f"FAILED: unknown tool {name}"
+    try:
+        return str(handler(**args))
+    except TypeError as err:
+        return f"FAILED: bad arguments for {name}: {err}"
+    except Exception as err:
+        return f"FAILED: {err}"
+
+
+# ------------------------------------------------------------------ laptop
+def tool_read_screen() -> str:
+    return shell.read_screen_text()
+
+
+def tool_screenshot(window: bool = False) -> str:
+    path = shell.screenshot(window=window)
+    return (f"Screenshot saved to {path}. Use read_file? No — describe it to the user via "
+            f"the attached path; the user can open it too.") if not path.startswith("FAILED") else path
+
+
+def tool_windows() -> str:
+    return json.dumps(shell.windows(), indent=2)
+
+
+def tool_focus_window(window_id: str) -> str:
+    return f"Focused window {window_id}." if shell.focus_window(window_id) else \
+        f"FAILED: could not focus window {window_id}"
+
+
+def tool_close_window(window_id: str) -> str:
+    return f"Closed window {window_id}." if shell.close_window(window_id) else \
+        f"FAILED: could not close window {window_id}"
+
+
+def tool_minimize_window(window_id: str) -> str:
+    return f"Minimized window {window_id}." if shell.minimize_window(window_id) else \
+        f"FAILED: could not minimize window {window_id}"
+
+
+def tool_maximize_window(window_id: str) -> str:
+    return f"Maximized window {window_id}." if shell.maximize_window(window_id) else \
+        f"FAILED: could not maximize window {window_id}"
+
+
+def tool_open_app(app: str) -> str:
+    apps = shell.list_apps()
+    match = next((a for a in apps if a.lower() == app.lower()
+                  or app.lower() in a.lower()), app)
+    return f"Opened {match}." if shell.open_app(match) else f"FAILED: could not open {app}"
+
+
+def tool_list_apps() -> str:
+    apps = shell.list_apps()
+    return "\n".join(apps) if apps else "(no apps found)"
+
+
+def tool_type_text(text: str) -> str:
+    return shell.type_text(text)
+
+
+def tool_press_key(key: str) -> str:
+    return shell.press_key(key)
+
+
+def tool_hotkey(keys: list) -> str:
+    return shell.hotkey(*keys)
+
+
+def tool_click(button: str = "left", x: int | None = None, y: int | None = None) -> str:
+    return shell.click(button, x, y)
+
+
+def tool_scroll(direction: str) -> str:
+    return shell.scroll(direction)
+
+
+def tool_copy_text(text: str) -> str:
+    return shell.copy_text(text)
+
+
+def tool_paste_text() -> str:
+    return shell.paste_text() or "(clipboard empty)"
+
+
+def tool_open_url(url: str) -> str:
+    return f"Opened {url} in the browser." if shell.open_url(url) else f"FAILED: could not open {url}"
+
+
+def tool_run_command(command: str, timeout: int = 60) -> str:
+    dangerous = any(tok in command for tok in ("rm ", "mkfs", "dd ", "> /dev/", "shutdown",
+                                               "reboot", "kill ", "pkill", "chmod -R", ":(){"))
+    if dangerous and not UI.confirm(f"Run this shell command?\n\n{command}"):
+        return "User did NOT approve this command. Do not run it."
+    UI.set_state("working")
+    try:
+        result = subprocess.run(command, shell=True, capture_output=True, text=True,
+                                timeout=timeout, cwd=str(WORKSPACE))
+        out = (result.stdout or "")[-6000:]
+        err = (result.stderr or "")[-2000:]
+        return f"exit code {result.returncode}\n{out}" + (f"\nstderr:\n{err}" if err else "")
+    except subprocess.TimeoutExpired:
+        return f"FAILED: command timed out after {timeout}s"
+
+
+# ------------------------------------------------------------------ files
+def _expand(path: str) -> Path:
+    return Path(path or "~").expanduser().resolve()
+
+
+def tool_list_dir(path: str = "~") -> str:
+    target = _expand(path)
+    if not target.is_dir():
+        return f"FAILED: {target} is not a folder"
+    entries = []
+    for item in sorted(target.iterdir())[:200]:
+        suffix = "/" if item.is_dir() else ""
+        entries.append(f"{item.name}{suffix}")
+    return "\n".join(entries) or "(empty folder)"
+
+
+def tool_read_file(path: str, max_lines: int = 400) -> str:
+    target = _expand(path)
+    if not target.is_file():
+        return f"FAILED: no file at {target}"
+    try:
+        lines = target.read_text(errors="replace").splitlines()[:max_lines]
+        return "\n".join(lines) or "(empty file)"
+    except Exception as err:
+        return f"FAILED: {err}"
+
+
+def tool_write_file(path: str, content: str) -> str:
+    target = _expand(path)
+    existed = target.exists()
+    if existed and not UI.confirm(f"Overwrite the existing file {target}?"):
+        return "User did NOT approve overwriting that file."
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
+        return f"{'Overwrote' if existed else 'Wrote'} {target} ({len(content)} bytes)."
+    except Exception as err:
+        return f"FAILED: {err}"
+
+
+def tool_search_files(query: str, path: str = "~") -> str:
+    target = _expand(path)
+    hits = []
+    needle = query.lower()
+    for root, dirs, files in os.walk(target):
+        dirs[:] = [d for d in dirs if not d.startswith(".")][:50]
+        for name in files + dirs:
+            if needle in name.lower():
+                hits.append(str(Path(root) / name))
+                if len(hits) >= 50:
+                    return "\n".join(hits)
+    return "\n".join(hits) or "(no matches)"
+
+
+# ------------------------------------------------------------------ day
+def tool_daily_briefing() -> str:
+    now = datetime.now()
+    lines = [f"📅 Daily briefing for {now:%A, %B %d %Y} — {now:%H:%M}", ""]
+    upcoming = cal.events(now, now + timedelta(days=2))
+    if upcoming:
+        lines.append("Calendar:")
+        for event in upcoming[:8]:
+            lines.append(f"  • {event['title']} — {event['start'][:16]}"
+                         + (f" @ {event['location']}" if event.get("location") else ""))
+        overlap = cal.conflicts(now, now + timedelta(hours=2))
+        if len(overlap) > 1:
+            lines.append("  ⚠️ Heads up: overlapping events soon!")
+    else:
+        lines.append("Calendar: clear today & tomorrow 🎉")
+    tasks = store.tasks_open()
+    if tasks:
+        lines.append("\nOpen tasks:")
+        for task in sorted(tasks, key=lambda t: (t.get("priority") != "high", t.get("due") or "zzz"))[:8]:
+            due = f" (due {task['due']})" if task.get("due") else ""
+            lines.append(f"  ☐ {task['text']}{due} [{task.get('priority', 'normal')}]")
+    else:
+        lines.append("\nTasks: all done ✅")
+    habits = store.habits_summary()
+    lines.append(f"\nHabits:\n{habits}")
+    routines = [r for r in store.routines_all() if r.get("enabled")]
+    if routines:
+        lines.append("\nRoutines: " + "; ".join(f"{r['label']} @ {r['time']}" for r in routines))
+    lines.append("\n" + shell.read_screen_text())
+    return "\n".join(lines)
+
+
+def tool_calendar_events(days: int = 2) -> str:
+    now = datetime.now()
+    events = cal.events(now, now + timedelta(days=days))
+    if not events:
+        return "No events in that window."
+    return "\n".join(f"- {e['title']}: {e['start']} → {e['end']}"
+                     + (f" @ {e['location']}" if e.get("location") else "")
+                     for e in events)
+
+
+def tool_manage_calendar_event(action: str, title: str = "", start: str = "",
+                               end: str = "", location: str = "",
+                               event_id: str = "") -> str:
+    if action == "delete":
+        if not UI.confirm(f"Delete calendar event {event_id}?"):
+            return "User did NOT approve deleting the event."
+        return cal.delete(event_id)
+    try:
+        s = datetime.fromisoformat(start)
+        e = datetime.fromisoformat(end) if end else s + timedelta(hours=1)
+    except ValueError:
+        return "FAILED: start/end must look like '2026-12-12 15:00'"
+    clash = cal.conflicts(s, e)
+    warn = ""
+    if clash:
+        names = ", ".join(c["title"] for c in clash)
+        warn = f" ⚠️ Conflicts with: {names}."
+        if not UI.confirm(f"This overlaps '{names}'. Create it anyway?"):
+            return "User did NOT approve creating the event because of the conflict."
+    if not UI.confirm(f"Create calendar event '{title}' on {s:%a %b %d %H:%M}?"):
+        return "User did NOT approve creating the event."
+    return cal.create(title, s, e, location) + warn
+
+
+# ------------------------------------------------------------------ personal
+def tool_kiki_tasks(action: str, text: str = "", priority: str = "normal",
+                    due: str = "", id: str = "") -> str:
+    if action == "add":
+        return store.tasks_add(text, priority, due)
+    if action == "complete":
+        return store.tasks_set(id, True)
+    if action == "reopen":
+        return store.tasks_set(id, False)
+    if action == "delete":
+        return store.tasks_delete(id)
+    tasks = store.tasks_all()
+    if not tasks:
+        return "(no tasks)"
+    return "\n".join(
+        f"[{t['id']}] {'✅' if t['done'] else '☐'} {t['text']}"
+        f"{' (due ' + t['due'] + ')' if t.get('due') else ''} [{t.get('priority', 'normal')}]"
+        for t in tasks)
+
+
+def tool_kiki_habits(action: str, name: str = "") -> str:
+    if action == "add":
+        return store.habit_add(name)
+    if action == "checkin":
+        return store.habit_checkin(name)
+    return store.habits_summary()
+
+
+def tool_kiki_memory(action: str, category: str = "profile", key: str = "",
+                     value: str = "") -> str:
+    if action == "remember":
+        return store.memory_remember(category, key, value)
+    if action == "forget":
+        return store.memory_forget(category, key)
+    return store.memory_text()
+
+
+def tool_set_recurring_routine(label: str, time: str, days: str, prompt: str,
+                               enabled: bool = True) -> str:
+    return store.routine_set(label, time, days, prompt, enabled)
+
+
+def tool_schedule_message(when: str, text: str) -> str:
+    try:
+        datetime.fromisoformat(when)
+    except ValueError:
+        return "FAILED: when must look like '2026-12-12 09:00'"
+    return store.scheduled_add(when, text)
+
+
+# ------------------------------------------------------------------ voice & UX
+def tool_speak_aloud(text: str) -> str:
+    clean = " ".join(w for w in text.split() if not w.startswith(("http", "www.")))
+    return speech.speak(clean)
+
+
+def tool_notify(title: str, body: str) -> str:
+    UI.notify(title, body)
+    return f"Notified: {title}"
+
+
+def tool_confirm(message: str) -> str:
+    return "APPROVED" if UI.confirm(message) else "DENIED — the user did not approve."
+
+
+def tool_ask(question: str, options: list) -> str:
+    return UI.ask(question, [str(o) for o in options])
+
+
+def tool_save_tip(topic: str, tip: str) -> str:
+    return store.tip_save(topic, tip)

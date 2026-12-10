@@ -1,0 +1,191 @@
+"""Session D-Bus service: org.kiki.Assistant
+
+The GNOME Shell extension (org.kiki.Shell) is the pretty face; this service is
+the brain it talks to. Methods are handled on worker threads so long
+LLM/tool turns never block the GLib main loop."""
+import json
+import subprocess
+import threading
+from datetime import datetime, timedelta
+
+from . import brain, briefing, config, store, tools
+
+NAME = "org.kiki.Assistant"
+PATH = "/org/kiki/Assistant"
+IFACE = "org.kiki.Assistant"
+
+XML = """
+<node>
+  <interface name="org.kiki.Assistant">
+    <method name="Ping"><arg type="s" name="reply" direction="out"/></method>
+    <method name="SendMessage">
+      <arg type="s" name="text" direction="in"/><arg type="s" name="reply" direction="out"/>
+    </method>
+    <method name="GetHistory"><arg type="s" name="json" direction="out"/></method>
+    <method name="GetState"><arg type="s" name="state" direction="out"/></method>
+    <method name="Brief"><arg type="s" name="reply" direction="out"/></method>
+    <method name="Talk"/>
+    <method name="Stop"/>
+    <method name="GetConfig"><arg type="s" name="json" direction="out"/></method>
+    <method name="SetConfig"><arg type="s" name="json" direction="in"/></method>
+    <signal name="Message"><arg type="s" name="role"/><arg type="s" name="text"/></signal>
+    <signal name="State"><arg type="s" name="state"/></signal>
+  </interface>
+</node>
+"""
+
+_state = "idle"
+_connection = None
+
+
+def publish(loop) -> None:
+    """Own the bus name and export the object on the session bus."""
+    global _connection
+    import gi
+    from gi.repository import Gio, GLib
+
+    owner = Gio.bus_own_name(
+        Gio.BusType.SESSION, NAME, Gio.BusNameOwnerFlags.NONE,
+        _on_bus_acquired, None, None)
+    _wire_ui()
+    return owner
+
+
+def _on_bus_acquired(connection, name):
+    global _connection
+    _connection = connection
+    from gi.repository import Gio, GLib
+
+    info = Gio.DBusNodeInfo.new_for_xml(XML)
+    connection.register_object(
+        PATH, info.interfaces[0], _on_method_call, None, None)
+
+
+def _on_method_call(connection, sender, object_path, interface_name,
+                    method_name, parameters, invocation):
+    from gi.repository import GLib
+
+    def finish(fn):
+        def worker():
+            try:
+                result = fn()
+                if result is None:
+                    invocation.return_value(None)
+                else:
+                    from gi.repository import GLib as G
+                    invocation.return_value(G.Variant.new_tuple(
+                        G.Variant("s", str(result))))
+            except Exception as err:
+                from gi.repository import GLib as G
+                invocation.return_dbus_error("org.kiki.Error", str(err))
+        threading.Thread(target=worker, daemon=True).start()
+
+    args = parameters.unpack() if parameters else ()
+    if method_name == "Ping":
+        invocation.return_value(_v("kiki-assistant"))
+    elif method_name == "SendMessage":
+        text = args[0]
+        finish(lambda: _send(text))
+    elif method_name == "GetHistory":
+        invocation.return_value(_v(json.dumps(store.history_tail(60), ensure_ascii=False)))
+    elif method_name == "GetState":
+        invocation.return_value(_v(_state))
+    elif method_name == "Brief":
+        finish(lambda: brain.system_run(
+            "Run daily_briefing and give the user a friendly, spoken-style summary "
+            "of their day right now.", speak=True))
+    elif method_name == "Talk":
+        threading.Thread(target=brain.live_talk, daemon=True).start()
+        invocation.return_value(None)
+    elif method_name == "Stop":
+        set_state("idle")
+        invocation.return_value(None)
+    elif method_name == "GetConfig":
+        invocation.return_value(_v(json.dumps(config.load(), ensure_ascii=False)))
+    elif method_name == "SetConfig":
+        cfg = config.load()
+        from .config import _deep_merge
+        _deep_merge(cfg, json.loads(args[0]))
+        config.save(cfg)
+        invocation.return_value(None)
+    else:
+        invocation.return_dbus_error("org.kiki.Error", f"unknown method {method_name}")
+
+
+def _v(text: str):
+    from gi.repository import GLib
+    return GLib.Variant.new_tuple(GLib.Variant("s", text))
+
+
+def _send(text: str) -> str:
+    push("user", text)
+    reply = brain.chat(text)
+    push("kiki", reply)
+    return reply
+
+
+# ---------------------------------------------------------------- UI wiring
+def _wire_ui() -> None:
+    tools.UI.notify = _notify
+    tools.UI.confirm = _confirm
+    tools.UI.ask = _ask
+    tools.UI.push = push
+    tools.UI.set_state = set_state
+
+
+def _shell_call(method: str, *args, timeout: int = 15):
+    cmd = ["gdbus", "call", "--session", "--dest", "org.kiki.Shell",
+           "--object-path", "/org/kiki/Shell", "--method", "org.kiki.Shell." + method,
+           *[str(a) for a in args]]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return (out.stdout or "").strip()
+    except Exception:
+        return ""
+
+
+def _notify(title: str, body: str) -> None:
+    if not _shell_call("Notify", json.dumps(title), json.dumps(body)):
+        subprocess.run(["notify-send", "--app-name=Kiki", "--icon=face-smile-big",
+                        title, body], check=False)
+
+
+def _confirm(message: str) -> bool:
+    out = _shell_call("Confirm", json.dumps("approve"), json.dumps(message), timeout=300)
+    return "true" in out.lower()
+
+
+def _ask(question: str, options: list) -> str:
+    out = _shell_call("Ask", json.dumps("ask"), json.dumps(question),
+                      json.dumps(options), timeout=300).strip()
+    if out.startswith("(") and out.endswith(")"):
+        out = out[1:-1].strip()
+    if len(out) >= 2 and out[0] == out[-1] and out[0] in "\"'":
+        out = out[1:-1]
+    return out or (options[0] if options else "")
+
+
+def push(role: str, text: str) -> None:
+    _shell_call("PushMessage", json.dumps(role), json.dumps(text))
+    if _connection is not None:
+        try:
+            from gi.repository import GLib
+            _connection.emit_signal(
+                None, PATH, IFACE, "Message",
+                GLib.Variant.new_tuple(GLib.Variant("s", role), GLib.Variant("s", text)))
+        except Exception:
+            pass
+
+
+def set_state(state: str) -> None:
+    global _state
+    _state = state
+    _shell_call("SetState", json.dumps(state))
+    if _connection is not None:
+        try:
+            from gi.repository import GLib
+            _connection.emit_signal(
+                None, PATH, IFACE, "State",
+                GLib.Variant.new_tuple(GLib.Variant("s", state)))
+        except Exception:
+            pass
