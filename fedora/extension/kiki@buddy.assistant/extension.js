@@ -378,7 +378,7 @@ export default class KikiExtension extends Extension {
             Gio.BusNameOwnerFlags.NONE, null, null, null);
 
         // live signals from the daemon
-        this._sub = Gio.DBus.signal_subscribe(
+        this._sub = Gio.DBus.session.signal_subscribe(
             'org.kiki.Assistant', 'org.kiki.Assistant', null,
             '/org/kiki/Assistant', null, Gio.DBusSignalFlags.NONE,
             (conn, sender, path, iface, member, params) => {
@@ -401,7 +401,7 @@ export default class KikiExtension extends Extension {
 
     disable() {
         if (this._sub) {
-            Gio.DBus.signal_unsubscribe(this._sub);
+            Gio.DBus.session.signal_unsubscribe(this._sub);
             this._sub = 0;
         }
         if (this._dbus) {
