@@ -510,7 +510,7 @@ export default class KikiExtension extends Extension {
         } catch (e) {
         }
         GLib.spawn_command_line_async(
-            `python3 ${GLib.get_home_dir()}/.local/share/kiki/kikid`);
+            `python3 ${GLib.get_home_dir()}/.local/share/kiki/kikid.py`);
     }
 
     setState(state) {

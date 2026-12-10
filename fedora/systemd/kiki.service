@@ -5,7 +5,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 %h/.local/share/kiki/kikid
+ExecStart=/usr/bin/python3 %h/.local/share/kiki/kikid.py
 Restart=on-failure
 RestartSec=3
 # give Kiki access to the user's session bus for talking to the shell extension

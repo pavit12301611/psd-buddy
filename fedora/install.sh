@@ -35,14 +35,15 @@ fi
 # ---- daemon
 echo "→ Brain daemon → $KIKI_DIR"
 mkdir -p "$KIKI_DIR"
-cp -r "$HERE/kikid" "$KIKI_DIR/"
-cat > "$KIKI_DIR/kikid" <<EOF
+rm -rf "$KIKI_DIR/kikid" "$KIKI_DIR/kikid.py"   # idempotent re-runs
+cp -r "$HERE/kikid" "$KIKI_DIR/kikid"
+cat > "$KIKI_DIR/kikid.py" <<EOF
 #!/usr/bin/env python3
 import runpy, sys
 sys.path.insert(0, "$KIKI_DIR")
 runpy.run_module("kikid", run_name="__main__")
 EOF
-chmod +x "$KIKI_DIR/kikid"
+chmod +x "$KIKI_DIR/kikid.py"
 
 # ---- CLI
 echo "→ CLI → $BIN_DIR/kiki"
@@ -52,7 +53,7 @@ install -m 755 "$HERE/bin/kiki" "$BIN_DIR/kiki"
 # ---- systemd user service
 echo "→ systemd user service"
 mkdir -p "$HOME/.config/systemd/user"
-sed "s|%h/.local/share/kiki/kikid|$KIKI_DIR/kikid|" \
+sed "s|%h/.local/share/kiki/kikid.py|$KIKI_DIR/kikid.py|" \
   "$HERE/systemd/kiki.service" > "$HOME/.config/systemd/user/kiki.service"
 systemctl --user daemon-reload || true
 systemctl --user enable --now kiki.service 2>/dev/null || true

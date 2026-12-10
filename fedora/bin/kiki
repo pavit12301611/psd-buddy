@@ -8,7 +8,7 @@
 #   kiki logs                                     recent chat history
 set -euo pipefail
 
-KIKID="${KIKID:-$HOME/.local/share/kiki/kikid}"
+KIKID="${KIKID:-$HOME/.local/share/kiki/kikid.py}"
 DBUS=(gdbus call --session --dest org.kiki.Assistant
       --object-path /org/kiki/Assistant --method org.kiki.Assistant)
 
