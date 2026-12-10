@@ -263,7 +263,6 @@ class KikiIndicator extends PanelMenu.Button {
         const send = new St.Button({label: '↑', style_class: 'kiki-send', can_focus: true});
         send.connect('clicked', () => this._send());
         this._stopBtn = new St.Button({label: '⏹', style_class: 'kiki-send', can_focus: true});
-        this._stopBtn.set_tooltip_text('Stop whatever Kiki is doing');
         this._stopBtn.connect('clicked', () => {
             this._ext.daemonCall('Stop', null, () => {});
             this.setState('idle');
