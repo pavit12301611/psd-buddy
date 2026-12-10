@@ -61,12 +61,46 @@ systemctl --user enable --now kiki.service 2>/dev/null || true
 # ---- GNOME Shell extension
 echo "→ GNOME Shell extension → $EXT_DIR"
 mkdir -p "$EXT_DIR"
-cp -r "$EXT_SRC/." "$EXT_DIR/"
+rm -rf "$EXT_DIR"   # idempotent re-runs
+cp -r "$EXT_SRC" "$EXT_DIR"
 if command -v glib-compile-schemas >/dev/null; then
   glib-compile-schemas "$EXT_DIR/schemas/"
 else
   echo "⚠️  glib-compile-schemas missing (dnf install glib2-devel) — settings may not work"
 fi
+
+# sanity: metadata must parse and uuid must match the folder name
+python3 - "$EXT_UUID" "$EXT_DIR/metadata.json" <<'PYEOF' || echo "⚠️  metadata.json looks invalid — the extension won't load"
+import json, sys
+meta = json.load(open(sys.argv[2]))
+assert meta["uuid"] == sys.argv[1], f"uuid mismatch: {meta['uuid']} != {sys.argv[1]}"
+PYEOF
+
+# ---- enable for the session (GNOME reads this at login — no shell restart-scan needed)
+echo "→ Enabling Kiki in your GNOME session"
+python3 - "$EXT_UUID" <<'PYEOF'
+import ast, subprocess, sys
+uuid = sys.argv[1]
+
+def run(*args):
+    return subprocess.run(args, capture_output=True, text=True, check=False)
+
+try:
+    out = run("gsettings", "get", "org.gnome.shell", "enabled-extensions").stdout.strip()
+    lst = ast.literal_eval(out) if out and not out.startswith("@as") else []
+    if not isinstance(lst, list):
+        lst = []
+except Exception:
+    lst = []
+if uuid not in lst:
+    lst.append(uuid)
+try:
+    run("gsettings", "set", "org.gnome.shell", "enabled-extensions", str(lst))
+    run("gsettings", "set", "org.gnome.shell", "disable-user-extensions", "false")
+    print(f"  enabled extensions: {', '.join(lst)}")
+except Exception as err:
+    print(f"  ⚠️  could not enable automatically ({err}) — run: gnome-extensions enable {uuid}")
+PYEOF
 
 # ---- config seed
 mkdir -p "$HOME/.kiki"
@@ -93,13 +127,12 @@ EOF
 fi
 
 echo
-echo "✨ Almost done!"
-echo "  1. Enable the extension:"
-echo "       gnome-extensions enable $EXT_UUID"
-echo "  2. Reload GNOME Shell:"
-echo "       X11:    press Alt+F2, type 'r', Enter"
-echo "       Wayland: log out and back in"
-echo "  3. Talk to Kiki from the top panel or her floating bubble ☁️"
+echo "✨ Almost done — one step left!"
+echo "  GNOME discovers extensions when the shell starts, so now:"
+echo "    Wayland:  log out and back in"
+echo "    X11:      press Alt+F2, type 'r', Enter"
+echo "  Kiki is already marked enabled — she'll appear automatically ☁️"
+echo "  (if not: gnome-extensions enable $EXT_UUID)"
 echo
 echo "  CLI:  kiki \"what's on my screen?\"   ·   kiki brief   ·   kiki talk"
 echo "  Set your AI engine in the extension settings (⚙️) — Ollama works out of the box."
