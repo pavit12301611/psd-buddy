@@ -189,7 +189,6 @@ class KikiIndicator extends PanelMenu.Button {
         this._chatBox = vbox({style_class: 'kiki-chat'});
         const scroll = new St.ScrollView({
             style_class: 'kiki-chat-scroll', x_expand: true, y_expand: true,
-            overlay_scrollbars: true,
         });
         scroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
         if (scroll.set_child)
