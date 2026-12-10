@@ -93,7 +93,7 @@ export default class KikiPrefs extends ExtensionPreferences {
             {id: 'openai', label: 'OpenAI', base_url: 'https://api.openai.com/v1', model: 'gpt-4o-mini', kind: 'api', daily_limit: 50},
             {id: 'grok', label: 'xAI Grok', base_url: 'https://api.x.ai/v1', model: 'grok-2-latest', kind: 'api', daily_limit: 50},
             {id: 'gemini', label: 'Google Gemini', base_url: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', kind: 'api', daily_limit: 50},
-            {id: 'openrouter', label: 'OpenRouter', base_url: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', kind: 'api', daily_limit: 50},
+            {id: 'openrouter', label: '🆓 OpenRouter (FREE models)', base_url: 'https://openrouter.ai/api/v1', model: 'google/gemma-4-26b-a4b-it:free', kind: 'api', daily_limit: 0},
         ];
         const presetRow = new Adw.ComboRow({
             title: 'Quick setup — pick a provider',

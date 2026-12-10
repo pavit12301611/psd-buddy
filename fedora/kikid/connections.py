@@ -22,8 +22,8 @@ PRESETS = {
     "lmstudio":  ("💻  LM Studio (local)", "http://127.0.0.1:1234/v1", "", ""),
     "openai":    ("🤖  OpenAI", "https://api.openai.com/v1", "gpt-4o-mini", "OPENAI_API_KEY"),
     "grok":      ("⚡  Grok (xAI)", "https://api.x.ai/v1", "grok-2-latest", "XAI_API_KEY"),
-    "openrouter": ("🌐  OpenRouter", "https://openrouter.ai/api/v1", "openai/gpt-4o-mini",
-                   "OPENROUTER_API_KEY"),
+    "openrouter": ("🆓  OpenRouter (FREE models)", "https://openrouter.ai/api/v1",
+                   "google/gemma-4-26b-a4b-it:free", "OPENROUTER_API_KEY"),
     "custom":    ("✏️  Custom OpenAI-compatible", "http://localhost:8000/v1", "", ""),
 }
 
@@ -57,7 +57,11 @@ def test_engine(base_url: str, api_key: str) -> str:
     try:
         with urllib.request.urlopen(request, timeout=6) as response:
             data = json.loads(response.read())
-        models = [m.get("id", "") for m in data.get("data", [])][:60]
+        models = [m.get("id", "") for m in data.get("data", [])]
+        if "openrouter" in base_url:
+            free = sorted(m for m in models if m.endswith(":free"))
+            models = free + [m for m in models if not m.endswith(":free")]
+        models = models[:120]
         return "ok|" + ",".join(models)
     except Exception as err:
         return f"error|{err}"
