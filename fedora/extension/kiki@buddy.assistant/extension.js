@@ -448,7 +448,10 @@ export default class KikiExtension extends Extension {
         this._bubble.set_position(
             x >= 0 ? x : sw - 130,
             y >= 0 ? y : Math.floor(sh * 0.42));
-        Main.layoutManager.addChrome(this._bubble, {affectsInputRegion: true});
+        // GNOME 51 strictly validates addChrome params and dropped the legacy
+        // 'affectsInputRegion' key — a reactive actor shapes the input region
+        // anyway. trackFullscreen keeps her visible over full-screen apps.
+        Main.layoutManager.addTopChrome(this._bubble, {affectsStruts: false, trackFullscreen: true});
 
         let dragging = null;
         this._bubble.connect('button-press-event', (_a, event) => {
@@ -496,7 +499,7 @@ export default class KikiExtension extends Extension {
         if (!this._note) {
             this._note = new St.Label({style_class: 'kiki-note'});
             this._note.clutter_text.line_wrap = true;
-            Main.layoutManager.addChrome(this._note, {affectsInputRegion: false});
+            Main.layoutManager.addTopChrome(this._note, {affectsStruts: false, trackFullscreen: true});
         }
         this._note.text = text.length > 140 ? `${text.slice(0, 140)}…` : text;
         const [bx, by] = this._bubble.get_position();
