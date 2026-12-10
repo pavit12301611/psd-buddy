@@ -262,9 +262,10 @@ class KikiIndicator extends PanelMenu.Button {
         entryRow.add_child(mic);
         const send = new St.Button({label: '↑', style_class: 'kiki-send', can_focus: true});
         send.connect('clicked', () => this._send());
-        this._stopBtn = new St.Button({label: '⏹', style_class: 'kiki-send', can_focus: true});
+        this._stopBtn = new St.Button({label: '⏹', style_class: 'kiki-stop', can_focus: true});
         this._stopBtn.connect('clicked', () => {
             this._ext.daemonCall('Stop', null, () => {});
+            this._removeTyping();
             this.setState('idle');
         });
         this._stopBtn.visible = false;
@@ -287,10 +288,12 @@ class KikiIndicator extends PanelMenu.Button {
     _sendText(text) {
         this.menu.close();
         this._addBubble('user', text);
+        this._showTyping();
         this._ext.setState('thinking');
         if (this._stopBtn)
             this._stopBtn.visible = true;
         this._ext.daemonCall('SendMessage', new GLib.Variant('(s)', [text]), reply => {
+            this._removeTyping();
             if (this._stopBtn)
                 this._stopBtn.visible = false;
             if (reply !== null) {
@@ -301,6 +304,38 @@ class KikiIndicator extends PanelMenu.Button {
                 this._ext.setState('idle');
             }
         });
+    }
+
+    _showTyping() {
+        this._removeTyping();
+        const row = new St.BoxLayout({
+            x_expand: true,
+            x_align: Clutter.ActorAlign.START,
+        });
+        const bubble = new St.Label({
+            text: '💭 Kiki soch rahi hai…',
+            style_class: 'kiki-bubble kiki-typing',
+        });
+        bubble.clutter_text.line_wrap = true;
+        bubble.clutter_text.line_wrap_mode = 2;
+        row.add_child(bubble);
+        row._kikiRole = 'typing';
+        row._kikiText = '__typing__';
+        this._chatBox.add_child(row);
+        this._typingRow = row;
+        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            const adj = this._scroll.vscroll.adjustment;
+            adj.value = adj.upper;
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _removeTyping() {
+        if (this._typingRow) {
+            this._chatBox.remove_child(this._typingRow);
+            this._typingRow.destroy();
+            this._typingRow = null;
+        }
     }
 
     _call(method) {
