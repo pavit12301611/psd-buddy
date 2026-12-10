@@ -138,20 +138,316 @@ def list_apps() -> list[str]:
     return []
 
 
+APP_DIRS = [
+    "~/.local/share/applications",
+    "/usr/share/applications",
+    "/usr/local/share/applications",
+    "~/.local/share/flatpak/exports/share/applications",
+    "/var/lib/flatpak/exports/share/applications",
+]
+
+
+def _desktop_entries() -> list:
+    """All .desktop entries: (id, path, name, generic, keywords, exec, terminal)."""
+    import os
+    entries = []
+    for folder in APP_DIRS:
+        folder = os.path.expanduser(folder)
+        try:
+            files = sorted(os.listdir(folder))
+        except OSError:
+            continue
+        for fn in files:
+            if not fn.endswith(".desktop"):
+                continue
+            path = os.path.join(folder, fn)
+            name = generic = keywords = exec_line = ""
+            terminal = no_display = False
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    for line in fh:
+                        line = line.strip()
+                        if line.startswith("Name=") and not name:
+                            name = line[5:]
+                        elif line.startswith("GenericName=") and not generic:
+                            generic = line[12:]
+                        elif line.startswith("Keywords=") and not keywords:
+                            keywords = line[9:]
+                        elif line.startswith("Exec=") and not exec_line:
+                            exec_line = line[5:]
+                        elif line == "Terminal=true":
+                            terminal = True
+                        elif line in ("NoDisplay=true", "Hidden=true"):
+                            no_display = True
+            except OSError:
+                continue
+            if name and not no_display:
+                entries.append((fn, path, name, generic, keywords, exec_line, terminal))
+    return entries
+
+
+def find_desktop_file(query: str):
+    """Fuzzy-find an installed app → (id, path, name, exec, terminal) or None."""
+    q = query.strip().lower().removesuffix(".desktop")
+    if not q:
+        return None
+    best, best_score = None, 0
+    for fn, path, name, generic, keywords, exec_line, terminal in _desktop_entries():
+        stem = fn.lower().removesuffix(".desktop")
+        hay = f"{stem} {name.lower()} {generic.lower()} {keywords.lower()} {exec_line.lower()}"
+        score = 0
+        if stem == q or name.lower() == q:
+            score = 100
+        elif stem.split(".")[-1] == q:          # 'firefox' vs 'org.mozilla.firefox'
+            score = 90
+        elif q in name.lower() or q in stem:
+            score = 60
+        elif q in hay:
+            score = 40
+        if score > best_score:
+            best, best_score = (fn, path, name, exec_line, terminal), score
+    return best
+
+
 def open_app(app_id: str) -> bool:
     ok = shell_call("OpenApp", app_id)
-    if ok is not None:
-        return bool(ok)
+    if ok:
+        return True
+    # launchers that work even without the GNOME Shell extension
     if shutil.which("gtk-launch"):
-        return subprocess.run(["gtk-launch", app_id], timeout=5).returncode == 0
+        stem = app_id.strip().removesuffix(".desktop")
+        try:
+            if subprocess.run(["gtk-launch", stem], timeout=8,
+                              start_new_session=True).returncode == 0:
+                return True
+        except Exception:
+            pass
+    entry = find_desktop_file(app_id)
+    if entry:
+        fn, path, name, exec_line, terminal = entry
+        if shutil.which("gio"):
+            try:
+                if subprocess.run(["gio", "launch", path], timeout=8,
+                                  start_new_session=True).returncode == 0:
+                    return True
+            except Exception:
+                pass
+        if shutil.which("flatpak") and "flatpak" in path:
+            try:
+                if subprocess.run(["flatpak", "run", fn.removesuffix(".desktop")],
+                                  timeout=20, start_new_session=True).returncode == 0:
+                    return True
+            except Exception:
+                pass
+        if exec_line:
+            import shlex
+            argv = [a for a in shlex.split(exec_line) if not a.startswith("%")]
+            if argv:
+                try:
+                    subprocess.Popen(argv, start_new_session=True,
+                                     stdout=subprocess.DEVNULL,
+                                     stderr=subprocess.DEVNULL)
+                    return True
+                except OSError:
+                    pass
+    if shutil.which("xdg-open"):
+        try:
+            return subprocess.run(["xdg-open", app_id], timeout=8,
+                                  start_new_session=True).returncode == 0
+        except Exception:
+            pass
     return False
 
 
 def open_url(url: str) -> bool:
     if not url.startswith(("http://", "https://", "file://")):
         url = "https://" + url
-    return subprocess.run(["xdg-open", url], timeout=5,
-                          start_new_session=True).returncode == 0
+    for cmd in (["xdg-open", url], ["gio", "open", url],
+                ["firefox", url], ["google-chrome", url]):
+        if shutil.which(cmd[0]):
+            try:
+                return subprocess.run(cmd, timeout=8,
+                                      start_new_session=True).returncode == 0
+            except Exception:
+                continue
+    return False
+
+
+# ------------------------------------------------------- UI automation (AT-SPI)
+# The desktop cousin of the phone's phone_read_screen / phone_tap /
+# phone_type_text: walks the accessibility bus, so it works on Wayland with no
+# extra daemon or permissions.
+_ATSPI_NODES: dict = {}
+
+_UI_ROLES = ("push button", "check box", "radio button", "toggle button",
+             "menu item", "menu", "combo box", "list item", "table cell",
+             "link", "page tab", "text", "entry", "password text",
+             "slider", "spin button", "tree item", "icon")
+
+
+def _atspi():
+    try:
+        import pyatspi
+        return pyatspi
+    except Exception:
+        return None
+
+
+def _atspi_walk(node, out: list, counter: list, max_nodes: int, depth: int = 0):
+    if depth > 8 or len(out) >= max_nodes:
+        return
+    try:
+        role = node.getRoleName()
+    except Exception:
+        return
+    try:
+        name = (node.name or "").strip()
+    except Exception:
+        name = ""
+    if role in _UI_ROLES:
+        counter[0] += 1
+        idx = str(counter[0])
+        _ATSPI_NODES[idx] = node
+        out.append(f"[{idx}] {role} \"{name or '(unnamed)'}\"")
+    try:
+        count = node.childCount
+    except Exception:
+        return
+    for i in range(min(count, 40)):
+        try:
+            child = node.getChildAtIndex(i)
+        except Exception:
+            continue
+        if child is not None:
+            _atspi_walk(child, out, counter, max_nodes, depth + 1)
+
+
+def _atspi_pick_frame(pyatspi, app: str):
+    """The focused window, or a window whose app/title matches `app`."""
+    try:
+        desktop = pyatspi.Registry.getDesktop(0)
+    except Exception:
+        return None
+    q = (app or "").strip().lower()
+    fallback = None
+    for i in range(desktop.childCount):
+        try:
+            ap = desktop.getChildAtIndex(i)
+        except Exception:
+            continue
+        if ap is None:
+            continue
+        for j in range(ap.childCount):
+            try:
+                frame = ap.getChildAtIndex(j)
+            except Exception:
+                continue
+            if frame is None:
+                continue
+            try:
+                fname = (frame.name or "").strip()
+            except Exception:
+                fname = ""
+            try:
+                aname = (ap.name or "").strip()
+            except Exception:
+                aname = ""
+            if q and (q in aname.lower() or q in fname.lower()):
+                return frame
+            if not q:
+                try:
+                    if frame.getState().contains(pyatspi.STATE_ACTIVE):
+                        return frame
+                except Exception:
+                    pass
+            if fallback is None:
+                fallback = frame
+    return fallback if not q else None
+
+
+def ui_tree(app: str = "", max_nodes: int = 150) -> str:
+    """Numbered interactive controls of a window — the read_screen for app UI."""
+    pyatspi = _atspi()
+    if not pyatspi:
+        return ("FAILED: UI automation library missing — run: "
+                "sudo dnf install python3-pyatspi   "
+                "(then Kiki can see and click controls inside apps)")
+    frame = _atspi_pick_frame(pyatspi, app)
+    if frame is None:
+        return "(no open app windows — launch one first with open_app)"
+    _ATSPI_NODES.clear()
+    out: list = []
+    counter = [0]
+    _atspi_walk(frame, out, counter, max_nodes)
+    try:
+        title = frame.name
+    except Exception:
+        title = "?"
+    header = (f"UI of \"{title}\" — numbered controls; "
+              f"use ui_click <n>, or ui_type <text> <n> for fields:")
+    return header + ("\n" + "\n".join(out) if out else "\n(no interactive controls found)")
+
+
+def ui_click(node: str) -> str:
+    """Click/activate a control from ui_tree by its [n] number."""
+    pyatspi = _atspi()
+    if not pyatspi:
+        return ("FAILED: UI automation library missing — run: "
+                "sudo dnf install python3-pyatspi")
+    obj = _ATSPI_NODES.get(str(node).strip())
+    if obj is None:
+        return "FAILED: unknown control — call ui_tree first and use its [n] number"
+    try:
+        action = obj.queryAction()
+        for i in range(action.nActions):
+            try:
+                name = (action.getName(i) or "").lower()
+            except Exception:
+                name = ""
+            if any(k in name for k in ("click", "press", "activate", "open", "jump")):
+                action.doAction(i)
+                return f"Clicked \"{obj.name}\"."
+        action.doAction(0)
+        return f"Activated \"{obj.name}\"."
+    except Exception:
+        pass
+    try:
+        obj.queryComponent().grabFocus()
+        return f"Focused \"{obj.name}\" (no click action — ui_type can fill it)."
+    except Exception as err:
+        return f"FAILED: could not click: {err}"
+
+
+def ui_type(text: str, node: str = "") -> str:
+    """Type into a field from ui_tree (its [n] number) or the focused field."""
+    pyatspi = _atspi()
+    if not pyatspi:
+        return ("FAILED: UI automation library missing — run: "
+                "sudo dnf install python3-pyatspi")
+    obj = _ATSPI_NODES.get(str(node).strip()) if node else None
+    if node and obj is None:
+        return "FAILED: unknown control — call ui_tree first and use its [n] number"
+    if obj is None:
+        for cached in _ATSPI_NODES.values():
+            try:
+                if cached.getState().contains(pyatspi.STATE_FOCUSED):
+                    obj = cached
+                    break
+            except Exception:
+                pass
+    if obj is None:
+        return ("FAILED: no focused text field — call ui_tree and pass the "
+                "[n] number of the field to type into")
+    try:
+        obj.queryEditableText().setTextContents(text)
+        return f"Typed {len(text)} characters into \"{obj.name}\"."
+    except Exception:
+        pass
+    try:
+        obj.queryComponent().grabFocus()
+    except Exception:
+        pass
+    return type_text(text)          # keyboard fallback (ydotool / xdotool)
 
 
 # ---------------------------------------------------------------- input

@@ -124,6 +124,20 @@ mkdir -p "$HOME/Kiki" "$HOME/.kiki"
 [ -f "$HOME/.kiki/opencode-keys.env" ] || \
   echo "# API keys Kiki mirrors into OpenCode (like the phone's opencode-keys.env)" > "$HOME/.kiki/opencode-keys.env"
 
+# ---- desktop-control helpers (so Kiki can click & type inside apps, like the phone)
+if command -v dnf >/dev/null 2>&1; then
+  _pkgs=""
+  python3 -c "import pyatspi" 2>/dev/null || _pkgs="$_pkgs python3-pyatspi"
+  command -v xdg-open >/dev/null 2>&1 || _pkgs="$_pkgs xdg-utils"
+  command -v ydotool >/dev/null 2>&1 || _pkgs="$_pkgs ydotool"
+  if [ -n "$_pkgs" ]; then
+    echo "→ Installing desktop-control helpers:$_pkgs"
+    sudo dnf install -y $_pkgs >/dev/null 2>&1 \
+      && echo "  Desktop control ready ✓  (Kiki can now click & type inside apps)" \
+      || echo "  ⚠️  Couldn't install helpers — app clicking will be limited (run: sudo dnf install$_pkgs)"
+  fi
+fi
+
 # ---- config seed
 mkdir -p "$HOME/.kiki"
 if [[ ! -f "$HOME/.kiki/config.json" ]]; then

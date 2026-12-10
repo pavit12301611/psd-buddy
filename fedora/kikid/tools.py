@@ -44,12 +44,25 @@ SPECS = [
      {"type": "object", "properties": {"window_id": {"type": "string"}}, "required": ["window_id"]}),
     ("maximize_window", "Maximize a window by its id.",
      {"type": "object", "properties": {"window_id": {"type": "string"}}, "required": ["window_id"]}),
-    ("open_app", "Open/launch an application by app id or name (e.g. 'firefox', 'org.gnome.Nautilus').",
+    ("open_app", "Launch any installed app by fuzzy name ('firefox', 'spotify', 'files', 'vs code'). This is how you open programs — NEVER search the filesystem for apps or tell the user an app is missing before trying this.",
      {"type": "object", "properties": {
-         "app": {"type": "string", "description": "App id or name"}},
+         "app": {"type": "string", "description": "App name or id"}},
       "required": ["app"]}),
-    ("list_apps", "List launchable applications on this laptop.",
+    ("list_apps", "List launchable applications installed on this laptop (names and ids).",
      {"type": "object", "properties": {}, "required": []}),
+    ("ui_tree", "See the interactive controls inside a window — buttons, links and text fields with [n] numbers. Use after open_url/open_app to find what to click (e.g. a site's search box, a video link).",
+     {"type": "object", "properties": {
+         "app": {"type": "string", "description": "optional app/window name; default is the focused window"}},
+      "required": []}),
+    ("ui_click", "Click/activate a control from ui_tree by its [n] number (buttons, links, tabs, list items).",
+     {"type": "object", "properties": {
+         "node": {"type": "string", "description": "the [n] number shown by ui_tree"}},
+      "required": ["node"]}),
+    ("ui_type", "Type into a text field from ui_tree (pass its [n] number) or the focused field. Replaces the field's current content.",
+     {"type": "object", "properties": {
+         "text": {"type": "string"},
+         "node": {"type": "string", "description": "optional [n] number from ui_tree"}},
+      "required": ["text"]}),
     ("type_text", "Type text with the keyboard into the focused window/field. Focus the window first with focus_window.",
      {"type": "object", "properties": {
          "text": {"type": "string"}},
@@ -266,6 +279,18 @@ def tool_paste_text() -> str:
 
 def tool_open_url(url: str) -> str:
     return f"Opened {url} in the browser." if shell.open_url(url) else f"FAILED: could not open {url}"
+
+
+def tool_ui_tree(app: str = "") -> str:
+    return shell.ui_tree(app)
+
+
+def tool_ui_click(node: str) -> str:
+    return shell.ui_click(node)
+
+
+def tool_ui_type(text: str, node: str = "") -> str:
+    return shell.ui_type(text, node)
 
 
 def tool_run_command(command: str, timeout: int = 60) -> str:
