@@ -180,7 +180,7 @@ class KikiIndicator extends PanelMenu.Button {
         titleRow.add_child(this._pill);
         titleBox.add_child(titleRow);
         titleBox.add_child(new St.Label({
-            text: 'your laptop bestie & chief-of-staff',
+            text: 'your laptop bestie 💜',
             style_class: 'kiki-subtitle',
         }));
         header.add_child(titleBox);
@@ -240,7 +240,7 @@ class KikiIndicator extends PanelMenu.Button {
         // entry row — the phone panel: paste · mic · send(↑)
         const entryRow = new St.BoxLayout({style_class: 'kiki-entry-row', x_expand: true});
         this._entry = new St.Entry({
-            hint_text: 'Ask Kiki anything…  (she can run your laptop)',
+            hint_text: 'Ask Kiki anything…',
             style_class: 'kiki-entry', x_expand: true, can_focus: true,
         });
         this._entry.clutter_text.connect('activate', () => this._send());
@@ -286,6 +286,11 @@ class KikiIndicator extends PanelMenu.Button {
     }
 
     _sendText(text) {
+        const now = GLib.get_monotonic_time();
+        if (this._lastSend && this._lastSend.text === text && now - this._lastSend.t < 1500000)
+            return; // identical text within 1.5s = key auto-repeat, not a second command
+        this._lastSend = {text, t: now};
+        this._localEcho = {text, t: now};
         this.menu.close();
         this._addBubble('user', text);
         this._showTyping();
@@ -594,8 +599,19 @@ export default class KikiExtension extends Extension {
     }
 
     _onPush(role, text) {
-        this._indicator._addBubble(role, text);
+        // the daemon delivers every message TWICE (shell call + signal) —
+        // swallow the second copy; also skip the user echo shown locally
         const now = GLib.get_monotonic_time();
+        if (this._lastPush && this._lastPush.role === role && this._lastPush.text === text
+            && now - this._lastPush.t < 1200000) {
+            this._lastPush.t = now;
+            return;
+        }
+        this._lastPush = {role, text, t: now};
+        if (role === 'user' && this._localEcho && this._localEcho.text === text
+            && now - this._localEcho.t < 3000000)
+            return;
+        this._indicator._addBubble(role, text);
         if (role === 'step' && !this._indicator.menu.isOpen) {
             // background mode: keep the user posted, throttled
             if (!this._lastStepNotify || now - this._lastStepNotify > 25 * 1000 * 1000) {

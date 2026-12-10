@@ -14,7 +14,6 @@
     background-gradient-end: #FFF3E8;   /* peach cream */
     border-radius: 26px;
     border: 1.5px solid #D9C9F5;
-    box-shadow: 0 10px 30px rgba(70, 40, 130, 0.28);
     color: #2A2338;
     font-family: 'Quicksand', 'Nunito', sans-serif;
 }
@@ -52,7 +51,6 @@
     border-radius: 999px;
     padding: 4px 12px 5px 12px;
     margin-left: 8px;
-    box-shadow: 0 2px 6px rgba(90, 70, 200, 0.35);
 }
 
 /* header tool buttons (the phone panel's tool row: new chat, connect, settings) */
@@ -84,7 +82,6 @@
     border-radius: 22px;
     background-color: #FFFFFF;
     border: 1.5px solid #E2D4F7;
-    box-shadow: 0 6px 18px rgba(90, 60, 150, 0.16);
     padding: 4px;
 }
 
@@ -108,7 +105,6 @@
     background-gradient-end: #7C83FD;
     color: #FFFFFF;
     border-radius: 20px 20px 8px 20px;
-    box-shadow: 0 3px 10px rgba(90, 70, 200, 0.30);
 }
 
 .kiki-bubble-kiki {
@@ -116,7 +112,6 @@
     color: #2A2338;
     border: 1.5px solid #E2D4F7;
     border-radius: 20px 20px 20px 8px;
-    box-shadow: 0 3px 10px rgba(90, 60, 150, 0.12);
 }
 
 /* thinking bubble — shows while Kiki is working on a reply */
@@ -151,7 +146,6 @@
     font-weight: 700;
     text-align: center;
     background-color: #FFFFFF;
-    box-shadow: 0 3px 8px rgba(90, 60, 150, 0.12);
     transition-duration: 150ms;
     transition-property: background-color;
 }
@@ -249,7 +243,6 @@
     font-size: 17px;
     font-weight: 700;
     padding: 8px 15px 9px 15px;
-    box-shadow: 0 4px 12px rgba(90, 70, 200, 0.40);
     transition-duration: 150ms;
     transition-property: background-color;
 }
@@ -268,7 +261,6 @@
     font-size: 17px;
     font-weight: 700;
     padding: 8px 15px 9px 15px;
-    box-shadow: 0 4px 12px rgba(220, 60, 60, 0.40);
 }
 
 .kiki-stop:hover {
@@ -284,7 +276,6 @@
     border-radius: 22px;
     background-color: #FFFFFF;
     border: 2px solid #DCCFF2;
-    box-shadow: 0 10px 30px rgba(70, 40, 130, 0.30);
 }
 
 .kiki-dialog-title {
