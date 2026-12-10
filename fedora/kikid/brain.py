@@ -30,7 +30,11 @@ def chat(user_text: str, speak: bool = False) -> str:
                 message = engines.chat(messages, tools=schemas)
             except engines.EngineError as err:
                 tools.UI.set_state("idle")
-                return f"(Kiki couldn't reach an AI engine: {err})"
+                return (f"(Kiki couldn't reach an AI engine: {err})\n\n"
+                        "How to fix in 30 seconds:\n"
+                        "• Free models with zero keys: run `kiki login` once in a terminal\n"
+                        "• Or add any provider in the 🧠 Connect window (paste key → Test & Save)\n"
+                        "• OpenCode trouble? Its log is at ~/.kiki/opencode-serve.log")
             calls = message.get("tool_calls") or []
             if not calls:
                 reply_text = (message.get("content") or "").strip()

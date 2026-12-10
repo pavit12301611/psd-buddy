@@ -40,10 +40,11 @@ def _mark_used(engine: dict) -> None:
     usage["calls"] += 1
 
 
-def _ensure_opencode(base: str) -> None:
-    """Auto-warm the OpenCode agent server (like the phone's opencode-warm)."""
+def _ensure_opencode(base: str) -> str:
+    """Auto-warm the OpenCode agent server (like the phone's opencode-warm).
+    Returns '' when healthy or started, else a short diagnosis of what failed."""
     if ":4097" not in base:
-        return
+        return ""
     import socket
     import subprocess
     from pathlib import Path
@@ -56,18 +57,38 @@ def _ensure_opencode(base: str) -> None:
             return False
 
     if _up():
-        return
+        return ""
     script = Path(__file__).resolve().parent / "opencode-run.sh"
-    log = open(Path.home() / ".kiki" / "opencode-serve.log", "ab")
+    log_path = Path.home() / ".kiki" / "opencode-serve.log"
     try:
-        subprocess.Popen(["bash", str(script), "serve"],
-                         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log = open(log_path, "ab")
     except OSError:
-        return
-    for _ in range(30):
+        log = subprocess.DEVNULL
+    try:
+        proc = subprocess.Popen(["bash", str(script), "serve"],
+                                stdout=log, stderr=subprocess.STDOUT,
+                                start_new_session=True)
+    except OSError as err:
+        return f"could not start the OpenCode server: {err}"
+    # first startup can be slow (model catalog download) — up to 45s, but bail
+    # early when the process dies so the real error reaches the user
+    for _ in range(90):
         if _up():
-            return
+            return ""
+        if proc.poll() is not None:
+            break
         time.sleep(0.5)
+    tail = ""
+    try:
+        tail = log_path.read_text(errors="replace")[-400:].strip()
+    except OSError:
+        pass
+    if proc.poll() is not None:
+        return (f"the OpenCode server exited (code {proc.returncode})"
+                + (f" — {tail}" if tail else ""))
+    return ("the OpenCode server did not come up on port 4097"
+            + (f" — {tail}" if tail else ""))
 
 
 def pick_engine(preferred: str = "") -> dict:
@@ -117,7 +138,7 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
 
 def _chat_once(engine: dict, messages: list, tools: list | None,
                temperature: float, max_tokens: int) -> dict:
-    _ensure_opencode(engine.get("base_url", ""))
+    warm = _ensure_opencode(engine.get("base_url", ""))
     base = engine["base_url"].rstrip("/")
     body = {
         "model": engine.get("model") or "",
@@ -149,7 +170,13 @@ def _chat_once(engine: dict, messages: list, tools: list | None,
             raise EngineLimit(f"{engine['id']}: rate limited — {detail}")
         raise EngineError(f"{engine['id']}: HTTP {err.code} — {detail}")
     except Exception as err:
-        raise EngineError(f"{engine['id']}: {err}")
+        detail = f"{engine['id']}: {err}"
+        if warm:
+            detail += f" — {warm}"
+        elif ":4097" in base:
+            detail += (" — the OpenCode server refused the connection; "
+                       "check ~/.kiki/opencode-serve.log or run 'kiki login'")
+        raise EngineError(detail)
     try:
         message = data["choices"][0]["message"]
     except (KeyError, IndexError):

@@ -18,11 +18,12 @@ mkdir -p "$W" "$D"
 [ -f "$D/opencode-keys.env" ] && . "$D/opencode-keys.env"
 
 OC=""
-for c in opencode "$HOME/.local/bin/opencode"; do
+for c in opencode "$HOME/.local/bin/opencode" "$HOME/.opencode/bin/opencode" \
+         "$HOME/.bun/bin/opencode" "/usr/local/bin/opencode"; do
   if command -v "$c" >/dev/null 2>&1; then OC="$(command -v "$c")"; break; fi
   [ -x "$c" ] && OC="$c" && break
 done
-[ -n "$OC" ] || exit 3
+[ -n "$OC" ] || { echo "kiki-opencode: opencode binary not found" >&2; exit 3; }
 
 # OpenCode 2 (npm @opencode/cli) rather than 1.x (opencode-ai)? 2 needs --standalone,
 # or it leaves a background service behind.
@@ -68,11 +69,18 @@ if [ "$v2" = 1 ]; then
   fi
 fi
 
+CFG="$(build_cfg)"
+run_oc() {  # run with the config wired in — but only if it built valid JSON
+  if [ -n "$CFG" ] && [ "$CFG" != "null" ]; then
+    exec env OPENCODE_CONFIG_CONTENT="$CFG" "$OC" "$@"
+  fi
+  exec "$OC" "$@"
+}
+
 case "${1:-run}" in
   serve)
     cd "$W" || exit 1
-    exec env OPENCODE_CONFIG_CONTENT="$(build_cfg)" \
-      "$OC" serve "${standalone[@]}" --port 4097 --hostname 127.0.0.1
+    run_oc serve "${standalone[@]}" --port 4097 --hostname 127.0.0.1
     ;;
   run)
     shift
@@ -91,8 +99,7 @@ case "${1:-run}" in
     [ -n "$MODEL" ] && args+=(-m "$MODEL")
     [ "$v2" = 1 ] && args+=(--standalone)
     cd "$W" || exit 1
-    exec env OPENCODE_CONFIG_CONTENT="$(build_cfg)" \
-      "$OC" "${args[@]}" -- "$MSG" </dev/null
+    run_oc "${args[@]}" -- "$MSG" </dev/null
     ;;
   *)
     echo "usage: opencode-run.sh run <message> | serve" >&2
