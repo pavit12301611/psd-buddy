@@ -290,7 +290,8 @@ class KikiIndicator extends PanelMenu.Button {
         if (this._lastSend && this._lastSend.text === text && now - this._lastSend.t < 1500000)
             return; // identical text within 1.5s = key auto-repeat, not a second command
         this._lastSend = {text, t: now};
-        this._localEcho = {text, t: now};
+        this._ext._localEcho = {text, t: now};   // must live on the EXTENSION —
+        this._localEcho = {text, t: now};        // _onPush runs there, not here
         this.menu.close();
         this._addBubble('user', text);
         this._showTyping();
