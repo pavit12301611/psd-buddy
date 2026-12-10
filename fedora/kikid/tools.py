@@ -121,6 +121,29 @@ def describe_tool(name: str, args: dict) -> str:
 
 # ------------------------------------------------------------------ schema
 SPECS = [
+    ("usage_stats", "Show Kiki usage for recent days: messages and tool-call counts (the phone's Usage gauge).",
+     {"type": "object", "properties": {
+         "days": {"type": "integer", "description": "How many recent days (default 7)"}},
+      "required": []}),
+    ("list_tips", "Review every tip the user saved (the phone's Tips jar).",
+     {"type": "object", "properties": {}, "required": []}),
+    ("create_trigger", "Set an automation: when <when> happens, do <action> (the phone's Triggers). when is 'app:firefox' (when the app opens), 'time:18:30' (daily) or 'file:/path' (when the file changes).",
+     {"type": "object", "properties": {
+         "when": {"type": "string", "description": "app:<name> | time:HH:MM | file:<path>"},
+         "action": {"type": "string", "description": "What Kiki should do when it fires"}},
+      "required": ["when", "action"]}),
+    ("list_triggers", "List all automations (triggers).",
+     {"type": "object", "properties": {}, "required": []}),
+    ("delete_trigger", "Delete a trigger by its id.",
+     {"type": "object", "properties": {
+         "id": {"type": "string", "description": "Trigger id, e.g. 't001'"}},
+      "required": ["id"]}),
+    ("backup_memory", "Back up everything Kiki knows (memory, tasks, habits, routines, tips, triggers) into a JSON file (the phone's Backup).",
+     {"type": "object", "properties": {}, "required": []}),
+    ("search_history", "Search the chat history for a phrase (the phone's Search).",
+     {"type": "object", "properties": {
+         "query": {"type": "string", "description": "Phrase to find"}},
+      "required": ["query"]}),
     ("read_screen", "See what's on the laptop right now: the focused app/window and all open windows with titles. Call this first when the user's request refers to what's on screen or their current work.",
      {"type": "object", "properties": {}, "required": []}),
     ("screenshot", "Capture a picture of the desktop (or the focused window). Use for anything visual the window titles can't tell you.",
@@ -335,8 +358,10 @@ def dispatch(name: str, args: dict) -> str:
         return "STOPPED: the user cancelled everything — stop working and end politely."
     handler = globals().get("tool_" + name)
     if not handler:
+        store.usage_add("tool", name)
         return _run_custom(name, args or {})
     try:
+        store.usage_add("tool", name)
         return str(handler(**args))
     except TypeError as err:
         return f"FAILED: bad arguments for {name}: {err}"
@@ -697,3 +722,57 @@ def tool_ask(question: str, options: list) -> str:
 
 def tool_save_tip(topic: str, tip: str) -> str:
     return store.tip_save(topic, tip)
+
+
+# ------------------------------------------------ mobile-parity: tips/usage/triggers
+def tool_usage_stats(days: int = 7) -> str:
+    stats = store.usage_stats(days)
+    if not stats:
+        return "(no usage yet — start chatting!)"
+    lines = []
+    for day, v in stats.items():
+        n = sum((v.get("tools") or {}).values())
+        lines.append(f"{day}: {v.get('messages', 0)} messages, {n} tool calls")
+        top = sorted((v.get("tools") or {}).items(), key=lambda kv: -kv[1])[:3]
+        if top:
+            lines.append("   top tools: " + ", ".join(f"{k}×{m}" for k, m in top))
+    return "\n".join(lines)
+
+
+def tool_list_tips() -> str:
+    tips = store.tips_all()
+    if not tips:
+        return "(tip jar is empty — save one anytime with save_tip)"
+    return "\n".join(f"💡 [{t.get('topic', '?')}] {t.get('tip', '')}" for t in tips[-20:])
+
+
+def tool_create_trigger(when: str, action: str) -> str:
+    w = (when or "").strip()
+    ok = (w.startswith("app:") or w.startswith("file:")) or \
+        re.match(r"^time:\d{1,2}:\d{2}$", w)
+    if not ok:
+        return ("FAILED: when must look like 'app:firefox' (app opens), "
+                "'time:18:30' (daily) or 'file:/path' (file changes)")
+    return store.trigger_add(w, action or "")
+
+
+def tool_list_triggers() -> str:
+    items = store.triggers_all()
+    if not items:
+        return "(no triggers yet — e.g. create_trigger when 'app:vscode' → 'open my todo list')"
+    return "\n".join(f"{i.get('id')}: when {i.get('when')} → {i.get('action')}" for i in items)
+
+
+def tool_delete_trigger(id: str) -> str:
+    return store.trigger_delete(id)
+
+
+def tool_backup_memory() -> str:
+    return store.backup_all()
+
+
+def tool_search_history(query: str) -> str:
+    hits = store.history_search(query)
+    if not hits:
+        return f"(nothing in history matches '{query}')"
+    return "\n".join(f"[{h.get('role', '?')}] {str(h.get('text', ''))[:160]}" for h in hits)

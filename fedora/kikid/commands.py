@@ -95,10 +95,34 @@ def _stop(_m):
     return "Stopped ⏹ — sab kuch rok diya. Bolo aage kya karna hai!"
 
 
+def _tips(_m):
+    return tools.tool_list_tips()
+
+
+def _usage(_m):
+    return tools.tool_usage_stats(7)
+
+
+def _triggers(_m):
+    return tools.tool_list_triggers()
+
+
+def _backup(_m):
+    return tools.tool_backup_memory()
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
      _stop, "stop"),
+    (re.compile(r"^(?:show )?(?:my )?(?:saved )?(?:tips|tip jar)\s*[!.?]*$", re.I),
+     _tips, "tips"),
+    (re.compile(r"^(?:show )?(?:my )?(?:usage|uses)\s*[!.?]*$", re.I),
+     _usage, "usage"),
+    (re.compile(r"^(?:show )?(?:my )?triggers\s*[!.?]*$", re.I),
+     _triggers, "triggers"),
+    (re.compile(r"^(?:make a )?backup(?: (?:my )?(?:data|memory))?\s*[!.?]*$", re.I),
+     _backup, "backup"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
@@ -119,9 +143,9 @@ COMMANDS = [
      _minimize_window, "minimize window"),
     (re.compile(r"^(?:please\s+)?(?:lock (?:the )?(?:screen|pc|laptop)|screen lock(?: karo)?)\s*[!.?]*$", re.I),
      _lock, "lock screen"),
-    (re.compile(r"^(?:what(?:'?s| is)? the time|time kya (?:hai|ho raha hai)|samay kya hai)\s*[!.?]*$", re.I),
+    (re.compile(r"^(?:please\s+)?(?:what(?:'?s| is)? (?:the )?time(?: is it)?|what time is it|time\??|time kya (?:hai|ho raha hai)|samay kya hai|kitne baje (?:hain|ho rahe hain))\s*[!.?]*$", re.I),
      _time, "time"),
-    (re.compile(r"^(?:what(?:'?s| is)? (?:the |today'?s )?date|date kya hai|aaj (?:ki )?date)\s*[!.?]*$", re.I),
+    (re.compile(r"^(?:please\s+)?(?:what(?:'?s| is)? (?:the |today'?s )?date(?: is it)?|what date is it|date kya hai|aaj (?:ki )?(?:date|tareekh))\s*[!.?]*$", re.I),
      _date, "date"),
 ]
 

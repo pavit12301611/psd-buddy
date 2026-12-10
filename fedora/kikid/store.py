@@ -242,6 +242,110 @@ def tip_save(topic: str, line: str) -> str:
     return f"Saved tip for {safe}."
 
 
+# ------------------------------------------------------------------ tips jar
+def tips_all() -> list:
+    """Every saved tip (the phone's Tips jar) — parsed from tips/*.md."""
+    out = []
+    try:
+        d = _path("tips")
+        if d.is_dir():
+            for p in sorted(d.glob("*.md")):
+                for line in p.read_text().splitlines():
+                    line = line.strip()
+                    if line.startswith("- "):
+                        out.append({"topic": p.stem, "tip": line[2:].strip()})
+    except Exception:
+        pass
+    return out
+
+
+# ------------------------------------------------------------------ triggers
+def triggers_all() -> list:
+    return _read("triggers.json", [])
+
+
+def trigger_add(when: str, action: str) -> str:
+    items = triggers_all()
+    tid = f"t{len(items) + 1:03d}"
+    items.append({"id": tid, "when": when, "action": action, "enabled": True})
+    _write("triggers.json", items)
+    return f"Trigger {tid} saved ✓ — jab '{when}' hoga, main '{action}' kar doonga."
+
+
+def trigger_delete(tid: str) -> str:
+    before = len(triggers_all())
+    items = [i for i in triggers_all() if i.get("id") != tid]
+    _write("triggers.json", items)
+    return (f"Trigger {tid} deleted ✓" if len(items) < before
+            else f"FAILED: no trigger '{tid}'")
+
+
+# ------------------------------------------------------------------ usage gauge
+def usage_add(kind: str, detail: str = "") -> None:
+    """Usage gauge (the phone's Usage/UsageGauge) — daily counters."""
+    try:
+        day = datetime.now().strftime("%Y-%m-%d")
+        data = _read("usage.json", {})
+        days = data.setdefault(day, {"messages": 0, "tools": {}})
+        if kind == "message":
+            days["messages"] = days.get("messages", 0) + 1
+        elif kind == "tool":
+            tools_map = days.setdefault("tools", {})
+            tools_map[detail] = tools_map.get(detail, 0) + 1
+        _write("usage.json", data)
+    except Exception:
+        pass
+
+
+def usage_stats(days: int = 7) -> dict:
+    data = _read("usage.json", {})
+    return dict(sorted(data.items())[-max(1, days):])
+
+
+# ------------------------------------------------------------------ backup
+def backup_all() -> str:
+    """Pack memory + tasks + habits + routines + tips + triggers (phone's Backup)."""
+    try:
+        payload = {
+            "saved": datetime.now().isoformat(timespec="seconds"),
+            "memory": memory_all(),
+            "tasks": tasks_all(),
+            "habits": habits_all(),
+            "routines": routines_all(),
+            "tips": tips_all(),
+            "triggers": triggers_all(),
+            "scheduled": scheduled_all(),
+        }
+        p = _path(f"backup-{datetime.now():%Y%m%d-%H%M%S}.json")
+        p.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+        return f"Backup ready ✓ → {p}"
+    except Exception as err:
+        return f"FAILED: {err}"
+
+
+# ------------------------------------------------------------------ search
+def history_search(query: str, limit: int = 10) -> list:
+    q = (query or "").lower()
+    hits = []
+    if not q:
+        return hits
+    for name in ("history.jsonl", "history"):
+        try:
+            lines = _path(name).read_text(encoding="utf-8").splitlines()
+        except Exception:
+            continue
+        for line in lines:
+            try:
+                item = json.loads(line)
+            except Exception:
+                continue
+            if q in json.dumps(item, ensure_ascii=False).lower():
+                hits.append(item)
+            if len(hits) >= limit:
+                return hits
+    return hits
+
+
 # ------------------------------------------------------------------ steps
 def step_append(label: str, result: str) -> None:
     """What Kiki is doing, step by step (the phone's StepLog)."""

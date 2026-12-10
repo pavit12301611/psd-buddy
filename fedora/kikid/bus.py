@@ -157,6 +157,10 @@ def _wire_ui() -> None:
     tools.UI.push = push
     tools.UI.push = push
     tools.UI.set_state = set_state
+    global _WATCH_STARTED
+    if not _WATCH_STARTED:
+        _WATCH_STARTED = True
+        threading.Thread(target=_watch_triggers, daemon=True).start()
 
 
 def _shell_call(method: str, *args, timeout: int = 15):
@@ -189,6 +193,72 @@ def _ask(question: str, options: list) -> str:
     if len(out) >= 2 and out[0] == out[-1] and out[0] in "\"'":
         out = out[1:-1]
     return out or (options[0] if options else "")
+
+
+_WATCH_STARTED = False
+
+
+def _watch_triggers() -> None:
+    """Background automations (the phone's Triggers): app:/time:/file: watchers."""
+    import os
+    import time as _time
+    from datetime import datetime as _dt
+
+    from . import brain, store
+
+    fired: dict = {}
+    file_mtimes: dict = {}
+    while True:
+        try:
+            now = _dt.now()
+            today = now.strftime("%Y-%m-%d")
+            titles = []
+            try:
+                for w in json.loads(_shell_call("GetWindows") or "[]"):
+                    titles.append(f"{w.get('title', '')} {w.get('app', '')}".lower())
+            except Exception:
+                titles = []
+            for t in store.triggers_all():
+                if not t.get("enabled", True):
+                    continue
+                tid = t.get("id", "?")
+                when = str(t.get("when", ""))
+                action = str(t.get("action", ""))
+                fire = False
+                if when.startswith("time:"):
+                    key = f"{tid}:{today}"
+                    if now.strftime("%H:%M") == when[5:].strip() and key not in fired:
+                        fired[key] = True
+                        fire = True
+                elif when.startswith("app:"):
+                    app = when[4:].strip().lower()
+                    key = f"{tid}:app"
+                    here = bool(app) and any(app in title for title in titles)
+                    if here and key not in fired:
+                        fired[key] = True
+                        fire = True
+                    elif not here:
+                        fired.pop(key, None)
+                elif when.startswith("file:"):
+                    p = os.path.expanduser(when[5:].strip())
+                    try:
+                        mt = os.path.getmtime(p)
+                    except OSError:
+                        mt = None
+                    old = file_mtimes.get(tid)
+                    if mt is not None and old is not None and mt != old:
+                        fire = True
+                    file_mtimes[tid] = mt
+                if fire:
+                    store.step_append(f"trigger {tid} ({when})", action[:80])
+                    push("step", f"⚡ trigger {tid} fired — {action[:60]}")
+                    threading.Thread(
+                        target=brain.system_run,
+                        args=(f"[automatic trigger {when}] {action}",),
+                        daemon=True).start()
+        except Exception:
+            pass
+        _time.sleep(20)
 
 
 def push(role: str, text: str) -> None:

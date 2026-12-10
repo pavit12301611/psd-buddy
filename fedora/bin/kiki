@@ -80,6 +80,13 @@ case "${1:-}" in
   steps)
     tail -n 15 "$HOME/.kiki/steps.jsonl" 2>/dev/null || echo "(no steps yet)"
     ;;
+  commands)
+    echo "🧠 Kiki built-in commands (instant, no AI needed):"
+    echo "   open <app> · open <website> · screenshot · read screen · brief"
+    echo "   remind me in 10 minutes <text> · speak <text> · close/minimize window"
+    echo "   lock screen · time · date · stop (ruk jao)"
+    echo "   tips · usage · triggers · backup · search history for <text>"
+    ;;
   logs)
     tail -n 40 "$HOME/.kiki/history.jsonl" 2>/dev/null || echo "(no history yet)"
     ;;

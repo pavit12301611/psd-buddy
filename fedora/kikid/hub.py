@@ -72,6 +72,9 @@ class HubWindow(Adw.ApplicationWindow):
         outer.append(self._tasks_section())
         outer.append(self._routines_section())
         outer.append(self._memory_section())
+        outer.append(self._tips_section())
+        outer.append(self._triggers_section())
+        outer.append(self._usage_section())
 
     def _section(self, heading, action_label, on_action):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -196,6 +199,58 @@ class HubWindow(Adw.ApplicationWindow):
         return box
 
     # ------------------------------------------------------------------ helpers
+    def _tips_section(self):
+        from . import store
+        tips = store.tips_all()
+        box = self._section("💡  Tips Jar", "Add tip", self._add_tip)
+        if not tips:
+            box.append(self._empty("No tips yet — save little wins & hacks here."))
+        else:
+            for t in tips[-3:]:
+                box.append(self._extra(f"[{t.get('topic', '?')}] {t.get('tip', '')}"))
+        return box
+
+    def _triggers_section(self):
+        from . import store
+        items = store.triggers_all()
+        box = self._section("⚡  Triggers", "Add trigger", self._add_trigger)
+        if not items:
+            box.append(self._empty(
+                "No automations yet — e.g. when app:firefox → open my todo list"))
+        else:
+            for i in items[-3:]:
+                box.append(self._extra(f"{i.get('id')}: when {i.get('when')} → {i.get('action')}"))
+        return box
+
+    def _usage_section(self):
+        from . import store
+        stats = store.usage_stats(3)
+        box = self._section("📊  Usage", "Backup", self._backup_now)
+        if not stats:
+            box.append(self._empty("No usage yet — start chatting!"))
+        else:
+            for day, v in stats.items():
+                n = sum((v.get("tools") or {}).values())
+                box.append(self._extra(f"{day}: {v.get('messages', 0)} messages · {n} tool calls"))
+        return box
+
+    def _add_tip(self):
+        def save(values):
+            from . import store
+            store.tip_save(values[0], values[1])
+        self._dialog("Save a tip", ["Topic", "Tip"], save)
+
+    def _add_trigger(self):
+        def save(values):
+            from . import tools
+            tools.tool_create_trigger(values[0], values[1])
+        self._dialog("New trigger",
+                     ["When (app:firefox / time:18:30 / file:~/.x)", "Action"], save)
+
+    def _backup_now(self):
+        from . import store
+        store.backup_all()
+
     def _empty(self, text):
         lbl = Gtk.Label(label=text, xalign=0, wrap=True)
         lbl.add_css_class("dim-label")
