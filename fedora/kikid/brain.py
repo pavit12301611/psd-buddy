@@ -33,7 +33,11 @@ def chat(user_text: str, speak: bool = False) -> str:
         messages.append({"role": "user", "content": user_text})
         schemas = tools.tool_schemas()
         reply_text = ""
+        tools.clear_cancel()
         for _round in range(MAX_TOOL_ROUNDS):
+            if tools.cancelled():
+                reply_text = "Stopped ⏹ — jo chal raha tha use rok diya. Bolo aage kya karna hai!"
+                break
             try:
                 message = engines.chat(messages, tools=schemas)
             except engines.EngineError as err:
@@ -51,19 +55,36 @@ def chat(user_text: str, speak: bool = False) -> str:
             message.setdefault("content", "")
             messages.append(message)
             for call in calls:
+                if tools.cancelled():
+                    break
                 fn = call.get("function", {})
                 name = fn.get("name", "")
                 try:
                     args = json.loads(fn.get("arguments") or "{}")
                 except json.JSONDecodeError:
                     args = {}
+                label = tools.describe_tool(name, args)
+                tools.UI.push("step", f"⚙️ {label}…")
                 tools.UI.set_state("working")
                 result = tools.dispatch(name, args)
+                if tools.cancelled():
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": call.get("id", name),
+                        "content": "STOPPED by the user",
+                    })
+                    reply_text = "Stopped ⏹ — jo chal raha tha use rok diya. Bolo aage kya karna hai!"
+                    break
+                first = (result or "").strip().splitlines()[0][:90] if result else ""
+                tools.UI.push("step", f"✓ {label} → {first}")
+                store.step_append(label, first)
                 messages.append({
                     "role": "tool",
                     "tool_call_id": call.get("id", name),
                     "content": result[:4000],
                 })
+            if tools.cancelled():
+                break
         else:
             reply_text = "(Kiki got stuck mid-task — try asking again.)"
         _history.append({"role": "user", "content": user_text})

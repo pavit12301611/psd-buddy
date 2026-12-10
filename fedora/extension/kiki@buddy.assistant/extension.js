@@ -262,6 +262,14 @@ class KikiIndicator extends PanelMenu.Button {
         entryRow.add_child(mic);
         const send = new St.Button({label: '↑', style_class: 'kiki-send', can_focus: true});
         send.connect('clicked', () => this._send());
+        this._stopBtn = new St.Button({label: '⏹', style_class: 'kiki-send', can_focus: true});
+        this._stopBtn.set_tooltip_text('Stop whatever Kiki is doing');
+        this._stopBtn.connect('clicked', () => {
+            this._ext.daemonCall('Stop', null, () => {});
+            this.setState('idle');
+        });
+        this._stopBtn.visible = false;
+        entryRow.add_child(this._stopBtn);
         entryRow.add_child(send);
         root.add_child(entryRow);
 
@@ -281,7 +289,11 @@ class KikiIndicator extends PanelMenu.Button {
         this.menu.close();
         this._addBubble('user', text);
         this._ext.setState('thinking');
+        if (this._stopBtn)
+            this._stopBtn.visible = true;
         this._ext.daemonCall('SendMessage', new GLib.Variant('(s)', [text]), reply => {
+            if (this._stopBtn)
+                this._stopBtn.visible = false;
             if (reply !== null) {
                 this._addBubble('kiki', reply);
                 this._ext.setState('idle');
@@ -321,9 +333,11 @@ class KikiIndicator extends PanelMenu.Button {
             x_expand: true,
             x_align: role === 'user' ? Clutter.ActorAlign.END : Clutter.ActorAlign.START,
         });
+        const isStep = role === 'step';
         const bubble = new St.Label({
             text,
-            style_class: role === 'user' ? 'kiki-bubble kiki-bubble-user' : 'kiki-bubble kiki-bubble-kiki',
+            style_class: 'kiki-bubble ' + (role === 'user' ? 'kiki-bubble-user'
+                : isStep ? 'kiki-bubble-step' : 'kiki-bubble-kiki'),
         });
         bubble.clutter_text.line_wrap = true;
         bubble.clutter_text.line_wrap_mode = 2; // word char
@@ -332,6 +346,15 @@ class KikiIndicator extends PanelMenu.Button {
         row._kikiRole = role;
         row._kikiText = text;
         this._chatBox.add_child(row);
+        if (isStep) {
+            // keep only the latest step lines — they're live, not history
+            const steps = this._chatBox.get_children().filter(c => c._kikiRole === 'step');
+            while (steps.length > 8) {
+                const old = steps.shift();
+                this._chatBox.remove_child(old);
+                old.destroy();
+            }
+        }
         GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
             const adj = this._scroll.vscroll.adjustment;
             adj.value = adj.upper;
@@ -343,6 +366,8 @@ class KikiIndicator extends PanelMenu.Button {
         this._face.setState(state);
         this._headerFace.setState(state);
         this._pill.text = `☁️ ${STATE_TEXT[state] ?? state}`;
+        if (this._stopBtn)
+            this._stopBtn.visible = state === 'thinking' || state === 'working';
     }
 
     destroy() {
@@ -536,8 +561,17 @@ export default class KikiExtension extends Extension {
 
     _onPush(role, text) {
         this._indicator._addBubble(role, text);
-        if (role === 'kiki' && !this._indicator.menu.isOpen)
+        const now = GLib.get_monotonic_time();
+        if (role === 'step' && !this._indicator.menu.isOpen) {
+            // background mode: keep the user posted, throttled
+            if (!this._lastStepNotify || now - this._lastStepNotify > 25 * 1000 * 1000) {
+                this._lastStepNotify = now;
+                Main.notify('Kiki ⚙️', text.length > 180 ? `${text.slice(0, 180)}…` : text);
+            }
+        } else if (role === 'kiki' && !this._indicator.menu.isOpen) {
+            this._lastStepNotify = 0;
             Main.notify('Kiki', text.length > 180 ? `${text.slice(0, 180)}…` : text);
+        }
     }
 
     // ---- org.kiki.Shell implementation

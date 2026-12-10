@@ -90,8 +90,15 @@ def _date(_m):
     return f"Aaj {datetime.now().strftime('%A, %d %B %Y')} hai 📅"
 
 
+def _stop(_m):
+    tools.request_cancel()
+    return "Stopped ⏹ — sab kuch rok diya. Bolo aage kya karna hai!"
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
+    (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
+     _stop, "stop"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),

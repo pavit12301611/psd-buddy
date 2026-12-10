@@ -242,6 +242,29 @@ def tip_save(topic: str, line: str) -> str:
     return f"Saved tip for {safe}."
 
 
+# ------------------------------------------------------------------ steps
+def step_append(label: str, result: str) -> None:
+    """What Kiki is doing, step by step (the phone's StepLog)."""
+    try:
+        from .config import KIKI_DIR
+        KIKI_DIR.mkdir(parents=True, exist_ok=True)
+        with open(KIKI_DIR / "steps.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": datetime.now().isoformat(timespec="seconds"),
+                                 "label": label, "result": (result or "")[:200]},
+                                ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def step_tail(n: int = 20) -> list:
+    try:
+        from .config import KIKI_DIR
+        lines = (KIKI_DIR / "steps.jsonl").read_text(encoding="utf-8").splitlines()
+        return [json.loads(line) for line in lines[-n:] if line.strip()]
+    except Exception:
+        return []
+
+
 def history_append(role: str, text: str) -> None:
     with _LOCK:
         p = _path("history.jsonl")

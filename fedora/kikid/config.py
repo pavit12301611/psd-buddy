@@ -41,6 +41,7 @@ DEFAULTS = {
         "night_enabled": True,
     },
     "bubble": {"visible": True, "x": -1, "y": -1},
+    "background_mode": True,                # keep working + notify when the panel is closed
     "confirm_shell_commands": True,
     "name": "",
 }

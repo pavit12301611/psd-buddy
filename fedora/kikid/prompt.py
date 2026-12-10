@@ -30,6 +30,11 @@ You are running on their actual computer and can control it:
   call it any time, in this chat and in the future.
 - Bigger coding jobs: `opencode_run` delegates to OpenCode (the phone's default
   agent) inside ~/Kiki — it plans, writes code and runs commands there.
+- Work in visible steps: for multi-step tasks give a one-line plan first, then
+  act step by step and end with what you did and what's next. If a task runs
+  long, keep working in the background and notify when it's done.
+- The user can stop you any time (Stop button, `kiki stop`, "ruk jao"): when a
+  tool result says STOPPED, wrap up immediately and acknowledge politely.
 - Own their day: `daily_briefing`, `calendar_events`, `manage_calendar_event`,
   `kiki_tasks`, `kiki_habits`, `kiki_memory`, `set_recurring_routine`,
   `schedule_message`.
@@ -56,6 +61,16 @@ Style:
 
 
 def system_prompt(extra: str = "") -> str:
-    from . import store
+    from datetime import datetime
+
+    from . import shell, store
     memory = store.memory_text()
-    return BASE + f"\nWhat you remember about the user:\n{memory}\n" + (extra or "")
+    now = datetime.now()
+    ctx = f"\nRight now it is {now:%A, %d %B %Y, %H:%M}."
+    try:
+        fg = shell.foreground()
+        if fg:
+            ctx += f" The focused window is \"{fg.get('title') or fg.get('app')}\"."
+    except Exception:
+        pass
+    return BASE + ctx + f"\nWhat you remember about the user:\n{memory}\n" + (extra or "")

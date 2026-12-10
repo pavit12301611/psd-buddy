@@ -68,9 +68,17 @@ case "${1:-}" in
     if daemon_running; then
       echo "✅ kikid is running"
       "${DBUS[@]}" GetState
+      "${DBUS[@]}" BackgroundStatus 2>/dev/null
     else
       echo "❌ kikid is not running — try: systemctl --user start kiki"
     fi
+    ;;
+  stop)
+    "${DBUS[@]}" Stop
+    echo "⏹  Stopped — Kiki halted whatever was running."
+    ;;
+  steps)
+    tail -n 15 "$HOME/.kiki/steps.jsonl" 2>/dev/null || echo "(no steps yet)"
     ;;
   logs)
     tail -n 40 "$HOME/.kiki/history.jsonl" 2>/dev/null || echo "(no history yet)"

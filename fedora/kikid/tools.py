@@ -23,6 +23,102 @@ class UI:
     set_state = staticmethod(lambda state: None)
 
 
+# ---------------------------------------------------- cancel & stop (mobile parity)
+# Any request can be stopped mid-flight (⏹ button, `kiki stop`, "ruk jao"):
+# running processes die at once and the brain loop unwinds politely.
+_CANCELLED = {"on": False}
+_ACTIVE_PROCS: list = []
+
+
+def _kill(proc) -> None:
+    import signal
+    import time as _time
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(os.getpgid(proc.pid), sig)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+        for _ in range(8):
+            if proc.poll() is not None:
+                return
+            _time.sleep(0.05)
+
+
+def request_cancel() -> None:
+    """Stop everything that is running right now."""
+    _CANCELLED["on"] = True
+    for proc in list(_ACTIVE_PROCS):
+        _kill(proc)
+
+
+def clear_cancel() -> None:
+    _CANCELLED["on"] = False
+
+
+def cancelled() -> bool:
+    return _CANCELLED["on"]
+
+
+def _run_tracked(cmd, timeout: int, cwd: str, shell: bool = False):
+    """A cancellable subprocess (own process group — stop kills the tree)."""
+    try:
+        os.makedirs(cwd, exist_ok=True)
+    except OSError:
+        cwd = None
+    proc = subprocess.Popen(cmd, shell=shell, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True,
+                            cwd=cwd, start_new_session=True)
+    _ACTIVE_PROCS.append(proc)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return proc.returncode, out, err
+    except subprocess.TimeoutExpired:
+        _kill(proc)
+        raise
+    finally:
+        if proc in _ACTIVE_PROCS:
+            _ACTIVE_PROCS.remove(proc)
+
+
+# ---------------------------------------------------------- step log (StepLog parity)
+def describe_tool(name: str, args: dict) -> str:
+    """One human line per action — what the phone's StepLog shows mid-run."""
+    a = args or {}
+    try:
+        if name == "open_app": return f"opening {a.get('app', 'the app')}"
+        if name == "open_url": return f"opening {a.get('url', 'a website')}"
+        if name == "run_command": return f"running: {str(a.get('command', ''))[:70]}"
+        if name == "opencode_run": return f"asking OpenCode: {str(a.get('prompt', ''))[:70]}"
+        if name == "read_screen": return "looking at your screen"
+        if name == "screenshot": return "taking a screenshot"
+        if name == "windows": return "listing open windows"
+        if name == "focus_window": return f"focusing window {a.get('window_id', '')}"
+        if name == "close_window": return f"closing window {a.get('window_id', '')}"
+        if name == "minimize_window": return f"minimizing window {a.get('window_id', '')}"
+        if name == "maximize_window": return f"maximizing window {a.get('window_id', '')}"
+        if name == "type_text": return f"typing: {str(a.get('text', ''))[:40]}"
+        if name == "press_key": return f"pressing {a.get('key', 'a key')}"
+        if name == "hotkey": return f"pressing {'+'.join(a.get('keys') or [])}"
+        if name == "click": return f"clicking {a.get('button', 'left')}"
+        if name == "scroll": return f"scrolling {a.get('direction', 'down')}"
+        if name == "use_command": return f"quick command: {a.get('command', '')}"
+        if name == "create_tool": return f"saving my own tool '{a.get('name', '')}'"
+        if name == "daily_briefing": return "checking your day"
+        if name == "calendar_events": return "checking your calendar"
+        if name == "kiki_tasks": return "managing your tasks"
+        if name == "speak_aloud": return "speaking out loud"
+        if name == "notify": return f"notifying: {a.get('title', '')}"
+        if name == "list_dir": return f"listing {a.get('path', '~')}"
+        if name == "read_file": return f"reading {a.get('path', '')}"
+        if name == "write_file": return f"writing {a.get('path', '')}"
+    except Exception:
+        pass
+    return name
+
+
 # ------------------------------------------------------------------ schema
 SPECS = [
     ("read_screen", "See what's on the laptop right now: the focused app/window and all open windows with titles. Call this first when the user's request refers to what's on screen or their current work.",
@@ -235,6 +331,8 @@ def _save_custom(items: list) -> None:
 
 # ------------------------------------------------------------------ dispatch
 def dispatch(name: str, args: dict) -> str:
+    if _CANCELLED["on"]:
+        return "STOPPED: the user cancelled everything — stop working and end politely."
     handler = globals().get("tool_" + name)
     if not handler:
         return _run_custom(name, args or {})
@@ -357,11 +455,12 @@ def tool_run_command(command: str, timeout: int = 60) -> str:
         return "User did NOT approve this command. Do not run it."
     UI.set_state("working")
     try:
-        result = subprocess.run(command, shell=True, capture_output=True, text=True,
-                                timeout=timeout, cwd=str(WORKSPACE))
-        out = (result.stdout or "")[-6000:]
-        err = (result.stderr or "")[-2000:]
-        return f"exit code {result.returncode}\n{out}" + (f"\nstderr:\n{err}" if err else "")
+        code, out_s, err_s = _run_tracked(command, timeout, str(WORKSPACE), shell=True)
+        if _CANCELLED["on"]:
+            return "STOPPED: the user cancelled this command."
+        out = (out_s or "")[-6000:]
+        err = (err_s or "")[-2000:]
+        return f"exit code {code}\n{out}" + (f"\nstderr:\n{err}" if err else "")
     except subprocess.TimeoutExpired:
         return f"FAILED: command timed out after {timeout}s"
 
@@ -371,14 +470,15 @@ def tool_opencode_run(prompt: str, timeout: int = 600) -> str:
     script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "opencode-run.sh")
     UI.set_state("working")
     try:
-        result = subprocess.run(["bash", script, "run", prompt],
-                                capture_output=True, text=True,
-                                timeout=timeout, cwd=str(WORKSPACE))
-        if result.returncode == 3:
+        code, out_s, err_s = _run_tracked(["bash", script, "run", prompt],
+                                          timeout, str(WORKSPACE))
+        if code == 3:
             return ("FAILED: OpenCode is not installed — re-run fedora/install.sh "
                     "(it auto-installs OpenCode) or get it from https://opencode.ai")
-        out = (result.stdout or "").strip()
-        return out[-8000:] if out else ((result.stderr or "").strip()[-2000:] or "(no output)")
+        if _CANCELLED["on"]:
+            return "STOPPED: the user cancelled the OpenCode job."
+        out = (out_s or "").strip()
+        return out[-8000:] if out else ((err_s or "").strip()[-2000:] or "(no output)")
     except subprocess.TimeoutExpired:
         return f"FAILED: opencode timed out after {timeout}s"
 

@@ -29,6 +29,7 @@ XML = """
       <arg type="b" name="forget" direction="in"/><arg type="s" name="reply" direction="out"/>
     </method>
     <method name="Stop"/>
+    <method name="BackgroundStatus"><arg type="s" name="json" direction="out"/></method>
     <method name="GetConfig"><arg type="s" name="json" direction="out"/></method>
     <method name="SetConfig"><arg type="s" name="json" direction="in"/></method>
     <signal name="Message"><arg type="s" name="role"/><arg type="s" name="text"/></signal>
@@ -112,8 +113,18 @@ def _on_method_call(connection, sender, object_path, interface_name,
 
         finish(_new_chat)
     elif method_name == "Stop":
+        tools.request_cancel()
         set_state("idle")
         invocation.return_value(None)
+    elif method_name == "BackgroundStatus":
+        def _bg_status():
+            cfg = config.load()
+            return json.dumps({
+                "state": _state,
+                "background_mode": bool(cfg.get("background_mode", True)),
+                "steps": store.step_tail(8),
+            }, ensure_ascii=False)
+        finish(_bg_status)
     elif method_name == "GetConfig":
         invocation.return_value(_v(json.dumps(config.load(), ensure_ascii=False)))
     elif method_name == "SetConfig":
@@ -143,6 +154,7 @@ def _wire_ui() -> None:
     tools.UI.notify = _notify
     tools.UI.confirm = _confirm
     tools.UI.ask = _ask
+    tools.UI.push = push
     tools.UI.push = push
     tools.UI.set_state = set_state
 
