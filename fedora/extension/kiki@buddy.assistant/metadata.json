@@ -1,10 +1,12 @@
 {
   "uuid": "kiki@buddy.assistant",
-  "name": "Kiki — Laptop Assistant",
-  "description": "Your kawaii cloud-spirit best friend who actually runs your laptop: chat, voice, briefings, windows, apps, files and more — powered by the kikid brain daemon.",
+  "name": "Kiki - Laptop Assistant",
+  "description": "Your kawaii cloud-spirit best friend who actually runs your laptop: chat, voice, briefings, windows, apps, files and more - powered by the kikid brain daemon.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51", "52", "53"],
+  "version": 1,
+  "version-name": "1.0.0",
+  "session-modes": ["user"],
   "settings-schema": "org.gnome.shell.extensions.kiki",
   "gettext-domain": "kiki-buddy",
-  "url": "https://github.com/pavit12301611/psd-buddy",
-  "version-name": "1.0.0"
+  "url": "https://github.com/pavit12301611/psd-buddy"
 }
