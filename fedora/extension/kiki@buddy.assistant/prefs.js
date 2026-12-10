@@ -37,7 +37,7 @@ export default class KikiPrefs extends ExtensionPreferences {
     _entry(title, subtitle, get, set) {
         const row = new Adw.EntryRow({title});
         if (subtitle)
-            row.subtitle = subtitle;
+            row.set_tooltip_text(subtitle); // EntryRow has no 'subtitle' property
         row.text = get() ?? '';
         row.connect('changed', () => set(row.text));
         return row;
@@ -91,7 +91,8 @@ export default class KikiPrefs extends ExtensionPreferences {
         group.add(this._entry('Model', 'e.g. qwen2.5:7b, llama3.2, gpt-4o-mini',
             () => engine().model,
             v => { engine().model = v; saveConfig(this._cfg); }));
-        const keyRow = new Adw.PasswordEntryRow({title: 'API key', subtitle: 'Stored in ~/.kiki/config.json (chmod 600)'});
+        const keyRow = new Adw.PasswordEntryRow({title: 'API key'});
+        keyRow.set_tooltip_text('Stored in ~/.kiki/config.json (chmod 600)');
         keyRow.text = engine().api_key ?? '';
         keyRow.connect('changed', () => { engine().api_key = keyRow.text; saveConfig(this._cfg); });
         group.add(keyRow);
