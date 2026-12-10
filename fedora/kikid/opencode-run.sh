@@ -70,17 +70,47 @@ if [ "$v2" = 1 ]; then
 fi
 
 CFG="$(build_cfg)"
-run_oc() {  # run with the config wired in — but only if it built valid JSON
+oc() {  # run with the config wired in — but only if it built valid JSON
   if [ -n "$CFG" ] && [ "$CFG" != "null" ]; then
-    exec env OPENCODE_CONFIG_CONTENT="$CFG" "$OC" "$@"
+    env OPENCODE_CONFIG_CONTENT="$CFG" "$OC" "$@"
+  else
+    "$OC" "$@"
   fi
-  exec "$OC" "$@"
+}
+
+# OpenCode builds disagree about where --standalone goes — some reject it with
+# "Unrecognized flag". Try each accepted form and fall through on that error.
+flag_rejected() {
+  [ -s "$1" ] && grep -qi 'unrecognized flag\|unknown flag' "$1"
 }
 
 case "${1:-run}" in
   serve)
     cd "$W" || exit 1
-    run_oc serve "${standalone[@]}" --port 4097 --hostname 127.0.0.1
+    run_serve() {
+      local out="$D/oc-serve-attempt.log"
+      oc "$@" >"$out" 2>&1
+      local code=$?
+      cat "$out" >&2
+      if [ $code -ne 0 ] && flag_rejected "$out"; then
+        return 2
+      fi
+      return $code
+    }
+    rc=2
+    if [ "${#standalone[@]}" -gt 0 ]; then
+      run_serve serve "${standalone[@]}" --port 4097 --hostname 127.0.0.1
+      rc=$?
+      if [ $rc -eq 2 ]; then
+        run_serve "${standalone[@]}" serve --port 4097 --hostname 127.0.0.1
+        rc=$?
+      fi
+    fi
+    if [ $rc -eq 2 ]; then
+      run_serve serve --port 4097 --hostname 127.0.0.1
+      rc=$?
+    fi
+    exit $rc
     ;;
   run)
     shift
@@ -94,12 +124,32 @@ case "${1:-run}" in
     if [ -z "$MODEL" ]; then
       MODEL=$(timeout 20 "$OC" models "${standalone[@]}" 2>/dev/null \
         | grep -E '^[A-Za-z0-9._-]+/\S+$' | grep -i 'free' | head -1)
+      [ -n "$MODEL" ] || MODEL=$(timeout 20 "$OC" models 2>/dev/null \
+        | grep -E '^[A-Za-z0-9._-]+/\S+$' | grep -i 'free' | head -1)
     fi
     args=(run)
     [ -n "$MODEL" ] && args+=(-m "$MODEL")
-    [ "$v2" = 1 ] && args+=(--standalone)
     cd "$W" || exit 1
-    run_oc "${args[@]}" -- "$MSG" </dev/null
+    run_msg() {
+      local err="$D/oc-run-attempt.log"
+      oc "$@" -- "$MSG" </dev/null 2>"$err"
+      local code=$?
+      if [ $code -ne 0 ] && flag_rejected "$err"; then
+        return 2
+      fi
+      cat "$err" >&2
+      return $code
+    }
+    rc=2
+    if [ "$v2" = 1 ]; then
+      run_msg "${args[@]}" --standalone
+      rc=$?
+    fi
+    if [ $rc -eq 2 ]; then
+      run_msg "${args[@]}"
+      rc=$?
+    fi
+    exit $rc
     ;;
   *)
     echo "usage: opencode-run.sh run <message> | serve" >&2
