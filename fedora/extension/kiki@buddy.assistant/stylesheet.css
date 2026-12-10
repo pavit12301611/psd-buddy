@@ -7,8 +7,8 @@
 .kiki-menu {
     padding: 16px;
     spacing: 12px;
-    min-width: 340px;
-    max-width: 340px;                   /* fixed chat width — slim like the phone */
+    min-width: 400px;
+    max-width: 400px;                   /* fixed chat width */
     background-color: #FBF6EF;          /* kiss_bg — warm cream */
     border-radius: 22px;                /* R_BIG */
     border: 1px solid #F1EDE6;
@@ -68,9 +68,9 @@
 
 /* ---------------- chat (fixed size) ---------------- */
 .kiki-chat-scroll {
-    min-height: 520px;
-    max-height: 520px;                  /* fixed chat height — tall like the phone */
-    width: 308px;
+    min-height: 360px;
+    max-height: 360px;                  /* fixed chat height */
+    width: 368px;
     border-radius: 16px;                /* R_MED */
     background-color: #FFFDF7;          /* kiss_surface */
     border: 1px solid #F1EDE6;
@@ -87,7 +87,7 @@
     padding: 9px 13px 10px 13px;
     font-size: 13.5px;
     font-weight: 600;
-    max-width: 250px;
+    max-width: 280px;
     font-family: 'Nunito', 'Quicksand', sans-serif;
 }
 
