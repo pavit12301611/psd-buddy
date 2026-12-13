@@ -418,6 +418,69 @@ def ui_click(node: str) -> str:
         return f"FAILED: could not click: {err}"
 
 
+def click_button(label: str, app: str = "") -> str:
+    """Find a real button/element BY ITS TEXT and click it — no numbering needed."""
+    pyatspi = _atspi()
+    if not pyatspi:
+        return ("FAILED: UI automation library missing — run: "
+                "sudo dnf install python3-pyatspi")
+    frame = _atspi_pick_frame(pyatspi, app)
+    if frame is None:
+        return "(no open app windows — launch one first with open_app)"
+    want = (label or "").strip().lower()
+    found: list = []
+
+    def walk(node, depth=0):
+        if depth > 8 or len(found) >= 3:
+            return
+        try:
+            role = node.getRoleName()
+        except Exception:
+            return
+        try:
+            name = (node.name or "").strip()
+        except Exception:
+            name = ""
+        if role in _UI_ROLES and name and want in name.lower():
+            found.append((node, role, name))
+        try:
+            count = node.childCount
+        except Exception:
+            return
+        for i in range(min(count, 40)):
+            try:
+                child = node.getChildAtIndex(i)
+            except Exception:
+                continue
+            if child is not None:
+                walk(child, depth + 1)
+
+    walk(frame)
+    if not found:
+        return (f"FAILED: nothing matching '{label}' in this window — "
+                "call ui_tree to see the controls")
+    node, role, name = found[0]
+    try:
+        action = node.queryAction()
+        for i in range(action.nActions):
+            try:
+                an = (action.getName(i) or "").lower()
+            except Exception:
+                an = ""
+            if any(k in an for k in ("click", "press", "activate", "open", "jump")):
+                action.doAction(i)
+                return f"Clicked the '{name}' {role}."
+        action.doAction(0)
+        return f"Activated the '{name}' {role}."
+    except Exception:
+        pass
+    try:
+        node.queryComponent().grabFocus()
+        return f"Focused the '{name}' {role} (no click action — ui_type can fill it)."
+    except Exception as err:
+        return f"FAILED: could not click '{name}': {err}"
+
+
 def ui_type(text: str, node: str = "") -> str:
     """Type into a field from ui_tree (its [n] number) or the focused field."""
     pyatspi = _atspi()

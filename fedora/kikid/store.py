@@ -346,6 +346,87 @@ def history_search(query: str, limit: int = 10) -> list:
     return hits
 
 
+# ------------------------------------------------------------------ guidelines
+_DEFAULT_GUIDELINES = [
+    "Plan first: for multi-step work say a one-line plan, then execute step by step.",
+    "SEE → ACT → VERIFY for GUI work: screen_state/ui_tree to see, click_button/ui_type "
+    "to act, then screen_state or screenshot again to VERIFY before claiming done; "
+    "retry up to 3 times with a different approach.",
+    "Prefer free, instant paths: built-in commands first, tools next, the AI model last.",
+    "Background mode: workflow steps and long jobs open their apps in the background "
+    "workspace — never disturb what the user is doing on their screen.",
+    "Confirm before risky actions (closing apps, deleting files, sending messages).",
+    "Keep replies short and clear; end with what you did + what's next.",
+    "If stuck after 2 attempts, stop and ask the user instead of guessing.",
+    "Leave the laptop tidy: close leftover dialogs, finish what you started.",
+    "Show progress in the step feed so the user always knows what's happening.",
+]
+
+
+def guidelines_all() -> list:
+    items = _read("guidelines.json", None)
+    if items is None:
+        items = [{"id": f"g{i + 1:02d}", "text": t, "enabled": True}
+                 for i, t in enumerate(_DEFAULT_GUIDELINES)]
+        _write("guidelines.json", items)
+    return items
+
+
+def guideline_add(text: str) -> str:
+    text = (text or "").strip()
+    if not text:
+        return "FAILED: guideline text is empty"
+    items = guidelines_all()
+    gid = f"g{len(items) + 1:02d}"
+    items.append({"id": gid, "text": text, "enabled": True})
+    _write("guidelines.json", items)
+    return f"Guideline {gid} added ✓ — I'll follow it in every task."
+
+
+def guideline_delete(gid: str) -> str:
+    before = len(guidelines_all())
+    items = [g for g in guidelines_all() if g.get("id") != (gid or "").strip()]
+    _write("guidelines.json", items)
+    return (f"Guideline {gid} removed ✓" if len(items) < before
+            else f"FAILED: no guideline '{gid}'")
+
+
+# ------------------------------------------------------------------ workflows
+def workflows_all() -> list:
+    return _read("workflows.json", [])
+
+
+def workflow_add(keyword: str, steps: list) -> str:
+    kw = (keyword or "").strip().lower()
+    if not kw or len(kw) > 40:
+        return "FAILED: keyword must be 1-40 characters"
+    steps = [s.strip() for s in (steps or []) if isinstance(s, str) and s.strip()]
+    if not steps:
+        return "FAILED: give at least one step"
+    items = [w for w in workflows_all() if w.get("keyword") != kw]
+    items.append({"keyword": kw, "steps": steps, "enabled": True})
+    _write("workflows.json", items)
+    return (f"Workflow '{kw}' saved ✓ {len(steps)} steps — bas '{kw}' bhejo, "
+            "main poora series chala dungi.")
+
+
+def workflow_delete(keyword: str) -> str:
+    kw = (keyword or "").strip().lower()
+    before = len(workflows_all())
+    items = [w for w in workflows_all() if w.get("keyword") != kw]
+    _write("workflows.json", items)
+    return (f"Workflow '{kw}' deleted ✓" if len(items) < before
+            else f"FAILED: no workflow '{kw}'")
+
+
+def workflow_match(text: str):
+    t = (text or "").strip().lower().rstrip("!.?").strip()
+    for w in workflows_all():
+        if w.get("enabled", True) and t == str(w.get("keyword", "")).lower():
+            return w
+    return None
+
+
 # ------------------------------------------------------------------ steps
 def step_append(label: str, result: str) -> None:
     """What Kiki is doing, step by step (the phone's StepLog)."""

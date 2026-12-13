@@ -21,6 +21,30 @@ class UI:
     ask = staticmethod(lambda question, options: options[0] if options else "")
     push = staticmethod(lambda role, text: None)
     set_state = staticmethod(lambda state: None)
+    route_bg = staticmethod(lambda pid, app="": None)
+
+
+# ------------------------------------------------- background-workspace context
+# While True, window-spawning launches are routed to the inactive "Kiki BG"
+# workspace (workflow steps, auto-triggers) — the user's screen stays untouched.
+_BG = {"on": False}
+
+
+def bg_begin() -> None:
+    _BG["on"] = True
+
+
+def bg_end() -> None:
+    _BG["on"] = False
+
+
+def _route_bg(pid=0, app=""):
+    try:
+        from . import config
+        if _BG["on"] and config.load().get("background_mode", True):
+            UI.route_bg(pid or 0, app or "")
+    except Exception:
+        pass
 
 
 # ---------------------------------------------------- cancel & stop (mobile parity)
@@ -72,6 +96,7 @@ def _run_tracked(cmd, timeout: int, cwd: str, shell: bool = False):
                             stderr=subprocess.PIPE, text=True,
                             cwd=cwd, start_new_session=True)
     _ACTIVE_PROCS.append(proc)
+    _route_bg(proc.pid)
     try:
         out, err = proc.communicate(timeout=timeout)
         return proc.returncode, out, err
@@ -121,6 +146,34 @@ def describe_tool(name: str, args: dict) -> str:
 
 # ------------------------------------------------------------------ schema
 SPECS = [
+    ("click_button", "Click a real button/element by its text in the focused window — e.g. click_button 'Save'. More reliable than raw coordinates; pair with screen_state to verify.",
+     {"type": "object", "properties": {
+         "label": {"type": "string", "description": "The button/element text to find and click"},
+         "app": {"type": "string", "description": "Optional app/window name to look in"}},
+      "required": ["label"]}),
+    ("screen_state", "See everything at once: open windows + the focused window's numbered controls. This is the SEE step of the see→act→verify loop.",
+     {"type": "object", "properties": {
+         "app": {"type": "string", "description": "Optional app/window name to inspect"}},
+      "required": []}),
+    ("create_workflow", "Save a task series under a keyword (the phone's Routines): sending just the keyword runs every step in order.",
+     {"type": "object", "properties": {
+         "keyword": {"type": "string", "description": "Trigger word, e.g. 'morning'"},
+         "steps": {"type": "array", "items": {"type": "string"},
+                   "description": "Ordered steps, each a short instruction"}},
+      "required": ["keyword", "steps"]}),
+    ("list_workflows", "List saved task series (workflows).",
+     {"type": "object", "properties": {}, "required": []}),
+    ("delete_workflow", "Delete a workflow by its keyword.",
+     {"type": "object", "properties": {
+         "keyword": {"type": "string"}}, "required": ["keyword"]}),
+    ("add_guideline", "Add a standing guideline — a rule Kiki follows in every task.",
+     {"type": "object", "properties": {
+         "text": {"type": "string"}}, "required": ["text"]}),
+    ("list_guidelines", "List the standing guidelines Kiki follows.",
+     {"type": "object", "properties": {}, "required": []}),
+    ("delete_guideline", "Remove a guideline by its id (e.g. g03).",
+     {"type": "object", "properties": {
+         "id": {"type": "string"}}, "required": ["id"]}),
     ("usage_stats", "Show Kiki usage for recent days: messages and tool-call counts (the phone's Usage gauge).",
      {"type": "object", "properties": {
          "days": {"type": "integer", "description": "How many recent days (default 7)"}},
@@ -421,7 +474,11 @@ def tool_open_app(app: str) -> str:
     apps = shell.list_apps()
     match = next((a for a in apps if a.lower() == app.lower()
                   or app.lower() in a.lower()), app)
-    return f"Opened {match}." if shell.open_app(match) else f"FAILED: could not open {app}"
+    ok = shell.open_app(match)
+    if ok:
+        _route_bg(0, match)          # BG workspace for workflow/trigger launches
+        return f"Opened {match}."
+    return f"FAILED: could not open {app}"
 
 
 def tool_list_apps() -> str:
@@ -722,6 +779,53 @@ def tool_ask(question: str, options: list) -> str:
 
 def tool_save_tip(topic: str, tip: str) -> str:
     return store.tip_save(topic, tip)
+
+
+# ------------------------------------- visual control + workflows + guidelines
+def tool_click_button(label: str, app: str = "") -> str:
+    return shell.click_button(label, app)
+
+
+def tool_screen_state(app: str = "") -> str:
+    """The SEE step: windows + the focused window's numbered controls in one call."""
+    try:
+        head = shell.read_screen_text()
+    except Exception:
+        head = ""
+    return (head + "\n\n" + shell.ui_tree(app)).strip()
+
+
+def tool_create_workflow(keyword: str, steps: list) -> str:
+    return store.workflow_add(keyword, steps or [])
+
+
+def tool_list_workflows() -> str:
+    items = store.workflows_all()
+    if not items:
+        return "(no workflows yet — create one with create_workflow, then just send its keyword)"
+    lines = []
+    for w in items:
+        lines.append(f"🪄 '{w.get('keyword')}' — {len(w.get('steps') or [])} steps:")
+        for i, s in enumerate(w.get("steps") or [], 1):
+            lines.append(f"   {i}. {s}")
+    return "\n".join(lines)
+
+
+def tool_delete_workflow(keyword: str) -> str:
+    return store.workflow_delete(keyword)
+
+
+def tool_add_guideline(text: str) -> str:
+    return store.guideline_add(text)
+
+
+def tool_list_guidelines() -> str:
+    guides = store.guidelines_all()
+    return "\n".join(f"{g.get('id')}: {g.get('text')}" for g in guides)
+
+
+def tool_delete_guideline(id: str) -> str:
+    return store.guideline_delete(id)
 
 
 # ------------------------------------------------ mobile-parity: tips/usage/triggers

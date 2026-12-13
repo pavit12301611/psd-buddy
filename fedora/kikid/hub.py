@@ -75,6 +75,8 @@ class HubWindow(Adw.ApplicationWindow):
         outer.append(self._tips_section())
         outer.append(self._triggers_section())
         outer.append(self._usage_section())
+        outer.append(self._workflows_section())
+        outer.append(self._guidelines_section())
 
     def _section(self, heading, action_label, on_action):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -250,6 +252,41 @@ class HubWindow(Adw.ApplicationWindow):
     def _backup_now(self):
         from . import store
         store.backup_all()
+
+    def _workflows_section(self):
+        from . import store
+        items = store.workflows_all()
+        box = self._section("🪄  Task Series (Workflows)", "Add", self._add_workflow)
+        if not items:
+            box.append(self._empty(
+                "Save a list of steps under a keyword — send the keyword, Kiki runs them all."))
+        else:
+            for w in items[-3:]:
+                steps = " → ".join((w.get("steps") or [])[:3])
+                box.append(self._extra(f"'{w.get('keyword')}': {steps}"))
+        return box
+
+    def _guidelines_section(self):
+        from . import store
+        guides = store.guidelines_all()
+        box = self._section("📐  Guidelines", "Add", self._add_guideline)
+        for g in guides[-5:]:
+            box.append(self._extra(f"{g.get('id')}: {g.get('text')}"))
+        return box
+
+    def _add_workflow(self):
+        def save(values):
+            from . import store
+            steps = [s.strip() for s in values[1].replace(";", "\n").split("\n") if s.strip()]
+            store.workflow_add(values[0], steps)
+        self._dialog("New task series",
+                     ["Keyword (e.g. morning)", "Steps (one per line or ; separated)"], save)
+
+    def _add_guideline(self):
+        def save(values):
+            from . import store
+            store.guideline_add(values[0])
+        self._dialog("New guideline", ["Rule to follow in every task"], save)
 
     def _empty(self, text):
         lbl = Gtk.Label(label=text, xalign=0, wrap=True)

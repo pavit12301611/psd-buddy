@@ -157,6 +157,7 @@ def _wire_ui() -> None:
     tools.UI.push = push
     tools.UI.push = push
     tools.UI.set_state = set_state
+    tools.UI.route_bg = _route_bg
     global _WATCH_STARTED
     if not _WATCH_STARTED:
         _WATCH_STARTED = True
@@ -252,13 +253,28 @@ def _watch_triggers() -> None:
                 if fire:
                     store.step_append(f"trigger {tid} ({when})", action[:80])
                     push("step", f"⚡ trigger {tid} fired — {action[:60]}")
-                    threading.Thread(
-                        target=brain.system_run,
-                        args=(f"[automatic trigger {when}] {action}",),
-                        daemon=True).start()
+
+                    def _run_trigger(action=action, when=when):
+                        tools.bg_begin()
+                        try:
+                            brain.system_run(f"[automatic trigger {when}] {action}")
+                        finally:
+                            tools.bg_end()
+
+                    threading.Thread(target=_run_trigger, daemon=True).start()
         except Exception:
             pass
         _time.sleep(20)
+
+
+def _route_bg(pid=0, app=""):
+    """Tell the shell to send new windows of this launch to the BG workspace."""
+    try:
+        _shell_call("RoutePid", json.dumps(str(pid)))
+        if app:
+            _shell_call("RouteApp", json.dumps(str(app)))
+    except Exception:
+        pass
 
 
 def push(role: str, text: str) -> None:

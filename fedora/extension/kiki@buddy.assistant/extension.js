@@ -72,6 +72,9 @@ const SHELL_XML = `
     </method>
     <method name="GetWindows"><arg type="s" name="json" direction="out"/></method>
     <method name="GetForeground"><arg type="s" name="json" direction="out"/></method>
+    <method name="RoutePid"><arg type="s" name="pid" direction="in"/></method>
+    <method name="RouteApp"><arg type="s" name="app" direction="in"/></method>
+    <method name="BackgroundMode"><arg type="s" name="on" direction="in"/></method>
     <method name="FocusWindow">
       <arg type="s" name="id" direction="in"/><arg type="b" name="ok" direction="out"/>
     </method>
@@ -192,6 +195,17 @@ class KikiIndicator extends PanelMenu.Button {
         };
         toolsRow.add_child(tool('＋', () => this._newChat()));
         toolsRow.add_child(tool('🧠', () => { this.menu.close(); this._ext.openConnect(); }));
+        this._bgBtn = tool('🌙', () => {
+            this._ext._bgMode = this._ext._bgMode === false;   // undefined = ON
+            this._bgBtn.opacity = this._ext._bgMode ? 255 : 110;
+            this._ext.daemonCall('SetConfig', new GLib.Variant('(s)',
+                [JSON.stringify({background_mode: this._ext._bgMode})]), () => {});
+            this._addBubble('kiki', this._ext._bgMode
+                ? '🌙 Background mode ON — meri task series aur lamba kaam alag inactive workspace me hoga, tumhe disturb nahi karungi!'
+                : '☀️ Background mode OFF — ab kaam tumhare saamne wale screen par hoga.');
+        });
+        this._bgBtn.opacity = this._ext._bgMode === false ? 110 : 255;
+        toolsRow.add_child(this._bgBtn);
         toolsRow.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
         header.add_child(toolsRow);
         root.add_child(header);
@@ -548,6 +562,70 @@ export default class KikiExtension extends Extension {
         }
     }
 
+    // ---- background workspace routing (Background Mode)
+    _ensureBgWatch() {
+        if (this._winCreatedId)
+            return;
+        this._bgPids = new Set();
+        this._bgApps = new Set();
+        this._winCreatedId = global.display.connect('window-created', (_d, win) => {
+            GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                this._routeWindow(win);
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+    }
+
+    _ensureBgWorkspace() {
+        const wm = global.workspace_manager;
+        if (this._bgWsIndex != null && this._bgWsIndex < wm.get_n_workspaces())
+            return this._bgWsIndex;
+        try {
+            const ws = wm.append_new_workspace(false, global.get_current_time());
+            this._bgWsIndex = wm.get_workspace_index(ws);
+        } catch (e) {
+            this._bgWsIndex = wm.get_n_workspaces() - 1;
+        }
+        return this._bgWsIndex;
+    }
+
+    _pidAncestorMatch(pid) {
+        let p = pid;
+        for (let i = 0; i < 12 && p > 1; i++) {
+            if (this._bgPids.has(p))
+                return true;
+            try {
+                const [, contents] = GLib.file_get_contents(`/proc/${p}/stat`);
+                const txt = new TextDecoder().decode(contents);
+                const after = txt.slice(txt.lastIndexOf(')') + 2).split(' ');
+                p = parseInt(after[1], 10) || 0;   // field 3 = state, 4 = ppid
+            } catch (e) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    _routeWindow(win) {
+        if (this._bgMode === false)
+            return;
+        const now = GLib.get_monotonic_time();
+        if (now > (this._bgUntil || 0))
+            return;
+        const pid = win.get_pid ? win.get_pid() : 0;
+        const label = `${win.get_wm_class() ?? ''} ${win.get_title() ?? ''}`.toLowerCase();
+        let hit = pid && this._bgPids.has(pid);
+        if (!hit && pid)
+            hit = this._pidAncestorMatch(pid);
+        if (!hit)
+            hit = [...this._bgApps].some(a => a && label.includes(a));
+        if (!hit)
+            return;
+        try {
+            win.change_workspace_by_index(this._ensureBgWorkspace(), false);
+        } catch (e) {}
+    }
+
     // ---- daemon client
     daemonCall(method, variant, callback, timeoutMs = 600000) {
         Gio.DBus.session.call(
@@ -664,6 +742,25 @@ export default class KikiExtension extends Extension {
                     x: rect.x, y: rect.y, w: rect.width, h: rect.height,
                     focused: true, minimized: false,
                 })]);
+            },
+
+            RoutePid(pid) {
+                ext._ensureBgWatch();
+                ext._bgPids.add(parseInt(pid, 10) || 0);
+                ext._bgUntil = GLib.get_monotonic_time() + 45 * 1000 * 1000;
+                return null;
+            },
+
+            RouteApp(app) {
+                ext._ensureBgWatch();
+                ext._bgApps.add(String(app).toLowerCase().trim());
+                ext._bgUntil = GLib.get_monotonic_time() + 45 * 1000 * 1000;
+                return null;
+            },
+
+            BackgroundMode(on) {
+                ext._bgMode = String(on) !== 'false' && on !== '0';
+                return null;
             },
 
             FocusWindow(id) {

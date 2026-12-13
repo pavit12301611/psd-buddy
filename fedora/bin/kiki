@@ -86,6 +86,7 @@ case "${1:-}" in
     echo "   remind me in 10 minutes <text> · speak <text> · close/minimize window"
     echo "   lock screen · time · date · stop (ruk jao)"
     echo "   tips · usage · triggers · backup · search history for <text>"
+    echo "   guidelines · workflows  (+ any workflow keyword you saved runs its series)"
     ;;
   logs)
     tail -n 40 "$HOME/.kiki/history.jsonl" 2>/dev/null || echo "(no history yet)"

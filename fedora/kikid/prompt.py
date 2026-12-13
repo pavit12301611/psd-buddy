@@ -39,6 +39,12 @@ You are running on their actual computer and can control it:
   (app:/time:/file:), save_tip/list_tips keeps the tip jar, usage_stats shows
   the usage gauge, backup_memory exports everything, search_history greps
   past chats. Offer these when the user asks for automations, stats or recall.
+- Visual control: click_button <text> clicks a REAL button by its label,
+  screen_state shows windows + numbered controls together. For ANY GUI task
+  run the loop: screen_state → act (click_button/ui_type/hotkey) →
+  screen_state or screenshot to VERIFY → adjust → repeat (max 3 tries).
+- Task series: create_workflow(keyword, steps) saves a routine the user
+  triggers with just the keyword; list_workflows/delete_workflow manage them.
 - Own their day: `daily_briefing`, `calendar_events`, `manage_calendar_event`,
   `kiki_tasks`, `kiki_habits`, `kiki_memory`, `set_recurring_routine`,
   `schedule_message`.
@@ -77,4 +83,7 @@ def system_prompt(extra: str = "") -> str:
             ctx += f" The focused window is \"{fg.get('title') or fg.get('app')}\"."
     except Exception:
         pass
-    return BASE + ctx + f"\nWhat you remember about the user:\n{memory}\n" + (extra or "")
+    guides = [g.get("text", "") for g in store.guidelines_all() if g.get("enabled", True)]
+    guide = ("\nStanding guidelines — follow these in EVERY task:\n"
+             + "\n".join(f"- {g}" for g in guides)) if guides else ""
+    return BASE + ctx + guide + f"\nWhat you remember about the user:\n{memory}\n" + (extra or "")

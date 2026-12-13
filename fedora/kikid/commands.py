@@ -111,6 +111,14 @@ def _backup(_m):
     return tools.tool_backup_memory()
 
 
+def _guidelines(_m):
+    return tools.tool_list_guidelines()
+
+
+def _workflows(_m):
+    return tools.tool_list_workflows()
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -123,6 +131,10 @@ COMMANDS = [
      _triggers, "triggers"),
     (re.compile(r"^(?:make a )?backup(?: (?:my )?(?:data|memory))?\s*[!.?]*$", re.I),
      _backup, "backup"),
+    (re.compile(r"^(?:show )?(?:my |the )?guidelines\s*[!.?]*$", re.I),
+     _guidelines, "guidelines"),
+    (re.compile(r"^(?:show )?(?:my )?(?:workflows|task series)\s*[!.?]*$", re.I),
+     _workflows, "workflows"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
@@ -154,6 +166,39 @@ def command_labels() -> list:
     return [label for _p, _h, label in COMMANDS]
 
 
+_WF_DEPTH = 0
+
+
+def _try_workflow(t: str):
+    """Keyword-triggered task series (the phone's Routines): the user saves a
+    list of steps under a keyword and sending just that keyword runs them all —
+    in the background workspace, step by step, free when steps are commands."""
+    global _WF_DEPTH
+    from . import store
+    wf = store.workflow_match(t)
+    if wf is None or _WF_DEPTH >= 1:
+        return None
+    from . import brain
+    steps = wf.get("steps") or []
+    replies = []
+    _WF_DEPTH += 1
+    tools.bg_begin()
+    try:
+        for i, step in enumerate(steps, 1):
+            tools.UI.push("step", f"🪄 {wf.get('keyword')} — step {i}/{len(steps)}: {step[:60]}")
+            sub = _run_one(step)                     # fast, free path first
+            if sub is None:
+                sub = brain.chat(step)               # full engine + tools
+            replies.append(f"Step {i}: {sub}")
+            store.step_append(f"workflow {wf.get('keyword')} {i}/{len(steps)}",
+                              (sub or "")[:120])
+    finally:
+        tools.bg_end()
+        _WF_DEPTH -= 1
+    done = f"🪄 Workflow '{wf.get('keyword')}' done — {len(steps)} steps!"
+    return done + "\n" + "\n".join(replies)
+
+
 def _run_one(t: str):
     t = (t or "").strip().rstrip("!.?").strip()
     if not t or len(t) > _MAX_LEN:
@@ -172,8 +217,8 @@ def try_command(text: str):
     """Run a built-in command if one matches — returns the reply, else None.
 
     Compound asks ("open X and screenshot") chain instantly when EVERY part
-    is a built-in command. Anything else needs real thinking, so the AI model
-    takes over (and only then)."""
+    is a built-in command. A bare workflow keyword runs its saved series.
+    Anything else needs real thinking, so the AI model takes over."""
     t = (text or "").strip()
     if not t or len(t) > _MAX_LEN:
         return None
@@ -188,4 +233,5 @@ def try_command(text: str):
                 return None          # one part needs the AI → whole thing goes to AI
             replies.append(reply)
         return "\n".join(replies)
-    return _run_one(t)
+    reply = _run_one(t)
+    return reply if reply is not None else _try_workflow(t)
