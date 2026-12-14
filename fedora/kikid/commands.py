@@ -119,6 +119,53 @@ def _workflows(_m):
     return tools.tool_list_workflows()
 
 
+def _help(_m):
+    return (
+        "Main cheezein jo main kar sakti hoon ☁️\n"
+        "• Apps: open firefox · close window · type/click commands\n"
+        "• Screen: screenshot · read screen · click_button 'Save'\n"
+        "• Day: brief · remind me in 10 minutes X · time · date\n"
+        "• Memory: learn <fact> · whoami · tips · backup\n"
+        "• Automation: workflows (task series) · triggers (when X do Y)\n"
+        "• Power: local models (free AI) · stop (ruk jao) · usage · guidelines\n"
+        "• Sab commands: `kiki commands` · health: `kiki doctor`")
+
+
+def _learn(m):
+    from . import store
+    fact = (m.group(1) or "").strip()
+    if not fact:
+        return "Kya yaad rakhun? jaise: learn meri favourite colour blue hai"
+    from datetime import datetime
+    store.memory_remember("notes", f"note{datetime.now():%H%M%S}", fact)
+    return f"Yaad rakh liya ✓ — \"{fact}\""
+
+
+def _whoami(_m):
+    from . import store
+    store.seed_about()
+    prof = store.memory_all().get("profile") or {}
+    if not prof:
+        return "(abhi kuch nahi jaanti — kaho 'learn ...' toh yaad rakh lungi)"
+    return ("Tumhare baare me jo jaanti hoon 💜\n"
+            + "\n".join(f"• {k}: {v}" for k, v in prof.items()))
+
+
+def _local(_m):
+    import os
+    import shutil
+    import subprocess
+    kiki = shutil.which("kiki") or os.path.expanduser("~/.local/bin/kiki")
+    log = os.path.expanduser("~/.kiki/local-setup.log")
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    subprocess.Popen(["bash", "-lc", f"'{kiki}' local setup > '{log}' 2>&1"],
+                     start_new_session=True)
+    return ("🦙 Local models setup shuru kar diya! (free + private + offline)\n"
+            "Ollama + ek chhota model download hoga — ~2-3 min.\n"
+            "Progress: `kiki local status` · Log: ~/.kiki/local-setup.log\n"
+            "Ho jaane par main automatically local models se chalne lagungi.")
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -135,6 +182,14 @@ COMMANDS = [
      _guidelines, "guidelines"),
     (re.compile(r"^(?:show )?(?:my )?(?:workflows|task series)\s*[!.?]*$", re.I),
      _workflows, "workflows"),
+    (re.compile(r"^(?:help|kya (?:kar sakti|kar sakta) hai|what can you do)\s*[!.?]*$", re.I),
+     _help, "help"),
+    (re.compile(r"^(?:learn(?: this)?|yaad rakhlo?)\s*[:\-]?\s*(.+)$", re.I),
+     _learn, "learn <fact>"),
+    (re.compile(r"^(?:who am i|whoami|mere baare me (?:kya )?jaanti hai)\s*[!.?]*$", re.I),
+     _whoami, "whoami"),
+    (re.compile(r"^(?:(?:use |enable |setup )?local models?|local setup|use local)\s*[!.?]*$", re.I),
+     _local, "local models"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),

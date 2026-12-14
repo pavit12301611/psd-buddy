@@ -87,6 +87,90 @@ case "${1:-}" in
     echo "   lock screen · time · date · stop (ruk jao)"
     echo "   tips · usage · triggers · backup · search history for <text>"
     echo "   guidelines · workflows  (+ any workflow keyword you saved runs its series)"
+    echo "   help · learn <fact> · whoami · local models (free local AI)"
+    ;;
+  local)
+    SUB="${2:-status}"
+    MODEL="${3:-llama3.2:3b}"
+    OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
+    case "$SUB" in
+      setup)
+        echo "🦙 Local models setup — free, private, offline AI"
+        if [ ! -x "$OLL" ]; then
+          ARCH="$(uname -m)"
+          TGZ="ollama-linux-amd64.tgz"
+          [ "$ARCH" = "aarch64" ] && TGZ="ollama-linux-arm64.tgz"
+          echo "→ downloading Ollama to ~/.local (no sudo needed)..."
+          mkdir -p "$HOME/.local"
+          if ! curl -fL --progress-bar "https://ollama.com/download/$TGZ" | tar xz -C "$HOME/.local"; then
+            echo "→ tarball failed, trying the official installer (may ask sudo)..."
+            curl -fsSL https://ollama.com/install.sh | sh
+          fi
+          OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
+        fi
+        pgrep -x ollama >/dev/null 2>&1 || {
+          echo "→ starting ollama serve..."
+          mkdir -p "$HOME/.kiki"
+          nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
+          sleep 2
+        }
+        echo "→ downloading model $MODEL (one-time, ~2GB)..."
+        "$OLL" pull "$MODEL"
+        "$0" local use "$MODEL"
+        echo "🎉 Done! Kiki ab LOCAL models se chalegi — free, private, offline."
+        ;;
+      pull)
+        [ -x "$OLL" ] || { echo "❌ Ollama nahi hai — pehle: kiki local setup"; exit 1; }
+        pgrep -x ollama >/dev/null 2>&1 || nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
+        "$OLL" pull "$MODEL"
+        ;;
+      use)
+        python3 - "$MODEL" <<'PYEOF'
+import json, os, sys
+p = os.path.expanduser("~/.kiki/config.json")
+cfg = json.load(open(p)) if os.path.exists(p) else {}
+engines = cfg.get("engines") or []
+model = sys.argv[1]
+local = next((e for e in engines if "11434" in (e.get("base_url") or "")), None)
+if local is None:
+    local = {"id": "ollama", "label": "Ollama (local)",
+             "base_url": "http://127.0.0.1:11434/v1", "model": model,
+             "api_key": "", "kind": "local"}
+else:
+    local["model"] = model
+cfg["engines"] = [local] + [e for e in engines if e is not local]
+os.makedirs(os.path.dirname(p), exist_ok=True)
+json.dump(cfg, open(p, "w"), indent=2)
+print(f"✅ Kiki ka engine = local Ollama · model: {model}")
+PYEOF
+        ;;
+      status|*)
+        if [ -x "$OLL" ]; then echo "✅ Ollama installed → $OLL"; else echo "❌ Ollama not installed (kiki local setup)"; fi
+        if pgrep -x ollama >/dev/null 2>&1; then echo "✅ ollama serve running"; else echo "⚠️  ollama serve not running (kiki local setup)"; fi
+        echo "Downloaded models:"; "$OLL" list 2>/dev/null || echo "   (none yet)"
+        ;;
+    esac
+    ;;
+  doctor)
+    echo "🩺 Kiki health check"
+    if daemon_running; then echo "✅ kikid daemon running"; else echo "❌ daemon down — try: systemctl --user restart kiki"; fi
+    OC="$(command -v opencode || echo "$HOME/.local/bin/opencode")"
+    if [ -x "$OC" ]; then echo "✅ OpenCode installed"; else echo "❌ OpenCode missing — re-run fedora/install.sh"; fi
+    if python3 -c "import pyatspi" 2>/dev/null; then echo "✅ python3-pyatspi (button clicking)"; else echo "⚠️  python3-pyatspi missing — sudo dnf install python3-pyatspi"; fi
+    OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
+    if [ -x "$OLL" ]; then echo "✅ Ollama installed"; else echo "⚠️  Ollama missing — run: kiki local setup (free local AI)"; fi
+    if pgrep -x ollama >/dev/null 2>&1; then echo "✅ ollama serve running"; else echo "⚠️  ollama not running"; fi
+    if gnome-extensions list --enabled 2>/dev/null | grep -q kiki@buddy; then echo "✅ GNOME extension enabled"; else echo "⚠️  extension not enabled — gnome-extensions enable kiki@buddy.assistant"; fi
+    echo "--- AI engines (config):"
+    python3 - <<'PYEOF'
+import json, os
+p = os.path.expanduser("~/.kiki/config.json")
+try:
+    for e in (json.load(open(p)).get("engines") or []):
+        print(f"   {e.get('id')}: {e.get('model')} @ {e.get('base_url')}")
+except Exception:
+    print("   (no config yet — kiki login ya Connect window)")
+PYEOF
     ;;
   logs)
     tail -n 40 "$HOME/.kiki/history.jsonl" 2>/dev/null || echo "(no history yet)"

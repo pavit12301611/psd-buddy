@@ -123,6 +123,13 @@ class ConnectionsWindow(Adw.ApplicationWindow):
             flow.insert(btn, -1)
         outer.append(flow)
 
+        # ---- one-tap LOCAL models (free & private, like the phone's local mode)
+        local_btn = Gtk.Button(label="🏠  Local Models — free & private setup")
+        local_btn.add_css_class("pill")
+        local_btn.add_css_class("suggested-action")
+        local_btn.connect("clicked", self._setup_local)
+        outer.append(local_btn)
+
         # ---- fields
         form = Adw.PreferencesGroup(title="Engine settings")
         outer.append(form)
@@ -184,6 +191,29 @@ class ConnectionsWindow(Adw.ApplicationWindow):
             self._saved_group.add(row)
 
     # ------------------------------------------------------------------ actions
+    def _setup_local(self, _btn):
+        """One-tap local models: install Ollama + pull a model + switch engine."""
+        import os
+        import shutil
+        import subprocess
+        self._status.set_text(
+            "🦙 Local setup started — Ollama + model download (~2-3 min)...")
+        kiki = shutil.which("kiki") or os.path.expanduser("~/.local/bin/kiki")
+        spawned = False
+        for term in (["gnome-terminal", "--"], ["konsole", "-e"], ["xterm", "-e"]):
+            try:
+                subprocess.Popen(term + ["bash", "-lc", "kiki local setup; exec bash"],
+                                 start_new_session=True)
+                spawned = True
+                break
+            except Exception:
+                continue
+        if not spawned:
+            log = "/tmp/kiki-local-setup.log"
+            subprocess.Popen(["bash", "-lc", f"'{kiki}' local setup > '{log}' 2>&1"],
+                             start_new_session=True)
+            self._status.set_text(f"🦙 Setup running in background — log: {log}")
+
     def _pick_preset(self, pid):
         def on_click(_btn):
             label, url, model, _env = PRESETS[pid]

@@ -58,7 +58,21 @@ def memory_clear() -> str:
     return "long-term memory cleared"
 
 
+def seed_about() -> None:
+    """Load the user's public profile (about_user.json) into memory — idempotent."""
+    try:
+        path = Path(__file__).with_name("about_user.json")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        have = (memory_all().get("profile") or {})
+        for k, v in data.items():
+            if k not in have:
+                memory_remember("profile", k, str(v))
+    except Exception:
+        pass
+
+
 def memory_text() -> str:
+    seed_about()
     mem = memory_all()
     if not mem:
         return "(no memories yet)"
