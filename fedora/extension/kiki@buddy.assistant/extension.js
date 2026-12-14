@@ -163,9 +163,9 @@ class KikiIndicator extends PanelMenu.Button {
             x_expand: true, y_expand: true,
         });
 
-        // header: big face + name + status pill
+        // header: face + name + status pill + just 2 buttons (always fits)
         const header = new St.BoxLayout({style_class: 'kiki-header', x_expand: true});
-        this._headerFace = new KikiFace({width: 58, height: 58});
+        this._headerFace = new KikiFace({width: 46, height: 46});
         this._headerFace.setFacesDir(this._ext._facesDir);
         header.add_child(this._headerFace);
         const titleBox = vbox({
@@ -187,46 +187,58 @@ class KikiIndicator extends PanelMenu.Button {
             style_class: 'kiki-subtitle',
         }));
         header.add_child(titleBox);
-        const toolsRow = new St.BoxLayout({
-            style_class: 'kiki-tools', x_expand: true,
-            x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.START,
-        });
         const tool = (label, cb) => {
             const btn = new St.Button({label, style_class: 'kiki-tool', can_focus: true});
             btn.connect('clicked', cb);
             return btn;
         };
-        toolsRow.add_child(tool('＋', () => this._newChat()));
-        toolsRow.add_child(tool('🧠', () => { this.menu.close(); this._ext.openConnect(); }));
-        this._bgBtn = tool('🌙', () => {
-            this._ext._bgMode = this._ext._bgMode === false;   // undefined = ON
-            this._bgBtn.opacity = this._ext._bgMode ? 255 : 110;
+        header.add_child(tool('＋', () => this._newChat()));
+        header.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
+        root.add_child(header);
+
+        // mode toggles — LABELED pills you can actually read and press
+        const modesRow = new St.BoxLayout({
+            style_class: 'kiki-tools', x_expand: true,
+            x_align: Clutter.ActorAlign.CENTER,
+        });
+        const modeBtn = (label, cb) => {
+            const btn = new St.Button({
+                label, style_class: 'kiki-modepill', can_focus: true, x_expand: true,
+            });
+            btn.connect('clicked', cb);
+            return btn;
+        };
+        this._bgBtn = modeBtn('🌙 Background', () => {
+            this._ext._bgMode = this._ext._bgMode === false;
+            this._bgBtn.opacity = this._ext._bgMode ? 255 : 120;
             this._ext.daemonCall('SetConfig', new GLib.Variant('(s)',
                 [JSON.stringify({background_mode: this._ext._bgMode})]), () => {});
             this._addBubble('kiki', this._ext._bgMode
-                ? '🌙 Background mode ON — meri task series aur lamba kaam alag inactive workspace me hoga, tumhe disturb nahi karungi!'
+                ? '🌙 Background mode ON — mera kaam alag inactive workspace me hoga, tumhe disturb nahi karungi!'
                 : '☀️ Background mode OFF — ab kaam tumhare saamne wale screen par hoga.');
         });
-        this._bgBtn.opacity = this._ext._bgMode === false ? 110 : 255;
-        toolsRow.add_child(this._bgBtn);
-        this._localBtn = tool('🦙', () => {
+        this._bgBtn.opacity = this._ext._bgMode === false ? 120 : 255;
+        modesRow.add_child(this._bgBtn);
+        this._localBtn = modeBtn('🦙 Local AI', () => {
             this._ext.daemonCall('ToggleLocal', new GLib.Variant('(s)', ['toggle']), reply => {
                 const on = reply === 'local';
-                this._localBtn.opacity = on ? 255 : 110;
+                this._localBtn.opacity = on ? 255 : 120;
                 this._addBubble('kiki', on
                     ? '🦙 LOCAL mode — ab main local models se chalungi: free + private + offline!'
                     : '☁️ CLOUD mode — ab main free cloud models se chalungi.');
             });
         });
-        this._localBtn.opacity = 110;
-        toolsRow.add_child(this._localBtn);
+        this._localBtn.opacity = 120;
+        modesRow.add_child(this._localBtn);
         this._ext.daemonCall('ToggleLocal', new GLib.Variant('(s)', ['status']), reply => {
             if (this._localBtn && reply === 'local')
                 this._localBtn.opacity = 255;
         });
-        toolsRow.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
-        root.add_child(header);
-        root.add_child(toolsRow);      // own row — icons never crush again
+        modesRow.add_child(modeBtn('🧠 Connect', () => {
+            this.menu.close();
+            this._ext.openConnect();
+        }));
+        root.add_child(modesRow);
 
         // chat log
         this._chatBox = vbox({style_class: 'kiki-chat'});

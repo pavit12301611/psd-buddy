@@ -78,6 +78,25 @@
     color: #4B2E83;
 }
 
+/* mode toggles (Background / Local AI / Connect) — labeled, readable, tappable */
+.kiki-modepill {
+    color: #6B4FCF;
+    background-color: #FFFFFF;
+    border: 1.5px solid #DCCFF2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 6px 7px 6px;
+    border-radius: 999px;
+    text-align: center;
+    transition-duration: 150ms;
+    transition-property: background-color;
+}
+
+.kiki-modepill:hover {
+    background-color: #E6DBFB;
+    color: #4B2E83;
+}
+
 /* ---------------- chat (fixed size) ---------------- */
 .kiki-chat-scroll {
     min-height: 360px;
