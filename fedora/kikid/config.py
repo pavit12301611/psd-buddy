@@ -67,6 +67,37 @@ def save(cfg: dict) -> None:
         pass
 
 
+def local_mode() -> str:
+    """'local' or 'cloud' — what the engines are pointed at right now."""
+    cfg = load()
+    eng = next((e for e in (cfg.get("engines") or [])
+                if e.get("id") == cfg.get("default_engine")), None)
+    return "local" if eng and eng.get("kind") == "local" else "cloud"
+
+
+def set_local_mode(on: bool, model: str = "") -> str:
+    """Toggle LOCAL vs cloud AI (the panel's 🦙 button, `kiki local on/off`).
+    Local = Ollama on this machine (free + private + offline)."""
+    cfg = load()
+    engines = list(cfg.get("engines") or [])
+    local = next((e for e in engines
+                  if e.get("kind") == "local" or "11434" in (e.get("base_url") or "")), None)
+    if on:
+        if local is None:
+            local = {"id": "ollama", "label": "Ollama (local)",
+                     "base_url": "http://127.0.0.1:11434/v1",
+                     "model": model or "llama3.2:3b", "api_key": "", "kind": "local"}
+            engines.insert(0, local)
+        elif model:
+            local["model"] = model
+        cfg["default_engine"] = local.get("id", "ollama")
+    else:
+        cfg["default_engine"] = ""        # smart router: free cloud first
+    cfg["engines"] = engines
+    save(cfg)
+    return "local" if on else "cloud"
+
+
 def _deep_merge(base: dict, extra: dict) -> None:
     for key, value in extra.items():
         if isinstance(value, dict) and isinstance(base.get(key), dict):

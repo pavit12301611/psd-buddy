@@ -30,6 +30,7 @@ XML = """
     </method>
     <method name="Stop"/>
     <method name="BackgroundStatus"><arg type="s" name="json" direction="out"/></method>
+    <method name="ToggleLocal"><arg type="s" name="mode" direction="in"/><arg type="s" name="state" direction="out"/></method>
     <method name="GetConfig"><arg type="s" name="json" direction="out"/></method>
     <method name="SetConfig"><arg type="s" name="json" direction="in"/></method>
     <signal name="Message"><arg type="s" name="role"/><arg type="s" name="text"/></signal>
@@ -125,6 +126,16 @@ def _on_method_call(connection, sender, object_path, interface_name,
                 "steps": store.step_tail(8),
             }, ensure_ascii=False)
         finish(_bg_status)
+    elif method_name == "ToggleLocal":
+        def _toggle_local():
+            from . import config
+            mode = (args[0] if args else "toggle").lower()
+            if mode == "status":
+                return config.local_mode()
+            on = config.local_mode() != "local" if mode == "toggle" \
+                else mode in ("on", "local", "true", "1")
+            return config.set_local_mode(on)
+        finish(_toggle_local)
     elif method_name == "GetConfig":
         invocation.return_value(_v(json.dumps(config.load(), ensure_ascii=False)))
     elif method_name == "SetConfig":

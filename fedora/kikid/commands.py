@@ -151,6 +151,22 @@ def _whoami(_m):
             + "\n".join(f"• {k}: {v}" for k, v in prof.items()))
 
 
+def _switch_engine(m):
+    from . import config
+    a1 = (m.group(1) or "").lower()   # local | cloud
+    a2 = (m.group(2) or "").lower()   # on | off | toggle
+    if a2 == "toggle":
+        on = config.local_mode() != "local"
+    elif a2 in ("on", "off"):
+        on = a2 == "on"
+    else:
+        on = a1 == "local"
+    state = config.set_local_mode(on)
+    return ("🦙 LOCAL mode ON — ab se free + private + offline AI!"
+            if state == "local" else
+            "☁️ CLOUD mode ON — ab se free cloud models se chalungi.")
+
+
 def _local(_m):
     import os
     import shutil
@@ -190,6 +206,8 @@ COMMANDS = [
      _whoami, "whoami"),
     (re.compile(r"^(?:(?:use |enable |setup )?local models?|local setup|use local)\s*[!.?]*$", re.I),
      _local, "local models"),
+    (re.compile(r"^(?:(?:switch to |use )?(local|cloud)(?: mode| models?)?|local (on|off|toggle))\s*[!.?]*$", re.I),
+     _switch_engine, "local on/off/toggle"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),

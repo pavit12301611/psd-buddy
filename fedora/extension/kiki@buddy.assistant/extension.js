@@ -206,6 +206,21 @@ class KikiIndicator extends PanelMenu.Button {
         });
         this._bgBtn.opacity = this._ext._bgMode === false ? 110 : 255;
         toolsRow.add_child(this._bgBtn);
+        this._localBtn = tool('🦙', () => {
+            this._ext.daemonCall('ToggleLocal', new GLib.Variant('(s)', ['toggle']), reply => {
+                const on = reply === 'local';
+                this._localBtn.opacity = on ? 255 : 110;
+                this._addBubble('kiki', on
+                    ? '🦙 LOCAL mode — ab main local models se chalungi: free + private + offline!'
+                    : '☁️ CLOUD mode — ab main free cloud models se chalungi.');
+            });
+        });
+        this._localBtn.opacity = 110;
+        toolsRow.add_child(this._localBtn);
+        this._ext.daemonCall('ToggleLocal', new GLib.Variant('(s)', ['status']), reply => {
+            if (this._localBtn && reply === 'local')
+                this._localBtn.opacity = 255;
+        });
         toolsRow.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
         header.add_child(toolsRow);
         root.add_child(header);

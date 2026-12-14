@@ -144,6 +144,31 @@ json.dump(cfg, open(p, "w"), indent=2)
 print(f"✅ Kiki ka engine = local Ollama · model: {model}")
 PYEOF
         ;;
+      on|off|toggle)
+        if [ "$SUB" = "toggle" ]; then ARG="toggle"; elif [ "$SUB" = "on" ]; then ARG="on"; else ARG="off"; fi
+        if daemon_running; then
+          "${DBUS[@]}" ToggleLocal "$ARG"
+        else
+          python3 - "$ARG" <<'PYEOF'
+import json, os, sys
+p = os.path.expanduser("~/.kiki/config.json")
+cfg = json.load(open(p)) if os.path.exists(p) else {}
+engines = cfg.get("engines") or []
+local = next((e for e in engines if e.get("kind") == "local" or "11434" in (e.get("base_url") or "")), None)
+arg = sys.argv[1]
+cur = cfg.get("default_engine") == (local or {}).get("id")
+on = (not cur) if arg == "toggle" else (arg == "on")
+if on and local is None:
+    local = {"id": "ollama", "label": "Ollama (local)", "base_url": "http://127.0.0.1:11434/v1",
+             "model": "llama3.2:3b", "api_key": "", "kind": "local"}
+    engines.insert(0, local)
+cfg["engines"] = engines
+cfg["default_engine"] = (local or {}).get("id", "ollama") if on else ""
+json.dump(cfg, open(p, "w"), indent=2)
+print("local" if on else "cloud")
+PYEOF
+        fi
+        ;;
       status|*)
         if [ -x "$OLL" ]; then echo "✅ Ollama installed → $OLL"; else echo "❌ Ollama not installed (kiki local setup)"; fi
         if pgrep -x ollama >/dev/null 2>&1; then echo "✅ ollama serve running"; else echo "⚠️  ollama serve not running (kiki local setup)"; fi
