@@ -167,6 +167,19 @@ def _switch_engine(m):
             "☁️ CLOUD mode ON — ab se free cloud models se chalungi.")
 
 
+def _update(_m):
+    import os
+    import shutil
+    import subprocess
+    kiki = shutil.which("kiki") or os.path.expanduser("~/.local/bin/kiki")
+    log = os.path.expanduser("~/.kiki/update.log")
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    subprocess.Popen(["bash", "-lc", f"'{kiki}' update > '{log}' 2>&1"],
+                     start_new_session=True)
+    return ("⬆️ Kiki update shuru kar diya! ~1 min me latest version install + "
+            "extension reload ho jayegi. Log: ~/.kiki/update.log")
+
+
 def _local(_m):
     import os
     import shutil
@@ -208,6 +221,8 @@ COMMANDS = [
      _local, "local models"),
     (re.compile(r"^(?:(?:switch to |use )?(local|cloud)(?: mode| models?)?|local (on|off|toggle))\s*[!.?]*$", re.I),
      _switch_engine, "local on/off/toggle"),
+    (re.compile(r"^(?:please\s+)?(?:update(?: kiki| yourself| your ?self)?|update karo|kiki update)\s*[!.?]*$", re.I),
+     _update, "update"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),

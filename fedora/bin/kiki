@@ -88,6 +88,26 @@ case "${1:-}" in
     echo "   tips · usage · triggers · backup · search history for <text>"
     echo "   guidelines · workflows  (+ any workflow keyword you saved runs its series)"
     echo "   help · learn <fact> · whoami · local models (free local AI)"
+    echo "   update (self-update) · version"
+    ;;
+  update)
+    echo "⬆️  Updating Kiki to the latest version..."
+    rm -rf /tmp/kiki-update && mkdir -p /tmp/kiki-update
+    if curl -fsSL https://github.com/pavit12301611/psd-buddy/archive/refs/heads/arena/ccc3d73f-psd-buddy.tar.gz | tar xz -C /tmp/kiki-update --strip-components=1; then
+      bash /tmp/kiki-update/fedora/install.sh
+      echo "→ reloading the GNOME extension..."
+      gnome-extensions disable kiki@buddy.assistant 2>/dev/null
+      sleep 1
+      gnome-extensions enable kiki@buddy.assistant 2>/dev/null
+      echo "🎉 Update complete! Kiki is on the latest version."
+    else
+      echo "❌ Update download failed — check your internet and try again."
+    fi
+    ;;
+  version)
+    echo "Kiki — laptop assistant"
+    grep -o '"version"[^,]*' "$(dirname "$KIKID")/../extension/kiki@buddy.assistant/metadata.json" 2>/dev/null | head -1 | sed 's/^/  extension /'
+    echo "  channel: arena/ccc3d73f-psd-buddy (latest)"
     ;;
   local)
     SUB="${2:-status}"
