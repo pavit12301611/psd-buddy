@@ -187,7 +187,10 @@ class KikiIndicator extends PanelMenu.Button {
             style_class: 'kiki-subtitle',
         }));
         header.add_child(titleBox);
-        const toolsRow = new St.BoxLayout({style_class: 'kiki-tools', y_align: Clutter.ActorAlign.START});
+        const toolsRow = new St.BoxLayout({
+            style_class: 'kiki-tools', x_expand: true,
+            x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.START,
+        });
         const tool = (label, cb) => {
             const btn = new St.Button({label, style_class: 'kiki-tool', can_focus: true});
             btn.connect('clicked', cb);
@@ -222,8 +225,8 @@ class KikiIndicator extends PanelMenu.Button {
                 this._localBtn.opacity = 255;
         });
         toolsRow.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
-        header.add_child(toolsRow);
         root.add_child(header);
+        root.add_child(toolsRow);      // own row — icons never crush again
 
         // chat log
         this._chatBox = vbox({style_class: 'kiki-chat'});

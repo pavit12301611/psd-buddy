@@ -54,8 +54,10 @@
 }
 
 /* header tool buttons (the phone panel's tool row: new chat, connect, settings) */
+/* header tool buttons — own row now, fixed width so icons NEVER crush */
 .kiki-tools {
-    spacing: 3px;
+    spacing: 8px;
+    padding: 2px 2px 0 2px;
 }
 
 .kiki-tool {
@@ -63,8 +65,10 @@
     background-color: #FFFFFF;
     border: 1.5px solid #DCCFF2;
     font-size: 15px;
-    padding: 6px 9px 7px 9px;
+    padding: 6px 8px 7px 8px;
     border-radius: 999px;
+    min-width: 40px;
+    text-align: center;
     transition-duration: 150ms;
     transition-property: background-color;
 }

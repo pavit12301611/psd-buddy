@@ -88,7 +88,7 @@ def set_local_mode(on: bool, model: str = "") -> str:
         if local is None:
             local = {"id": "ollama", "label": "Ollama (local)",
                      "base_url": "http://127.0.0.1:11434/v1",
-                     "model": model or "llama3.2:3b", "api_key": "", "kind": "local"}
+                     "model": model or "qwen2.5:1.5b", "api_key": "", "kind": "local"}
             engines.insert(0, local)
         elif model:
             local["model"] = model

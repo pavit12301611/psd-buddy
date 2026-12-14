@@ -144,7 +144,7 @@ PYEOF
     ;;
   local)
     SUB="${2:-status}"
-    MODEL="${3:-llama3.2:3b}"
+    MODEL="${3:-qwen2.5:1.5b}"
     OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
     case "$SUB" in
       setup)
@@ -162,13 +162,17 @@ PYEOF
           OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
         fi
         pgrep -x ollama >/dev/null 2>&1 || {
-          echo "→ starting ollama serve..."
+          echo "→ starting ollama serve (model stays loaded in RAM = fast)..."
           mkdir -p "$HOME/.kiki"
-          nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
+          OLLAMA_KEEP_ALIVE=-1 OLLAMA_NUM_PARALLEL=1 nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
           sleep 2
         }
-        echo "→ downloading model $MODEL (one-time, ~2GB)..."
+        echo "→ downloading model $MODEL (one-time, ~1GB — fast on CPU)..."
         "$OLL" pull "$MODEL"
+        echo "→ warming up the model (loading into RAM)..."
+        curl -s http://127.0.0.1:11434/v1/chat/completions \
+          -H 'Content-Type: application/json' \
+          -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":4}" >/dev/null 2>&1
         "$0" local use "$MODEL"
         echo "🎉 Done! Kiki ab LOCAL models se chalegi — free, private, offline."
         ;;
@@ -213,7 +217,7 @@ cur = cfg.get("default_engine") == (local or {}).get("id")
 on = (not cur) if arg == "toggle" else (arg == "on")
 if on and local is None:
     local = {"id": "ollama", "label": "Ollama (local)", "base_url": "http://127.0.0.1:11434/v1",
-             "model": "llama3.2:3b", "api_key": "", "kind": "local"}
+             "model": "qwen2.5:1.5b", "api_key": "", "kind": "local"}
     engines.insert(0, local)
 cfg["engines"] = engines
 cfg["default_engine"] = (local or {}).get("id", "ollama") if on else ""
