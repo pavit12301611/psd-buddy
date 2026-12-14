@@ -91,9 +91,13 @@ def _ensure_opencode(base: str) -> str:
             + (f" — {tail}" if tail else ""))
 
 
-def pick_engine(preferred: str = "") -> dict:
-    """Smart Router: the user's default while it has budget, then any API
-    engine with budget left, then unlimited local engines (always ready)."""
+_FAST_IDS = ("groq", "cerebras", "ollama", "lmstudio", "jan", "llamacpp", "gemini")
+
+
+def pick_engine(preferred: str = "", purpose: str = "") -> dict:
+    """Smart Router across the whole fleet. purpose 'quick' prefers instant
+    local/fast providers; 'deep' prefers the smartest cloud brains; default =
+    the user's engine, then budget APIs, then unlimited local."""
     engines = config.engines()
     preferred = preferred or config.load().get("default_engine", "")
     if preferred:
@@ -101,20 +105,23 @@ def pick_engine(preferred: str = "") -> dict:
             if engine["id"] == preferred and _budget_left(engine) > 0:
                 return engine
     with_budget = [e for e in engines if e.get("kind") != "local" and _budget_left(e) > 0]
-    if with_budget:
-        return with_budget[0]
     local = [e for e in engines if e.get("kind") == "local"]
-    return local[0] if local else engines[0]
+    if purpose == "quick":
+        ordered = local + sorted(
+            with_budget, key=lambda e: 0 if any(f in e.get("id", "") for f in _FAST_IDS) else 1)
+    else:
+        ordered = with_budget + local
+    return ordered[0] if ordered else engines[0]
 
 
 def chat(messages: list, tools: list | None = None, engine: dict | None = None,
-         temperature: float = 0.7, max_tokens: int = 1024) -> dict:
+         temperature: float = 0.7, max_tokens: int = 1024, purpose: str = "") -> dict:
     """One /chat/completions call. Returns the assistant message dict."""
     engines = config.engines()
     tried = []
     order = [engine] if engine else []
     if not order:
-        order = [pick_engine()]
+        order = [pick_engine(purpose=purpose)]
         order += [e for e in engines if e["id"] != order[0]["id"]]
     last_err = None
     for candidate in order:

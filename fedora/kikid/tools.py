@@ -146,6 +146,10 @@ def describe_tool(name: str, args: dict) -> str:
 
 # ------------------------------------------------------------------ schema
 SPECS = [
+    ("ask_models", "Poll EVERY connected model (local + cloud) with the same question and show each answer side by side — the whole fleet answers.",
+     {"type": "object", "properties": {
+         "question": {"type": "string", "description": "The question to ask all models"}},
+      "required": ["question"]}),
     ("click_button", "Click a real button/element by its text in the focused window — e.g. click_button 'Save'. More reliable than raw coordinates; pair with screen_state to verify.",
      {"type": "object", "properties": {
          "label": {"type": "string", "description": "The button/element text to find and click"},
@@ -782,6 +786,29 @@ def tool_save_tip(topic: str, tip: str) -> str:
 
 
 # ------------------------------------- visual control + workflows + guidelines
+def tool_ask_models(question: str) -> str:
+    """Poll every connected model (the fleet) with the same question, in parallel."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from . import engines
+    fleet = engines.config.engines()[:6]
+    if not fleet:
+        return "FAILED: no engines connected — open the 🧠 Connect window"
+
+    def _ask(e):
+        try:
+            r = engines.chat([{"role": "user", "content": question}],
+                             engine=e, temperature=0.3, max_tokens=220)
+            return (e.get("id", "?"), e.get("model", "?"),
+                    (r.get("content") or "").strip()[:350])
+        except Exception as err:
+            return (e.get("id", "?"), e.get("model", "?"), f"(failed: {err})")
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(_ask, fleet))
+    return "\n\n".join(f"🧠 [{mid}] {model}:\n{ans}" for mid, model, ans in results)
+
+
 def tool_click_button(label: str, app: str = "") -> str:
     return shell.click_button(label, app)
 

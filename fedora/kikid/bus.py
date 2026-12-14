@@ -173,6 +173,7 @@ def _wire_ui() -> None:
     if not _WATCH_STARTED:
         _WATCH_STARTED = True
         threading.Thread(target=_watch_triggers, daemon=True).start()
+        threading.Thread(target=_buddy_checkins, daemon=True).start()
 
 
 def _shell_call(method: str, *args, timeout: int = 15):
@@ -208,6 +209,47 @@ def _ask(question: str, options: list) -> str:
 
 
 _WATCH_STARTED = False
+
+
+def _buddy_checkins() -> None:
+    """Desktop-buddy nudges — rare (default 45 min), contextual, friendly."""
+    import time as _time
+    from datetime import datetime as _dt
+
+    from . import config as _cfg
+    from . import shell as _shell
+
+    last = _time.monotonic()
+    while True:
+        _time.sleep(300)
+        try:
+            cfg = _cfg.load()
+            if not cfg.get("buddy_checkins", True):
+                last = _time.monotonic()
+                continue
+            interval = float(cfg.get("buddy_interval_min", 45)) * 60
+            if _time.monotonic() - last < interval:
+                continue
+            hour = _dt.now().hour
+            fg = None
+            try:
+                fg = _shell.foreground()
+            except Exception:
+                pass
+            if fg is None and not (8 <= hour <= 23):
+                continue                      # machine idle / night — stay quiet
+            last = _time.monotonic()
+            if hour < 12:
+                line = "☀️ Good morning! Plan bana lu din ka? Ek line bolo — poora schedule bana dungi."
+            elif hour < 17:
+                line = "👀 Kaafi der se kaam kar rahe ho — 2 min ka break? Paani pi lo 💧"
+            elif hour < 21:
+                line = "🌆 Shaam ho gayi — aaj ka brief le lo? Jo complete hua wo bhi bata dungi."
+            else:
+                line = "🌙 Der ho gayi — wrap-up kar lu? Kal ka plan bhi bana sakti hoon."
+            push("kiki", line)
+        except Exception:
+            pass
 
 
 def _watch_triggers() -> None:

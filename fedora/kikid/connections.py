@@ -17,13 +17,35 @@ from . import config  # noqa: E402
 
 # id → (label, base_url, default model, env var for OpenCode's keys file)
 PRESETS = {
-    "opencode":  ("☁️  OpenCode", "http://127.0.0.1:4097/v1", "", ""),
-    "ollama":    ("🦙  Ollama (local)", "http://127.0.0.1:11434/v1", "qwen2.5:7b", ""),
+    # ---- LOCAL (free, private, offline)
+    "ollama":    ("🦙  Ollama (local)", "http://127.0.0.1:11434/v1", "llama3.2:3b", ""),
     "lmstudio":  ("💻  LM Studio (local)", "http://127.0.0.1:1234/v1", "", ""),
-    "openai":    ("🤖  OpenAI", "https://api.openai.com/v1", "gpt-4o-mini", "OPENAI_API_KEY"),
-    "grok":      ("⚡  Grok (xAI)", "https://api.x.ai/v1", "grok-2-latest", "XAI_API_KEY"),
+    "llamacpp":  ("🔧  llama.cpp (local)", "http://127.0.0.1:8080/v1", "", ""),
+    "jan":       ("📦  Jan (local)", "http://127.0.0.1:1337/v1", "", ""),
+    "opencode":  ("☁️  OpenCode", "http://127.0.0.1:4097/v1", "", ""),
+    # ---- CLOUD FREE TIERS
     "openrouter": ("🆓  OpenRouter (FREE models)", "https://openrouter.ai/api/v1",
                    "google/gemma-4-26b-a4b-it:free", "OPENROUTER_API_KEY"),
+    "groq":      ("⚡  Groq (free tier)", "https://api.groq.com/openai/v1",
+                  "llama-3.3-70b-versatile", "GROQ_API_KEY"),
+    "cerebras":  ("🔥  Cerebras (free tier)", "https://api.cerebras.ai/v1",
+                  "llama-3.3-70b", "CEREBRAS_API_KEY"),
+    "gemini":    ("✨  Google Gemini (free tier)",
+                  "https://generativelanguage.googleapis.com/v1beta/openai/",
+                  "gemini-2.0-flash", "GEMINI_API_KEY"),
+    "github":    ("🐙  GitHub Models (free)", "https://models.inference.ai.azure.com",
+                  "gpt-4o-mini", "GITHUB_TOKEN"),
+    "mistral":   ("🌬️  Mistral (free tier)", "https://api.mistral.ai/v1",
+                  "mistral-small-latest", "MISTRAL_API_KEY"),
+    "deepseek":  ("🌊  DeepSeek", "https://api.deepseek.com/v1",
+                  "deepseek-chat", "DEEPSEEK_API_KEY"),
+    "together":  ("🤝  Together (free tier)", "https://api.together.xyz/v1",
+                  "meta-llama/Llama-3.3-70B-Instruct-Turbo-Free", "TOGETHER_API_KEY"),
+    "nvidia":    ("💚  NVIDIA NIM (free)", "https://integrate.api.nvidia.com/v1",
+                  "meta/llama-3.1-70b-instruct", "NVIDIA_API_KEY"),
+    # ---- CLOUD PAID (bring your own key)
+    "openai":    ("🤖  OpenAI", "https://api.openai.com/v1", "gpt-4o-mini", "OPENAI_API_KEY"),
+    "grok":      ("⚡  Grok (xAI)", "https://api.x.ai/v1", "grok-2-latest", "XAI_API_KEY"),
     "custom":    ("✏️  Custom OpenAI-compatible", "http://localhost:8000/v1", "", ""),
 }
 

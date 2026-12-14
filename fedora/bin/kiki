@@ -109,6 +109,39 @@ case "${1:-}" in
     grep -o '"version"[^,]*' "$(dirname "$KIKID")/../extension/kiki@buddy.assistant/metadata.json" 2>/dev/null | head -1 | sed 's/^/  extension /'
     echo "  channel: arena/ccc3d73f-psd-buddy (latest)"
     ;;
+  models)
+    echo "🧠 Kiki's model fleet (local + cloud):"
+    python3 - <<'PYEOF'
+import json, os, sys, time, urllib.request
+sys.path.insert(0, os.path.expanduser("~/.local/share/kiki"))
+try:
+    from kikid import config
+    engines = config.engines()
+except Exception:
+    try:
+        engines = json.load(open(os.path.expanduser("~/.kiki/config.json"))).get("engines") or []
+    except Exception:
+        engines = []
+if not engines:
+    print("  (no engines yet — open the 🧠 Connect window or run: kiki local setup)")
+for e in engines:
+    base = (e.get("base_url") or "").rstrip("/")
+    health, ms = "❌ down", ""
+    try:
+        t0 = time.time()
+        req = urllib.request.Request(base + "/models",
+            headers={"Authorization": "Bearer " + (e.get("api_key") or "")})
+        urllib.request.urlopen(req, timeout=1.5)
+        ms = f" {int((time.time() - t0) * 1000)}ms"
+        health = "✅ up   "
+    except Exception:
+        pass
+    local = e.get("kind") == "local" or any(h in base for h in ("127.0.0.1", "localhost"))
+    kind = "🏠 local" if local else "☁️ cloud "
+    print(f"  {health}{ms:6} {kind}  {e.get('id')}: {e.get('model') or '(any)'}")
+print("\nAdd more (15+ presets): 🧠 Connect window · Local AI: kiki local setup")
+PYEOF
+    ;;
   local)
     SUB="${2:-status}"
     MODEL="${3:-llama3.2:3b}"

@@ -39,7 +39,12 @@ def chat(user_text: str, speak: bool = False) -> str:
                 reply_text = "Stopped ⏹ — jo chal raha tha use rok diya. Bolo aage kya karna hai!"
                 break
             try:
-                message = engines.chat(messages, tools=schemas)
+                low = user_text.lower()
+                purpose = "deep" if (len(user_text) > 90 or any(
+                    k in low for k in ("code", "build", "write", "plan", "debug",
+                                       "fix", "design", "explain", "create",
+                                       "automate", "analy", "review"))) else "quick"
+                message = engines.chat(messages, tools=schemas, purpose=purpose)
             except engines.EngineError as err:
                 tools.UI.set_state("idle")
                 return (f"💔 AI engine nahi mil paayi: {err}\n\n"

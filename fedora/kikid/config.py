@@ -42,6 +42,8 @@ DEFAULTS = {
     },
     "bubble": {"visible": True, "x": -1, "y": -1},
     "background_mode": True,                # keep working + notify when the panel is closed
+    "buddy_checkins": True,                 # desktop-buddy nudges (rare, contextual)
+    "buddy_interval_min": 45,               # minutes between buddy check-ins
     "confirm_shell_commands": True,
     "name": "",
 }

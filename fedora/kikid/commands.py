@@ -167,6 +167,10 @@ def _switch_engine(m):
             "☁️ CLOUD mode ON — ab se free cloud models se chalungi.")
 
 
+def _ask_all(m):
+    return tools.tool_ask_models((m.group(1) or "").strip())
+
+
 def _update(_m):
     import os
     import shutil
@@ -223,6 +227,8 @@ COMMANDS = [
      _switch_engine, "local on/off/toggle"),
     (re.compile(r"^(?:please\s+)?(?:update(?: kiki| yourself| your ?self)?|update karo|kiki update)\s*[!.?]*$", re.I),
      _update, "update"),
+    (re.compile(r"^ask (?:all|every model|all models|models)\s*(?:[:\-] )?\s*(.+)$", re.I),
+     _ask_all, "ask all <question>"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
