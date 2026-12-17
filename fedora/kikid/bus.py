@@ -174,6 +174,12 @@ def _wire_ui() -> None:
         _WATCH_STARTED = True
         threading.Thread(target=_watch_triggers, daemon=True).start()
         threading.Thread(target=_buddy_checkins, daemon=True).start()
+        from . import config as _cfg
+        _cfg.migrate()                          # fix stale heavy models in config
+        if not any(e["id"] == _cfg.load().get("default_engine", "")
+                   and e.get("kind") == "local" for e in _cfg.engines()):
+            threading.Thread(target=_cfg._unload_local_model,
+                             daemon=True).start()   # cloud mode: free leftover RAM now
 
 
 def _shell_call(method: str, *args, timeout: int = 15):

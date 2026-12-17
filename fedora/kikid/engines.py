@@ -108,6 +108,7 @@ def pick_engine(preferred: str = "", purpose: str = "") -> dict:
     the user's engine, then budget APIs, then unlimited local."""
     engines = config.engines()
     preferred = preferred or config.load().get("default_engine", "")
+    on_local = any(e["id"] == preferred and e.get("kind") == "local" for e in engines)
     if preferred:
         for engine in engines:
             if (engine["id"] == preferred and engine.get("enabled", True)
@@ -119,7 +120,11 @@ def pick_engine(preferred: str = "", purpose: str = "") -> dict:
     local = [e for e in engines if e.get("kind") == "local" and e.get("enabled", True)]
     fast = lambda e: 0 if any(f in e.get("id", "") for f in _FAST_IDS) else 1
     if purpose == "quick":
-        ordered = sorted(local, key=fast) + sorted(with_budget, key=fast)
+        # cloud mode = cloud first (fast, zero RAM); local first only in local mode
+        if on_local:
+            ordered = sorted(local, key=fast) + sorted(with_budget, key=fast)
+        else:
+            ordered = sorted(with_budget, key=fast) + sorted(local, key=fast)
     else:
         ordered = with_budget + local
     return ordered[0] if ordered else engines[0]
@@ -130,11 +135,16 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
     """One /chat/completions call. Returns the assistant message dict."""
     import time
     engines = config.engines()
+    on_local = any(e["id"] == config.load().get("default_engine", "")
+                   and e.get("kind") == "local" for e in engines)
     tried = []
     order = [engine] if engine else []
     if not order:
-        order = [pick_engine(purpose=purpose)]
-        order += [e for e in engines if e["id"] != order[0]["id"]]
+        first = pick_engine(purpose=purpose)
+        clouds = [e for e in engines if e.get("kind") != "local" and e.get("enabled", True)]
+        locals_ = [e for e in engines if e.get("kind") == "local" and e.get("enabled", True)]
+        rest = (locals_ + clouds) if (on_local or not clouds) else (clouds + locals_)
+        order = ([first] if first else []) + [e for e in rest if not first or e["id"] != first["id"]]
     last_err = None
     for candidate in order:
         if candidate is None or candidate["id"] in tried:
@@ -158,6 +168,10 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
             _mark_used(candidate)
             _FAIL_UNTIL.pop(candidate["id"], None)
             reply["_engine"] = candidate["id"]
+            if not on_local and not engine:
+                import threading
+                threading.Thread(target=config._unload_local_model,
+                                 daemon=True).start()   # never hold local models in cloud mode
             return reply
         except EngineLimit as err:
             last_err = err

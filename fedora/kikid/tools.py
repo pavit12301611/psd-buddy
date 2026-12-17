@@ -792,6 +792,11 @@ def tool_ask_models(question: str) -> str:
 
     from . import engines
     fleet = engines.config.engines()[:6]
+    on_local = any(e["id"] == engines.config.load().get("default_engine", "")
+                   and e.get("kind") == "local" for e in engines.config.engines())
+    if not on_local:
+        # cloud mode: don't wake local models just for a survey
+        fleet = [e for e in fleet if e.get("kind") != "local"] or fleet
     if not fleet:
         return "FAILED: no engines connected — open the 🧠 Connect window"
 

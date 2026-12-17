@@ -77,19 +77,44 @@ def local_mode() -> str:
     return "local" if eng and eng.get("kind") == "local" else "cloud"
 
 
+def migrate() -> None:
+    """Self-heal old configs: our former default qwen2.5:7b held ~5GB in RAM."""
+    try:
+        cfg = load()
+        changed = False
+        for eng in (cfg.get("engines") or []):
+            if eng.get("model") == "qwen2.5:7b":
+                eng["model"] = "qwen2.5:1.5b"
+                changed = True
+        if changed:
+            save(cfg)
+    except Exception:
+        pass
+
+
 def _unload_local_model() -> None:
-    """Free RAM: evict the local model from memory (Ollama keep_alive=0)."""
+    """Free RAM: evict EVERY model loaded in Ollama (keep_alive=0), not just one."""
     try:
         import json as _json
         import urllib.request as _u
-        cfg = load()
-        local = next((e for e in (cfg.get("engines") or [])
-                      if e.get("kind") == "local" or "11434" in (e.get("base_url") or "")), None)
-        model = (local or {}).get("model") or "qwen2.5:1.5b"
-        req = _u.Request("http://127.0.0.1:11434/api/generate",
-                         data=_json.dumps({"model": model, "keep_alive": 0}).encode(),
-                         headers={"Content-Type": "application/json"})
-        _u.urlopen(req, timeout=2)
+        try:
+            with _u.urlopen("http://127.0.0.1:11434/api/ps", timeout=2) as resp:
+                data = _json.loads(resp.read() or b"{}")
+            models = [m.get("name") for m in (data.get("models") or []) if m.get("name")]
+        except Exception:
+            models = []
+        if not models:                       # nothing reported — try configured names anyway
+            models = [e.get("model") for e in (load().get("engines") or [])
+                      if e.get("kind") == "local" or "11434" in (e.get("base_url") or "")]
+            models = [m for m in models if m] or ["qwen2.5:1.5b"]
+        for name in models:
+            try:
+                req = _u.Request("http://127.0.0.1:11434/api/generate",
+                                 data=_json.dumps({"model": name, "keep_alive": 0}).encode(),
+                                 headers={"Content-Type": "application/json"})
+                _u.urlopen(req, timeout=3)
+            except Exception:
+                pass
     except Exception:
         pass
 

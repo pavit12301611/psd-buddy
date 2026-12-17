@@ -164,9 +164,9 @@ PYEOF
           OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
         fi
         pgrep -x ollama >/dev/null 2>&1 || {
-          echo "→ starting ollama serve (model stays in RAM for 30 min = fast but frees RAM after)..."
+          echo "→ starting ollama serve (model stays in RAM for 5 min idle = fast, then frees RAM)..."
           mkdir -p "$HOME/.kiki"
-          OLLAMA_KEEP_ALIVE=30m OLLAMA_NUM_PARALLEL=1 nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
+          OLLAMA_KEEP_ALIVE=5m OLLAMA_NUM_PARALLEL=1 nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
           sleep 2
         }
         echo "→ downloading model $MODEL (one-time, ~1GB — fast on CPU)..."
@@ -180,8 +180,24 @@ PYEOF
         ;;
       pull)
         [ -x "$OLL" ] || { echo "❌ Ollama nahi hai — pehle: kiki local setup"; exit 1; }
-        pgrep -x ollama >/dev/null 2>&1 || nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
+        pgrep -x ollama >/dev/null 2>&1 || OLLAMA_KEEP_ALIVE=5m nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
         "$OLL" pull "$MODEL"
+        ;;
+      unload)
+        python3 - <<'PYEOF'
+import json, os, urllib.request
+try:
+    with urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=2) as r:
+        names = [m.get("name") for m in (json.loads(r.read() or b"{}").get("models") or [])]
+    for n in [x for x in names if x]:
+        urllib.request.urlopen(urllib.request.Request(
+            "http://127.0.0.1:11434/api/generate",
+            data=json.dumps({"model": n, "keep_alive": 0}).encode(),
+            headers={"Content-Type": "application/json"}), timeout=3)
+    print("🧹 Unloaded:", ", ".join(x for x in names if x) or "(kuch loaded nahi tha)")
+except Exception as e:
+    print("Ollama nahi chal raha — RAM pehle se free hai ✓" if "refused" in str(e).lower() or "timed out" in str(e).lower() else f"FAILED: {e}")
+PYEOF
         ;;
       use)
         python3 - "$MODEL" <<'PYEOF'

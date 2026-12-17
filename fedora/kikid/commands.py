@@ -324,6 +324,12 @@ def _folder(m):
     return f"📁 Khol diya: {path}"
 
 
+def _unload(_m):
+    from . import config
+    config._unload_local_model()
+    return "🧹 Saare local models RAM se hata diye — ab Kiki halki chalegi."
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -376,6 +382,8 @@ COMMANDS = [
     (re.compile(r"^bluetooth\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _bluetooth, "bluetooth on/off"),
     (re.compile(r"^(?:open\s+)?(downloads|documents|pictures|desktop|videos|music|home)(?:\s+folder)?\s*[!.?]*$", re.I),
      _folder, "open folder"),
+    (re.compile(r"^(?:please\s+)?(?:unload (?:models?|local models?)|free (?:the )?(?:ram|memory)|ram (?:free|kha rahi hai)|memory free)\s*[!.?]*$", re.I),
+     _unload, "unload models"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
