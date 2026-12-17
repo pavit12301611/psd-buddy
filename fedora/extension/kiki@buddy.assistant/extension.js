@@ -192,9 +192,45 @@ class KikiIndicator extends PanelMenu.Button {
             btn.connect('clicked', cb);
             return btn;
         };
-        header.add_child(tool('＋', () => this._newChat()));
+        const plusBtn = tool('＋', () => {
+            this._actions.visible = !this._actions.visible;
+        });
+        header.add_child(plusBtn);
         header.add_child(tool('⚙️', () => { this.menu.close(); this._ext.openPreferences(); }));
         root.add_child(header);
+
+        // ＋ Quick Actions — one-tap power commands (hidden until ＋ pressed)
+        this._actions = new St.BoxLayout({
+            vertical: true, visible: false, style_class: 'kiki-tools', x_expand: true,
+        });
+        const actionRow = (pairs) => {
+            const row = new St.BoxLayout({x_expand: true, x_align: Clutter.ActorAlign.CENTER});
+            for (const [label, cmd] of pairs) {
+                const b = new St.Button({
+                    label, style_class: 'kiki-modepill', can_focus: true, x_expand: true,
+                });
+                b.connect('clicked', () => {
+                    this._actions.visible = false;
+                    if (typeof cmd === 'function') cmd();
+                    else this._sendText(cmd);
+                });
+                row.add_child(b);
+            }
+            return row;
+        };
+        this._actions.add_child(actionRow([
+            ['✨ New', () => this._newChat()],
+            ['📋 Brief', 'brief'],
+            ['📸 Screen', "Look at my screen and tell me what I'm working on."],
+            ['❓ Help', 'help'],
+        ]));
+        this._actions.add_child(actionRow([
+            ['🤖 Models', 'ask all ek line me batao tum kaun ho'],
+            ['🧹 RAM', 'unload models'],
+            ['📁 Files', 'open downloads'],
+            ['🎵 Play', 'play'],
+        ]));
+        root.add_child(this._actions);
 
         // mode toggles — LABELED pills you can actually read and press
         const modesRow = new St.BoxLayout({

@@ -14,13 +14,14 @@ DEFAULTS = {
             "id": "ollama",
             "label": "Ollama (local)",
             "base_url": "http://127.0.0.1:11434/v1",
-            "model": "qwen2.5:7b",
+            "model": "qwen2.5:1.5b",
             "api_key": "",
             "kind": "local",
             "daily_limit": 0,
         }
     ],
     "default_engine": "",
+    "speak_replies": False,
     "voice": {
         "enabled": True,
         "speak_replies": False,       # when True, every reply is spoken (Live Talk)

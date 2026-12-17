@@ -349,6 +349,8 @@ SPECS = [
      {"type": "object", "properties": {
          "when": {"type": "string"}, "text": {"type": "string"}},
       "required": ["when", "text"]}),
+    ("web_search", "Search the web (free, no key) and get top results with titles, URLs and snippets. Use for anything real-time or factual: news, weather, prices, docs, sports, who/what/when/where — or when the user says 'search for X'.",
+     {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}),
     ("speak_aloud", "Speak a short line to the user out loud (no emojis).",
      {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}),
     ("notify", "Show a desktop notification: short status update during multi-step work.",
@@ -576,6 +578,37 @@ def tool_use_command(command: str) -> str:
         return ("FAILED: no built-in command matched that phrase — "
                 "handle the request with your other tools.")
     return reply
+
+
+def tool_web_search(query: str) -> str:
+    """Free web search via DuckDuckGo HTML — no API key, works on any network."""
+    import re as _re
+    import urllib.parse
+    q = (query or "").strip()
+    if not q:
+        return "FAILED: kya search karna hai?"
+    url = "https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(q)
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Kiki/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            html = r.read().decode(errors="replace")
+    except Exception as err:
+        return f"FAILED: web search nahi chal paaya — {err}"
+    results = []
+    for block in html.split('class="result results_links')[1:6]:
+        m_t = _re.search(r'result__a[^>]*>(.*?)</a>', block, _re.S)
+        m_u = _re.search(r'result__a[^>]*href="([^"]+)"', block)
+        m_s = _re.search(r'result__snippet[^>]*>(.*?)</a>', block, _re.S)
+        if not m_t:
+            continue
+        title = _re.sub(r"<[^>]+>", "", m_t.group(1)).strip()
+        href = m_u.group(1) if m_u else ""
+        if "uddg=" in href:
+            href = urllib.parse.unquote(href.split("uddg=")[1].split("&")[0])
+        snip = _re.sub(r"<[^>]+>", "", m_s.group(1)).strip() if m_s else ""
+        results.append(f"• {title}\n  {href}\n  {snip[:220]}")
+    return "\n".join(results) if results else f"(web pe '{q}' ke koi results nahi mile)"
 
 
 def tool_create_tool(name: str, description: str, command: str, args: list | None = None) -> str:

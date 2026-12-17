@@ -89,6 +89,10 @@ export default class KikiPrefs extends ExtensionPreferences {
             'Rare friendly nudges during the day',
             () => this._cfg.buddy_checkins ?? true,
             v => { this._cfg.buddy_checkins = v; saveConfig(this._cfg); }));
+        modes.add(this._switch('🔊 Speak replies aloud',
+            'Kiki ki awaaz me suno — hands-free bestie mode',
+            () => this._cfg.speak_replies ?? false,
+            v => { this._cfg.speak_replies = v; saveConfig(this._cfg); }));
         modes.add(this._switch('🦙 Start in Local AI',
             'Default to the local model (free, private, offline)',
             () => this._cfg.default_engine === 'ollama' || this._cfg.default_engine === 'lmstudio',

@@ -330,6 +330,14 @@ def _unload(_m):
     return "🧹 Saare local models RAM se hata diye — ab Kiki halki chalegi."
 
 
+def _search_web(m):
+    q = (m.group(1) or "").strip()
+    if q.lower() in ("history", "my files", "files", "ka files"):
+        return None
+    out = tools.dispatch("web_search", {"query": q})
+    return f"🔍 Web search: {q}\n{out}"
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -384,6 +392,8 @@ COMMANDS = [
      _folder, "open folder"),
     (re.compile(r"^(?:please\s+)?(?:unload (?:models?|local models?)|free (?:the )?(?:ram|memory)|ram (?:free|kha rahi hai)|memory free)\s*[!.?]*$", re.I),
      _unload, "unload models"),
+    (re.compile(r"^(?:please\s+)?(?:web\s+)?(?:search(?: the web)?|dhundo)\s+(?:for\s+)?(.{2,120})$", re.I),
+     _search_web, "search <query>"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
