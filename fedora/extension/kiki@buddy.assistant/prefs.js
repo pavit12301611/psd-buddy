@@ -102,9 +102,12 @@ export default class KikiPrefs extends ExtensionPreferences {
             description: 'Toggle which models Kiki may use — local + cloud together. Paste keys here.',
         });
         const renderFleet = () => {
-            while (fleet.get_row_at_index(0))
-                fleet.remove(fleet.get_row_at_index(0));
-            this._cfg.engines.forEach((eng, idx) => {
+            const rows = [];
+            const syncTitles = () => {
+                for (const r of rows)
+                    r.exp.set_title(`${r.eng.label || r.eng.id}${this._cfg.default_engine === r.eng.id ? '  ⭐' : ''}`);
+            };
+            const addRow = (eng) => {
                 const exp = new Adw.ExpanderRow({
                     title: `${eng.label || eng.id}${this._cfg.default_engine === eng.id ? '  ⭐' : ''}`,
                     subtitle: eng.base_url ?? '',
@@ -128,21 +131,29 @@ export default class KikiPrefs extends ExtensionPreferences {
                 defaultBtn.connect('clicked', () => {
                     this._cfg.default_engine = eng.id;
                     saveConfig(this._cfg);
-                    renderFleet();
+                    syncTitles();
                 });
                 const removeBtn = new Gtk.Button({label: 'Remove', valign: Gtk.Align.CENTER});
                 removeBtn.add_css_class('destructive-action');
                 removeBtn.connect('clicked', () => {
-                    this._cfg.engines.splice(idx, 1);
+                    const i = this._cfg.engines.indexOf(eng);
+                    if (i >= 0)
+                        this._cfg.engines.splice(i, 1);
+                    exp.set_visible(false);          // hide — no remove() needed
+                    const j = rows.findIndex(r => r.exp === exp);
+                    if (j >= 0)
+                        rows.splice(j, 1);
                     saveConfig(this._cfg);
-                    renderFleet();
                 });
                 const btnRow = new Adw.ActionRow({title: ' '});
                 btnRow.add_suffix(defaultBtn);
                 btnRow.add_suffix(removeBtn);
                 exp.add_row(btnRow);
                 fleet.add(exp);
-            });
+                rows.push({exp, eng});
+            };
+            this._cfg.engines.forEach(addRow);
+            this._addFleetRow = addRow;
         };
         renderFleet();
         page.add(fleet);
@@ -173,9 +184,10 @@ export default class KikiPrefs extends ExtensionPreferences {
         addBtn.add_css_class('suggested-action');
         addBtn.connect('clicked', () => {
             const pick = presets[presetRow.get_selected()];
-            this._cfg.engines.push({...pick, api_key: '', enabled: true});
+            const newEng = {...pick, api_key: '', enabled: true};
+            this._cfg.engines.push(newEng);
             saveConfig(this._cfg);
-            renderFleet();
+            this._addFleetRow(newEng);
         });
         const addRow = new Adw.ActionRow({title: ' '});
         addRow.add_suffix(addBtn);
