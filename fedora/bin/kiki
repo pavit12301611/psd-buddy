@@ -90,6 +90,7 @@ case "${1:-}" in
     echo "   help · learn <fact> · whoami · local models (free local AI)"
     echo "   volume/brightness · media play/pause/next · dark mode · battery · system"
     echo "   calc 5*2 · copy X · paste · wifi/bluetooth on·off · open downloads"
+    echo "   search X · github status/repos/prs · focus mode · note X · timer 5 minutes"
     echo "   update (self-update) · version"
     ;;
   update)

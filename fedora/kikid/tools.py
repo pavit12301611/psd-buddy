@@ -295,7 +295,7 @@ SPECS = [
          "prompt": {"type": "string", "description": "The full task for OpenCode"},
          "timeout": {"type": "integer", "description": "Seconds, default 600"}},
       "required": ["prompt"]}),
-    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
+    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'search X', 'github status/repos/prs/issues/notifications', 'focus mode on/off', 'note X', 'notes', 'timer N minutes', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
      {"type": "object", "properties": {
          "command": {"type": "string", "description": "the command phrase, e.g. 'open firefox'"}},
       "required": ["command"]}),
@@ -351,6 +351,24 @@ SPECS = [
       "required": ["when", "text"]}),
     ("web_search", "Search the web (free, no key) and get top results with titles, URLs and snippets. Use for anything real-time or factual: news, weather, prices, docs, sports, who/what/when/where — or when the user says 'search for X'.",
      {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}),
+    ("github_status", "GitHub dashboard in one shot: who am I, unread notifications, PR review requests. Use when the user starts work, asks 'kya chal raha hai GitHub pe', or wants a dev digest.",
+     {"type": "object", "properties": {}}),
+    ("github_repos", "List the user's GitHub repos (name, stars, language, last push).",
+     {"type": "object", "properties": {}}),
+    ("github_notifications", "Show the user's unread GitHub notifications.",
+     {"type": "object", "properties": {}}),
+    ("github_prs", "List the user's open GitHub pull requests + review requests.",
+     {"type": "object", "properties": {}}),
+    ("github_issues", "List GitHub issues assigned to the user (open).",
+     {"type": "object", "properties": {}}),
+    ("github_create_repo", "Create a new GitHub repository (use `confirm` first — it creates something real).",
+     {"type": "object", "properties": {
+         "name": {"type": "string"}, "private": {"type": "string", "description": "true or false"},
+         "description": {"type": "string"}}, "required": ["name"]}),
+    ("github_push", "Ship a local folder to GitHub: git init + commit + create repo + push (use `confirm` first).",
+     {"type": "object", "properties": {
+         "path": {"type": "string", "description": "folder path, e.g. ~/Projects/site"},
+         "repo_name": {"type": "string"}, "private": {"type": "string"}}, "required": ["path", "repo_name"]}),
     ("speak_aloud", "Speak a short line to the user out loud (no emojis).",
      {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}),
     ("notify", "Show a desktop notification: short status update during multi-step work.",
@@ -609,6 +627,163 @@ def tool_web_search(query: str) -> str:
         snip = _re.sub(r"<[^>]+>", "", m_s.group(1)).strip() if m_s else ""
         results.append(f"• {title}\n  {href}\n  {snip[:220]}")
     return "\n".join(results) if results else f"(web pe '{q}' ke koi results nahi mile)"
+
+
+def _gh(args: list, timeout: int = 25) -> tuple:
+    """Run the gh CLI — returns (stdout, err)."""
+    import subprocess
+    try:
+        r = subprocess.run(["gh"] + args, capture_output=True, text=True, timeout=timeout)
+        return (r.stdout or "").strip(), (r.stderr or "").strip()
+    except FileNotFoundError:
+        return "", "gh CLI nahi mila — install: sudo dnf install gh, phir 'gh auth login'"
+    except Exception as err:
+        return "", str(err)
+
+
+def _gh_rest(path: str) -> str:
+    """REST fallback using github_token from ~/.kiki/config.json."""
+    try:
+        from . import config
+        token = (config.load().get("github_token") or "").strip()
+        if not token:
+            return ""
+        req = urllib.request.Request("https://api.github.com" + path, headers={
+            "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+            "User-Agent": "Kiki"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            return r.read().decode()
+    except Exception:
+        return ""
+
+
+_GH_HELP = ("FAILED: GitHub connected nahi hai (1 min fix).\n"
+            "• Terminal me: `gh auth login`\n"
+            "• Ya Settings → GitHub token paste karo")
+
+
+def tool_github_status() -> str:
+    """One-shot GitHub dashboard: me, notifications, review requests."""
+    who, err = _gh(["api", "user", "--jq", ".login"])
+    if not who:
+        data = _gh_rest("/user")
+        if not data:
+            return _GH_HELP
+        who = json.loads(data).get("login", "?")
+    lines = [f"🐙 GitHub dashboard — @{who}"]
+    notif, _ = _gh(["api", "notifications?per_page=30"])
+    try:
+        items = json.loads(notif or "[]")
+        unread = [n for n in items if n.get("unread", True)]
+        lines.append(f"🔔 {len(unread)} unread notifications")
+        for n in unread[:3]:
+            lines.append(f"   • {str((n.get('subject') or {}).get('title', '?'))[:70]}")
+    except Exception:
+        pass
+    prs, _ = _gh(["search", "prs", "--review-requested=@me", "--limit", "5",
+                  "--json", "title,url"])
+    try:
+        items = json.loads(prs or "[]")
+        if items:
+            lines.append(f"👀 {len(items)} PR review requests:")
+            for p in items[:3]:
+                lines.append(f"   • {str(p.get('title', '?'))[:60]} — {p.get('url', '')}")
+    except Exception:
+        pass
+    return "\n".join(lines)
+
+
+def tool_github_repos() -> str:
+    out, err = _gh(["repo", "list", "--limit", "10", "--json",
+                    "name,stargazersCount,primaryLanguage,pushedAt"])
+    if not out:
+        return f"{_GH_HELP}\n({err})" if "gh CLI" in err else f"FAILED: {err or _GH_HELP}"
+    try:
+        items = json.loads(out)
+    except Exception:
+        return f"FAILED: {err or out[:150]}"
+    lines = []
+    for r in items:
+        lang = (r.get("primaryLanguage") or {}).get("name", "-")
+        lines.append(f"• {r.get('name')} ⭐{r.get('stargazersCount', 0)} · {lang} · "
+                     f"last push {str(r.get('pushedAt') or '')[:10]}")
+    return "🗂️ Tumhari repos:\n" + "\n".join(lines)
+
+
+def tool_github_notifications() -> str:
+    out, err = _gh(["api", "notifications?per_page=15"])
+    if not out:
+        data = _gh_rest("/notifications?per_page=15")
+        if not data:
+            return f"{_GH_HELP}\n({err})"
+        out = data
+    try:
+        items = json.loads(out)
+    except Exception:
+        return f"FAILED: {err or out[:150]}"
+    if not items:
+        return "🔔 Sab shaant hai — koi notification nahi. Kamaal ka din! ✨"
+    lines = [f"🔔 GitHub notifications ({len(items)}):"]
+    for n in items[:10]:
+        mark = "●" if n.get("unread", True) else "○"
+        repo = (n.get("repository") or {}).get("full_name", "")
+        lines.append(f"{mark} {str((n.get('subject') or {}).get('title', '?'))[:60]} ({repo})")
+    return "\n".join(lines)
+
+
+def tool_github_prs() -> str:
+    out, err = _gh(["pr", "list", "--state", "open", "--limit", "8", "--json",
+                    "title,url,updatedAt,repository"])
+    if not out:
+        return f"{_GH_HELP}\n({err})"
+    try:
+        items = json.loads(out)
+    except Exception:
+        return f"FAILED: {err or out[:150]}"
+    if not items:
+        return "✅ Koi open PR nahi — sab merge ho gaya! 🎉"
+    lines = [f"🔃 Open PRs ({len(items)}):"]
+    for p in items:
+        repo = (p.get("repository") or {}).get("name", "")
+        lines.append(f"• {str(p.get('title', '?'))[:60]} ({repo}) — {p.get('url', '')}")
+    return "\n".join(lines)
+
+
+def tool_github_issues() -> str:
+    out, err = _gh(["search", "issues", "--assignee=@me", "--state", "open",
+                    "--limit", "8", "--json", "title,url,repository"])
+    if not out:
+        return f"{_GH_HELP}\n({err})"
+    try:
+        items = json.loads(out)
+    except Exception:
+        return f"FAILED: {err or out[:150]}"
+    if not items:
+        return "✅ Koi assigned issue nahi — clear board! 🧹"
+    lines = [f"🎯 Open issues ({len(items)}):"]
+    for p in items:
+        repo = (p.get("repository") or {}).get("name", "")
+        lines.append(f"• {str(p.get('title', '?'))[:60]} ({repo}) — {p.get('url', '')}")
+    return "\n".join(lines)
+
+
+def tool_github_create_repo(name: str, private: str = "true", description: str = "") -> str:
+    args = ["repo", "create", name, "--description", description or "Made by Kiki 💜"]
+    args.append("--private" if private != "false" else "--public")
+    out, err = _gh(args, timeout=60)
+    return out or f"FAILED: {err or _GH_HELP}"
+
+
+def tool_github_push(path: str, repo_name: str, private: str = "true") -> str:
+    import os
+    folder = os.path.expanduser(path or ".")
+    if not os.path.isdir(folder):
+        return f"FAILED: folder nahi mili — {folder}"
+    args = ["repo", "create", repo_name,
+            "--private" if private != "false" else "--public",
+            "--source", folder, "--push"]
+    out, err = _gh(args, timeout=180)
+    return out or f"FAILED: {err or _GH_HELP}"
 
 
 def tool_create_tool(name: str, description: str, command: str, args: list | None = None) -> str:

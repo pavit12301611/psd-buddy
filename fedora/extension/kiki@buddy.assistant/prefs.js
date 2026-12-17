@@ -198,6 +198,17 @@ export default class KikiPrefs extends ExtensionPreferences {
         addGroup.add(presetRow);
         addGroup.add(addRow);
         page.add(addGroup);
+
+        // ---- Integrations
+        const gitGroup = new Adw.PreferencesGroup({
+            title: '🐙 GitHub',
+            description: 'Token optional — `gh auth login` bhi chalta hai. Token yahin paste karo to bina gh ke bhi kaam karega.',
+        });
+        const gitRow = new Adw.PasswordEntryRow({title: 'GitHub token (ghp_… or github_pat_…)'});
+        gitRow.text = this._cfg.github_token ?? '';
+        gitRow.connect('changed', () => { this._cfg.github_token = gitRow.text; saveConfig(this._cfg); });
+        gitGroup.add(gitRow);
+        page.add(gitGroup);
         return page;
     }
 

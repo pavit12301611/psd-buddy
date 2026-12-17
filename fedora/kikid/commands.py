@@ -338,6 +338,59 @@ def _search_web(m):
     return f"🔍 Web search: {q}\n{out}"
 
 
+def _github(m):
+    kind = (m.group(1) or "status").lower()
+    fn = {"status": "github_status", "repo": "github_repos", "repos": "github_repos",
+          "pr": "github_prs", "prs": "github_prs", "issue": "github_issues",
+          "issues": "github_issues", "notification": "github_notifications",
+          "notifications": "github_notifications"}[kind]
+    return tools.dispatch(fn, {})
+
+
+def _focus(m):
+    d = (m.group(1) or "toggle").lower()
+    on = d in ("on", "chalao", "start")
+    if d == "toggle":
+        on = "false" in _sh("gsettings get org.gnome.desktop.notifications show-banners")
+    _sh(f"gsettings set org.gnome.desktop.notifications show-banners "
+        f"{'false' if on else 'true'} 2>/dev/null")
+    return ("🧘 Focus mode ON — notifications chup, gehri mehnat ka time! 🤫"
+            if on else "🔔 Notifications wapas ON — duniya se jud gaye!")
+
+
+def _note(m):
+    text = (m.group(1) or "").strip()
+    from . import store
+    store.notes_add(text)
+    return f"📝 Note saved: {text[:80]}"
+
+
+def _notes(_m):
+    from . import store
+    notes = store.notes_all()
+    if not notes:
+        return "(abhi koi notes nahi — 'note <text>' se add karo)"
+    return "📝 Tumhari notes:\n" + "\n".join(f"• {str(n)[:110]}" for n in notes[-10:])
+
+
+def _timer(m):
+    import threading
+    import time as _t
+    n = int(m.group(1))
+    unit = (m.group(2) or "minutes").lower()
+    secs = n if unit.startswith(("second", "sec")) else (n * 3600 if unit.startswith("hour") else n * 60)
+    if secs <= 0 or secs > 86400:
+        return "FAILED: 1 second se 24 ghante ke beech timer lagao"
+    label = f"{n} {unit}"
+
+    def _ding():
+        _t.sleep(secs)
+        tools.UI.push("kiki", f"⏰ Timer done! {label} poore ho gaye — waapis aa jao!")
+
+    threading.Thread(target=_ding, daemon=True).start()
+    return f"⏰ Timer laga diya: {label} — time hote hi yaad dila dungi!"
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -394,6 +447,14 @@ COMMANDS = [
      _unload, "unload models"),
     (re.compile(r"^(?:please\s+)?(?:web\s+)?(?:search(?: the web)?|dhundo)\s+(?:for\s+)?(.{2,120})$", re.I),
      _search_web, "search <query>"),
+    (re.compile(r"^(?:please\s+)?github\s+(status|repos?|prs?|issues?|notifications?)\s*[!.?]*$", re.I),
+     _github, "github status/repos/prs/issues"),
+    (re.compile(r"^(?:please\s+)?focus\s*mode\s*(on|off|toggle)?\s*[!.?]*$", re.I),
+     _focus, "focus mode on/off"),
+    (re.compile(r"^note\s+(.{1,300})$", re.I), _note, "note <text>"),
+    (re.compile(r"^(?:my\s+)?notes?\s*[!.?]*$", re.I), _notes, "notes"),
+    (re.compile(r"^(?:please\s+)?timer\s+(\d{1,5})\s*(seconds?|secs?|minutes?|mins?|hours?)?\s*[!.?]*$", re.I),
+     _timer, "timer N minutes"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),

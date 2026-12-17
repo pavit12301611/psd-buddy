@@ -484,3 +484,14 @@ def history_tail(n: int = 30) -> list:
         except Exception:
             pass
     return out
+
+
+def notes_all() -> list:
+    return _read("notes", [])
+
+
+def notes_add(text: str) -> str:
+    data = _read("notes", [])
+    data.append(text)
+    _write("notes", data)
+    return "saved"
