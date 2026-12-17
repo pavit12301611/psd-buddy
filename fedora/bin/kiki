@@ -162,9 +162,9 @@ PYEOF
           OLL="$(command -v ollama || echo "$HOME/.local/bin/ollama")"
         fi
         pgrep -x ollama >/dev/null 2>&1 || {
-          echo "→ starting ollama serve (model stays loaded in RAM = fast)..."
+          echo "→ starting ollama serve (model stays in RAM for 30 min = fast but frees RAM after)..."
           mkdir -p "$HOME/.kiki"
-          OLLAMA_KEEP_ALIVE=-1 OLLAMA_NUM_PARALLEL=1 nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
+          OLLAMA_KEEP_ALIVE=30m OLLAMA_NUM_PARALLEL=1 nohup "$OLL" serve > "$HOME/.kiki/ollama.log" 2>&1 &
           sleep 2
         }
         echo "→ downloading model $MODEL (one-time, ~1GB — fast on CPU)..."

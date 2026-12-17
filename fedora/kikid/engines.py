@@ -92,6 +92,14 @@ def _ensure_opencode(base: str) -> str:
 
 
 _FAST_IDS = ("groq", "cerebras", "ollama", "lmstudio", "jan", "llamacpp", "gemini")
+_FAIL_UNTIL: dict = {}          # circuit breaker: dead engines sit out 2 min
+_FAIL_COOLDOWN = 120
+
+
+def _cloud_without_key(e: dict) -> bool:
+    base = e.get("base_url") or ""
+    local = e.get("kind") == "local" or any(h in base for h in ("127.0.0.1", "localhost"))
+    return not local and not (e.get("api_key") or "").strip()
 
 
 def pick_engine(preferred: str = "", purpose: str = "") -> dict:
@@ -104,11 +112,12 @@ def pick_engine(preferred: str = "", purpose: str = "") -> dict:
         for engine in engines:
             if engine["id"] == preferred and _budget_left(engine) > 0:
                 return engine
-    with_budget = [e for e in engines if e.get("kind") != "local" and _budget_left(e) > 0]
+    with_budget = [e for e in engines if e.get("kind") != "local"
+                   and _budget_left(e) > 0 and not _cloud_without_key(e)]
     local = [e for e in engines if e.get("kind") == "local"]
+    fast = lambda e: 0 if any(f in e.get("id", "") for f in _FAST_IDS) else 1
     if purpose == "quick":
-        ordered = local + sorted(
-            with_budget, key=lambda e: 0 if any(f in e.get("id", "") for f in _FAST_IDS) else 1)
+        ordered = sorted(local, key=fast) + sorted(with_budget, key=fast)
     else:
         ordered = with_budget + local
     return ordered[0] if ordered else engines[0]
@@ -117,6 +126,7 @@ def pick_engine(preferred: str = "", purpose: str = "") -> dict:
 def chat(messages: list, tools: list | None = None, engine: dict | None = None,
          temperature: float = 0.7, max_tokens: int = 1024, purpose: str = "") -> dict:
     """One /chat/completions call. Returns the assistant message dict."""
+    import time
     engines = config.engines()
     tried = []
     order = [engine] if engine else []
@@ -128,17 +138,26 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
         if candidate is None or candidate["id"] in tried:
             continue
         tried.append(candidate["id"])
+        if _FAIL_UNTIL.get(candidate["id"], 0) > time.time():
+            last_err = EngineError(f"{candidate['id']} failed recently — skipping it for now")
+            continue
         if _budget_left(candidate) <= 0:
             last_err = EngineLimit(f"{candidate['id']} is out of budget for today")
+            continue
+        if _cloud_without_key(candidate):
+            last_err = EngineError(
+                f"{candidate['id']} has no API key yet — add one in the 🧠 Connect window")
             continue
         try:
             reply = _chat_once(candidate, messages, tools, temperature, max_tokens)
             _mark_used(candidate)
+            _FAIL_UNTIL.pop(candidate["id"], None)
             reply["_engine"] = candidate["id"]
             return reply
         except EngineLimit as err:
             last_err = err
         except EngineError as err:
+            _FAIL_UNTIL[candidate["id"]] = time.time() + _FAIL_COOLDOWN
             last_err = err
     raise EngineError(str(last_err) or "no engines configured")
 
@@ -266,7 +285,7 @@ def _chat_once(engine: dict, messages: list, tools: list | None,
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
+        with urllib.request.urlopen(request, timeout=90) as response:
             data = json.loads(response.read())
     except urllib.error.HTTPError as err:
         detail = err.read().decode(errors="replace")[:400]

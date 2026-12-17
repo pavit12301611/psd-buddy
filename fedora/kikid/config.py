@@ -77,6 +77,23 @@ def local_mode() -> str:
     return "local" if eng and eng.get("kind") == "local" else "cloud"
 
 
+def _unload_local_model() -> None:
+    """Free RAM: evict the local model from memory (Ollama keep_alive=0)."""
+    try:
+        import json as _json
+        import urllib.request as _u
+        cfg = load()
+        local = next((e for e in (cfg.get("engines") or [])
+                      if e.get("kind") == "local" or "11434" in (e.get("base_url") or "")), None)
+        model = (local or {}).get("model") or "qwen2.5:1.5b"
+        req = _u.Request("http://127.0.0.1:11434/api/generate",
+                         data=_json.dumps({"model": model, "keep_alive": 0}).encode(),
+                         headers={"Content-Type": "application/json"})
+        _u.urlopen(req, timeout=2)
+    except Exception:
+        pass
+
+
 def set_local_mode(on: bool, model: str = "") -> str:
     """Toggle LOCAL vs cloud AI (the panel's 🦙 button, `kiki local on/off`).
     Local = Ollama on this machine (free + private + offline)."""
@@ -95,6 +112,7 @@ def set_local_mode(on: bool, model: str = "") -> str:
         cfg["default_engine"] = local.get("id", "ollama")
     else:
         cfg["default_engine"] = ""        # smart router: free cloud first
+        _unload_local_model()             # give the RAM back right away
     cfg["engines"] = engines
     save(cfg)
     return "local" if on else "cloud"
