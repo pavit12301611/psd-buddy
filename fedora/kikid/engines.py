@@ -106,10 +106,11 @@ def pick_engine(preferred: str = "", purpose: str = "") -> dict:
     """Smart Router across the whole fleet. purpose 'quick' prefers instant
     local/fast providers; 'deep' prefers the smartest cloud brains; default =
     the user's engine, then budget APIs, then unlimited local."""
+    import time
     engines = config.engines()
     preferred = preferred or config.load().get("default_engine", "")
     on_local = any(e["id"] == preferred and e.get("kind") == "local" for e in engines)
-    if preferred:
+    if preferred and _FAIL_UNTIL.get(preferred, 0) <= time.time():
         for engine in engines:
             if (engine["id"] == preferred and engine.get("enabled", True)
                     and _budget_left(engine) > 0):
@@ -174,10 +175,14 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
                                  daemon=True).start()   # never hold local models in cloud mode
             return reply
         except EngineLimit as err:
+            _FAIL_UNTIL[candidate["id"]] = time.time() + _FAIL_COOLDOWN   # rate-limited = skip it too
             last_err = err
         except EngineError as err:
             _FAIL_UNTIL[candidate["id"]] = time.time() + _FAIL_COOLDOWN
             last_err = err
+        except Exception as err:                       # never let one weird engine kill failover
+            _FAIL_UNTIL[candidate["id"]] = time.time() + _FAIL_COOLDOWN
+            last_err = EngineError(f"{candidate['id']}: {err}")
     raise EngineError(str(last_err) or "no engines configured")
 
 
@@ -304,7 +309,8 @@ def _chat_once(engine: dict, messages: list, tools: list | None,
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
+        timeout = 120 if engine.get("kind") == "local" else 45   # failover must feel instant
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             data = json.loads(response.read())
     except urllib.error.HTTPError as err:
         detail = err.read().decode(errors="replace")[:400]
@@ -315,10 +321,16 @@ def _chat_once(engine: dict, messages: list, tools: list | None,
         raise EngineError(f"{engine['id']}: HTTP {err.code} — {detail}")
     except Exception as err:
         raise EngineError(f"{engine['id']}: {err}")
+    if isinstance(data, dict) and data.get("error"):
+        err = data["error"]
+        msg = err.get("message", str(err)) if isinstance(err, dict) else str(err)
+        raise EngineError(f"{engine['id']}: provider error — {str(msg)[:200]}")
     try:
         message = data["choices"][0]["message"]
     except (KeyError, IndexError):
         raise EngineError(f"{engine['id']}: odd response — {str(data)[:200]}")
+    if not str(message.get("content") or "").strip() and not message.get("tool_calls"):
+        raise EngineError(f"{engine['id']}: empty reply — trying next engine")
     return message
 
 
