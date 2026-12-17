@@ -21,6 +21,9 @@ def _open_app(m):
     target = m.group(1).strip()
     if "." in target and " " not in target:          # a domain, not an app
         return None
+    if target.lower() in ("downloads", "documents", "pictures", "desktop",
+                          "videos", "music", "home"):
+        return None                                  # folders — _folder handles these
     result = tools.dispatch("open_app", {"app": target})
     if result.startswith("FAILED"):
         return f"Hmm, '{target}' nahi mila 🤔 koi aur naam se try karun?"
@@ -199,6 +202,128 @@ def _local(_m):
             "Ho jaane par main automatically local models se chalne lagungi.")
 
 
+# ---------------------------- instant laptop commands (free — any model can run these)
+def _sh(cmd: str) -> str:
+    import subprocess
+    try:
+        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=6)
+        return (r.stdout or "").strip()
+    except Exception:
+        return ""
+
+
+def _volume(m):
+    d = (m.group(1) if m.groups() else None) or "mute"
+    d = d.lower()
+    act = {"up": "5%+", "badhao": "5%+", "down": "5%-", "kam": "5%-",
+           "kam karo": "5%-"}.get(d)
+    if act:
+        _sh(f"wpctl set-volume @DEFAULT_AUDIO_SINK@ {act} 2>/dev/null "
+            f"|| amixer set Master {act} >/dev/null 2>&1")
+        return "Volume badha diya 🔊" if "+" in act else "Volume kam kar diya 🔉"
+    if d in ("full", "max"):
+        _sh("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0 2>/dev/null "
+            "|| amixer set Master 100% >/dev/null 2>&1")
+        return "Volume full 🔊"
+    _sh("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle 2>/dev/null "
+        "|| amixer set Master toggle >/dev/null 2>&1")
+    return "Mute toggle kar diya 🔇"
+
+
+def _brightness(m):
+    d = (m.group(1) or "").lower()
+    step = "+5%" if d in ("up", "badhao") else "5%-"
+    _sh(f"brightnessctl set {step} 2>/dev/null")
+    return "Brightness badha diya ☀️" if "+" in step else "Brightness kam kar diya 🌙"
+
+
+def _media(m):
+    v = (m.group(1) or "toggle").lower()
+    cmd = {"play": "play", "resume": "play", "pause": "pause",
+           "next": "next", "previous": "previous", "prev": "previous"
+           }.get(v, "play-pause")
+    _sh(f"playerctl {cmd} 2>/dev/null")
+    return f"Media {v} ▶️"
+
+
+def _dark(m):
+    d = (m.group(1) or "toggle").lower()
+    if d == "toggle":
+        cur = _sh("gsettings get org.gnome.desktop.interface color-scheme")
+        d = "off" if "dark" in cur else "on"
+    if d == "on":
+        _sh("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
+        return "Dark mode ON 🌙"
+    _sh("gsettings set org.gnome.desktop.interface color-scheme prefer-light")
+    return "Light mode ON ☀️"
+
+
+def _battery(_m):
+    import glob
+    for p in glob.glob("/sys/class/power_supply/BAT*/capacity"):
+        try:
+            with open(p) as fh:
+                return f"🔋 Battery: {fh.read().strip()}%"
+        except Exception:
+            pass
+    return "🔋 Battery nahi mili — mains power pe chal raha hai 🔌"
+
+
+def _system(_m):
+    import os
+    load = " ".join(f"{x:.1f}" for x in os.getloadavg())
+    mem = _sh("awk '/MemTotal|MemAvailable/{printf \"%s %d MB · \", $1, $2/1024}' /proc/meminfo")
+    disk = _sh("df -h / | awk 'NR==2{print $3\"/\"$2\" (\"$5\" used)\"}'")
+    return f"💻 CPU load: {load} · RAM: {mem}· Disk: {disk}"
+
+
+def _calc(m):
+    expr = (m.group(1) or "").strip().replace("^", "**").replace("x", "*") \
+        .replace("×", "*").replace("÷", "/")
+    if not re.fullmatch(r"[0-9+\-*/().% ]+", expr):
+        return "FAILED: sirf numbers aur + - * / ( ) allowed"
+    try:
+        return f"🧮 {expr} = {eval(expr, {'__builtins__': {}}, {})}"
+    except Exception:
+        return "FAILED: expression samajh nahi aaya"
+
+
+def _copy(m):
+    import shlex
+    text = (m.group(1) or "").strip()
+    q = shlex.quote(text)
+    _sh(f"printf %s {q} | wl-copy 2>/dev/null || printf %s {q} | xclip -selection clipboard 2>/dev/null")
+    return f"📋 Copy kar diya: {text[:60]}"
+
+
+def _paste(_m):
+    out = _sh("wl-paste 2>/dev/null || xclip -selection clipboard -o 2>/dev/null")
+    return f"📋 Clipboard: {out[:200]}" if out else "(clipboard khali hai)"
+
+
+def _wifi(m):
+    d = (m.group(1) or "").lower()
+    on = d in ("on", "chalao")
+    _sh(f"nmcli radio wifi {'on' if on else 'off'} 2>/dev/null")
+    return f"📶 WiFi {'ON' if on else 'OFF'}"
+
+
+def _bluetooth(m):
+    d = (m.group(1) or "").lower()
+    on = d in ("on", "chalao")
+    _sh(f"bluetoothctl power {'on' if on else 'off'} 2>/dev/null")
+    return f"🔵 Bluetooth {'ON' if on else 'OFF'}"
+
+
+def _folder(m):
+    name = (m.group(1) or "home").lower()
+    path = {"downloads": "~/Downloads", "documents": "~/Documents",
+            "pictures": "~/Pictures", "desktop": "~/Desktop", "videos": "~/Videos",
+            "music": "~/Music", "home": "~"}.get(name, "~")
+    _sh(f"xdg-open {path} >/dev/null 2>&1 &")
+    return f"📁 Khol diya: {path}"
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -229,6 +354,28 @@ COMMANDS = [
      _update, "update"),
     (re.compile(r"^ask (?:all|every model|all models|models)\s*(?:[:\-] )?\s*(.+)$", re.I),
      _ask_all, "ask all <question>"),
+    (re.compile(r"^(?:please\s+)?(?:volume|awaaz|sound)\s+(up|down|badhao|kam karo|kam|mute|unmute|full|max)\s*[!.?]*$", re.I),
+     _volume, "volume"),
+    (re.compile(r"^(?:please\s+)?(?:volume|awaaz)?\s*(?:mute|unmute)(?:\s+karo)?\s*[!.?]*$", re.I),
+     _volume, "mute"),
+    (re.compile(r"^(?:please\s+)?(?:brightness|roshni)\s+(up|down|badhao|kam karo|kam)\s*[!.?]*$", re.I),
+     _brightness, "brightness"),
+    (re.compile(r"^(?:please\s+)?(play|pause|resume|next|previous|prev)(?:\s+(?:song|music|media|gaana))?(?:\s+karo)?\s*[!.?]*$", re.I),
+     _media, "media"),
+    (re.compile(r"^(?:please\s+)?(?:dark|night|light)\s*mode\s*(on|off|toggle)?\s*[!.?]*$", re.I),
+     _dark, "dark mode"),
+    (re.compile(r"^(?:battery(?: status| charge)?|kitna charge hai|charge kitna hai)\s*[!.?]*$", re.I),
+     _battery, "battery"),
+    (re.compile(r"^(?:system status|laptop status|cpu ram|system kaisa hai)\s*[!.?]*$", re.I),
+     _system, "system status"),
+    (re.compile(r"^(?:calc(?:ulate)?|what is|kitna hota hai)\s*[:\-]?\s*([0-9+\-*/().^%x×÷ ]+?)\s*[?=!.]*$", re.I),
+     _calc, "calc"),
+    (re.compile(r"^copy\s+(.{1,200})$", re.I), _copy, "copy <text>"),
+    (re.compile(r"^(?:paste|clipboard)\s*(?:karo|dikhao)?\s*[!.?]*$", re.I), _paste, "paste"),
+    (re.compile(r"^wifi\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _wifi, "wifi on/off"),
+    (re.compile(r"^bluetooth\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _bluetooth, "bluetooth on/off"),
+    (re.compile(r"^(?:open\s+)?(downloads|documents|pictures|desktop|videos|music|home)(?:\s+folder)?\s*[!.?]*$", re.I),
+     _folder, "open folder"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),

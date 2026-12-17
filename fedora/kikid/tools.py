@@ -295,7 +295,7 @@ SPECS = [
          "prompt": {"type": "string", "description": "The full task for OpenCode"},
          "timeout": {"type": "integer", "description": "Seconds, default 600"}},
       "required": ["prompt"]}),
-    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time: 'open <app>', 'open <website>', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close window', 'minimize window', 'lock screen', 'time', 'date'. PREFER this over long tool chains when one fits — it's faster and saves tokens.",
+    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
      {"type": "object", "properties": {
          "command": {"type": "string", "description": "the command phrase, e.g. 'open firefox'"}},
       "required": ["command"]}),

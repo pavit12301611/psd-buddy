@@ -110,11 +110,13 @@ def pick_engine(preferred: str = "", purpose: str = "") -> dict:
     preferred = preferred or config.load().get("default_engine", "")
     if preferred:
         for engine in engines:
-            if engine["id"] == preferred and _budget_left(engine) > 0:
+            if (engine["id"] == preferred and engine.get("enabled", True)
+                    and _budget_left(engine) > 0):
                 return engine
     with_budget = [e for e in engines if e.get("kind") != "local"
+                   and e.get("enabled", True)
                    and _budget_left(e) > 0 and not _cloud_without_key(e)]
-    local = [e for e in engines if e.get("kind") == "local"]
+    local = [e for e in engines if e.get("kind") == "local" and e.get("enabled", True)]
     fast = lambda e: 0 if any(f in e.get("id", "") for f in _FAST_IDS) else 1
     if purpose == "quick":
         ordered = sorted(local, key=fast) + sorted(with_budget, key=fast)
@@ -138,6 +140,9 @@ def chat(messages: list, tools: list | None = None, engine: dict | None = None,
         if candidate is None or candidate["id"] in tried:
             continue
         tried.append(candidate["id"])
+        if not candidate.get("enabled", True):
+            last_err = EngineError(f"{candidate['id']} is switched off in Settings")
+            continue
         if _FAIL_UNTIL.get(candidate["id"], 0) > time.time():
             last_err = EngineError(f"{candidate['id']} failed recently — skipping it for now")
             continue

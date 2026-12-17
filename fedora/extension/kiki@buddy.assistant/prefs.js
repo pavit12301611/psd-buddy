@@ -76,60 +76,112 @@ export default class KikiPrefs extends ExtensionPreferences {
 
     _buildEnginePage() {
         const page = new Adw.PreferencesPage({title: 'AI Engines', icon_name: 'cpu-symbolic'});
-        const group = new Adw.PreferencesGroup({
-            title: 'Smart Router',
-            description: 'Kiki picks the healthiest engine. Local models (Ollama / LM Studio) are the always-ready fallback.',
+
+        // ---- every MODE gets a switch
+        const modes = new Adw.PreferencesGroup({
+            title: 'Modes', description: 'Turn each mode on or off',
         });
-        const engine = () => {
-            this._cfg.engines ??= [{id: 'ollama', base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:7b', api_key: '', kind: 'local', daily_limit: 0}];
-            return this._cfg.engines[0];
+        modes.add(this._switch('🌙 Background mode',
+            'Task series & long jobs run in a separate inactive workspace',
+            () => this._cfg.background_mode ?? true,
+            v => { this._cfg.background_mode = v; saveConfig(this._cfg); }));
+        modes.add(this._switch('💜 Buddy check-ins',
+            'Rare friendly nudges during the day',
+            () => this._cfg.buddy_checkins ?? true,
+            v => { this._cfg.buddy_checkins = v; saveConfig(this._cfg); }));
+        modes.add(this._switch('🦙 Start in Local AI',
+            'Default to the local model (free, private, offline)',
+            () => this._cfg.default_engine === 'ollama' || this._cfg.default_engine === 'lmstudio',
+            v => { this._cfg.default_engine = v ? 'ollama' : ''; saveConfig(this._cfg); }));
+        page.add(modes);
+
+        // ---- FLEET: every engine gets its own ON/OFF switch + model + API key
+        this._cfg.engines ??= [];
+        const fleet = new Adw.PreferencesGroup({
+            title: 'Your AI fleet',
+            description: 'Toggle which models Kiki may use — local + cloud together. Paste keys here.',
+        });
+        const renderFleet = () => {
+            while (fleet.get_row_at_index(0))
+                fleet.remove(fleet.get_row_at_index(0));
+            this._cfg.engines.forEach((eng, idx) => {
+                const exp = new Adw.ExpanderRow({
+                    title: `${eng.label || eng.id}${this._cfg.default_engine === eng.id ? '  ⭐' : ''}`,
+                    subtitle: eng.base_url ?? '',
+                });
+                const sw = new Gtk.Switch({valign: Gtk.Align.CENTER});
+                sw.set_active(eng.enabled !== false);
+                sw.connect('notify::active', () => {
+                    eng.enabled = sw.get_active();
+                    saveConfig(this._cfg);
+                });
+                exp.add_suffix(sw);
+                const modelRow = new Adw.EntryRow({title: 'Model'});
+                modelRow.text = eng.model ?? '';
+                modelRow.connect('changed', () => { eng.model = modelRow.text; saveConfig(this._cfg); });
+                exp.add_row(modelRow);
+                const keyRow = new Adw.PasswordEntryRow({title: 'API key (stored in ~/.kiki/config.json)'});
+                keyRow.text = eng.api_key ?? '';
+                keyRow.connect('changed', () => { eng.api_key = keyRow.text; saveConfig(this._cfg); });
+                exp.add_row(keyRow);
+                const defaultBtn = new Gtk.Button({label: '⭐ Make default', valign: Gtk.Align.CENTER});
+                defaultBtn.connect('clicked', () => {
+                    this._cfg.default_engine = eng.id;
+                    saveConfig(this._cfg);
+                    renderFleet();
+                });
+                const removeBtn = new Gtk.Button({label: 'Remove', valign: Gtk.Align.CENTER});
+                removeBtn.add_css_class('destructive-action');
+                removeBtn.connect('clicked', () => {
+                    this._cfg.engines.splice(idx, 1);
+                    saveConfig(this._cfg);
+                    renderFleet();
+                });
+                const btnRow = new Adw.ActionRow({title: ' '});
+                btnRow.add_suffix(defaultBtn);
+                btnRow.add_suffix(removeBtn);
+                exp.add_row(btnRow);
+                fleet.add(exp);
+            });
         };
-        // quick-setup presets — the phone's one-tap provider cards
+        renderFleet();
+        page.add(fleet);
+
+        // ---- add a new engine to the fleet
+        const addGroup = new Adw.PreferencesGroup({
+            title: 'Add an engine', description: 'Pick a provider and add it to your fleet',
+        });
         const presets = [
-            null,
             {id: 'opencode', label: '☁️ OpenCode', base_url: 'http://127.0.0.1:4097/v1', model: '', kind: 'local', daily_limit: 0},
-            {id: 'ollama', label: 'Ollama (local)', base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:7b', kind: 'local', daily_limit: 0},
-            {id: 'lmstudio', label: 'LM Studio (local)', base_url: 'http://127.0.0.1:1234/v1', model: '', kind: 'local', daily_limit: 0},
-            {id: 'openai', label: 'OpenAI', base_url: 'https://api.openai.com/v1', model: 'gpt-4o-mini', kind: 'api', daily_limit: 50},
-            {id: 'grok', label: 'xAI Grok', base_url: 'https://api.x.ai/v1', model: 'grok-2-latest', kind: 'api', daily_limit: 50},
-            {id: 'gemini', label: 'Google Gemini', base_url: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', kind: 'api', daily_limit: 50},
+            {id: 'ollama', label: '🦙 Ollama (local)', base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:1.5b', kind: 'local', daily_limit: 0},
+            {id: 'lmstudio', label: '💻 LM Studio (local)', base_url: 'http://127.0.0.1:1234/v1', model: '', kind: 'local', daily_limit: 0},
             {id: 'openrouter', label: '🆓 OpenRouter (FREE models)', base_url: 'https://openrouter.ai/api/v1', model: 'google/gemma-4-26b-a4b-it:free', kind: 'api', daily_limit: 0},
+            {id: 'groq', label: '⚡ Groq (free tier)', base_url: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', kind: 'api', daily_limit: 0},
+            {id: 'cerebras', label: '🔥 Cerebras (free tier)', base_url: 'https://api.cerebras.ai/v1', model: 'llama-3.3-70b', kind: 'api', daily_limit: 0},
+            {id: 'gemini', label: '✨ Google Gemini (free)', base_url: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', kind: 'api', daily_limit: 0},
+            {id: 'github', label: '🐙 GitHub Models (free)', base_url: 'https://models.inference.ai.azure.com', model: 'gpt-4o-mini', kind: 'api', daily_limit: 0},
+            {id: 'mistral', label: '🌬️ Mistral', base_url: 'https://api.mistral.ai/v1', model: 'mistral-small-latest', kind: 'api', daily_limit: 0},
+            {id: 'deepseek', label: '🌊 DeepSeek', base_url: 'https://api.deepseek.com/v1', model: 'deepseek-chat', kind: 'api', daily_limit: 0},
+            {id: 'openai', label: '🤖 OpenAI', base_url: 'https://api.openai.com/v1', model: 'gpt-4o-mini', kind: 'api', daily_limit: 50},
+            {id: 'grok', label: '⚡ Grok (xAI)', base_url: 'https://api.x.ai/v1', model: 'grok-2-latest', kind: 'api', daily_limit: 50},
         ];
         const presetRow = new Adw.ComboRow({
-            title: 'Quick setup — pick a provider',
-            model: Gtk.StringList.new(presets.map(p => p ? p.label : 'Choose…')),
+            title: 'Provider',
+            model: Gtk.StringList.new(presets.map(p => p.label)),
         });
-        const baseRow = new Adw.EntryRow({title: 'Base URL'});
-        const modelRow = new Adw.EntryRow({title: 'Model'});
-        const keyRow = new Adw.PasswordEntryRow({title: 'API key'});
-        const limitRow = new Adw.EntryRow({title: 'Daily call limit (0 = unlimited)'});
-        const refresh = () => {
-            baseRow.text = engine().base_url ?? '';
-            modelRow.text = engine().model ?? '';
-            keyRow.text = engine().api_key ?? '';
-            limitRow.text = String(engine().daily_limit ?? 0);
-        };
-        refresh();
-        baseRow.connect('changed', () => { engine().base_url = baseRow.text; saveConfig(this._cfg); });
-        modelRow.connect('changed', () => { engine().model = modelRow.text; saveConfig(this._cfg); });
-        keyRow.set_tooltip_text('Stored in ~/.kiki/config.json (chmod 600) and OpenCode\'s keys file');
-        keyRow.connect('changed', () => { engine().api_key = keyRow.text; saveConfig(this._cfg); });
-        limitRow.connect('changed', () => { engine().daily_limit = parseInt(limitRow.text) || 0; saveConfig(this._cfg); });
-        presetRow.connect('notify::selected', () => {
+        const addBtn = new Gtk.Button({label: '➕ Add to fleet', valign: Gtk.Align.CENTER});
+        addBtn.add_css_class('suggested-action');
+        addBtn.connect('clicked', () => {
             const pick = presets[presetRow.get_selected()];
-            if (!pick)
-                return;
-            Object.assign(engine(), pick, {api_key: engine().api_key ?? ''});
-            this._cfg.default_engine = pick.id;
+            this._cfg.engines.push({...pick, api_key: '', enabled: true});
             saveConfig(this._cfg);
-            refresh();
+            renderFleet();
         });
-        group.add(presetRow);
-        group.add(baseRow);
-        group.add(modelRow);
-        group.add(keyRow);
-        group.add(limitRow);
-        page.add(group);
+        const addRow = new Adw.ActionRow({title: ' '});
+        addRow.add_suffix(addBtn);
+        addGroup.add(presetRow);
+        addGroup.add(addRow);
+        page.add(addGroup);
         return page;
     }
 
