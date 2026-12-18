@@ -2,7 +2,8 @@
 // The SVGs in faces/ are converted 1:1 from the phone's bubble_face_* and
 // emote_* vector drawables, so this IS the same Kiki — states swap the face
 // exactly like the Android bubble, with the voice-wave arcs (ArcView) and a
-// gentle floating bob on top.
+// gentle floating bob on top. Themes swap in their own faces (DOOM mask,
+// IRON MAN helmet) and wave colors without touching states.
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
@@ -27,6 +28,18 @@ const FACE_FOR = {
     excited: 'emote_excited',
 };
 
+// theme → themed faces (calm vs powered-up)
+const THEME_FACES = {
+    doom: {calm: 'doom_mask', active: 'doom_mask_glow'},
+    ironman: {calm: 'ironman_helmet', active: 'ironman_helmet_glow'},
+};
+
+// theme → voice-wave arc color
+const THEME_WAVES = {
+    doom: [0.35, 0.85, 0.50],
+    ironman: [0.55, 0.90, 1.00],
+};
+
 const WAVES = new Set(['listening', 'speaking']);
 
 // The voice-wave arcs layer (the phone's ArcView), drawn behind the face.
@@ -39,15 +52,16 @@ class WavesArea extends St.DrawingArea {
         const s = Math.min(w, h);
         const t = this._t ?? 0;
         const amp = 0.55 + 0.45 * Math.abs(Math.sin(t * 6));
+        const [r, g, b] = this._rgb ?? [0.22, 0.74, 0.97];
         for (const side of [-1, 1]) {
             for (let i = 0; i < 3; i++) {
-                cr.setSourceRGBA(0.22, 0.74, 0.97, (0.6 - i * 0.15) * amp + 0.1);
+                cr.setSourceRGBA(r, g, b, (0.6 - i * 0.15) * amp + 0.1);
                 cr.setLineWidth(0.02 * s);
                 cr.setLineCap(1);
-                const r = (0.42 + i * 0.075) * s;
+                const rad = (0.42 + i * 0.075) * s;
                 const spread = Math.PI * (0.2 + 0.06 * amp);
                 const mid = side < 0 ? Math.PI : 0;
-                cr.arc(w / 2, h / 2, r, mid - spread, mid + spread);
+                cr.arc(w / 2, h / 2, rad, mid - spread, mid + spread);
                 cr.stroke();
             }
         }
@@ -64,6 +78,8 @@ class KikiFace extends St.Widget {
         this.state = 'idle';
         this._t = Math.random() * 10;
         this._dir = null;
+        this._theme = null;
+        this.add_style_class_name('kiki-face');
 
         // voice-wave arcs behind the face (the phone's ArcView)
         this._waves = new WavesArea({width: size, height: size});
@@ -107,6 +123,8 @@ class KikiFace extends St.Widget {
 
     setTheme(name) {
         this._theme = name || null;
+        this._waves._rgb = THEME_WAVES[name] ?? null;
+        this._waves.queue_repaint();
         this._applyFace();
     }
 

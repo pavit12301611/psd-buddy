@@ -315,60 +315,299 @@
     font-family: 'Quicksand', 'Nunito', sans-serif;
 }
 
-/* ============ THEME: DOOM — Latveria green & iron ============ */
-.kiki-theme-doom {background: #12261a;}
-.kiki-theme-doom .kiki-title {color: #b8ffd0;}
-.kiki-theme-doom .kiki-subtitle {color: #7fd8a0;}
-.kiki-theme-doom .kiki-pill {background: #1e4630; color: #a5ffc5;}
-.kiki-theme-doom .kiki-bubble-kiki {
-    background: #1c4530; border-color: #3fae5a; color: #dcffe8;
+/* ============ THEME: DOOM — Latverian Royal Console (full redesign) ============ */
+.kiki-theme-doom {
+    background-gradient-direction: vertical;
+    background-gradient-start: #173122;
+    background-gradient-end: #0a1a11;
+    border: 2px solid #d9b047;
+    border-radius: 18px;
+    padding: 6px;
 }
-.kiki-theme-doom .kiki-bubble-user {
-    background: #2b5c40; border-color: #59c87c; color: #eafff1;
+.kiki-theme-doom .kiki-face {
+    background: #12261a;
+    border: 2px solid #d9b047;
+    border-radius: 999px;
+    padding: 3px;
+}
+.kiki-theme-doom .kiki-title {
+    color: #f0d080;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+.kiki-theme-doom .kiki-subtitle {
+    color: #8fdca8;
+    letter-spacing: 1px;
+}
+.kiki-theme-doom .kiki-pill {
+    background: #3a2c0c;
+    color: #f0d080;
+    border: 1px solid #d9b047;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    padding: 3px 10px;
 }
 .kiki-theme-doom .kiki-modepill {
-    background: #1e4630; color: #c9ffe0; border-color: #3fae5a;
+    background: #16371f;
+    color: #c9ffe0;
+    border: 2px solid #3fae5a;
+    border-radius: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    padding: 6px 12px;
 }
-.kiki-theme-doom .kiki-modepill:hover {background: #2c6b45;}
-.kiki-theme-doom .kiki-tool {color: #b8ffd0;}
-.kiki-theme-doom .kiki-tool:hover {background: #2c6b45;}
-.kiki-theme-doom .kiki-chip {background: #24563a; color: #d6ffe6;}
-.kiki-theme-doom .kiki-chip:hover {background: #2c6b45;}
-.kiki-theme-doom .kiki-chip-blue,
-.kiki-theme-doom .kiki-chip-pink,
-.kiki-theme-doom .kiki-chip-lilac {background: #24563a; color: #d6ffe6;}
-.kiki-theme-doom .kiki-typing {
-    background: #1c4530; border-color: #3fae5a; color: #dcffe8;
+.kiki-theme-doom .kiki-modepill:hover {
+    background: #245c33;
+    color: #eafff1;
+}
+.kiki-theme-doom .kiki-tool {
+    background: #16371f;
+    color: #f0d080;
+    border: 2px solid #d9b047;
+    border-radius: 12px;
+    font-weight: bold;
+}
+.kiki-theme-doom .kiki-tool:hover {background: #2c5c36;}
+.kiki-theme-doom .kiki-chat-scroll {
+    background: #0c1e13;
+    border: 2px solid #2c6b45;
+    border-radius: 12px;
+}
+.kiki-theme-doom .kiki-bubble-kiki {
+    background: #1c4530;
+    border: 1px solid #d9b047;
+    border-left: 4px solid #d9b047;
+    color: #ecfff3;
+    border-radius: 4px 14px 14px 4px;
+    font-weight: 600;
+}
+.kiki-theme-doom .kiki-bubble-user {
+    background: #2b5c40;
+    border: 1px solid #59c87c;
+    border-right: 4px solid #3fae5a;
+    color: #eafff1;
+    border-radius: 14px 4px 4px 14px;
 }
 .kiki-theme-doom .kiki-bubble-step {
-    background: #173725; border-color: #2c6b45; color: #c9ffe0;
+    background: #173725;
+    border: 1px dashed #3fae5a;
+    color: #c9ffe0;
+    border-radius: 8px;
+}
+.kiki-theme-doom .kiki-typing {
+    background: #1c4530;
+    border: 1px solid #d9b047;
+    color: #ecfff3;
+    border-radius: 4px 14px 14px 4px;
+}
+.kiki-theme-doom .kiki-entry-row {
+    background: #16371f;
+    border: 2px solid #d9b047;
+    border-radius: 14px;
+    padding: 4px;
+}
+.kiki-theme-doom .kiki-entry-row .st-entry {
+    background: transparent;
+    color: #ecfff3;
+    font-weight: 600;
+}
+.kiki-theme-doom .kiki-iconbtn {
+    background: #245c33;
+    color: #f0d080;
+    border: 1px solid #d9b047;
+    border-radius: 10px;
+    font-weight: bold;
+}
+.kiki-theme-doom .kiki-iconbtn:hover {background: #2c6b45;}
+.kiki-theme-doom .kiki-send {
+    background: #d9b047;
+    color: #0a1a11;
+    border: 2px solid #f0d080;
+    border-radius: 999px;
+    font-weight: bold;
+}
+.kiki-theme-doom .kiki-send:hover {background: #f0d080;}
+.kiki-theme-doom .kiki-stop {
+    background: #8a2b2b;
+    color: #ffe3e3;
+    border: 2px solid #c05050;
+    border-radius: 999px;
+    font-weight: bold;
+}
+.kiki-theme-doom .kiki-chip,
+.kiki-theme-doom .kiki-chip-blue,
+.kiki-theme-doom .kiki-chip-pink,
+.kiki-theme-doom .kiki-chip-lilac,
+.kiki-theme-doom .kiki-chip-green,
+.kiki-theme-doom .kiki-chip-plain {
+    background: #24563a;
+    color: #d6ffe6;
+    border: 1px solid #d9b047;
+    border-radius: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+.kiki-theme-doom .kiki-chip:hover,
+.kiki-theme-doom .kiki-chip-blue:hover,
+.kiki-theme-doom .kiki-chip-pink:hover,
+.kiki-theme-doom .kiki-chip-lilac:hover,
+.kiki-theme-doom .kiki-chip-green:hover,
+.kiki-theme-doom .kiki-chip-plain:hover {
+    background: #2c6b45;
+    color: #eafff1;
 }
 
-/* ============ THEME: IRON MAN — Stark red & gold ============ */
-.kiki-theme-ironman {background: #26100e;}
-.kiki-theme-ironman .kiki-title {color: #ffd9a0;}
-.kiki-theme-ironman .kiki-subtitle {color: #f0b45c;}
-.kiki-theme-ironman .kiki-pill {background: #4a1c16; color: #ffd24a;}
-.kiki-theme-ironman .kiki-bubble-kiki {
-    background: #481812; border-color: #e74c3c; color: #ffe3c9;
+/* ============ THEME: IRON MAN — Stark HUD Console (full redesign) ============ */
+.kiki-theme-ironman {
+    background-gradient-direction: vertical;
+    background-gradient-start: #241114;
+    background-gradient-end: #120c0e;
+    border: 2px solid #e74c3c;
+    border-radius: 8px;
+    padding: 6px;
 }
-.kiki-theme-ironman .kiki-bubble-user {
-    background: #5c211a; border-color: #f6c445; color: #fff1d6;
+.kiki-theme-ironman .kiki-face {
+    background: #2a0f12;
+    border: 2px solid #7fdfff;
+    border-radius: 999px;
+    padding: 3px;
+}
+.kiki-theme-ironman .kiki-title {
+    color: #ffd24a;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+.kiki-theme-ironman .kiki-subtitle {
+    color: #f0b45c;
+    letter-spacing: 1px;
+}
+.kiki-theme-ironman .kiki-pill {
+    background: #101820;
+    color: #7fdfff;
+    border: 1px solid #7fdfff;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    padding: 3px 10px;
 }
 .kiki-theme-ironman .kiki-modepill {
-    background: #4a1c16; color: #ffd9a0; border-color: #e74c3c;
+    background: #2a1215;
+    color: #ffd9a0;
+    border: 2px solid #e74c3c;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    padding: 6px 12px;
 }
-.kiki-theme-ironman .kiki-modepill:hover {background: #6b2a20;}
-.kiki-theme-ironman .kiki-tool {color: #ffd9a0;}
-.kiki-theme-ironman .kiki-tool:hover {background: #6b2a20;}
-.kiki-theme-ironman .kiki-chip {background: #5c211a; color: #ffe3c9;}
-.kiki-theme-ironman .kiki-chip:hover {background: #6b2a20;}
-.kiki-theme-ironman .kiki-chip-blue,
-.kiki-theme-ironman .kiki-chip-pink,
-.kiki-theme-ironman .kiki-chip-lilac {background: #5c211a; color: #ffe3c9;}
-.kiki-theme-ironman .kiki-typing {
-    background: #481812; border-color: #e74c3c; color: #ffe3c9;
+.kiki-theme-ironman .kiki-modepill:hover {
+    background: #ffd24a;
+    color: #2a1215;
+    border-color: #ffd24a;
+}
+.kiki-theme-ironman .kiki-tool {
+    background: #2a1215;
+    color: #7fdfff;
+    border: 2px solid #7fdfff;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.kiki-theme-ironman .kiki-tool:hover {
+    background: #7fdfff;
+    color: #120c0e;
+}
+.kiki-theme-ironman .kiki-chat-scroll {
+    background: #120d0f;
+    border: 2px solid #4a2226;
+    border-radius: 6px;
+}
+.kiki-theme-ironman .kiki-bubble-kiki {
+    background: #24161a;
+    border: 1px solid #4a2226;
+    border-left: 4px solid #7fdfff;
+    color: #ffe3c9;
+    border-radius: 2px 8px 8px 2px;
+}
+.kiki-theme-ironman .kiki-bubble-user {
+    background: #3a1210;
+    border: 1px solid #f6c445;
+    border-right: 4px solid #ffd24a;
+    color: #fff1d6;
+    border-radius: 8px 2px 2px 8px;
 }
 .kiki-theme-ironman .kiki-bubble-step {
-    background: #3a120d; border-color: #6b2a20; color: #ffd9a0;
+    background: #101820;
+    border: 1px dashed #7fdfff;
+    color: #bfeaff;
+    border-radius: 4px;
 }
+.kiki-theme-ironman .kiki-typing {
+    background: #24161a;
+    border: 1px solid #7fdfff;
+    color: #ffe3c9;
+    border-radius: 2px 8px 8px 2px;
+}
+.kiki-theme-ironman .kiki-entry-row {
+    background: #1a0f11;
+    border: 2px solid #e74c3c;
+    border-radius: 6px;
+    padding: 4px;
+}
+.kiki-theme-ironman .kiki-entry-row .st-entry {
+    background: transparent;
+    color: #ffe3c9;
+    font-weight: 600;
+}
+.kiki-theme-ironman .kiki-iconbtn {
+    background: #2a1215;
+    color: #7fdfff;
+    border: 1px solid #7fdfff;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.kiki-theme-ironman .kiki-iconbtn:hover {
+    background: #7fdfff;
+    color: #120c0e;
+}
+.kiki-theme-ironman .kiki-send {
+    background: #ffd24a;
+    color: #2a1215;
+    border: 2px solid #ffe9a8;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.kiki-theme-ironman .kiki-send:hover {
+    background: #ffe9a8;
+    color: #120c0e;
+}
+.kiki-theme-ironman .kiki-stop {
+    background: #8a2b2b;
+    color: #ffe3e3;
+    border: 2px solid #e74c3c;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.kiki-theme-ironman .kiki-chip,
+.kiki-theme-ironman .kiki-chip-blue,
+.kiki-theme-ironman .kiki-chip-pink,
+.kiki-theme-ironman .kiki-chip-lilac,
+.kiki-theme-ironman .kiki-chip-green,
+.kiki-theme-ironman .kiki-chip-plain {
+    background: #2a1215;
+    color: #ffd9a0;
+    border: 1px solid #7fdfff;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+.kiki-theme-ironman .kiki-chip:hover,
+.kiki-theme-ironman .kiki-chip-blue:hover,
+.kiki-theme-ironman .kiki-chip-pink:hover,
+.kiki-theme-ironman .kiki-chip-lilac:hover,
+.kiki-theme-ironman .kiki-chip-green:hover,
+.kiki-theme-ironman .kiki-chip-plain:hover {
+    background: #ffd24a;
+    color: #2a1215;
+    border-color: #ffd24a;
+}
+
