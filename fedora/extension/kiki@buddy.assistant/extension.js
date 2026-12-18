@@ -266,9 +266,20 @@ class KikiIndicator extends PanelMenu.Button {
         this._localBtn.opacity = 120;
         modesRow.add_child(this._localBtn);
         this._ext.daemonCall('GetConfig', null, reply => {
-            try { this._applyTheme((JSON.parse(reply) || {}).persona || 'kiki'); }
+            try { this._applyTheme((JSON.parse(reply) || {}).theme || 'kiki'); }
             catch (e) { this._applyTheme('kiki'); }
         });
+        if (this.menu) {
+            // settings se theme badle to menu khulte hi refresh
+            this.menu.connect('open-state-changed', (m, open) => {
+                if (!open)
+                    return;
+                this._ext.daemonCall('GetConfig', null, reply => {
+                    try { this._applyTheme((JSON.parse(reply) || {}).theme || 'kiki'); }
+                    catch (e) {}
+                });
+            });
+        }
         this._ext.daemonCall('ToggleLocal', new GLib.Variant('(s)', ['status']), reply => {
             if (this._localBtn && reply === 'local')
                 this._localBtn.opacity = 255;

@@ -92,6 +92,17 @@ def activate(name: str) -> None:
     config.save(cfg)
 
 
+def theme() -> str:
+    """The visual theme only (avatar + design) — never touches personality."""
+    return config.load().get("theme", "kiki")
+
+
+def set_theme(name: str) -> None:
+    cfg = config.load()
+    cfg["theme"] = name or "kiki"
+    config.save(cfg)
+
+
 def override() -> str:
     """The persona text to append to the system prompt (empty = plain Kiki)."""
     p = config.load().get("persona", "kiki")

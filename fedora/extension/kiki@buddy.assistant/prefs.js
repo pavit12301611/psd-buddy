@@ -29,8 +29,44 @@ export default class KikiPrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         this._cfg = loadConfig();
         window.add(this._buildKikiPage());
+        window.add(this._buildThemePage());
         window.add(this._buildEnginePage());
         window.add(this._buildRoutinePage());
+    }
+
+    _buildThemePage() {
+        const page = new Adw.PreferencesPage({title: 'Themes', icon_name: 'applications-graphics-symbolic'});
+        const group = new Adw.PreferencesGroup({
+            title: 'Theme & avatar',
+            description: 'Sirf design badalta hai — Kiki ki awaaz, yaadein aur nature bilkul same rehte hain. 💜',
+        });
+        const themes = [
+            {id: 'kiki', title: '🩵 Kiki — soft cloud spirit', sub: 'Purple pastels, bubbly cloud face'},
+            {id: 'doom', title: '🟢 DOOM — Latveria green & iron', sub: 'Hooded mask face, emerald accents'},
+            {id: 'ironman', title: '🔴 IRON MAN — Stark red & gold', sub: 'Helmet face, gold accents'},
+        ];
+        const checks = [];
+        const render = () => {
+            themes.forEach((t, i) => {
+                checks[i].set_visible((this._cfg.theme ?? 'kiki') === t.id);
+            });
+        };
+        themes.forEach((t, i) => {
+            const row = new Adw.ActionRow({title: t.title, subtitle: t.sub, activatable: true});
+            const check = new Gtk.Image({icon_name: 'object-select-symbolic', valign: Gtk.Align.CENTER});
+            check.set_visible(false);
+            checks.push(check);
+            row.add_suffix(check);
+            row.connect('activated', () => {
+                this._cfg.theme = t.id;
+                saveConfig(this._cfg);
+                render();
+            });
+            group.add(row);
+        });
+        render();
+        page.add(group);
+        return page;
     }
 
     _entry(title, subtitle, get, set) {

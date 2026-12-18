@@ -397,14 +397,17 @@ def _doom(m):
     from . import personas
     if d == "off":
         personas.activate("kiki")
+        personas.set_theme("kiki")
         tools.UI.push("theme", "kiki")
         return "☁️ Doom ka uniform utaar diya — Kiki wapas, warm aur soft! 💜"
     if d == "soft":
         personas.activate("doom-soft")
+        personas.set_theme("doom")
         tools.UI.push("theme", "doom")
         return ("⚔️ At Doom's command — quietly, my liege. "
                 "*\"Latverian proverb: quiet iron still bends the world.\"*")
     personas.activate("doom")
+    personas.set_theme("doom")
     tools.UI.push("theme", "doom")
     return ("⚔️ Kiki reports for duty — Doom's faithful assistant, my liege! "
             "*\"Latverian proverb: when Doom speaks, even the Wi-Fi obeys.\"*")
@@ -416,9 +419,11 @@ def _ironman(m):
     from . import personas
     if d == "off":
         personas.activate("kiki")
+        personas.set_theme("kiki")
         tools.UI.push("theme", "kiki")
         return "☁️ Stark mode off — Kiki wapas bestie mode! 💜"
     personas.activate("ironman")
+    personas.set_theme("ironman")
     tools.UI.push("theme", "ironman")
     return ("🦾 Systems online, Boss! Kiki here — arc reactor stable, laptop's yours. "
             "Try not to miss the green one.")
@@ -427,9 +432,23 @@ def _ironman(m):
 def _revert(m):
     from . import personas
     personas.activate("kiki")
+    personas.set_theme("kiki")
     tools.UI.push("theme", "kiki")
     return ("☁️ Bas, bahut drama! Kiki wapas — warm, soft, aur tumhari bestie. 💜 "
             "(Doom: 'doom mode on' · Stark: 'iron man mode on')")
+
+
+def _theme(m):
+    key = (m.group(1) or "kiki").lower().replace(" ", "")
+    name = {"kiki": "kiki", "doom": "doom", "ironman": "ironman",
+            "stark": "ironman", "jarvis": "ironman"}.get(key, "kiki")
+    from . import personas
+    personas.set_theme(name)
+    tools.UI.push("theme", name)
+    label = {"kiki": "🩵 Kiki (soft cloud)", "doom": "🟢 DOOM (Latveria)",
+             "ironman": "🔴 IRON MAN (Stark)"}[name]
+    return (f"🎨 Theme changed: {label} — sirf design badla hai, "
+            "Kiki ki nature wahi hai 😉")
 
 
 # (regex, handler, human label — the label doubles as documentation)
@@ -504,6 +523,8 @@ COMMANDS = [
      _ironman, "iron man mode on/off"),
     (re.compile(r"^(?:revert|back to kiki|enough doom|enough stark|enough iron ?man|wapas kiki|kiki wapas|doom mode off|iron ?man mode off)\s*[!.?]*$", re.I),
      _revert, "revert"),
+    (re.compile(r"^(?:please\s+)?(?:change\s+|set\s+|switch\s+)?theme\s+(kiki|doom|iron\s?man|ironman|stark|jarvis)\s*[!.?]*$", re.I),
+     _theme, "theme kiki/doom/iron man"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
