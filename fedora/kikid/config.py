@@ -24,6 +24,7 @@ DEFAULTS = {
     "speak_replies": False,
     "persona": "kiki",
     "theme": "kiki",
+    "rules": "",
     "voice": {
         "enabled": True,
         "speak_replies": False,       # when True, every reply is spoken (Live Talk)

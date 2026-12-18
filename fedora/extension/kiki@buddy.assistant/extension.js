@@ -372,32 +372,33 @@ class KikiIndicator extends PanelMenu.Button {
     }
 
     _applyTheme(name) {
+        const themes = {
+            'doom': {cls: 'kiki-theme-doom', pill: '⚔️ Doom', sub: "Doom's assistant 🟢"},
+            'doom-soft': {cls: 'kiki-theme-doom', pill: '⚔️ Doom', sub: "Doom's assistant 🟢"},
+            'ironman': {cls: 'kiki-theme-ironman', pill: '🤖 Stark', sub: "Stark's right-hand 🦾"},
+            'captain': {cls: 'kiki-theme-captain', pill: '🛡️ Cap', sub: "Cap's teammate 🛡️"},
+            'thor': {cls: 'kiki-theme-thor', pill: '⚡ Thor', sub: "Thor's ally ⚡"},
+            'spiderman': {cls: 'kiki-theme-spiderman', pill: '🕸️ Spidey', sub: "Spidey's buddy 🕸️"},
+            'loki': {cls: 'kiki-theme-loki', pill: '🐍 Loki', sub: "Loki's little schemer 🍏"},
+            'hulk': {cls: 'kiki-theme-hulk', pill: '💪 Hulk', sub: "Hulk's sidekick 💚"},
+            'panther': {cls: 'kiki-theme-panther', pill: '🐾 Panther', sub: "Panther's scout 🟣"},
+        };
         this._theme = name || 'kiki';
         const root = this._root;
         if (!root)
             return;
-        for (const cls of ['kiki-theme-doom', 'kiki-theme-ironman'])
+        for (const cls of ['kiki-theme-doom', 'kiki-theme-ironman', 'kiki-theme-captain',
+            'kiki-theme-thor', 'kiki-theme-spiderman', 'kiki-theme-loki',
+            'kiki-theme-hulk', 'kiki-theme-panther'])
             root.remove_style_class_name(cls);
-        if (this._theme === 'doom' || this._theme === 'doom-soft') {
-            root.add_style_class_name('kiki-theme-doom');
-            if (this._subtitle)
-                this._subtitle.text = "Doom's assistant 🟢";
-            if (this._pill)
-                this._pill.text = '⚔️ Doom';
-        } else if (this._theme === 'ironman') {
-            root.add_style_class_name('kiki-theme-ironman');
-            if (this._subtitle)
-                this._subtitle.text = "Stark's right-hand 🦾";
-            if (this._pill)
-                this._pill.text = '🤖 Stark';
-        } else {
-            if (this._subtitle)
-                this._subtitle.text = 'your laptop bestie 💜';
-            if (this._pill)
-                this._pill.text = '☁️ here with you';
-        }
-        const t = (this._theme === 'doom' || this._theme === 'doom-soft')
-            ? 'doom' : (this._theme === 'ironman' ? 'ironman' : null);
+        const meta = themes[this._theme] ?? null;
+        if (meta?.cls)
+            root.add_style_class_name(meta.cls);
+        if (this._subtitle)
+            this._subtitle.text = meta?.sub ?? 'your laptop bestie 💜';
+        if (this._pill)
+            this._pill.text = meta?.pill ?? '☁️ here with you';
+        const t = meta?.cls ? this._theme.replace('-soft', '') : null;
         if (this._face)
             this._face.setTheme(t);
         if (this._headerFace)

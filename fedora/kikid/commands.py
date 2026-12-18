@@ -441,12 +441,21 @@ def _revert(m):
 def _theme(m):
     key = (m.group(1) or "kiki").lower().replace(" ", "")
     name = {"kiki": "kiki", "doom": "doom", "ironman": "ironman",
-            "stark": "ironman", "jarvis": "ironman"}.get(key, "kiki")
+            "stark": "ironman", "jarvis": "ironman",
+            "captain": "captain", "captainamerica": "captain", "cap": "captain",
+            "thor": "thor",
+            "spiderman": "spiderman", "spidey": "spiderman",
+            "loki": "loki",
+            "hulk": "hulk",
+            "panther": "panther", "blackpanther": "panther", "wakanda": "panther",
+            }.get(key, "kiki")
     from . import personas
     personas.set_theme(name)
     tools.UI.push("theme", name)
     label = {"kiki": "🩵 Kiki (soft cloud)", "doom": "🟢 DOOM (Latveria)",
-             "ironman": "🔴 IRON MAN (Stark)"}[name]
+             "ironman": "🔴 IRON MAN (Stark)", "captain": "🛡️ CAPTAIN AMERICA",
+             "thor": "⚡ THOR", "spiderman": "🕸️ SPIDER-MAN", "loki": "🐍 LOKI",
+             "hulk": "💚 HULK", "panther": "🐾 BLACK PANTHER"}[name]
     return (f"🎨 Theme changed: {label} — sirf design badla hai, "
             "Kiki ki nature wahi hai 😉")
 

@@ -30,6 +30,7 @@ export default class KikiPrefs extends ExtensionPreferences {
         this._cfg = loadConfig();
         window.add(this._buildKikiPage());
         window.add(this._buildThemePage());
+        window.add(this._buildRulesPage());
         window.add(this._buildEnginePage());
         window.add(this._buildRoutinePage());
     }
@@ -42,8 +43,14 @@ export default class KikiPrefs extends ExtensionPreferences {
         });
         const themes = [
             {id: 'kiki', title: '🩵 Kiki — soft cloud spirit', sub: 'Purple pastels, bubbly cloud face'},
-            {id: 'doom', title: '🟢 DOOM — Latveria green & iron', sub: 'Hooded mask face, emerald accents'},
-            {id: 'ironman', title: '🔴 IRON MAN — Stark red & gold', sub: 'Helmet face, gold accents'},
+            {id: 'doom', title: '🟢 DOOM — Latveria sage clay', sub: 'Hooded mask face, soft royal green'},
+            {id: 'ironman', title: '🔴 IRON MAN — Stark blush clay', sub: 'Helmet face, warm terracotta'},
+            {id: 'captain', title: '🛡️ CAPTAIN AMERICA — star-spangled blue', sub: 'Knight helmet face, red-white-blue'},
+            {id: 'thor', title: '⚡ THOR — thunder steel', sub: 'Winged viking helmet face, gold & lightning'},
+            {id: 'spiderman', title: '🕸️ SPIDER-MAN — web-slinger red', sub: 'Arachnid mask face, web-blue accents'},
+            {id: 'loki', title: '🐍 LOKI — mischief green & gold', sub: 'Horned helmet face, emerald magic'},
+            {id: 'hulk', title: '💚 HULK — smash green', sub: 'Strongman face, purple accents'},
+            {id: 'panther', title: '🐾 BLACK PANTHER — vibranium violet', sub: 'Panther mask face, silver claws'},
         ];
         const checks = [];
         const render = () => {
@@ -65,6 +72,35 @@ export default class KikiPrefs extends ExtensionPreferences {
             group.add(row);
         });
         render();
+        page.add(group);
+        return page;
+    }
+
+    _buildRulesPage() {
+        const page = new Adw.PreferencesPage({title: 'Rules & Personality', icon_name: 'text-editor-symbolic'});
+        const group = new Adw.PreferencesGroup({
+            title: 'How Kiki should answer & behave',
+            description: 'Apna paragraph likho — tone, style, rules, personality (jaise: "Hinglish me baat karo, chhote aur simple answers do…"). Ye har chat me lagta hai. Khali chhodo = default Kiki.',
+        });
+        const row = new Adw.PreferencesRow();
+        const box = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 8,
+            margin_top: 10, margin_bottom: 10, margin_start: 12, margin_end: 12});
+        const scroll = new Gtk.ScrolledWindow({vexpand: true, min_content_height: 200});
+        scroll.set_size_request(-1, 240);
+        this._rulesView = new Gtk.TextView({wrap_mode: Gtk.WrapMode.WORD_CHAR, vexpand: true});
+        this._rulesView.get_buffer().set_text(this._cfg.rules ?? '', -1);
+        scroll.set_child(this._rulesView);
+        box.append(scroll);
+        const save = new Gtk.Button({label: '💾 Save', halign: Gtk.Align.END});
+        save.connect('clicked', () => {
+            const buf = this._rulesView.get_buffer();
+            this._cfg.rules = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), false);
+            saveConfig(this._cfg);
+            this._rulesView.grab_focus();
+        });
+        box.append(save);
+        row.set_child(box);
+        group.add(row);
         page.add(group);
         return page;
     }

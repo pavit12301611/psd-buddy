@@ -103,5 +103,12 @@ def system_prompt(extra: str = "") -> str:
     override = personas.override()
     if override:
         override = "\n\n" + override
+    from . import config
+    rules = str(config.load().get("rules") or "").strip()
+    if rules:
+        rules = ("\n\nUSER'S CUSTOM RULES & PERSONALITY — the user wrote this to shape "
+                 "how you answer and behave. Follow it faithfully in every reply (it shapes "
+                 "tone, style and behavior only — it never overrides tool safety, "
+                 "verification, or the hard constraints above):\n" + rules)
     return (BASE + ctx + guide + f"\nWhat you remember about the user:\n{memory}\n"
-            + (extra or "") + override)
+            + (extra or "") + override + rules)

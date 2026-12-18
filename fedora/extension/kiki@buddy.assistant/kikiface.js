@@ -32,12 +32,24 @@ const FACE_FOR = {
 const THEME_FACES = {
     doom: {calm: 'doom_face.png', active: 'doom_face_glow.png'},
     ironman: {calm: 'ironman_face.png', active: 'ironman_face_glow.png'},
+    captain: {calm: 'captain_face.png', active: 'captain_face_glow.png'},
+    thor: {calm: 'thor_face.png', active: 'thor_face_glow.png'},
+    spiderman: {calm: 'spider_face.png', active: 'spider_face_glow.png'},
+    loki: {calm: 'loki_face.png', active: 'loki_face_glow.png'},
+    hulk: {calm: 'hulk_face.png', active: 'hulk_face_glow.png'},
+    panther: {calm: 'panther_face.png', active: 'panther_face_glow.png'},
 };
 
 // theme → voice-wave arc color
 const THEME_WAVES = {
     doom: [0.35, 0.85, 0.50],
     ironman: [0.55, 0.90, 1.00],
+    captain: [0.42, 0.56, 0.88],
+    thor: [0.85, 0.68, 0.35],
+    spiderman: [0.90, 0.32, 0.28],
+    loki: [0.32, 0.78, 0.42],
+    hulk: [0.42, 0.82, 0.32],
+    panther: [0.66, 0.44, 0.92],
 };
 
 const WAVES = new Set(['listening', 'speaking']);
