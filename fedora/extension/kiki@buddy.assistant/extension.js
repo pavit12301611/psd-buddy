@@ -200,9 +200,7 @@ class KikiIndicator extends PanelMenu.Button {
         root.add_child(header);
 
         // ＋ Quick Actions — one-tap power commands (hidden until ＋ pressed)
-        this._actions = new St.BoxLayout({
-            vertical: true, visible: false, style_class: 'kiki-tools', x_expand: true,
-        });
+        this._actions = _box(true, {visible: false, style_class: 'kiki-tools', x_expand: true});
         const actionRow = (pairs) => {
             const row = new St.BoxLayout({x_expand: true, x_align: Clutter.ActorAlign.CENTER});
             for (const [label, cmd] of pairs) {
