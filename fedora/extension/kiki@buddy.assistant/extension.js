@@ -15,7 +15,7 @@ import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-import {KikiFace} from './face.js';
+import {KikiFace} from './kikiface.js';
 
 // ---- compat: GNOME 51 removed St.BoxLayout's 'vertical' construct property
 // in favor of 'orientation'; older shells (45-50) only have 'vertical'.
@@ -381,15 +381,15 @@ class KikiIndicator extends PanelMenu.Button {
         if (this._theme === 'doom' || this._theme === 'doom-soft') {
             root.add_style_class_name('kiki-theme-doom');
             if (this._subtitle)
-                this._subtitle.text = "Latveria's faithful assistant 🟢";
+                this._subtitle.text = "Doom's assistant 🟢";
             if (this._pill)
-                this._pill.text = "⚔️ at Doom's service";
+                this._pill.text = '⚔️ Doom';
         } else if (this._theme === 'ironman') {
             root.add_style_class_name('kiki-theme-ironman');
             if (this._subtitle)
-                this._subtitle.text = "Stark's digital right-hand 🦾";
+                this._subtitle.text = "Stark's right-hand 🦾";
             if (this._pill)
-                this._pill.text = '🤖 systems online';
+                this._pill.text = '🤖 Stark';
         } else {
             if (this._subtitle)
                 this._subtitle.text = 'your laptop bestie 💜';

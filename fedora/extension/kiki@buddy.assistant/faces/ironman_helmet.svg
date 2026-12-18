@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
   <!-- IRON MAN helmet — Kiki on Stark duty: red & gold, cyan eyes -->
   <path d="M50 8 C28 8 18 26 18 48 C18 66 22 80 30 88 C36 94 44 96 50 96 C56 96 64 94 70 88 C78 80 82 66 82 48 C82 26 72 8 50 8 Z" fill="#c0392b"/>
   <path d="M50 12 C32 12 24 28 24 47 C24 52 25 57 27 61 L73 61 C75 57 76 52 76 47 C76 28 68 12 50 12 Z" fill="#e74c3c"/>
