@@ -99,4 +99,9 @@ def system_prompt(extra: str = "") -> str:
     guides = [g.get("text", "") for g in store.guidelines_all() if g.get("enabled", True)]
     guide = ("\nStanding guidelines — follow these in EVERY task:\n"
              + "\n".join(f"- {g}" for g in guides)) if guides else ""
-    return BASE + ctx + guide + f"\nWhat you remember about the user:\n{memory}\n" + (extra or "")
+    from . import personas
+    override = personas.override()
+    if override:
+        override = "\n\n" + override
+    return (BASE + ctx + guide + f"\nWhat you remember about the user:\n{memory}\n"
+            + (extra or "") + override)

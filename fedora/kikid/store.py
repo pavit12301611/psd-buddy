@@ -495,3 +495,11 @@ def notes_add(text: str) -> str:
     data.append(text)
     _write("notes", data)
     return "saved"
+
+
+def persona_get() -> str:
+    return _read("persona", "kiki")
+
+
+def persona_set(name: str) -> None:
+    _write("persona", name or "kiki")

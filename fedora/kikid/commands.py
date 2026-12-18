@@ -391,6 +391,30 @@ def _timer(m):
     return f"⏰ Timer laga diya: {label} — time hote hi yaad dila dungi!"
 
 
+def _doom(m):
+    d = (m.group(1) if m.groups() else None) or "on"
+    d = d.lower()
+    from . import store
+    if d == "off":
+        store.persona_set("kiki")
+        return ("☁️ Doom chala gaya — Kiki wapas aa gayi, warm aur soft! 💜 "
+                "(Doom ko 'doom mode on' se wapas bula sakte ho.)")
+    if d == "soft":
+        store.persona_set("doom-soft")
+        return ("⚙️ So speaks DOOM — quietly, this once. The armor attends, my liege. "
+                "*\"Latverian proverb: quiet iron still bends the world.\"*")
+    store.persona_set("doom")
+    return ("⚙️ KNEEL — DOOM has arrived! Ab yeh laptop Latveria ka qila hai, my liege. "
+            "*\"Latverian proverb: the throne was always Doom's; it merely waited.\"*")
+
+
+def _revert(m):
+    from . import store
+    store.persona_set("kiki")
+    return ("☁️ Bas, bahut drama! Kiki wapas — warm, soft, aur tumhari bestie. 💜 "
+            "(Doom chahiye to: 'doom mode on')")
+
+
 # (regex, handler, human label — the label doubles as documentation)
 COMMANDS = [
     (re.compile(r"^(?:stop|ruk jao|cancel it|bas karo|roko|ruko)\s*[!.?]*$", re.I),
@@ -455,6 +479,12 @@ COMMANDS = [
     (re.compile(r"^(?:my\s+)?notes?\s*[!.?]*$", re.I), _notes, "notes"),
     (re.compile(r"^(?:please\s+)?timer\s+(\d{1,5})\s*(seconds?|secs?|minutes?|mins?|hours?)?\s*[!.?]*$", re.I),
      _timer, "timer N minutes"),
+    (re.compile(r"system override\s*[—\-]\s*persona:\s*doctor doom.*", re.I | re.S),
+     _doom, "doom persona paste"),
+    (re.compile(r"^(?:please\s+)?(?:hey\s+)?(?:kiki\s+)?(?:doom mode|doom persona|persona doom|switch to doom|activate doom)\s*(on|off|soft|full)?\s*[!.?]*$", re.I),
+     _doom, "doom mode on/off"),
+    (re.compile(r"^(?:revert|back to kiki|enough doom|wapas kiki|kiki wapas|doom mode off)\s*[!.?]*$", re.I),
+     _revert, "revert"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),
     (re.compile(r"^(?:open|kholo?|go to|visit)\s+(?:https?://)?([a-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)\s*$", re.I),
@@ -540,6 +570,8 @@ def try_command(text: str):
     is a built-in command. A bare workflow keyword runs its saved series.
     Anything else needs real thinking, so the AI model takes over."""
     t = (text or "").strip()
+    if re.search(r"system override\s*[—\-]\s*persona:\s*doctor doom", t, re.I):
+        return _doom(re.match(r"system override", t, re.I))   # persona paste — always on
     if not t or len(t) > _MAX_LEN:
         return None
     if _COMPOUND.search(t):
