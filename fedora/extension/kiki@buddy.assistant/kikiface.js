@@ -30,8 +30,8 @@ const FACE_FOR = {
 
 // theme → themed faces (calm vs powered-up)
 const THEME_FACES = {
-    doom: {calm: 'doom_mask', active: 'doom_mask_glow'},
-    ironman: {calm: 'ironman_helmet', active: 'ironman_helmet_glow'},
+    doom: {calm: 'doom_face.png', active: 'doom_face_glow.png'},
+    ironman: {calm: 'ironman_face.png', active: 'ironman_face_glow.png'},
 };
 
 // theme → voice-wave arc color
@@ -135,11 +135,12 @@ class KikiFace extends St.Widget {
                 'done', 'excited', 'celebration', 'waiting'].includes(this.state);
             name = THEME_FACES[this._theme][active ? 'active' : 'calm'];
         }
-        let path = this._dir ? `${this._dir}/${name}.svg` : null;
+        const file = n => `${n}${n.includes('.') ? '' : '.svg'}`;
+        let path = this._dir ? `${this._dir}/${file(name)}` : null;
         if (!path || !GLib.file_test(path, GLib.FileTest.EXISTS)) {
             // themed face missing on disk — fall back to the default face
             name = FACE_FOR[this.state] ?? 'bubble_face';
-            path = this._dir ? `${this._dir}/${name}.svg` : null;
+            path = this._dir ? `${this._dir}/${file(name)}` : null;
         }
         if (path && GLib.file_test(path, GLib.FileTest.EXISTS))
             this._icon.gicon = new Gio.FileIcon({file: Gio.File.new_for_path(path)});
