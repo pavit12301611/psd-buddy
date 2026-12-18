@@ -498,8 +498,12 @@ def notes_add(text: str) -> str:
 
 
 def persona_get() -> str:
-    return _read("persona", "kiki")
+    from . import config
+    return config.load().get("persona", "kiki")
 
 
 def persona_set(name: str) -> None:
-    _write("persona", name or "kiki")
+    from . import config
+    cfg = config.load()
+    cfg["persona"] = name or "kiki"
+    config.save(cfg)

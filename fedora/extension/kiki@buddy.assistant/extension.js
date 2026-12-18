@@ -158,7 +158,7 @@ class KikiIndicator extends PanelMenu.Button {
     }
 
     _buildMenu() {
-        const root = vbox({
+        const root = this._root = vbox({
             style_class: 'kiki-menu',
             x_expand: true, y_expand: true,
         });
@@ -182,10 +182,11 @@ class KikiIndicator extends PanelMenu.Button {
         });
         titleRow.add_child(this._pill);
         titleBox.add_child(titleRow);
-        titleBox.add_child(new St.Label({
+        this._subtitle = new St.Label({
             text: 'your laptop bestie 💜',
             style_class: 'kiki-subtitle',
-        }));
+        });
+        titleBox.add_child(this._subtitle);
         header.add_child(titleBox);
         const tool = (label, cb) => {
             const btn = new St.Button({label, style_class: 'kiki-tool', can_focus: true});
@@ -264,6 +265,10 @@ class KikiIndicator extends PanelMenu.Button {
         });
         this._localBtn.opacity = 120;
         modesRow.add_child(this._localBtn);
+        this._ext.daemonCall('GetConfig', null, reply => {
+            try { this._applyTheme((JSON.parse(reply) || {}).persona || 'kiki'); }
+            catch (e) { this._applyTheme('kiki'); }
+        });
         this._ext.daemonCall('ToggleLocal', new GLib.Variant('(s)', ['status']), reply => {
             if (this._localBtn && reply === 'local')
                 this._localBtn.opacity = 255;
@@ -353,6 +358,39 @@ class KikiIndicator extends PanelMenu.Button {
 
         this.menu.box.add_child(root);
         this._addBubble('kiki', 'Hi! I\'m Kiki ☁️ Your laptop is mine to command now — apps, windows, files, your day… just ask! 💙');
+    }
+
+    _applyTheme(name) {
+        this._theme = name || 'kiki';
+        const root = this._root;
+        if (!root)
+            return;
+        for (const cls of ['kiki-theme-doom', 'kiki-theme-ironman'])
+            root.remove_style_class_name(cls);
+        if (this._theme === 'doom' || this._theme === 'doom-soft') {
+            root.add_style_class_name('kiki-theme-doom');
+            if (this._subtitle)
+                this._subtitle.text = "Latveria's faithful assistant 🟢";
+            if (this._pill)
+                this._pill.text = "⚔️ at Doom's service";
+        } else if (this._theme === 'ironman') {
+            root.add_style_class_name('kiki-theme-ironman');
+            if (this._subtitle)
+                this._subtitle.text = "Stark's digital right-hand 🦾";
+            if (this._pill)
+                this._pill.text = '🤖 systems online';
+        } else {
+            if (this._subtitle)
+                this._subtitle.text = 'your laptop bestie 💜';
+            if (this._pill)
+                this._pill.text = '☁️ here with you';
+        }
+        const t = (this._theme === 'doom' || this._theme === 'doom-soft')
+            ? 'doom' : (this._theme === 'ironman' ? 'ironman' : null);
+        if (this._face)
+            this._face.setTheme(t);
+        if (this._headerFace)
+            this._headerFace.setTheme(t);
     }
 
     _send() {
@@ -751,6 +789,10 @@ export default class KikiExtension extends Extension {
             return;
         }
         this._lastPush = {role, text, t: now};
+        if (role === 'theme') {
+            this._indicator._applyTheme(text);
+            return;
+        }
         if (role === 'user' && this._localEcho && this._localEcho.text === text
             && now - this._localEcho.t < 3000000)
             return;

@@ -394,25 +394,42 @@ def _timer(m):
 def _doom(m):
     d = (m.group(1) if m.groups() else None) or "on"
     d = d.lower()
-    from . import store
+    from . import personas
     if d == "off":
-        store.persona_set("kiki")
-        return ("☁️ Doom chala gaya — Kiki wapas aa gayi, warm aur soft! 💜 "
-                "(Doom ko 'doom mode on' se wapas bula sakte ho.)")
+        personas.activate("kiki")
+        tools.UI.push("theme", "kiki")
+        return "☁️ Doom ka uniform utaar diya — Kiki wapas, warm aur soft! 💜"
     if d == "soft":
-        store.persona_set("doom-soft")
-        return ("⚙️ So speaks DOOM — quietly, this once. The armor attends, my liege. "
+        personas.activate("doom-soft")
+        tools.UI.push("theme", "doom")
+        return ("⚔️ At Doom's command — quietly, my liege. "
                 "*\"Latverian proverb: quiet iron still bends the world.\"*")
-    store.persona_set("doom")
-    return ("⚙️ KNEEL — DOOM has arrived! Ab yeh laptop Latveria ka qila hai, my liege. "
-            "*\"Latverian proverb: the throne was always Doom's; it merely waited.\"*")
+    personas.activate("doom")
+    tools.UI.push("theme", "doom")
+    return ("⚔️ Kiki reports for duty — Doom's faithful assistant, my liege! "
+            "*\"Latverian proverb: when Doom speaks, even the Wi-Fi obeys.\"*")
+
+
+def _ironman(m):
+    d = (m.group(1) if m.groups() else None) or "on"
+    d = d.lower()
+    from . import personas
+    if d == "off":
+        personas.activate("kiki")
+        tools.UI.push("theme", "kiki")
+        return "☁️ Stark mode off — Kiki wapas bestie mode! 💜"
+    personas.activate("ironman")
+    tools.UI.push("theme", "ironman")
+    return ("🦾 Systems online, Boss! Kiki here — arc reactor stable, laptop's yours. "
+            "Try not to miss the green one.")
 
 
 def _revert(m):
-    from . import store
-    store.persona_set("kiki")
+    from . import personas
+    personas.activate("kiki")
+    tools.UI.push("theme", "kiki")
     return ("☁️ Bas, bahut drama! Kiki wapas — warm, soft, aur tumhari bestie. 💜 "
-            "(Doom chahiye to: 'doom mode on')")
+            "(Doom: 'doom mode on' · Stark: 'iron man mode on')")
 
 
 # (regex, handler, human label — the label doubles as documentation)
@@ -483,7 +500,9 @@ COMMANDS = [
      _doom, "doom persona paste"),
     (re.compile(r"^(?:please\s+)?(?:hey\s+)?(?:kiki\s+)?(?:doom mode|doom persona|persona doom|switch to doom|activate doom)\s*(on|off|soft|full)?\s*[!.?]*$", re.I),
      _doom, "doom mode on/off"),
-    (re.compile(r"^(?:revert|back to kiki|enough doom|wapas kiki|kiki wapas|doom mode off)\s*[!.?]*$", re.I),
+    (re.compile(r"^(?:please\s+)?(?:hey\s+)?(?:kiki\s+)?(?:(?:iron\s?man|ironman|jarvis|stark|friday)\s*mode|persona (?:iron\s?man|ironman|jarvis|stark)|switch to (?:iron\s?man|ironman|jarvis|stark))\s*(on|off)?\s*[!.?]*$", re.I),
+     _ironman, "iron man mode on/off"),
+    (re.compile(r"^(?:revert|back to kiki|enough doom|enough stark|enough iron ?man|wapas kiki|kiki wapas|doom mode off|iron ?man mode off)\s*[!.?]*$", re.I),
      _revert, "revert"),
     (re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:open|launch|start)\s+(?:the\s+)?(?:app\s+)?(.+)$", re.I),
      _open_app, "open <app>"),

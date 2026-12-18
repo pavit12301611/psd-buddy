@@ -314,3 +314,61 @@
     color: #6E6780;
     font-family: 'Quicksand', 'Nunito', sans-serif;
 }
+
+/* ============ THEME: DOOM — Latveria green & iron ============ */
+.kiki-theme-doom {background: #12261a;}
+.kiki-theme-doom .kiki-title {color: #b8ffd0;}
+.kiki-theme-doom .kiki-subtitle {color: #7fd8a0;}
+.kiki-theme-doom .kiki-pill {background: #1e4630; color: #a5ffc5;}
+.kiki-theme-doom .kiki-bubble-kiki {
+    background: #1c4530; border-color: #3fae5a; color: #dcffe8;
+}
+.kiki-theme-doom .kiki-bubble-user {
+    background: #2b5c40; border-color: #59c87c; color: #eafff1;
+}
+.kiki-theme-doom .kiki-modepill {
+    background: #1e4630; color: #c9ffe0; border-color: #3fae5a;
+}
+.kiki-theme-doom .kiki-modepill:hover {background: #2c6b45;}
+.kiki-theme-doom .kiki-tool {color: #b8ffd0;}
+.kiki-theme-doom .kiki-tool:hover {background: #2c6b45;}
+.kiki-theme-doom .kiki-chip {background: #24563a; color: #d6ffe6;}
+.kiki-theme-doom .kiki-chip:hover {background: #2c6b45;}
+.kiki-theme-doom .kiki-chip-blue,
+.kiki-theme-doom .kiki-chip-pink,
+.kiki-theme-doom .kiki-chip-lilac {background: #24563a; color: #d6ffe6;}
+.kiki-theme-doom .kiki-typing {
+    background: #1c4530; border-color: #3fae5a; color: #dcffe8;
+}
+.kiki-theme-doom .kiki-bubble-step {
+    background: #173725; border-color: #2c6b45; color: #c9ffe0;
+}
+
+/* ============ THEME: IRON MAN — Stark red & gold ============ */
+.kiki-theme-ironman {background: #26100e;}
+.kiki-theme-ironman .kiki-title {color: #ffd9a0;}
+.kiki-theme-ironman .kiki-subtitle {color: #f0b45c;}
+.kiki-theme-ironman .kiki-pill {background: #4a1c16; color: #ffd24a;}
+.kiki-theme-ironman .kiki-bubble-kiki {
+    background: #481812; border-color: #e74c3c; color: #ffe3c9;
+}
+.kiki-theme-ironman .kiki-bubble-user {
+    background: #5c211a; border-color: #f6c445; color: #fff1d6;
+}
+.kiki-theme-ironman .kiki-modepill {
+    background: #4a1c16; color: #ffd9a0; border-color: #e74c3c;
+}
+.kiki-theme-ironman .kiki-modepill:hover {background: #6b2a20;}
+.kiki-theme-ironman .kiki-tool {color: #ffd9a0;}
+.kiki-theme-ironman .kiki-tool:hover {background: #6b2a20;}
+.kiki-theme-ironman .kiki-chip {background: #5c211a; color: #ffe3c9;}
+.kiki-theme-ironman .kiki-chip:hover {background: #6b2a20;}
+.kiki-theme-ironman .kiki-chip-blue,
+.kiki-theme-ironman .kiki-chip-pink,
+.kiki-theme-ironman .kiki-chip-lilac {background: #5c211a; color: #ffe3c9;}
+.kiki-theme-ironman .kiki-typing {
+    background: #481812; border-color: #e74c3c; color: #ffe3c9;
+}
+.kiki-theme-ironman .kiki-bubble-step {
+    background: #3a120d; border-color: #6b2a20; color: #ffd9a0;
+}

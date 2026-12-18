@@ -105,8 +105,18 @@ class KikiFace extends St.Widget {
         }
     }
 
+    setTheme(name) {
+        this._theme = name || null;
+        this._applyFace();
+    }
+
     _applyFace() {
-        const name = FACE_FOR[this.state] ?? 'bubble_face';
+        let name = FACE_FOR[this.state] ?? 'bubble_face';
+        if (this._theme && THEME_FACES[this._theme]) {
+            const active = ['thinking', 'working', 'speaking', 'listening',
+                'done', 'excited', 'celebration', 'waiting'].includes(this.state);
+            name = THEME_FACES[this._theme][active ? 'active' : 'calm'];
+        }
         const path = this._dir ? `${this._dir}/${name}.svg` : null;
         if (path && GLib.file_test(path, GLib.FileTest.EXISTS))
             this._icon.gicon = new Gio.FileIcon({file: Gio.File.new_for_path(path)});

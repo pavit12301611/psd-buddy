@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- IRON MAN helmet — Kiki on Stark duty: red & gold, cyan eyes -->
+  <path d="M50 8 C28 8 18 26 18 48 C18 66 22 80 30 88 C36 94 44 96 50 96 C56 96 64 94 70 88 C78 80 82 66 82 48 C82 26 72 8 50 8 Z" fill="#c0392b"/>
+  <path d="M50 12 C32 12 24 28 24 47 C24 52 25 57 27 61 L73 61 C75 57 76 52 76 47 C76 28 68 12 50 12 Z" fill="#e74c3c"/>
+  <path d="M27 52 C30 68 38 78 50 80 C62 78 70 68 73 52 L73 62 C69 74 61 82 50 84 C39 82 31 74 27 62 Z" fill="#f6c445"/>
+  <path d="M31 34 L47 37 L47 46 L31 43 Z" fill="#2c1a12"/>
+  <path d="M69 34 L53 37 L53 46 L69 43 Z" fill="#2c1a12"/>
+  <path d="M31 34 L47 37 L47 46 L31 43 Z" fill="#8fe8ff"/>
+  <path d="M69 34 L53 37 L53 46 L69 43 Z" fill="#8fe8ff"/>
+  <rect x="42" y="56" width="16" height="7" rx="3" fill="#2c1a12"/>
+  <rect x="45" y="24" width="10" height="8" rx="3" fill="#f6c445"/>
+  <circle cx="50" cy="28" r="2.2" fill="#ffd24a"/>
+</svg>

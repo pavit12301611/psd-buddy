@@ -24,8 +24,12 @@ def chat(user_text: str, speak: bool = False) -> str:
         # style). The AI model runs only when no command matches.
         quick = commands.try_command(user_text)
         if quick is not None:
-            if store.persona_get().startswith("doom") and not quick.startswith("⚙️"):
-                quick = f"⚙️ {quick} — So declares DOOM."
+            if not quick.startswith(("⚙️", "⚔️", "🦾")):
+                persona = store.persona_get()
+                if persona == "doom":
+                    quick = f"⚔️ {quick} — Done, my liege."
+                elif persona == "ironman":
+                    quick = f"🦾 {quick} — Done, Boss."
             store.history_append("kiki", quick)
             _history.append({"role": "user", "content": user_text})
             _history.append({"role": "assistant", "content": quick})

@@ -22,6 +22,7 @@ DEFAULTS = {
     ],
     "default_engine": "",
     "speak_replies": False,
+    "persona": "kiki",
     "voice": {
         "enabled": True,
         "speak_replies": False,       # when True, every reply is spoken (Live Talk)
