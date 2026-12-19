@@ -110,5 +110,17 @@ def system_prompt(extra: str = "") -> str:
                  "how you answer and behave. Follow it faithfully in every reply (it shapes "
                  "tone, style and behavior only — it never overrides tool safety, "
                  "verification, or the hard constraints above):\n" + rules)
+    from . import store as _st
+    kws = _st.workflows_all()
+    kw_note = ("\nOFFLINE KEYWORD MACROS — you can save keywords for the user with "
+               "save_keyword: typing the keyword later runs its steps INSTANTLY with no AI "
+               "and no cloud (steps like 'open firefox', 'run notify-send hi', "
+               "'open https://…', 'open ~/Documents', 'say done'). Perfect for routines "
+               "that must work even when every AI engine is down. "
+               "Manage them with save_keyword / delete_keyword / list_keywords.")
+    if kws:
+        kw_note += ("\nUser's saved keywords (already instant & offline):\n"
+                    + "\n".join(f"- '{w.get('keyword')}': {len(w.get('steps') or [])} steps"
+                                for w in kws))
     return (BASE + ctx + guide + f"\nWhat you remember about the user:\n{memory}\n"
-            + (extra or "") + override + rules)
+            + kw_note + "\n" + (extra or "") + override + rules)

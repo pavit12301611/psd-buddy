@@ -25,6 +25,7 @@ DEFAULTS = {
     "persona": "kiki",
     "theme": "kiki",
     "rules": "",
+    "bg_workspace": -1,
     "voice": {
         "enabled": True,
         "speak_replies": False,       # when True, every reply is spoken (Live Talk)

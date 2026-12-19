@@ -508,6 +508,18 @@ COMMANDS = [
      _calc, "calc"),
     (re.compile(r"^copy\s+(.{1,200})$", re.I), _copy, "copy <text>"),
     (re.compile(r"^(?:paste|clipboard)\s*(?:karo|dikhao)?\s*[!.?]*$", re.I), _paste, "paste"),
+    (re.compile(r"^(?:kaam|work)(?:\s+(?:karo|karna))?(?:\s+(?:sab|sara))?\s+(?:on\s+)?workspace\s*(\d+)(?:\s*(?:pe|par|me|on))?(?:\s+(?:karo|karna|please))*\s*[!.?]*$", re.I),
+     lambda m: _workspace_set(m), "work on workspace N"),
+    (re.compile(r"^(?:background\s+)?workspace\s*(\d+)(?:\s*(?:pe|par|me|on))?(?:\s+(?:karo|karna|please))*\s*[!.?]*$", re.I),
+     lambda m: _workspace_set(m), "workspace N"),
+    (re.compile(r"^(?:background\s+)?workspace\s+(auto|off|on)(?:\s+(?:karo|please))*\s*[!.?]*$", re.I),
+     lambda m: _workspace(m), "workspace auto/off/on"),
+    (re.compile(r"^(?:background\s+)?workspace\s*[!.?]*$", re.I),
+     lambda m: _workspace(m), "workspace status"),
+    (re.compile(r"^(?:my\s+)?keywords\s*[!.?]*$", re.I),
+     lambda m: _keywords(m), "keywords"),
+    (re.compile(r"^keyword\s+(?:delete|remove|rm)\s+(.+?)\s*[!.?]*$", re.I),
+     lambda m: tools.tool_delete_workflow(m.group(1)), "keyword delete X"),
     (re.compile(r"^wifi\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _wifi, "wifi on/off"),
     (re.compile(r"^bluetooth\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _bluetooth, "bluetooth on/off"),
     (re.compile(r"^(?:open\s+)?(downloads|documents|pictures|desktop|videos|music|home)(?:\s+folder)?\s*[!.?]*$", re.I),
@@ -568,6 +580,75 @@ def command_labels() -> list:
 _WF_DEPTH = 0
 
 
+def _run_step(step):
+    """Execute one workflow step. Structured steps run 100% offline — no AI,
+    no cloud, works even when every engine is down. Forms:
+      {"app": "firefox"} {"url": "https://…"} {"path": "~/Documents"}
+      {"cmd": "notify-send hi"} {"say": "text"}
+      or a prefixed string: "open: X" / "run: Y" / "url: Z" / "path: P" / "say: S".
+    Returns the result text, or None for a plain step (caller may use the AI)."""
+    if isinstance(step, dict):
+        if "app" in step:
+            return _run_one(f"open {step['app']}") or f"Opened {step['app']}."
+        if "url" in step:
+            return _run_one(f"open {step['url']}") or f"Opened {step['url']}."
+        if "path" in step:
+            return _run_one(f"open {step['path']}") or f"Opened {step['path']}."
+        if "cmd" in step:
+            return _sh(str(step["cmd"])) or "done"
+        if "say" in step:
+            return str(step["say"])
+        return "FAILED: unknown step type (use app/url/path/cmd/say)"
+    s = str(step).strip()
+    for pre, kind in (("open:", "app"), ("run:", "cmd"), ("url:", "url"),
+                      ("path:", "path"), ("say:", "say")):
+        if s.lower().startswith(pre):
+            return _run_step({kind: s[len(pre):].strip()})
+    return None            # plain step — caller tries the command table, then AI
+
+
+def _workspace_set(m):
+    n = int(m.group(1))
+    from . import config
+    cfg = config.load()
+    cfg["bg_workspace"] = max(0, n - 1)      # user counts workspaces from 1
+    config.save(cfg)
+    cfg2 = config.load()
+    cfg2["bg_workspace"] = max(0, n - 1)
+    tools.UI.push("bgws", str(max(0, n - 1)))
+    return (f"🌙 The place is set — mera background kaam ab workspace {n} pe hoga, "
+            f"tumhare screen ke saamne nahi. (`workspace off` se band)")
+
+
+def _workspace(m):
+    d = (m.group(1) if m.groups() else None) or "status"
+    d = d.lower()
+    from . import config
+    cfg = config.load()
+    if d == "off":
+        cfg["background_mode"] = False
+        config.save(cfg)
+        tools.UI.push("bgws", "-2")
+        return "🌙 Background mode OFF — ab sab kuch tumhare current screen pe khulega."
+    if d == "on" or d == "auto":
+        cfg["background_mode"] = True
+        if d == "auto":
+            cfg["bg_workspace"] = -1
+            tools.UI.push("bgws", "-1")
+        config.save(cfg)
+        return ("🌙 Background mode ON — mera kaam inactive workspace me hoga "
+                + ("(auto place)." if d == "auto" else "."))
+    n = cfg.get("bg_workspace", -1)
+    place = f"workspace {n + 1}" if n >= 0 else "auto (alag inactive workspace)"
+    on = cfg.get("background_mode", True)
+    return f"🌙 Background mode: {'ON' if on else 'OFF'} — place: {place}."
+
+
+def _keywords(_m):
+    items = _run_one("workflows")
+    return items
+
+
 def _try_workflow(t: str):
     """Keyword-triggered task series (the phone's Routines): the user saves a
     list of steps under a keyword and sending just that keyword runs them all —
@@ -584,10 +665,13 @@ def _try_workflow(t: str):
     tools.bg_begin()
     try:
         for i, step in enumerate(steps, 1):
-            tools.UI.push("step", f"🪄 {wf.get('keyword')} — step {i}/{len(steps)}: {step[:60]}")
-            sub = _run_one(step)                     # fast, free path first
+            tools.UI.push("step", f"🪄 {wf.get('keyword')} — step {i}/{len(steps)}: {str(step)[:60]}")
+            sub = _run_step(step)              # structured step: 100% offline
             if sub is None:
-                sub = brain.chat(step)               # full engine + tools
+                sub = _run_one(str(step))      # built-in command: instant & free
+            if sub is None:
+                from . import brain
+                sub = brain.chat(str(step))    # AI fallback (plain steps only)
             replies.append(f"Step {i}: {sub}")
             store.step_append(f"workflow {wf.get('keyword')} {i}/{len(steps)}",
                               (sub or "")[:120])

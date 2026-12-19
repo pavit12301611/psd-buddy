@@ -159,12 +159,24 @@ SPECS = [
      {"type": "object", "properties": {
          "app": {"type": "string", "description": "Optional app/window name to inspect"}},
       "required": []}),
-    ("create_workflow", "Save a task series under a keyword (the phone's Routines): sending just the keyword runs every step in order.",
+    ("create_workflow", "Save a task series under a keyword (the phone's Routines): sending just the keyword runs every step in order. Use save_keyword instead — same thing, clearer name.",
      {"type": "object", "properties": {
          "keyword": {"type": "string", "description": "Trigger word, e.g. 'morning'"},
          "steps": {"type": "array", "items": {"type": "string"},
                    "description": "Ordered steps, each a short instruction"}},
       "required": ["keyword", "steps"]}),
+    ("save_keyword", "Save an OFFLINE keyword macro: when the user types just this keyword, its steps run instantly with NO AI and NO cloud — it works even when every engine is down. Use this whenever the user wants a saved shortcut/routine ('save this as X', 'make a keyword for this'). Steps: prefer OFFLINE forms so they always work: 'open <app>', 'run <shell command>', 'open <url>', 'open <folder/file path>', 'say <text>'. Plain steps are allowed too but may need AI.",
+     {"type": "object", "properties": {
+         "keyword": {"type": "string", "description": "Trigger word the user will type, e.g. 'morning' or 'kaam shuru'"},
+         "steps": {"type": "array", "items": {"type": "string"},
+                   "description": "Ordered steps: 'open firefox', 'run notify-send hi', 'open https://…', 'open ~/Documents', 'say done'"},
+         "description": {"type": "string", "description": "what this keyword does (one line)"}},
+      "required": ["keyword", "steps"]}),
+    ("list_keywords", "List saved offline keyword macros (and their steps).",
+     {"type": "object", "properties": {}, "required": []}),
+    ("delete_keyword", "Delete a saved keyword macro by its keyword.",
+     {"type": "object", "properties": {
+         "keyword": {"type": "string"}}, "required": ["keyword"]}),
     ("list_workflows", "List saved task series (workflows).",
      {"type": "object", "properties": {}, "required": []}),
     ("delete_workflow", "Delete a workflow by its keyword.",
@@ -295,7 +307,7 @@ SPECS = [
          "prompt": {"type": "string", "description": "The full task for OpenCode"},
          "timeout": {"type": "integer", "description": "Seconds, default 600"}},
       "required": ["prompt"]}),
-    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'search X', 'github status/repos/prs/issues/notifications', 'focus mode on/off', 'note X', 'notes', 'timer N minutes', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
+    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'search X', 'github status/repos/prs/issues/notifications', 'focus mode on/off', 'note X', 'notes', 'timer N minutes', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'keywords', 'workspace N', 'workspace off/on/auto', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
      {"type": "object", "properties": {
          "command": {"type": "string", "description": "the command phrase, e.g. 'open firefox'"}},
       "required": ["command"]}),
@@ -1042,17 +1054,35 @@ def tool_create_workflow(keyword: str, steps: list) -> str:
 def tool_list_workflows() -> str:
     items = store.workflows_all()
     if not items:
-        return "(no workflows yet — create one with create_workflow, then just send its keyword)"
+        return "(no keywords yet — create one with save_keyword, then just send its keyword)"
     lines = []
     for w in items:
         lines.append(f"🪄 '{w.get('keyword')}' — {len(w.get('steps') or [])} steps:")
         for i, s in enumerate(w.get("steps") or [], 1):
+            if isinstance(s, dict):
+                kind, val = next(iter(s.items()))
+                s = f"{kind}: {val}"
             lines.append(f"   {i}. {s}")
     return "\n".join(lines)
 
 
 def tool_delete_workflow(keyword: str) -> str:
     return store.workflow_delete(keyword)
+
+
+def tool_save_keyword(keyword: str, steps: list, description: str = "") -> str:
+    out = store.workflow_add(keyword, steps or [])
+    if description and not out.startswith("FAILED"):
+        out += f" — {description}"
+    return out
+
+
+def tool_list_keywords() -> str:
+    return tool_list_workflows()
+
+
+def tool_delete_keyword(keyword: str) -> str:
+    return tool_delete_workflow(keyword)
 
 
 def tool_add_guideline(text: str) -> str:

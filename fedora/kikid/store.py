@@ -414,7 +414,13 @@ def workflow_add(keyword: str, steps: list) -> str:
     kw = (keyword or "").strip().lower()
     if not kw or len(kw) > 40:
         return "FAILED: keyword must be 1-40 characters"
-    steps = [s.strip() for s in (steps or []) if isinstance(s, str) and s.strip()]
+    clean = []
+    for s in (steps or []):
+        if isinstance(s, str) and s.strip():
+            clean.append(s.strip())
+        elif isinstance(s, dict) and s:
+            clean.append(s)          # offline step: {"app"/"url"/"path"/"cmd"/"say": ...}
+    steps = clean
     if not steps:
         return "FAILED: give at least one step"
     items = [w for w in workflows_all() if w.get("keyword") != kw]

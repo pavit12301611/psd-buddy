@@ -266,8 +266,14 @@ class KikiIndicator extends PanelMenu.Button {
         this._localBtn.opacity = 120;
         modesRow.add_child(this._localBtn);
         this._ext.daemonCall('GetConfig', null, reply => {
-            try { this._applyTheme((JSON.parse(reply) || {}).theme || 'kiki'); }
-            catch (e) { this._applyTheme('kiki'); }
+            try {
+                const cfg = JSON.parse(reply) || {};
+                this._applyTheme(cfg.theme || 'kiki');
+                if (cfg.bg_workspace != null)
+                    this._ext._bgWsTarget = cfg.bg_workspace >= 0 ? cfg.bg_workspace : null;
+            } catch (e) {
+                this._applyTheme('kiki');
+            }
         });
         if (this.menu) {
             // settings se theme badle to menu khulte hi refresh
@@ -692,6 +698,17 @@ export default class KikiExtension extends Extension {
 
     _ensureBgWorkspace() {
         const wm = global.workspace_manager;
+        // the user's chosen place ("work on workspace N") — honor it exactly
+        if (this._bgWsTarget != null && this._bgWsTarget >= 0) {
+            while (wm.get_n_workspaces() <= this._bgWsTarget) {
+                try {
+                    wm.append_new_workspace(false, global.get_current_time());
+                } catch (e) {
+                    break;
+                }
+            }
+            return Math.min(this._bgWsTarget, wm.get_n_workspaces() - 1);
+        }
         if (this._bgWsIndex != null && this._bgWsIndex < wm.get_n_workspaces())
             return this._bgWsIndex;
         try {
@@ -803,6 +820,13 @@ export default class KikiExtension extends Extension {
         this._lastPush = {role, text, t: now};
         if (role === 'theme') {
             this._indicator._applyTheme(text);
+            return;
+        }
+        if (role === 'bgws') {
+            // background-place routing: N = workspace index, -1 = auto, -2 = off
+            const n = parseInt(text, 10);
+            this._bgWsTarget = (isNaN(n) || n < 0) ? null : n;
+            this._bgWsIndex = null;
             return;
         }
         if (role === 'user' && this._localEcho && this._localEcho.text === text
