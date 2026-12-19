@@ -105,25 +105,51 @@ const SHELL_XML = `
 
 // ------------------------------------------------------------------ helpers
 function windowsJson() {
+    // ALL windows, not just NORMAL-tab ones — Wayland-native apps (PWAs like
+    // Agent Mode) were invisible before (audit F3/P0-2).
     const list = [];
-    const tabList = global.display.get_tab_list(Meta.TabList.NORMAL, null);
-    for (const win of tabList) {
-        const rect = win.get_frame_rect();
-        list.push({
-            id: String(win.get_id()),
-            app: win.get_wm_class() ?? '?',
-            title: win.get_title() ?? '',
-            x: rect.x, y: rect.y, w: rect.width, h: rect.height,
-            focused: win.has_focus(),
-            minimized: win.minimized,
-        });
+    const seen = new Set();
+    for (const kind of [Meta.TabList.ALL, Meta.TabList.NORMAL]) {
+        let tabList = [];
+        try { tabList = global.display.get_tab_list(kind, null); } catch (e) { continue; }
+        for (const win of tabList) {
+            const id = String(win.get_id());
+            if (seen.has(id))
+                continue;
+            seen.add(id);
+            const rect = win.get_frame_rect();
+            let ws = -1;
+            try { ws = win.get_workspace() ? win.get_workspace().index() : -1; } catch (e) {}
+            let isWayland = false;
+            try { isWayland = win.get_client_type() === Meta.WindowClientType.WAYLAND; } catch (e) {}
+            let appId = '';
+            try { appId = win.get_gtk_application_id ? (win.get_gtk_application_id() ?? '') : ''; } catch (e) {}
+            list.push({
+                id,
+                app: win.get_wm_class() ?? '?',
+                app_id: appId,
+                title: win.get_title() ?? '',
+                pid: win.get_pid ? (win.get_pid() || 0) : 0,
+                workspace: ws,
+                x: rect.x, y: rect.y, w: rect.width, h: rect.height,
+                focused: win.has_focus(),
+                minimized: win.minimized,
+                is_wayland: isWayland,
+            });
+        }
     }
     return JSON.stringify(list);
 }
 
 function windowById(id) {
-    const tabList = global.display.get_tab_list(Meta.TabList.NORMAL, null);
-    return tabList.find(w => String(w.get_id()) === id) ?? null;
+    for (const kind of [Meta.TabList.ALL, Meta.TabList.NORMAL]) {
+        let tabList = [];
+        try { tabList = global.display.get_tab_list(kind, null); } catch (e) { continue; }
+        const hit = tabList.find(w => String(w.get_id()) === id);
+        if (hit)
+            return hit;
+    }
+    return null;
 }
 
 function appsJson() {

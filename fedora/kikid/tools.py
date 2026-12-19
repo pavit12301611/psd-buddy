@@ -307,7 +307,7 @@ SPECS = [
          "prompt": {"type": "string", "description": "The full task for OpenCode"},
          "timeout": {"type": "integer", "description": "Seconds, default 600"}},
       "required": ["prompt"]}),
-    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'search X', 'github status/repos/prs/issues/notifications', 'focus mode on/off', 'note X', 'notes', 'timer N minutes', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'keywords', 'workspace N', 'workspace off/on/auto', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
+    ("use_command", "Run one of Kiki's built-in instant commands by phrase — deterministic, zero tokens, works every time. Phrases: 'open <app/website>', 'open downloads', 'screenshot', 'read screen', 'brief', 'remind me in 10 minutes to X', 'speak <text>', 'close/minimize window', 'lock screen', 'time', 'date', 'volume up/down/mute', 'brightness up/down', 'play/pause/next/previous', 'dark mode on/off', 'battery', 'system status', 'calc 5*2', 'copy <text>', 'paste', 'wifi on/off', 'bluetooth on/off', 'search X', 'github status/repos/prs/issues/notifications', 'focus mode on/off', 'note X', 'notes', 'timer N minutes', 'tips', 'usage', 'triggers', 'backup', 'guidelines', 'workflows', 'keywords', 'workspace N', 'workspace off/on/auto', 'why did you do that', 'stop', 'help'. PREFER this over long tool chains when one fits — faster and saves tokens.",
      {"type": "object", "properties": {
          "command": {"type": "string", "description": "the command phrase, e.g. 'open firefox'"}},
       "required": ["command"]}),
@@ -442,20 +442,24 @@ def _save_custom(items: list) -> None:
 
 
 # ------------------------------------------------------------------ dispatch
-def dispatch(name: str, args: dict) -> str:
+def dispatch(name: str, args: dict | None = None) -> str:
+    args = args or {}
     if _CANCELLED["on"]:
         return "STOPPED: the user cancelled everything — stop working and end politely."
     handler = globals().get("tool_" + name)
-    if not handler:
-        store.usage_add("tool", name)
-        return _run_custom(name, args or {})
+    import time as _t
+    t0 = _t.time()
     try:
         store.usage_add("tool", name)
-        return str(handler(**args))
+        out = str(handler(**args)) if handler else str(_run_custom(name, args or {}))
+        store.action_log_add(name, args, out, _t.time() - t0)   # P1-3: why did you do that?
+        return out
     except TypeError as err:
-        return f"FAILED: bad arguments for {name}: {err}"
+        out = f"FAILED: bad arguments for {name}: {err}"
     except Exception as err:
-        return f"FAILED: {err}"
+        out = f"FAILED: {err}"
+    store.action_log_add(name, args, out, _t.time() - t0)
+    return out
 
 
 def _run_custom(name: str, args: dict) -> str:
@@ -483,12 +487,25 @@ def tool_screenshot(window: bool = False) -> str:
 
 
 def tool_windows() -> str:
-    return json.dumps(shell.windows(), indent=2)
+    wins = shell.windows()
+    if not wins and not shell.shell_available():
+        return ("FAILED: GNOME Shell extension unreachable (org.kiki.Shell) — the window "
+                "list would be incomplete (Wayland windows invisible). Fix: gnome-extensions "
+                "enable kiki@buddy.assistant, then restart the session (logout/login).")
+    return json.dumps(wins, indent=2)
 
 
 def tool_focus_window(window_id: str) -> str:
-    return f"Focused window {window_id}." if shell.focus_window(window_id) else \
-        f"FAILED: could not focus window {window_id}"
+    ok = shell.focus_window(window_id)
+    if not ok:
+        return (f"FAILED: could not focus window {window_id} "
+                "(unknown id — call windows first for the current ids)")
+    fg = shell.foreground()                       # verify, don't assume (audit P0-2)
+    if fg and str(fg.get("id")) == str(window_id):
+        return f"VERIFIED focused: {fg.get('title') or fg.get('app') or window_id}"
+    return (f"focus_window({window_id}) returned ok but the focused window is "
+            f"'{(fg or {}).get('title') or (fg or {}).get('app') or '?'}' — "
+            "focus may have raced with the app; retry once if it matters")
 
 
 def tool_close_window(window_id: str) -> str:
@@ -511,10 +528,23 @@ def tool_open_app(app: str) -> str:
     match = next((a for a in apps if a.lower() == app.lower()
                   or app.lower() in a.lower()), app)
     ok = shell.open_app(match)
-    if ok:
-        _route_bg(0, match)          # BG workspace for workflow/trigger launches
-        return f"Opened {match}."
-    return f"FAILED: could not open {app}"
+    if not ok:
+        return f"FAILED: could not open {app}"
+    _route_bg(0, match)          # BG workspace for workflow/trigger launches
+    # "launched" means VERIFIED (audit P0-4): poll for its window up to 8s
+    import time as _t
+    needle = match.lower().removesuffix(".desktop").split("/")[-1][:12]
+    for _ in range(16):
+        _t.sleep(0.5)
+        try:
+            for w in shell.windows():
+                label = f"{w.get('app', '')} {w.get('title', '')}".lower()
+                if needle and needle in label:
+                    return f"VERIFIED: {match} launched — window '{w.get('title') or w.get('app')}' is up."
+        except Exception:
+            break
+    return (f"Launched {match} — attempted, window not yet seen in 8s "
+            "(app may still be starting, or runs without a window)")
 
 
 def tool_list_apps() -> str:
@@ -961,11 +991,20 @@ def tool_kiki_habits(action: str, name: str = "") -> str:
 
 
 def tool_kiki_memory(action: str, category: str = "profile", key: str = "",
-                     value: str = "") -> str:
+                     value: str = "", source: str = "", replace: bool = False) -> str:
     if action == "remember":
-        return store.memory_remember(category, key, value)
+        if not key or not value:
+            return "FAILED: key and value are required to remember"
+        return store.memory_remember(category, key, value, source=source, replace=replace)
     if action == "forget":
         return store.memory_forget(category, key)
+    if key:
+        have = store.memory_all().get(category, {}).get(key)
+        if have is None:
+            return f"not saved: [{category}] {key}"
+        meta = store.memory_meta(category, key)
+        return (f"[{category}] {key} = {have} (saved {meta.get('date', '?')}, "
+                f"source: {meta.get('source', 'chat')})")
     return store.memory_text()
 
 
@@ -1083,6 +1122,20 @@ def tool_list_keywords() -> str:
 
 def tool_delete_keyword(keyword: str) -> str:
     return tool_delete_workflow(keyword)
+
+
+def tool_why() -> str:
+    """Plain-language trail of the last actions (audit P1-3)."""
+    items = store.action_log_all(10)
+    if not items:
+        return "(no actions logged yet this session)"
+    lines = []
+    for a in items:
+        mark = "✓" if a.get("ok") else "✗"
+        args = ", ".join(f"{k}={v}" for k, v in (a.get("args") or {}).items())
+        lines.append(f"{mark} {a.get('at', '?')[11:]} — {a.get('tool')}({args}) "
+                     f"→ {a.get('result', '')[:70]} [{a.get('secs', 0)}s]")
+    return "\n".join(lines)
 
 
 def tool_add_guideline(text: str) -> str:

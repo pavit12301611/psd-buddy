@@ -37,11 +37,35 @@ def memory_all() -> dict:
     return _read("memory.json", {})
 
 
-def memory_remember(category: str, key: str, value: str) -> str:
+def memory_remember(category: str, key: str, value: str, source: str = "",
+                    replace: bool = False) -> str:
+    """Write with read-back + provenance (audit P0-5). Never silently overwrites
+    a different existing value — returns CONFLICT instead so the user decides."""
     mem = memory_all()
+    old = mem.get(category, {}).get(key)
+    if old is not None and str(old) != str(value) and not replace:
+        return (f"CONFLICT: [{category}] {key} already saved as '{old}'. "
+                "Ask the user which stands, or call again with replace=true.")
     mem.setdefault(category, {})[key] = value
     _write("memory.json", mem)
-    return f"Remembered: [{category}] {key} = {value}"
+    meta = _read("memory_meta.json", {})
+    meta.setdefault(category, {})[key] = {
+        "source": source or "chat",
+        "date": datetime.now().isoformat(timespec="seconds"),
+    }
+    _write("memory_meta.json", meta)
+    back = memory_all().get(category, {}).get(key)          # read-back, not vibes
+    if str(back) != str(value):
+        return f"FAILED: read-back mismatch — stored '{back}', wanted '{value}'"
+    return (f"SAVED & VERIFIED: [{category}] {key} = {back} "
+            f"(source: {source or 'chat'}, {datetime.now():%Y-%m-%d})")
+
+
+def memory_meta(category: str = "", key: str = "") -> dict:
+    meta = _read("memory_meta.json", {})
+    if category and key:
+        return meta.get(category, {}).get(key, {})
+    return meta.get(category, {}) if category else meta
 
 
 def memory_forget(category: str, key: str) -> str:
@@ -49,7 +73,12 @@ def memory_forget(category: str, key: str) -> str:
     if key in mem.get(category, {}):
         del mem[category][key]
         _write("memory.json", mem)
-        return f"Forgot: [{category}] {key}"
+        meta = _read("memory_meta.json", {})
+        meta.get(category, {}).pop(key, None)
+        _write("memory_meta.json", meta)
+        back = memory_all().get(category, {}).get(key)      # verify the delete
+        return (f"FORGOTTEN & VERIFIED: [{category}] {key} is gone"
+                if back is None else f"FAILED: still present: {back}")
     return f"Nothing remembered under [{category}] {key}"
 
 
@@ -417,17 +446,32 @@ def workflow_add(keyword: str, steps: list) -> str:
     clean = []
     for s in (steps or []):
         if isinstance(s, str) and s.strip():
-            clean.append(s.strip())
+            s = s.strip()
+            if len(s) > 200 or "\n" in s:
+                return ("FAILED: steps must be ATOMIC actions, not prose — "
+                        f"shorten or split this step: {s[:60]}…")
+            clean.append(s)
         elif isinstance(s, dict) and s:
             clean.append(s)          # offline step: {"app"/"url"/"path"/"cmd"/"say": ...}
     steps = clean
     if not steps:
         return "FAILED: give at least one step"
     items = [w for w in workflows_all() if w.get("keyword") != kw]
-    items.append({"keyword": kw, "steps": steps, "enabled": True})
+    items.append({"keyword": kw, "steps": steps, "enabled": True,
+                  "version": 1, "last_tested_at": None})
     _write("workflows.json", items)
     return (f"Workflow '{kw}' saved ✓ {len(steps)} steps — bas '{kw}' bhejo, "
             "main poora series chala dungi.")
+
+
+def workflow_tested(keyword: str) -> None:
+    """Stamp a run so 'last_tested_at' is real (audit P0-7)."""
+    kw = (keyword or "").strip().lower()
+    items = workflows_all()
+    for w in items:
+        if w.get("keyword") == kw:
+            w["last_tested_at"] = datetime.now().isoformat(timespec="seconds")
+    _write("workflows.json", items)
 
 
 def workflow_delete(keyword: str) -> str:
@@ -448,6 +492,27 @@ def workflow_match(text: str):
 
 
 # ------------------------------------------------------------------ steps
+def action_log_add(tool: str, args: dict, result: str, duration: float = 0.0) -> None:
+    """What Kiki did and why (audit P1-3) — queryable via 'why did you do that?'."""
+    try:
+        items = _read("action_log.json", [])
+        items.append({
+            "at": datetime.now().isoformat(timespec="seconds"),
+            "tool": tool,
+            "args": {k: str(v)[:80] for k, v in (args or {}).items()},
+            "result": (result or "")[:160],
+            "ok": not (result or "").startswith(("FAILED", "STOPPED")),
+            "secs": round(duration, 2),
+        })
+        _write("action_log.json", items[-200:])
+    except Exception:
+        pass
+
+
+def action_log_all(limit: int = 10) -> list:
+    return _read("action_log.json", [])[-limit:]
+
+
 def step_append(label: str, result: str) -> None:
     """What Kiki is doing, step by step (the phone's StepLog)."""
     try:

@@ -54,9 +54,15 @@ def _remind(m):
     what = m.group(3).strip()
     delta = timedelta(hours=amount) if unit.startswith(("hour", "hr")) \
         else timedelta(minutes=amount)
-    when = (datetime.now() + delta).strftime("%Y-%m-%d %H:%M")
+    now = datetime.now()
+    when = (now + delta).strftime("%Y-%m-%d %H:%M")
+    tz = now.astimezone().tzname() or "local"
     result = tools.dispatch("schedule_message", {"when": when, "text": what})
-    return f"Done ⏰ {amount} {unit} me yaad dila dunga: {what}"
+    if (result or "").startswith("FAILED"):
+        return result
+    # explicit zone + exact time (audit P0-6) — no vague "on the dot" promises
+    return (f"⏰ Reminder stored & verified: '{what}' fires at {when} ({tz}). "
+            "Delivery receipt (fired/delivered/failed) is kept in the activity log.")
 
 
 def _speak(m):
@@ -520,6 +526,8 @@ COMMANDS = [
      lambda m: _keywords(m), "keywords"),
     (re.compile(r"^keyword\s+(?:delete|remove|rm)\s+(.+?)\s*[!.?]*$", re.I),
      lambda m: tools.tool_delete_workflow(m.group(1)), "keyword delete X"),
+    (re.compile(r"^(?:why(?:\s+did\s+you\s+do\s+that(?:\s+to(?:\s+me)?)?)?|why)\s*[?.!]*$", re.I),
+     lambda m: tools.tool_why(), "why did you do that"),
     (re.compile(r"^wifi\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _wifi, "wifi on/off"),
     (re.compile(r"^bluetooth\s+(on|off|band karo|chalao)\s*[!.?]*$", re.I), _bluetooth, "bluetooth on/off"),
     (re.compile(r"^(?:open\s+)?(downloads|documents|pictures|desktop|videos|music|home)(?:\s+folder)?\s*[!.?]*$", re.I),
@@ -595,14 +603,26 @@ def _run_step(step):
         if "path" in step:
             return _run_one(f"open {step['path']}") or f"Opened {step['path']}."
         if "cmd" in step:
-            return _sh(str(step["cmd"])) or "done"
+            import subprocess as _sp
+            try:
+                r = _sp.run(str(step["cmd"]), shell=True, capture_output=True,
+                            text=True, timeout=120)
+                out = (r.stdout or r.stderr or "").strip()
+                if r.returncode != 0:
+                    return f"FAILED: exit {r.returncode} — {out[:120]}"
+                return out or "done"
+            except Exception as err:
+                return f"FAILED: {err}"
         if "say" in step:
             return str(step["say"])
         return "FAILED: unknown step type (use app/url/path/cmd/say)"
     s = str(step).strip()
+    low = s.lower()
     for pre, kind in (("open:", "app"), ("run:", "cmd"), ("url:", "url"),
-                      ("path:", "path"), ("say:", "say")):
-        if s.lower().startswith(pre):
+                      ("path:", "path"), ("say:", "say"),
+                      ("open ", "app"), ("run ", "cmd"), ("url ", "url"),
+                      ("path ", "path"), ("say ", "say")):
+        if low.startswith(pre):
             return _run_step({kind: s[len(pre):].strip()})
     return None            # plain step — caller tries the command table, then AI
 
@@ -672,13 +692,18 @@ def _try_workflow(t: str):
             if sub is None:
                 from . import brain
                 sub = brain.chat(str(step))    # AI fallback (plain steps only)
-            replies.append(f"Step {i}: {sub}")
+            ok = not str(sub).startswith(("FAILED", "STOPPED"))
+            replies.append(f"{'✅' if ok else '❌'} Step {i}: {sub}")
             store.step_append(f"workflow {wf.get('keyword')} {i}/{len(steps)}",
                               (sub or "")[:120])
+            if not ok:
+                replies.append(f"🛑 stopped at step {i} — remaining steps skipped (audit: a failed step stops the run)")
+                break
     finally:
         tools.bg_end()
         _WF_DEPTH -= 1
-    done = f"🪄 Workflow '{wf.get('keyword')}' done — {len(steps)} steps!"
+    store.workflow_tested(wf.get("keyword"))      # last_tested_at = now (audit P0-7)
+    done = f"🪄 Workflow '{wf.get('keyword')}' finished — {len(replies)}/{len(steps)} steps."
     return done + "\n" + "\n".join(replies)
 
 

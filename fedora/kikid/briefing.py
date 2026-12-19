@@ -75,7 +75,35 @@ def _day_matches(days: str, now: datetime) -> bool:
 
 
 def _fire(label: str, prompt_text: str) -> None:
+    """Schedule → fire → deliver → acknowledge (audit P0-6). Every fire gets a
+    receipt in the action log; a failed delivery retries once, then files a
+    missed-reminder card instead of silently dropping."""
+    from datetime import datetime as _dt
+    fired_at = _dt.now().isoformat(timespec="seconds")
     tools.UI.notify(f"Kiki · {label}", "On it — putting this together for you…")
-    reply = brain.system_run(prompt_text, speak=True)
-    tools.UI.push("kiki", f"**{label}** · {reply}")
+    try:
+        reply = brain.system_run(prompt_text, speak=True)
+    except Exception as err:
+        reply = f"(could not prepare: {err})"
+    delivered = False
+    for attempt in (1, 2):                    # one retry before declaring a miss
+        try:
+            tools.UI.push("kiki", f"**{label}** · {reply}")
+            delivered = True
+            break
+        except Exception:
+            if attempt == 1:
+                continue
+    stamp = (_dt.now().isoformat(timespec="seconds") if delivered else "delivery_failed")
+    store.action_log_add("reminder", {"label": label},
+                         f"fired_at={fired_at} delivered_at={stamp} {str(reply)[:80]}",
+                         0.0)
+    if not delivered:
+        try:                                   # missed-reminder card, never silent
+            tools.UI.notify(f"Kiki · missed: {label}",
+                            "Delivery failed — say 'reminders' and I'll show what you missed.")
+            store.scheduled_add(_dt.now().strftime("%Y-%m-%d %H:%M"),
+                                f"[missed reminder retry] {label}: {prompt_text[:100]}")
+        except Exception:
+            pass
     tools.UI.notify(f"Kiki · {label}", reply[:180])

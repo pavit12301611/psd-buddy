@@ -65,26 +65,36 @@ def shell_call(method: str, *args, timeout: int = 10):
 
 # ---------------------------------------------------------------- windows
 def windows() -> list[dict]:
+    """All windows: Shell extension (Wayland-native, primary) merged with the
+    XWayland wmctrl list, deduped. Never silently returns a partial list."""
+    result: list[dict] = []
+    seen: set = set()
     data = shell_call("GetWindows")
     if isinstance(data, str):
         try:
-            return json.loads(data)
+            for w in json.loads(data):
+                key = (str(w.get("id")), str(w.get("title")))
+                seen.add(key)
+                w.setdefault("is_wayland", True)
+                result.append(w)
         except Exception:
             pass
-    if shutil.which("wmctrl"):  # X11 fallback
+    if shutil.which("wmctrl"):  # merge XWayland windows the Shell list may miss
         try:
             out = subprocess.run(["wmctrl", "-l", "-x"], capture_output=True,
                                  text=True, timeout=5).stdout
-            result = []
             for line in out.splitlines():
                 parts = line.split(None, 4)
                 if len(parts) == 5:
-                    result.append({"id": parts[0], "desktop": parts[1],
-                                   "app": parts[2], "title": parts[4], "focused": False})
-            return result
+                    key = (parts[0], parts[4])
+                    if key in seen or (parts[4], parts[4]) in seen:
+                        continue
+                    result.append({"id": parts[0], "app": parts[2], "title": parts[4],
+                                   "workspace": int(parts[1]) if parts[1].isdigit() else -1,
+                                   "focused": False, "is_wayland": False})
         except Exception:
             pass
-    return []
+    return result
 
 
 def foreground() -> dict | None:
@@ -217,9 +227,11 @@ def open_app(app_id: str) -> bool:
     if shutil.which("gtk-launch"):
         stem = app_id.strip().removesuffix(".desktop")
         try:
-            if subprocess.run(["gtk-launch", stem], timeout=8,
-                              start_new_session=True).returncode == 0:
-                return True
+            # fire-and-forget: NEVER block on the launcher (audit F2/P0-4) —
+            # a launcher that stays alive is not a failure; the window poll verifies.
+            subprocess.Popen(["gtk-launch", stem], stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
+            return True
         except Exception:
             pass
     entry = find_desktop_file(app_id)
@@ -227,9 +239,9 @@ def open_app(app_id: str) -> bool:
         fn, path, name, exec_line, terminal = entry
         if shutil.which("gio"):
             try:
-                if subprocess.run(["gio", "launch", path], timeout=8,
-                                  start_new_session=True).returncode == 0:
-                    return True
+                subprocess.Popen(["gio", "launch", path], stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL, start_new_session=True)
+                return True
             except Exception:
                 pass
         if shutil.which("flatpak") and "flatpak" in path:
